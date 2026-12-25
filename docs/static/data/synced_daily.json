@@ -219,6 +219,42 @@
   ],
   "autoConcepts": [
     {
+      "id": "auto_c_1798235239139",
+      "category": "AI Security, Evaluation & Compliance",
+      "title": "Deterministic Red Teaming & Automated LLM Guardrails",
+      "tagline": "Systematically stress-testing and shielding LLM applications against prompt injection, data leakage, and jailbreaks prior to production deployment.",
+      "whatItDoes": "Deterministic Red Teaming and Guardrails combine automated adversarial attack generation with runtime input/output inspection. Frameworks like Promptfoo and Langfuse simulate thousands of malicious prompts (e.g., DAN jailbreaks, indirect prompt injections, PII extraction vectors) in CI/CD pipelines. Meanwhile, runtime guardrails intercept user queries and model responses to block toxic output, enforce safety policies, and maintain compliance before payloads reach the user.",
+      "workflow": [
+        "Define declarative security test suites specifying expected refusal behaviors and prohibited PII patterns.",
+        "Integrate adversarial test generators into CI/CD pipelines to bombard the LLM agent with varied injection vectors.",
+        "Execute automated evaluation runs comparing response semantics against ground truth safety policies.",
+        "Deploy low-latency proxy guardrails at the application gateway layer to intercept and scrub live traffic.",
+        "Log security violations and trace anomalies into observability platforms for continuous security posture auditing."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Enabling Strict Guardrail Pre-Filtering",
+          "effect": "Blocks known injection strings and structural prompt escape sequences before incurring LLM inference latency and token costs."
+        },
+        {
+          "change": "Expanding Adversarial Mutation Depth in CI",
+          "effect": "Increases test coverage against novel zero-day jailbreaks at the expense of longer CI/CD pipeline build times."
+        },
+        {
+          "change": "Configuring PII Redaction Masking Policies",
+          "effect": "Ensures sensitive credit card or SSN data is stripped from both incoming user prompts and outgoing model traces."
+        }
+      ],
+      "useCases": [
+        "Preventing malicious prompt injections in enterprise customer-facing chatbots and copilots.",
+        "Automating security compliance audits for financial and healthcare AI applications.",
+        "Continuous regression testing of prompt modifications against safety boundaries in CI/CD."
+      ],
+      "vsAndTraps": "Unlike traditional static code linters that inspect syntax, LLM guardrails operate on probabilistic semantic outputs, meaning over-aggressive filters can degrade legitimate user experience (false positives). Avoid relying solely on self-evaluation by the primary LLM model; always employ secondary lightweight deterministic classifiers or dedicated guardrail proxies.",
+      "generatedAt": "2026-12-26 03:16",
+      "isAutoSynced": true
+    },
+    {
       "id": "auto_c_1798231617192",
       "category": "Advanced LLM Post-Training & Alignment",
       "title": "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
@@ -346,6 +382,84 @@
     }
   ],
   "autoMocks": [
+    {
+      "id": "auto-mock-1798235239139",
+      "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
+      "badge": "Auto-Synced 2026-12-26",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "Assessing advanced concepts in LLM red teaming, agent observability standards, evaluation harnesses, and deterministic guardrails for high-bar product engineering roles.",
+      "questions": [
+        {
+          "id": "autoq_1798235239139_0",
+          "section": "AI Security & Guardrails",
+          "question": "What is the primary architectural benefit of deploying a pre-filtering guardrail proxy in front of an LLM agent application?",
+          "options": [
+            "It completely eliminates the need for any fine-tuning or prompt engineering.",
+            "It intercepts and neutralizes prompt injection attacks and malicious escape sequences before incurring LLM token costs.",
+            "It automatically compresses the vector database dimensions to improve embedding search speed.",
+            "It converts non-deterministic neural networks into fully deterministic finite state machines."
+          ],
+          "answerIndex": 1,
+          "explanation": "Prompt injection occurs when malicious user inputs override system instructions. Pre-filtering guardrails act as a gatekeeper at the gateway layer to sanitize inputs and block escape sequences before tokens reach the primary LLM."
+        },
+        {
+          "id": "autoq_1798235239139_1",
+          "section": "LLM Observability",
+          "question": "Why are OpenTelemetry-native platforms favored over proprietary logging solutions for modern agentic AI systems?",
+          "options": [
+            "They guarantee zero network latency during model inference.",
+            "They provide vendor-neutral distributed tracing standards that seamlessly tie LLM traces, tool calls, and traditional microservice spans together.",
+            "They automatically eliminate hallucinations by caching previous responses.",
+            "They replace the need for vector databases in RAG architectures."
+          ],
+          "answerIndex": 1,
+          "explanation": "OpenTelemetry has become the industry standard protocol for distributed tracing. Modern AI platforms leverage OTel to capture spans for every agent thought loop, tool invocation, and external API call."
+        },
+        {
+          "id": "autoq_1798235239139_2",
+          "section": "Automated Evaluation & CI/CD",
+          "question": "In the context of LLM CI/CD pipelines, what is the role of automated red teaming tools like Promptfoo?",
+          "options": [
+            "To compile Python agent code into optimized machine binary instructions.",
+            "To systematically bombard models with adversarial prompts, jailbreaks, and vulnerability tests to catch security regressions before production release.",
+            "To automatically generate synthetic customer support tickets.",
+            "To manage Kubernetes cluster orchestration for multi-agent workloads."
+          ],
+          "answerIndex": 1,
+          "explanation": "Promptfoo and similar testing frameworks run declarative test configurations in CI/CD pipelines to systematically evaluate prompts, guardrails, and RAG pipelines against regressions."
+        },
+        {
+          "id": "autoq_1798235239139_3",
+          "section": "Agentic Workflows & Evals",
+          "question": "When building evaluation harnesses for custom AI agent skills, why is the inclusion of repeatable scenario graders critical?",
+          "options": [
+            "To prevent the agent from ever using tools or external APIs.",
+            "To measure whether non-deterministic agent trajectories successfully achieve specific task objectives under controlled test conditions.",
+            "To force the underlying LLM to always use greedy decoding (temperature = 0).",
+            "To reduce the GPU memory footprint during training."
+          ],
+          "answerIndex": 1,
+          "explanation": "Evaluating complex multi-step agents requires repeatable test harnesses with isolated mock environments, graders, and evidence capture to ensure deterministic behavior across code updates."
+        },
+        {
+          "id": "autoq_1798235239139_4",
+          "section": "Compliance & Auditability",
+          "question": "What compliance challenge does robust LLM tracing directly solve when an AI system declines a user request or loan application?",
+          "options": [
+            "It prevents the model from exceeding its maximum context window limit.",
+            "It provides a verifiable, deterministic audit trail explaining the exact decision path and contextual inputs that triggered the decline.",
+            "It encrypts the user's password using symmetric AES-256 encryption.",
+            "It eliminates database replication lag."
+          ],
+          "answerIndex": 1,
+          "explanation": "Regulated AI applications require robust audit trails that log the exact chain of thought, tool outputs, and reasoning steps used to reach a critical decision regarding a user."
+        }
+      ],
+      "generatedAt": "2026-12-26 03:16",
+      "isAutoSynced": true
+    },
     {
       "id": "auto-mock-1798231617192",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",

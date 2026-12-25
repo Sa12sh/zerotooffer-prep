@@ -1,10 +1,10 @@
 {
-  "lastSyncDate": "2026-12-26",
-  "lastSyncAt": "2026-12-26 03:16",
+  "lastSyncDate": "2026-12-25",
+  "lastSyncAt": "2026-12-25 21:12",
   "lastStatus": "full_gemini_sync",
   "autoSyncEnabled": true,
   "inventorySnapshot": {
-    "scannedAt": "2026-12-26 03:17",
+    "scannedAt": "2026-12-25 21:12",
     "dataModulesCount": 10,
     "builtinConceptCount": 14,
     "customConceptCount": 4,
@@ -30,7 +30,7 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "Deterministic Red Teaming & Automated LLM Guardrails",
+      "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
       "15. OpenTelemetry & LLM Tracing (Observability for Agents)"
@@ -46,7 +46,7 @@
       "AMCAT / CoCubes / Core CS Tech"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
+      "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
       "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability"
@@ -75,45 +75,10 @@
   "radarFeed": [
     {
       "title": "future-agi/future-agi",
-      "source": "GitHub (5777★)",
+      "source": "GitHub (5774★)",
       "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
-      "date": "2026-12-26"
-    },
-    {
-      "title": "microsoft/waza",
-      "source": "GitHub (1565★)",
-      "url": "https://github.com/microsoft/waza",
-      "takeaway": "Repeatable test harnesses, evidence collection, and isolated scenario graders are essential for reliably evaluating non-deterministic AI agent skills before deployment.",
-      "date": "2026-12-26"
-    },
-    {
-      "title": "langwatch/langwatch",
-      "source": "GitHub (5103★)",
-      "url": "https://github.com/langwatch/langwatch",
-      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
-      "date": "2026-12-26"
-    },
-    {
-      "title": "promptfoo/promptfoo",
-      "source": "GitHub (28868★)",
-      "url": "https://github.com/promptfoo/promptfoo",
-      "takeaway": "Automated security scanning, red teaming, and vulnerability testing have become mandatory CI/CD gates for production-grade LLM applications to prevent prompt injections and jailbreaks.",
-      "date": "2026-12-26"
-    },
-    {
-      "title": "langfuse/langfuse",
-      "source": "GitHub (39057★)",
-      "url": "https://github.com/langfuse/langfuse",
-      "takeaway": "OpenTelemetry-native observability and AI engineering platforms unify tracing, prompt management, and model gateways into a single open-source stack.",
-      "date": "2026-12-26"
-    },
-    {
-      "title": "Can you prove why your AI declined a customer?",
-      "source": "Dev.to AI",
-      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
-      "takeaway": "Regulated industries require deterministic audit trails and verifiable chain-of-thought logs for every automated AI decision that impacts end users.",
-      "date": "2026-12-26"
+      "takeaway": "Future-AGI provides an open-source, end-to-end framework combining tracing, simulations, and guardrails to harden production LLM and multi-agent workflows against silent regressions.",
+      "date": "2026-12-25"
     },
     {
       "title": "mlflow/mlflow",
@@ -123,10 +88,45 @@
       "date": "2026-12-25"
     },
     {
+      "title": "microsoft/waza",
+      "source": "GitHub (1564★)",
+      "url": "https://github.com/microsoft/waza",
+      "takeaway": "Microsoft Waza introduces CLI-driven scenario testing and evidence grading for autonomous agent skills, bridging the gap between ad-hoc prompting and deterministic CI pipelines.",
+      "date": "2026-12-25"
+    },
+    {
       "title": "Q00/ouroboros",
       "source": "GitHub (6458★)",
       "url": "https://github.com/Q00/ouroboros",
       "takeaway": "Ouroboros implements an interview-gated and budgeted evolution loop across 14 runtimes, allowing autonomous agents to systematically upgrade their own codebase and reasoning loops safely.",
+      "date": "2026-12-25"
+    },
+    {
+      "title": "langfuse/langfuse",
+      "source": "GitHub (39057★)",
+      "url": "https://github.com/langfuse/langfuse",
+      "takeaway": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+      "date": "2026-12-25"
+    },
+    {
+      "title": "Can you prove why your AI declined a customer?",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+      "takeaway": "Regulatory scrutiny on autonomous AI financial and lending decisions requires immutable decision trails, making transparent tracing and verifiable guardrails a top-tier system design requirement.",
+      "date": "2026-12-25"
+    },
+    {
+      "title": "promptfoo/promptfoo",
+      "source": "GitHub (28867★)",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "takeaway": "Automated red teaming and vulnerability scanning via declarative configs are now mandatory prerequisites for shipping production LLM and RAG apps.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "langwatch/langwatch",
+      "source": "GitHub (5097★)",
+      "url": "https://github.com/langwatch/langwatch",
+      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
       "date": "2026-12-25"
     },
     {
@@ -145,21 +145,6 @@
     }
   ],
   "runs": [
-    {
-      "date": "2026-12-26",
-      "timestamp": "2026-12-26 03:16",
-      "status": "full_gemini_sync",
-      "webSignalsCount": 10,
-      "addedConcepts": [
-        "Deterministic Red Teaming & Automated LLM Guardrails"
-      ],
-      "addedMocks": [
-        "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability (5 Qs)"
-      ],
-      "skippedDuplicates": [],
-      "addressedRequestsCount": 0,
-      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
-    },
     {
       "date": "2026-12-25",
       "timestamp": "2026-12-25 21:12",
