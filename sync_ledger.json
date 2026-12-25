@@ -1,0 +1,185 @@
+{
+  "autoSyncEnabled": true,
+  "lastSyncDate": "2026-12-26",
+  "lastSyncAt": "2026-12-26 02:16",
+  "lastStatus": "full_gemini_sync",
+  "inventorySnapshot": {
+    "scannedAt": "2026-12-26 02:16",
+    "dataModulesCount": 10,
+    "builtinConceptCount": 14,
+    "customConceptCount": 3,
+    "builtinMockCount": 8,
+    "customMockCount": 3,
+    "gateCseCount": 10,
+    "gateDaCount": 7,
+    "pendingRequestsCount": 0,
+    "builtinConceptTitles": [
+      "1. RAG (Retrieval-Augmented Generation)",
+      "2. Embeddings & Vector Databases",
+      "3. Chunking Strategies, Hybrid Search & Reranking",
+      "4. LLMs, Tokenization, Context Window & Decoding Knobs",
+      "5. Transformers & Self-Attention (Zero-Math Intuition)",
+      "6. Prompt Engineering & Structured Outputs",
+      "7. Fine-Tuning vs LoRA (PEFT) vs RAG",
+      "8. Agentic AI & ReAct Loop (Thought → Action → Observation)",
+      "9. Tool / Function Calling & MCP (Model Context Protocol)",
+      "10. Multi-Agent Systems & Human-in-the-Loop (HITL)",
+      "11. AI Evaluation, Hallucination Checks & Guardrails",
+      "12. Classical ML Algorithms (Linear, Trees, XGBoost, K-Means)",
+      "13. Neural Networks, Backpropagation & Gradient Descent",
+      "14. Bias-Variance, Regularization & Imbalanced Metrics"
+    ],
+    "customConceptTitles": [
+      "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
+      "GraphRAG & Knowledge Graph Retrieval",
+      "15. OpenTelemetry & LLM Tracing (Observability for Agents)"
+    ],
+    "builtinMockTitles": [
+      "GATE CSE/DA & 25+ LPA Product Screening Mock",
+      "Prodesk IT — Full Stack 11–26 LPA (5-Round Mock)",
+      "Capgemini Exceller 2026 (Full 5-Stage Mock)",
+      "TCS NQT (Foundation + Advanced)",
+      "Infosys (SE / DSE Pattern)",
+      "Accenture (Cognitive + Technical)",
+      "Wipro / Cognizant / Capgemini",
+      "AMCAT / CoCubes / Core CS Tech"
+    ],
+    "customMockTitles": [
+      "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
+      "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
+      "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability"
+    ],
+    "gateSubjects": [
+      "1. Discrete Mathematics & Graph Theory",
+      "2. C Programming & Data Structures",
+      "3. Algorithms",
+      "4. Computer Organization & Architecture (COA)",
+      "5. Operating Systems",
+      "6. Computer Networks",
+      "7. Databases (DBMS & SQL)",
+      "8. Theory of Computation (TOC)",
+      "9. Compiler Design",
+      "10. Digital Logic",
+      "Section 1: Probability & Statistics",
+      "Section 2: Linear Algebra",
+      "Section 3: Calculus & Optimization",
+      "Section 4: Programming, DSA (Python)",
+      "Section 5: DBMS & Data Warehousing",
+      "Section 6: Machine Learning",
+      "Section 7: Artificial Intelligence"
+    ],
+    "pendingRequests": []
+  },
+  "radarFeed": [
+    {
+      "title": "future-agi/future-agi",
+      "source": "GitHub (5772★)",
+      "url": "https://github.com/future-agi/future-agi",
+      "takeaway": "Unified platforms combining tracing, evals, and guardrails under Apache 2.0 license are becoming standard for self-hosted enterprise agent deployments.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "microsoft/waza",
+      "source": "GitHub (1564★)",
+      "url": "https://github.com/microsoft/waza",
+      "takeaway": "CLI for testing and evaluating AI agent workflows, custom agents, and skills with repeatable scenarios, graders, evidence, and CI integration.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "langfuse/langfuse",
+      "source": "GitHub (39057★)",
+      "url": "https://github.com/langfuse/langfuse",
+      "takeaway": "Native integration with OpenTelemetry allows engineering teams to hook AI gateway calls directly into existing corporate APM pipelines.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "mlflow/mlflow",
+      "source": "GitHub (30262★)",
+      "url": "https://github.com/mlflow/mlflow",
+      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "promptfoo/promptfoo",
+      "source": "GitHub (28867★)",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "takeaway": "Automated red teaming and vulnerability scanning via declarative configs are now mandatory prerequisites for shipping production LLM and RAG apps.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Can you prove why your AI declined a customer?",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+      "takeaway": "Auditing and deterministic audit trails for automated AI decisions are critical to satisfy regulatory compliance and consumer protection laws.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "langwatch/langwatch",
+      "source": "GitHub (5097★)",
+      "url": "https://github.com/langwatch/langwatch",
+      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
+      "date": "2026-12-25"
+    },
+    {
+      "title": "comet-ml/opik",
+      "source": "GitHub (23713★)",
+      "url": "https://github.com/comet-ml/opik",
+      "takeaway": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.",
+      "date": "2026-12-25"
+    },
+    {
+      "title": "evalstate/fast-agent",
+      "source": "GitHub (4015★)",
+      "url": "https://github.com/evalstate/fast-agent",
+      "takeaway": "Code, Build and Evaluate agents - excellent Model and Skills/MCP/ACP/A2A Support",
+      "date": "2026-12-24"
+    }
+  ],
+  "runs": [
+    {
+      "date": "2026-12-26",
+      "timestamp": "2026-12-26 02:16",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "RLHF, DPO & GRPO (Preference Tuning & Alignment)"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
+    {
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 00:19",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "GraphRAG & Knowledge Graph Retrieval"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
+    {
+      "date": "2026-12-24",
+      "timestamp": "2026-12-24 17:14",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "15. OpenTelemetry & LLM Tracing (Observability for Agents)"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    }
+  ]
+}

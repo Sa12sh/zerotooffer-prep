@@ -1,0 +1,11 @@
+.git
+.github
+docs
+__pycache__
+*.pyc
+.env
+*.env
+user_progress.json
+*.tmp
+run_daily_sync.bat
+start.bat

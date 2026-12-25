@@ -1,0 +1,16 @@
+# Secrets & local environment
+.env
+*.env
+.env.*
+
+# Personal user progress (stays private in browser localStorage or local PC)
+user_progress.json
+
+# Python & OS artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+*.tmp
+.DS_Store
+Thumbs.db

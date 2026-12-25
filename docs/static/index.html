@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZeroToOffer — Fresher Placement Prep Studio</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236366f1'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='system-ui,sans-serif' font-size='30' font-weight='800' fill='white'%3EZ0%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./static/styles.css" />
+</head>
+<body class="theme-dark">
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand" style="justify-content:space-between;">
+        <div style="display:flex; align-items:center; gap:12px;">
+          <div class="brand-logo">Z0</div>
+          <div>
+            <div class="brand-name">ZeroToOffer</div>
+            <div class="brand-sub">Step-by-Step Placement OS</div>
+          </div>
+        </div>
+        <button type="button" class="mobile-close-btn" id="mobile-close-btn" aria-label="Close Menu">✕</button>
+      </div>
+
+      <nav class="nav-list" id="nav-list">
+        <button type="button" class="nav-item active" data-tab="dashboard">
+          <span class="nav-ico">🎯</span>
+          <span>Start Here (Guided Flow)</span>
+        </button>
+
+        <div class="nav-group-label">STEP 1 • BUILD ZERO-TO-HERO BASE</div>
+        <button type="button" class="nav-item" data-tab="aptitude">
+          <span class="nav-ico">🧮</span>
+          <span>1. Quantitative Aptitude</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="reasoning">
+          <span class="nav-ico">🧩</span>
+          <span>2. Logical Reasoning</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="verbal">
+          <span class="nav-ico">📚</span>
+          <span>3. Vocab &amp; Verbal</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="coding">
+          <span class="nav-ico">💻</span>
+          <span>4. Coding From Zero + Lab</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="advmathcs">
+          <span class="nav-ico">📐</span>
+          <span>5. Adv Math, OS, CN &amp; SQL</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="aiml">
+          <span class="nav-ico">🧠</span>
+          <span>6. AI/ML &amp; Fill-in-Blanks</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="aiatlas">
+          <span class="nav-ico">🧬</span>
+          <span>7. AI &amp; GenAI Concepts Atlas</span>
+        </button>
+
+        <div class="nav-group-label">STEP 2 • DAILY TEST EXPOSURE</div>
+        <button type="button" class="nav-item" data-tab="daily">
+          <span class="nav-ico">🔥</span>
+          <span>Daily Exposure Gauntlet</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="autosync">
+          <span class="nav-ico">🛰️</span>
+          <span>Auto-Sync &amp; Tech Radar</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="cheats">
+          <span class="nav-ico">⚡</span>
+          <span>Exam Shortcut Vault</span>
+        </button>
+
+        <div class="nav-group-label">STEP 3 • TARGET COMPANIES &amp; MOCKS</div>
+        <button type="button" class="nav-item" data-tab="gate25">
+          <span class="nav-ico">🎓</span>
+          <span>GATE CS/DA &amp; 25+ LPA Hub</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="prodesk">
+          <span class="nav-ico">🚀</span>
+          <span>Prodesk IT (11–26 LPA)</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="capgemini">
+          <span class="nav-ico">💠</span>
+          <span>Capgemini Exceller Hub</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="mocks">
+          <span class="nav-ico">🏆</span>
+          <span>Previous Papers &amp; Mocks</span>
+        </button>
+
+        <div class="nav-group-label">STEP 4 • SPEAKING &amp; APPLY</div>
+        <button type="button" class="nav-item" data-tab="gd">
+          <span class="nav-ico">🗣️</span>
+          <span>Group Discussion (GD)</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="presentation">
+          <span class="nav-ico">🎤</span>
+          <span>Presentation &amp; JAM</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="interview">
+          <span class="nav-ico">🤝</span>
+          <span>HR, CS &amp; ATS Resume</span>
+        </button>
+        <button type="button" class="nav-item" data-tab="jobs">
+          <span class="nav-ico">🤖</span>
+          <span>Auto-Apply &amp; Tracker</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="runtime-pill" id="runtime-pill">Checking local runtimes...</div>
+        <button type="button" class="btn-secondary btn-sm full-width" id="theme-toggle">Switch Light / Dark</button>
+      </div>
+    </aside>
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
+    <!-- Main Workspace -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Menu">☰</button>
+          <div>
+            <h1 id="page-title">Start Here &amp; Guided Flow</h1>
+            <p id="page-subtitle" class="muted">Follow Steps 1 → 4 in order so you always know what to study next</p>
+          </div>
+        </div>
+        <div class="topbar-metrics">
+          <button type="button" class="metric-chip" data-jump="coding" title="Open Coding &amp; Subject Lessons">
+            <span class="metric-label">Lessons</span>
+            <strong id="stat-lessons">0</strong>
+          </button>
+          <button type="button" class="metric-chip" data-jump="coding" title="Open Live Coding Problems">
+            <span class="metric-label">Code Solved</span>
+            <strong id="stat-code">0/26</strong>
+          </button>
+          <button type="button" class="metric-chip" data-jump="verbal" title="Open Vocab Flashcards">
+            <span class="metric-label">Vocab Mastered</span>
+            <strong id="stat-vocab">0/30</strong>
+          </button>
+          <button type="button" class="metric-chip" data-jump="jobs" title="Open Job &amp; Round-1 Tracker">
+            <span class="metric-label">Jobs Logged</span>
+            <strong id="stat-jobs">0</strong>
+          </button>
+        </div>
+      </header>
+
+      <nav class="flow-bar" id="flow-bar" aria-label="Recommended Study Flow">
+        <button type="button" class="flow-step active" data-flow="home" data-jump="dashboard">🎯 Overview</button>
+        <span class="flow-arrow">→</span>
+        <button type="button" class="flow-step" data-flow="step1" data-jump="aptitude"><strong>Step 1:</strong> Learn From Zero</button>
+        <span class="flow-arrow">→</span>
+        <button type="button" class="flow-step" data-flow="step2" data-jump="daily"><strong>Step 2:</strong> Daily 15m Gauntlet</button>
+        <span class="flow-arrow">→</span>
+        <button type="button" class="flow-step" data-flow="step3" data-jump="gate25"><strong>Step 3:</strong> GATE (CS/DA) / Prodesk / Mocks</button>
+        <span class="flow-arrow">→</span>
+        <button type="button" class="flow-step" data-flow="step4" data-jump="interview"><strong>Step 4:</strong> GD, Resume &amp; Apply</button>
+      </nav>
+
+      <main class="content-viewport" id="content-viewport">
+        <!-- Rendered dynamically by active module -->
+      </main>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./static/js/app.js"></script>
+</body>
+</html>
