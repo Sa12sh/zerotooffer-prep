@@ -502,21 +502,18 @@ function renderActiveTab() {
 }
 
 async function init() {
-  await detectBackend();
-  APP_STATE.runtimes = BACKEND_STATE.runtimes || {};
-  APP_STATE.progress = await loadProgressSmart(APP_STATE.progress);
-
-  const active = Object.entries(APP_STATE.runtimes)
-    .filter(([, v]) => v.available)
-    .map(([k]) => k.toUpperCase());
-  const modeLabel = BACKEND_STATE.online ? "Cloud/Local Server" : "Browser Serverless Mode";
-  document.getElementById("runtime-pill").textContent =
-    active.length ? `${modeLabel}: ${active.join(" • ")}` : "Browser Serverless Mode: JS • PY (WASM) • SQL";
-
-  // Theme preference
+  // Apply theme & cached progress immediately so first paint has zero blank delay
   if (localStorage.getItem("zerotooffer_theme") === "light") {
     document.body.classList.remove("theme-dark");
     document.body.classList.add("theme-light");
+  }
+  const cachedProgress = localStorage.getItem("zerotooffer_progress");
+  if (cachedProgress) {
+    try {
+      APP_STATE.progress = { ...APP_STATE.progress, ...JSON.parse(cachedProgress) };
+    } catch {
+      // Ignore malformed cache
+    }
   }
 
   document.getElementById("theme-toggle").addEventListener("click", () => {
@@ -543,6 +540,24 @@ async function init() {
 
   updateTopbarMetrics();
   renderActiveTab();
+
+  // Detect Flask backend or browser WASM runtimes, then merge latest server/synced data
+  await detectBackend();
+  APP_STATE.runtimes = BACKEND_STATE.runtimes || {};
+  const beforeSnap = JSON.stringify(APP_STATE.progress);
+  APP_STATE.progress = await loadProgressSmart(APP_STATE.progress);
+
+  const active = Object.entries(APP_STATE.runtimes)
+    .filter(([, v]) => v.available)
+    .map(([k]) => k.toUpperCase());
+  const modeLabel = BACKEND_STATE.online ? "Cloud/Local Server" : "Browser Serverless Mode";
+  document.getElementById("runtime-pill").textContent =
+    active.length ? `${modeLabel}: ${active.join(" • ")}` : "Browser Serverless Mode: JS • PY (WASM) • SQL";
+
+  updateTopbarMetrics();
+  if (JSON.stringify(APP_STATE.progress) !== beforeSnap && (APP_STATE.activeTab === "dashboard" || APP_STATE.activeTab === "aiatlas" || APP_STATE.activeTab === "mocks")) {
+    renderActiveTab();
+  }
 }
 
 init();

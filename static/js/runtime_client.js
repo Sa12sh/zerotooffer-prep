@@ -80,20 +80,24 @@ async function getSqlJs() {
 }
 
 export async function detectBackend() {
-  const ctrl = new AbortController();
-  const tid = setTimeout(() => ctrl.abort(), 1800);
-  try {
-    const res = await fetch("./api/health", { signal: ctrl.signal });
-    clearTimeout(tid);
-    if (res.ok) {
-      const h = await res.json();
-      BACKEND_STATE.checked = true;
-      BACKEND_STATE.online = true;
-      BACKEND_STATE.runtimes = h.runtimes || {};
-      return BACKEND_STATE;
+  const host = typeof location !== "undefined" ? location.hostname : "";
+  const isKnownStaticHost = /\.(github\.io|pages\.dev|netlify\.app|web\.app|firebaseapp\.com)$/i.test(host);
+  if (!isKnownStaticHost) {
+    const ctrl = new AbortController();
+    const tid = setTimeout(() => ctrl.abort(), 1400);
+    try {
+      const res = await fetch("./api/health", { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (res.ok) {
+        const h = await res.json();
+        BACKEND_STATE.checked = true;
+        BACKEND_STATE.online = true;
+        BACKEND_STATE.runtimes = h.runtimes || {};
+        return BACKEND_STATE;
+      }
+    } catch {
+      clearTimeout(tid);
     }
-  } catch {
-    clearTimeout(tid);
   }
   BACKEND_STATE.checked = true;
   BACKEND_STATE.online = false;
