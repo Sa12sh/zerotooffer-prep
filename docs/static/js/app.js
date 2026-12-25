@@ -1,4 +1,8 @@
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js";
+import { CODING_PROBLEMS } from "../data/coding_cs.js";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js";
 import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js";
+import { MOCK_PAPERS } from "../data/mock_papers.js";
 import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js";
 import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js";
 import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js";
@@ -285,6 +289,14 @@ function renderDashboard(root) {
   const pct = Math.round((doneChecklist / totalChecklist) * 100);
   const selectedTrack = APP_STATE.progress.targetTrack || "service";
   const trackObj = COMPANY_PATTERNS.find((c) => c.id === selectedTrack) || COMPANY_PATTERNS[0];
+  const streak = APP_STATE.progress.dailyStreak || APP_STATE.progress.streakDays || 1;
+  const mocksCount = (APP_STATE.progress.mockHistory || []).length;
+  const sqlCount = (APP_STATE.progress.sqlSolved || []).length;
+  const lessonsCount = (APP_STATE.progress.completedLessons || []).length;
+
+  const ringRadius = 48;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringOffset = ringCircumference * (1 - Math.min(100, Math.max(0, pct)) / 100);
 
   const visibleModules =
     dashFilter === "all"
@@ -294,109 +306,189 @@ function renderDashboard(root) {
       : DASHBOARD_MODULES.filter((m) => m.step === dashFilter);
 
   root.innerHTML = `
-    <div class="hero-banner">
-      <div class="row-wrap" style="justify-content:space-between; margin-bottom:14px;">
-        <div>
-          <span class="badge">START HERE • FOLLOW IN ORDER: STEP 1 → STEP 4</span>
-          <h2 style="margin-top:8px;">How to Use ZeroToOffer (No Guessing, No Clutter)</h2>
-          <p class="muted" style="margin:0; max-width:760px;">
-            Everything in this app is clickable. Follow the 4 steps below (or left sidebar top-to-bottom): build zero-fear basics, warm up daily, conquer target company mocks, then ace GD/HR and apply!
+    <div class="hero-banner hero-studio">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="row-wrap" style="gap:8px; margin-bottom:10px;">
+            <span class="badge badge-glow">✨ 2027 PLACEMENT &amp; GATE AI OS • LIVE CLOUD EDITION</span>
+            <span class="badge green">🔥 ${streak}-Day Streak</span>
+          </div>
+          <h2>From Absolute Zero to <span class="gradient-text">25+ LPA &amp; GATE Mastery</span></h2>
+          <p class="muted" style="margin:0 0 18px; max-width:660px; font-size:0.96rem;">
+            Every module, coding lab, AI concept atlas, SQL sandbox, and mock exam is interactive and ready in one click — just follow <strong>Step 1 → Step 4</strong> at your own pace.
           </p>
+
+          <div class="row-wrap" style="margin-bottom:18px;">
+            <button type="button" class="btn-primary quick-jump" data-jump="daily">🔥 Start Today's 15m Gauntlet →</button>
+            <button type="button" class="btn-secondary quick-jump" data-jump="aiatlas">🧬 Explore AI &amp; GenAI Atlas</button>
+            <button type="button" class="btn-secondary" id="hero-cmdk-btn">🔍 Quick Search (Ctrl+K)</button>
+          </div>
+
+          <div class="hero-kpis">
+            <div class="kpi-pill">
+              <span class="kpi-label">Lessons Completed</span>
+              <strong>${lessonsCount}</strong>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">Mocks Attempted</span>
+              <strong>${mocksCount}</strong>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">SQL Queries Passed</span>
+              <strong>${sqlCount}/8</strong>
+            </div>
+            <div class="kpi-pill">
+              <span class="kpi-label">Auto-Synced Additions</span>
+              <strong>${(APP_STATE.progress.customConcepts || []).length + (APP_STATE.progress.customMocks || []).length} live</strong>
+            </div>
+          </div>
         </div>
-        <div style="min-width:215px;">
-          <div style="font-size:0.82rem;" class="muted">30-Day Readiness Progress</div>
-          <div style="font-size:1.5rem; font-weight:800; margin:2px 0 6px;">${doneChecklist} / ${totalChecklist} tasks (${pct}%)</div>
-          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:${pct}%"></div></div>
+
+        <div class="hero-gauge-card">
+          <svg class="readiness-ring" viewBox="0 0 120 120" width="124" height="124" aria-label="Readiness Percentage">
+            <defs>
+              <linearGradient id="zto-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#6366f1" />
+                <stop offset="50%" stop-color="#06b6d4" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="60" cy="60" r="${ringRadius}" />
+            <circle
+              class="ring-progress"
+              cx="60"
+              cy="60"
+              r="${ringRadius}"
+              stroke="url(#zto-ring-grad)"
+              stroke-dasharray="${ringCircumference.toFixed(2)}"
+              stroke-dashoffset="${ringOffset.toFixed(2)}"
+            />
+            <text x="60" y="56" text-anchor="middle" class="ring-pct">${pct}%</text>
+            <text x="60" y="73" text-anchor="middle" class="ring-sub">READY</text>
+          </svg>
+          <div style="text-align:center;">
+            <div style="font-weight:700; font-size:0.95rem;">30-Day Blueprint</div>
+            <div class="muted" style="font-size:0.8rem;">${doneChecklist} of ${totalChecklist} milestones ticked</div>
+          </div>
         </div>
       </div>
 
-      <div class="grid-3" style="grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:12px;">
-        <button type="button" class="action-card quick-jump" data-jump="aptitude">
+      <div class="step-cards-row">
+        <button type="button" class="action-card step-card tone-indigo quick-jump" data-jump="aptitude">
           <div>
-            <span class="badge">STEP 1 • ZERO BASICS</span>
-            <h3 style="margin:8px 0 4px; font-size:1rem;">Learn From Scratch</h3>
-            <div class="muted" style="font-size:0.83rem;">Start with Quant, Reasoning, Coding From Zero, or AI/GenAI Concepts Atlas.</div>
+            <div class="step-card-top">
+              <span class="step-num">01</span>
+              <span class="badge">STEP 1 • ZERO BASICS</span>
+            </div>
+            <h3 style="margin:10px 0 4px; font-size:1rem;">Learn From Scratch</h3>
+            <div class="muted" style="font-size:0.82rem;">Quant, Reasoning, Coding From Zero, Core CS, Math &amp; AI Atlas.</div>
           </div>
           <span class="action-card-cta">Start Step 1 →</span>
         </button>
-        <button type="button" class="action-card quick-jump" data-jump="daily" style="border-color:rgba(16,185,129,0.5);">
+        <button type="button" class="action-card step-card tone-emerald quick-jump" data-jump="daily">
           <div>
-            <span class="badge green">STEP 2 • 15 MIN / DAY</span>
-            <h3 style="margin:8px 0 4px; font-size:1rem;">Daily Exposure Gauntlet</h3>
-            <div class="muted" style="font-size:0.83rem;">Repeat short reshuffled micro-tests every day until test panic disappears.</div>
+            <div class="step-card-top">
+              <span class="step-num">02</span>
+              <span class="badge green">STEP 2 • 15 MIN / DAY</span>
+            </div>
+            <h3 style="margin:10px 0 4px; font-size:1rem;">Daily Exposure Gauntlet</h3>
+            <div class="muted" style="font-size:0.82rem;">Repeat short reshuffled drills until test anxiety disappears forever.</div>
           </div>
           <span class="action-card-cta">Open Daily Drill →</span>
         </button>
-        <button type="button" class="action-card quick-jump" data-jump="gate25" style="border-color:rgba(99,102,241,0.55);">
+        <button type="button" class="action-card step-card tone-violet quick-jump" data-jump="gate25">
           <div>
-            <span class="badge">STEP 3 • TARGET DRIVES &amp; GATE</span>
-            <h3 style="margin:8px 0 4px; font-size:1rem;">GATE (CS/DA), Prodesk &amp; Mocks</h3>
-            <div class="muted" style="font-size:0.83rem;">GATE CSE/DA syllabi &amp; NAT/MSQ drills, 25+ LPA System Design, Prodesk &amp; timed mocks.</div>
+            <div class="step-card-top">
+              <span class="step-num">03</span>
+              <span class="badge">STEP 3 • TARGET &amp; GATE</span>
+            </div>
+            <h3 style="margin:10px 0 4px; font-size:1rem;">GATE (CS/DA), Prodesk &amp; Mocks</h3>
+            <div class="muted" style="font-size:0.82rem;">GATE NAT/MSQ drills, 25+ LPA System Design, Capgemini &amp; PYQ mocks.</div>
           </div>
-          <span class="action-card-cta">Open GATE &amp; 25+ LPA Hub →</span>
+          <span class="action-card-cta">Open GATE &amp; 25+ LPA →</span>
         </button>
-        <button type="button" class="action-card quick-jump" data-jump="interview">
+        <button type="button" class="action-card step-card tone-amber quick-jump" data-jump="interview">
           <div>
-            <span class="badge amber">STEP 4 • INTERVIEWS &amp; APPLY</span>
-            <h3 style="margin:8px 0 4px; font-size:1rem;">GD, Resume &amp; Auto-Apply</h3>
-            <div class="muted" style="font-size:0.83rem;">Fix ATS bullets, practice GD/JAM speaking &amp; run targeted applications.</div>
+            <div class="step-card-top">
+              <span class="step-num">04</span>
+              <span class="badge amber">STEP 4 • SPEAK &amp; APPLY</span>
+            </div>
+            <h3 style="margin:10px 0 4px; font-size:1rem;">GD, Resume &amp; Auto-Apply</h3>
+            <div class="muted" style="font-size:0.82rem;">Upgrade ATS bullets, rehearse GD/JAM speaking &amp; apply smartly.</div>
           </div>
           <span class="action-card-cta">Finish Step 4 →</span>
         </button>
       </div>
     </div>
 
-    <div class="grid-3" style="margin-bottom:20px;">
+    <div class="decoder-grid" style="margin-bottom:22px;">
       <div class="card">
-        <h3>Decode Your Target Round 1</h3>
-        <p class="muted" style="font-size:0.86rem;">Pick the company type you are aiming at to see exact elimination traps &amp; clickable shortcuts.</p>
+        <span class="badge">STEP 0 • CHOOSE TARGET</span>
+        <h3 style="margin:8px 0 4px;">Decode Your Target Round 1</h3>
+        <p class="muted" style="font-size:0.84rem; margin-top:0;">Pick your goal track to preview exact selection rounds and jump straight to weak spots.</p>
         <div class="stack-sm">
           ${COMPANY_PATTERNS.map((c) => `
-            <button type="button" class="btn-secondary full-width track-btn" data-track="${c.id}" style="justify-content:flex-start; text-align:left; ${c.id === selectedTrack ? "border-color: var(--accent); background: var(--accent-soft);" : ""}">
-              ${c.id === "service" ? "🏢" : c.id === "product" ? "🚀" : c.id === "gate_25lpa" ? "🎓" : "📊"} ${escapeHtml(c.name.split("(")[0].trim())}
+            <button type="button" class="track-pill track-btn ${c.id === selectedTrack ? "active" : ""}" data-track="${c.id}">
+              <span class="track-ico">${c.id === "service" ? "🏢" : c.id === "product" ? "🚀" : c.id === "gate_25lpa" ? "🎓" : "📊"}</span>
+              <span>${escapeHtml(c.name.split("(")[0].trim())}</span>
             </button>
           `).join("")}
         </div>
       </div>
 
-      <div class="card" style="grid-column: span 2;">
-        <span class="badge amber">COMPANY ROUND DECODER</span>
-        <h3 style="margin-top:8px;">${escapeHtml(trackObj.name)}</h3>
-        <div class="stack-sm" style="font-size:0.9rem;">
-          <div><strong>Round 1:</strong> ${escapeHtml(trackObj.round1)}</div>
-          <div><strong>Round 2:</strong> ${escapeHtml(trackObj.round2)}</div>
-          <div><strong>Round 3:</strong> ${escapeHtml(trackObj.round3)}</div>
-          <div class="callout bad">
-            <strong>Top Round-1 Rejection Traps:</strong>
-            <ul style="margin:6px 0 0; padding-left:18px;">
-              ${trackObj.killers.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}
-            </ul>
+      <div class="card">
+        <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <span class="badge amber">COMPANY SELECTION TIMELINE</span>
+            <h3 style="margin:6px 0 0;">${escapeHtml(trackObj.name)}</h3>
           </div>
-          <div class="row-wrap">
-            <span class="muted" style="font-size:0.84rem;">Click to open recommended modules:</span>
-            ${trackObj.focus
-              .map((f) => {
-                const targetTab = FOCUS_TO_TAB[f] || "daily";
-                return `<button type="button" class="chip-btn quick-jump" data-jump="${targetTab}" title="Open ${escapeHtml(f)}">${escapeHtml(f)} →</button>`;
-              })
-              .join("")}
+        </div>
+
+        <div class="rounds-timeline">
+          <div class="round-node">
+            <span class="round-badge">Round 1</span>
+            <div style="font-size:0.86rem; line-height:1.45;">${escapeHtml(trackObj.round1)}</div>
           </div>
+          <div class="round-node">
+            <span class="round-badge">Round 2</span>
+            <div style="font-size:0.86rem; line-height:1.45;">${escapeHtml(trackObj.round2)}</div>
+          </div>
+          <div class="round-node">
+            <span class="round-badge">Round 3</span>
+            <div style="font-size:0.86rem; line-height:1.45;">${escapeHtml(trackObj.round3)}</div>
+          </div>
+        </div>
+
+        <div class="callout bad" style="margin-top:14px;">
+          <strong>Top Round-1 Rejection Traps to Avoid:</strong>
+          <ul style="margin:6px 0 0; padding-left:18px; font-size:0.86rem;">
+            ${trackObj.killers.map((k) => `<li>${escapeHtml(k)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="row-wrap" style="margin-top:12px;">
+          <span class="muted" style="font-size:0.82rem; font-weight:600;">Recommended Focus:</span>
+          ${trackObj.focus
+            .map((f) => {
+              const targetTab = FOCUS_TO_TAB[f] || "daily";
+              return `<button type="button" class="chip-btn quick-jump" data-jump="${targetTab}" title="Open ${escapeHtml(f)}">${escapeHtml(f)} →</button>`;
+            })
+            .join("")}
         </div>
       </div>
     </div>
 
-    <div class="card" style="margin-bottom:20px;">
-      <div class="row-wrap" style="justify-content:space-between; margin-bottom:14px;">
+    <div class="card" style="margin-bottom:22px;">
+      <div class="row-wrap" style="justify-content:space-between; margin-bottom:16px;">
         <div>
-          <h3 style="margin:0;">Browse Tools By Step</h3>
-          <p class="muted" style="margin:2px 0 0; font-size:0.86rem;">Showing ${visibleModules.length} focused modules — filter by flow step or click "All 16 Tools".</p>
+          <h3 style="margin:0;">Interactive Studio Modules</h3>
+          <p class="muted" style="margin:3px 0 0; font-size:0.85rem;">Showing ${visibleModules.length} curated tools — switch filter or open All 18 Tools.</p>
         </div>
         <div class="row-wrap">
-          <button type="button" class="btn-sm ${dashFilter === "recommended" ? "btn-primary" : "btn-secondary"} df-btn" data-df="recommended">Recommended Next</button>
+          <button type="button" class="btn-sm ${dashFilter === "recommended" ? "btn-primary" : "btn-secondary"} df-btn" data-df="recommended">Recommended</button>
           <button type="button" class="btn-sm ${dashFilter === "step1" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step1">Step 1: Basics &amp; AI</button>
-          <button type="button" class="btn-sm ${dashFilter === "step2" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step2">Step 2: Daily &amp; Vault</button>
-          <button type="button" class="btn-sm ${dashFilter === "step3" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step3">Step 3: Companies &amp; Mocks</button>
-          <button type="button" class="btn-sm ${dashFilter === "step4" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step4">Step 4: Speak &amp; Apply</button>
+          <button type="button" class="btn-sm ${dashFilter === "step2" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step2">Step 2: Daily</button>
+          <button type="button" class="btn-sm ${dashFilter === "step3" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step3">Step 3: Mocks</button>
+          <button type="button" class="btn-sm ${dashFilter === "step4" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step4">Step 4: Speak</button>
           <button type="button" class="btn-sm ${dashFilter === "all" ? "btn-primary" : "btn-secondary"} df-btn" data-df="all">All 18 Tools</button>
         </div>
       </div>
@@ -404,14 +496,14 @@ function renderDashboard(root) {
         ${visibleModules
           .map(
             (m) => `
-          <button type="button" class="action-card quick-jump" data-jump="${m.tab}" style="${m.highlight ? "border-color:rgba(16,185,129,0.5);" : ""}">
+          <button type="button" class="action-card bento-card quick-jump ${m.highlight ? "bento-featured" : ""}" data-jump="${m.tab}">
             <div>
-              <div class="row-wrap" style="justify-content:space-between; margin-bottom:6px;">
-                <span style="font-size:1.35rem;">${m.icon}</span>
-                <span class="badge">${escapeHtml(m.badge)}</span>
+              <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
+                <span class="tool-icon-box">${m.icon}</span>
+                <span class="badge ${m.highlight ? "green" : ""}">${escapeHtml(m.badge)}</span>
               </div>
-              <strong style="display:block; margin-bottom:4px;">${escapeHtml(m.title)}</strong>
-              <div class="muted" style="font-size:0.84rem;">${escapeHtml(m.desc)}</div>
+              <strong style="display:block; margin-bottom:5px; font-size:0.97rem;">${escapeHtml(m.title)}</strong>
+              <div class="muted" style="font-size:0.83rem; line-height:1.45;">${escapeHtml(m.desc)}</div>
             </div>
             <span class="action-card-cta">Open Module →</span>
           </button>
@@ -422,21 +514,26 @@ function renderDashboard(root) {
     </div>
 
     <div class="card">
-      <h3>Zero-to-Job-Ready 30-Day Checklist</h3>
-      <p class="muted" style="font-size:0.88rem;">Tick tasks off as you complete them — saved automatically on your machine.</p>
+      <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
+        <div>
+          <h3 style="margin:0;">Zero-to-Job-Ready 30-Day Checklist</h3>
+          <p class="muted" style="margin:3px 0 0; font-size:0.85rem;">Saved automatically to this browser with export/import backup inside Auto-Sync.</p>
+        </div>
+        <span class="badge">${doneChecklist} / ${totalChecklist} Completed</span>
+      </div>
       <div class="grid-2">
         ${THIRTY_DAY_PLAN.map((w, wi) => `
-          <div style="border:1px solid var(--border); border-radius:10px; padding:14px; background:var(--bg);">
-            <div style="font-weight:700;">${escapeHtml(w.week)}</div>
-            <div class="muted" style="font-size:0.82rem; margin-bottom:10px;">${escapeHtml(w.goal)}</div>
+          <div class="checklist-week-card">
+            <div style="font-weight:700; font-size:0.96rem;">${escapeHtml(w.week)}</div>
+            <div class="muted" style="font-size:0.8rem; margin-bottom:10px;">${escapeHtml(w.goal)}</div>
             <div class="stack-sm">
               ${w.tasks.map((t, ti) => {
                 const key = `w${wi}_t${ti}`;
                 const checked = Boolean(APP_STATE.progress.checklist?.[key]);
                 return `
-                  <label style="display:flex; gap:8px; align-items:flex-start; font-size:0.86rem; cursor:pointer;">
+                  <label class="checklist-row ${checked ? "done" : ""}">
                     <input type="checkbox" class="plan-check" data-key="${key}" ${checked ? "checked" : ""} style="width:auto; margin-top:3px;" />
-                    <span style="${checked ? "text-decoration:line-through; opacity:0.65;" : ""}">${escapeHtml(t)}</span>
+                    <span>${escapeHtml(t)}</span>
                   </label>
                 `;
               }).join("")}
@@ -446,6 +543,8 @@ function renderDashboard(root) {
       </div>
     </div>
   `;
+
+  root.querySelector("#hero-cmdk-btn")?.addEventListener("click", openCommandPalette);
 
   root.querySelectorAll(".df-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -474,6 +573,149 @@ function renderDashboard(root) {
       renderDashboard(root);
     });
   });
+}
+
+function getCommandPaletteItems() {
+  const modItems = DASHBOARD_MODULES.map((m) => ({
+    kind: m.badge,
+    icon: m.icon,
+    title: m.title,
+    sub: m.desc,
+    tab: m.tab,
+  }));
+  const conceptItems = [...AI_CONCEPTS_ATLAS, ...(APP_STATE.progress.customConcepts || [])].map((c) => ({
+    kind: "AI Concept",
+    icon: "🧬",
+    title: c.title,
+    sub: c.tagline || c.category || "GenAI & ML Architecture",
+    tab: "aiatlas",
+  }));
+  const codingItems = CODING_PROBLEMS.map((p) => ({
+    kind: `Coding (${p.difficulty || "Medium"})`,
+    icon: "💻",
+    title: p.title,
+    sub: p.pattern || p.description?.slice(0, 80) || "Live Python/JS/C++ Problem",
+    tab: "coding",
+  }));
+  const mockItems = [...MOCK_PAPERS, ...(APP_STATE.progress.customMocks || [])].map((m) => ({
+    kind: "Mock Exam",
+    icon: "🏆",
+    title: m.company,
+    sub: `${m.badge || "Timed Paper"} • ${(m.questions || []).length} Qs`,
+    tab: "mocks",
+  }));
+  const gateItems = [...GATE_CSE_SUBJECTS, ...GATE_DA_SUBJECTS].map((g) => ({
+    kind: "GATE Syllabus",
+    icon: "🎓",
+    title: g.name,
+    sub: g.weightage || "GATE CSE / DA Mastery Hub",
+    tab: "gate25",
+  }));
+  return [...modItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
+}
+
+function setupCommandPalette() {
+  const backdrop = document.getElementById("cmdk-backdrop");
+  const input = document.getElementById("cmdk-input");
+  const resultsEl = document.getElementById("cmdk-results");
+  if (!backdrop || !input || !resultsEl) return;
+
+  let activeIdx = 0;
+  let currentMatches = [];
+
+  function renderResults(q = "") {
+    const clean = q.trim().toLowerCase();
+    const all = getCommandPaletteItems();
+    currentMatches = (
+      clean
+        ? all.filter((it) => `${it.title} ${it.sub} ${it.kind}`.toLowerCase().includes(clean))
+        : all
+    ).slice(0, 14);
+    activeIdx = 0;
+
+    if (!currentMatches.length) {
+      resultsEl.innerHTML = `<div class="muted" style="padding:18px; text-align:center;">No matching module or topic for "${escapeHtml(q)}"</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = currentMatches
+      .map(
+        (m, idx) => `
+      <button type="button" class="cmdk-row ${idx === activeIdx ? "active" : ""}" data-ci="${idx}">
+        <span class="cmdk-row-ico">${m.icon}</span>
+        <span style="min-width:0; flex:1;">
+          <strong style="display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.title)}</strong>
+          <span class="muted" style="display:block; font-size:0.78rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(m.sub)}</span>
+        </span>
+        <span class="badge">${escapeHtml(m.kind)}</span>
+      </button>
+    `
+      )
+      .join("");
+
+    resultsEl.querySelectorAll(".cmdk-row").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const picked = currentMatches[Number(btn.dataset.ci)];
+        if (picked) {
+          closeModal();
+          switchTab(picked.tab);
+        }
+      });
+    });
+  }
+
+  function closeModal() {
+    backdrop.classList.remove("open");
+    backdrop.setAttribute("aria-hidden", "true");
+  }
+
+  window.openCommandPalette = function openModal() {
+    backdrop.classList.add("open");
+    backdrop.setAttribute("aria-hidden", "false");
+    input.value = "";
+    renderResults("");
+    setTimeout(() => input.focus(), 20);
+  };
+
+  document.getElementById("cmdk-open-btn")?.addEventListener("click", window.openCommandPalette);
+  document.getElementById("cmdk-close-btn")?.addEventListener("click", closeModal);
+  backdrop.addEventListener("click", (e) => {
+    if (e.target === backdrop) closeModal();
+  });
+
+  input.addEventListener("input", () => renderResults(input.value));
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeModal();
+    } else if (e.key === "ArrowDown" && currentMatches.length) {
+      e.preventDefault();
+      activeIdx = (activeIdx + 1) % currentMatches.length;
+      resultsEl.querySelectorAll(".cmdk-row").forEach((r, i) => r.classList.toggle("active", i === activeIdx));
+      resultsEl.querySelectorAll(".cmdk-row")[activeIdx]?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "ArrowUp" && currentMatches.length) {
+      e.preventDefault();
+      activeIdx = (activeIdx - 1 + currentMatches.length) % currentMatches.length;
+      resultsEl.querySelectorAll(".cmdk-row").forEach((r, i) => r.classList.toggle("active", i === activeIdx));
+      resultsEl.querySelectorAll(".cmdk-row")[activeIdx]?.scrollIntoView({ block: "nearest" });
+    } else if (e.key === "Enter" && currentMatches[activeIdx]) {
+      e.preventDefault();
+      const picked = currentMatches[activeIdx];
+      closeModal();
+      switchTab(picked.tab);
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (backdrop.classList.contains("open")) closeModal();
+      else window.openCommandPalette();
+    }
+  });
+}
+
+function openCommandPalette() {
+  if (typeof window.openCommandPalette === "function") window.openCommandPalette();
 }
 
 function renderActiveTab() {
@@ -538,6 +780,7 @@ async function init() {
     btn.addEventListener("click", () => switchTab(btn.dataset.jump));
   });
 
+  setupCommandPalette();
   updateTopbarMetrics();
   renderActiveTab();
 
