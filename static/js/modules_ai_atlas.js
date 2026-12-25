@@ -241,15 +241,15 @@ export function renderAIAtlasModule(root) {
         </div>
 
         <div class="card" style="margin-bottom:16px;">
-          <div class="row-wrap" style="justify-content:space-between;">
-            <div class="row-wrap">
+          <div class="atlas-toolbar">
+            <div class="cat-rail">
               ${cats
                 .map(
                   (c) => `<button class="btn-sm ${catFilter === c ? "btn-primary" : "btn-secondary"} atlas-cat-btn" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`
                 )
                 .join("")}
             </div>
-            <input type="text" id="atlas-search" value="${escapeHtml(searchQuery)}" style="max-width:290px;" placeholder="Search concept (RAG, LoRA, MCP, Backprop)..." />
+            <input type="text" id="atlas-search" value="${escapeHtml(searchQuery)}" style="max-width:270px; flex-shrink:0;" placeholder="Search concept (RAG, LoRA, MCP)..." />
           </div>
         </div>
 

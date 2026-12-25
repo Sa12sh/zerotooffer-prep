@@ -306,6 +306,61 @@ const DASHBOARD_MODULES = [
 
 let dashFilter = "recommended";
 
+function getTimeGreeting() {
+  const hr = new Date().getHours();
+  if (hr < 12) return "Good morning, Builder";
+  if (hr < 17) return "Good afternoon, Builder";
+  return "Good evening, Builder";
+}
+
+function buildSkillRadarSvg(axes) {
+  const cx = 110;
+  const cy = 104;
+  const rMax = 68;
+  const n = axes.length;
+  const pointAt = (idx, ratio) => {
+    const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / n;
+    return [cx + Math.cos(angle) * rMax * ratio, cy + Math.sin(angle) * rMax * ratio];
+  };
+
+  const rings = [0.33, 0.66, 1.0].map((lvl) => {
+    const pts = axes.map((_, i) => pointAt(i, lvl).map((v) => v.toFixed(1)).join(",")).join(" ");
+    return `<polygon class="radar-grid-ring" points="${pts}" />`;
+  }).join("");
+
+  const spokes = axes.map((_, i) => {
+    const [x, y] = pointAt(i, 1.0);
+    return `<line class="radar-spoke" x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" />`;
+  }).join("");
+
+  const polyPts = axes.map((a, i) => pointAt(i, Math.max(0.18, Math.min(1, a.val))).map((v) => v.toFixed(1)).join(",")).join(" ");
+
+  const vertices = axes.map((a, i) => {
+    const [x, y] = pointAt(i, Math.max(0.18, Math.min(1, a.val)));
+    const [lx, ly] = pointAt(i, 1.24);
+    const anchor = lx < cx - 12 ? "end" : lx > cx + 12 ? "start" : "middle";
+    return `
+      <circle class="radar-vertex" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" />
+      <text class="radar-label" x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="${anchor}">${escapeHtml(a.label)}</text>
+    `;
+  }).join("");
+
+  return `
+    <svg class="radar-svg" viewBox="0 0 220 206" width="212" height="196" aria-label="5-Axis Skill Mastery Radar">
+      <defs>
+        <linearGradient id="zto-radar-fill" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="rgba(99, 102, 241, 0.55)" />
+          <stop offset="100%" stop-color="rgba(34, 211, 238, 0.45)" />
+        </linearGradient>
+      </defs>
+      ${rings}
+      ${spokes}
+      <polygon class="radar-area" points="${polyPts}" fill="url(#zto-radar-fill)" />
+      ${vertices}
+    </svg>
+  `;
+}
+
 function renderDashboard(root) {
   const totalChecklist = THIRTY_DAY_PLAN.reduce((acc, w) => acc + w.tasks.length, 0);
   const doneChecklist = Object.values(APP_STATE.progress.checklist || {}).filter(Boolean).length;
@@ -313,6 +368,7 @@ function renderDashboard(root) {
   const mocksCount = (APP_STATE.progress.mockHistory || []).length;
   const sqlCount = (APP_STATE.progress.sqlSolved || []).length;
   const lessonsCount = (APP_STATE.progress.completedLessons || []).length;
+  const vocabSolved = (APP_STATE.progress.knownVocab || []).length;
   const streak = APP_STATE.progress.dailyStreak || APP_STATE.progress.streakDays || 1;
   const selectedTrack = APP_STATE.progress.targetTrack || "service";
   const trackObj = COMPANY_PATTERNS.find((c) => c.id === selectedTrack) || COMPANY_PATTERNS[0];
@@ -329,7 +385,15 @@ function renderDashboard(root) {
     )
   );
 
-  const ringRadius = 48;
+  const radarSvg = buildSkillRadarSvg([
+    { label: "DSA & Code", val: codeSolved / 12 },
+    { label: "Core CS/SQL", val: (sqlCount + lessonsCount * 0.4) / 10 },
+    { label: "AI & GenAI", val: Math.max(0.25, ((APP_STATE.progress.customConcepts || []).length + lessonsCount * 0.3) / 8) },
+    { label: "Mocks", val: mocksCount / 4 },
+    { label: "Verbal/Apt", val: (vocabSolved + doneChecklist * 0.5) / 18 },
+  ]);
+
+  const ringRadius = 46;
   const ringCircumference = 2 * Math.PI * ringRadius;
   const ringOffset = ringCircumference * (1 - Math.min(100, Math.max(0, pct)) / 100);
 
@@ -346,24 +410,35 @@ function renderDashboard(root) {
         <div class="hero-main">
           <div class="hero-kicker">
             <span class="kicker-dot" aria-hidden="true"></span>
-            <span>2027 PLACEMENT &amp; GATE AI OS</span>
+            <span>${escapeHtml(getTimeGreeting())} • 2027 PLACEMENT &amp; GATE OS</span>
             <span class="kicker-sep">•</span>
             <span>${streak}-DAY STREAK</span>
           </div>
           <h2>From Absolute Zero to <span class="gradient-text">25+ LPA &amp; GATE Mastery</span></h2>
           <p class="hero-lead">
-            Follow <strong>Step 1 → Step 4</strong> in order — zero-prerequisite lessons, live Python/JS/C++/SQL sandboxes, GATE CS/DA drills, and daily AI updates in one calm workspace.
+            Your end-to-end daily arena: zero-prerequisite lessons, live Python/JS/C++/SQL sandboxes, interactive AI system pipelines, and timed GATE/product mocks.
           </p>
 
-          <div class="row-wrap">
+          <div class="row-wrap" style="margin-bottom:18px;">
             <button type="button" class="btn-primary quick-jump" data-jump="daily">${VEC.bolt} <span>Start Today's 15m Gauntlet →</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="aiatlas">${VEC.hex} <span>AI &amp; GenAI Atlas</span></button>
+          </div>
+
+          <div class="hero-mini-metrics">
+            <div class="mini-stat"><span>Lessons</span><strong>${lessonsCount}</strong></div>
+            <div class="mini-stat"><span>Code Solved</span><strong>${codeSolved}/26</strong></div>
+            <div class="mini-stat"><span>SQL Passed</span><strong>${sqlCount}/8</strong></div>
+            <div class="mini-stat"><span>Mocks Taken</span><strong>${mocksCount}</strong></div>
+            <div class="mini-stat"><span>Auto-Synced</span><strong>${(APP_STATE.progress.customConcepts || []).length + (APP_STATE.progress.customMocks || []).length} live</strong></div>
           </div>
         </div>
 
         <div class="hero-telemetry">
+          <div class="hero-radar-wrap">
+            ${radarSvg}
+          </div>
           <div class="hero-gauge-row">
-            <svg class="readiness-ring" viewBox="0 0 120 120" width="96" height="96" aria-label="Readiness Percentage">
+            <svg class="readiness-ring" viewBox="0 0 120 120" width="76" height="76" aria-label="Readiness Percentage">
               <defs>
                 <linearGradient id="zto-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
                   <stop offset="0%" stop-color="#818cf8" />
@@ -385,27 +460,8 @@ function renderDashboard(root) {
               <text x="60" y="73" text-anchor="middle" class="ring-sub">READY</text>
             </svg>
             <div>
-              <div style="font-weight:700; font-size:0.95rem;">30-Day Readiness</div>
-              <div class="muted" style="font-size:0.8rem;">${doneChecklist} of ${totalChecklist} tasks done</div>
-            </div>
-          </div>
-
-          <div class="telemetry-stats">
-            <div class="t-stat">
-              <span>Lessons</span>
-              <strong>${lessonsCount}</strong>
-            </div>
-            <div class="t-stat">
-              <span>Mocks</span>
-              <strong>${mocksCount}</strong>
-            </div>
-            <div class="t-stat">
-              <span>SQL Solved</span>
-              <strong>${sqlCount}/8</strong>
-            </div>
-            <div class="t-stat">
-              <span>Auto-Synced</span>
-              <strong>${(APP_STATE.progress.customConcepts || []).length + (APP_STATE.progress.customMocks || []).length}</strong>
+              <div style="font-weight:700; font-size:0.9rem;">Overall Readiness</div>
+              <div class="muted" style="font-size:0.78rem;">${doneChecklist} / ${totalChecklist} checklist tasks</div>
             </div>
           </div>
         </div>
@@ -782,11 +838,25 @@ function renderActiveTab() {
 }
 
 async function init() {
-  // Apply theme & cached progress immediately so first paint has zero blank delay
+  // Apply saved theme, mood accent & cached progress immediately so first paint has zero flash
   if (localStorage.getItem("zerotooffer_theme") === "light") {
     document.body.classList.remove("theme-dark");
     document.body.classList.add("theme-light");
   }
+  const savedAccent = localStorage.getItem("zerotooffer_accent") || "indigo";
+  document.body.dataset.accent = savedAccent;
+  document.querySelectorAll(".accent-dot-btn").forEach((b) => {
+    b.classList.toggle("active", b.dataset.accent === savedAccent);
+  });
+
+  document.querySelectorAll(".accent-dot-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      const acc = b.dataset.accent || "indigo";
+      document.body.dataset.accent = acc;
+      localStorage.setItem("zerotooffer_accent", acc);
+      document.querySelectorAll(".accent-dot-btn").forEach((x) => x.classList.toggle("active", x === b));
+    });
+  });
   const cachedProgress = localStorage.getItem("zerotooffer_progress");
   if (cachedProgress) {
     try {
