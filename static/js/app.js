@@ -309,116 +309,119 @@ function renderDashboard(root) {
     <div class="hero-banner hero-studio">
       <div class="hero-grid">
         <div class="hero-main">
-          <div class="row-wrap" style="gap:8px; margin-bottom:10px;">
-            <span class="badge badge-glow">✨ 2027 PLACEMENT &amp; GATE AI OS • LIVE CLOUD EDITION</span>
-            <span class="badge green">🔥 ${streak}-Day Streak</span>
+          <div class="hero-kicker">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            <span>2027 PLACEMENT &amp; GATE AI OS</span>
+            <span class="kicker-sep">•</span>
+            <span>🔥 ${streak}-DAY STREAK</span>
           </div>
           <h2>From Absolute Zero to <span class="gradient-text">25+ LPA &amp; GATE Mastery</span></h2>
-          <p class="muted" style="margin:0 0 18px; max-width:660px; font-size:0.96rem;">
-            Every module, coding lab, AI concept atlas, SQL sandbox, and mock exam is interactive and ready in one click — just follow <strong>Step 1 → Step 4</strong> at your own pace.
+          <p class="hero-lead">
+            Follow <strong>Step 1 → Step 4</strong> in order — zero-prerequisite lessons, live Python/JS/C++/SQL sandboxes, GATE CS/DA drills, and daily AI updates in one calm workspace.
           </p>
 
-          <div class="row-wrap" style="margin-bottom:18px;">
+          <div class="row-wrap">
             <button type="button" class="btn-primary quick-jump" data-jump="daily">🔥 Start Today's 15m Gauntlet →</button>
-            <button type="button" class="btn-secondary quick-jump" data-jump="aiatlas">🧬 Explore AI &amp; GenAI Atlas</button>
-            <button type="button" class="btn-secondary" id="hero-cmdk-btn">🔍 Quick Search (Ctrl+K)</button>
+            <button type="button" class="btn-secondary quick-jump" data-jump="aiatlas">🧬 AI &amp; GenAI Atlas</button>
+          </div>
+        </div>
+
+        <div class="hero-telemetry">
+          <div class="hero-gauge-row">
+            <svg class="readiness-ring" viewBox="0 0 120 120" width="96" height="96" aria-label="Readiness Percentage">
+              <defs>
+                <linearGradient id="zto-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#818cf8" />
+                  <stop offset="52%" stop-color="#22d3ee" />
+                  <stop offset="100%" stop-color="#34d399" />
+                </linearGradient>
+              </defs>
+              <circle class="ring-track" cx="60" cy="60" r="${ringRadius}" />
+              <circle
+                class="ring-progress"
+                cx="60"
+                cy="60"
+                r="${ringRadius}"
+                stroke="url(#zto-ring-grad)"
+                stroke-dasharray="${ringCircumference.toFixed(2)}"
+                stroke-dashoffset="${ringOffset.toFixed(2)}"
+              />
+              <text x="60" y="57" text-anchor="middle" class="ring-pct">${pct}%</text>
+              <text x="60" y="73" text-anchor="middle" class="ring-sub">READY</text>
+            </svg>
+            <div>
+              <div style="font-weight:700; font-size:0.95rem;">30-Day Readiness</div>
+              <div class="muted" style="font-size:0.8rem;">${doneChecklist} of ${totalChecklist} tasks done</div>
+            </div>
           </div>
 
-          <div class="hero-kpis">
-            <div class="kpi-pill">
-              <span class="kpi-label">Lessons Completed</span>
+          <div class="telemetry-stats">
+            <div class="t-stat">
+              <span>Lessons</span>
               <strong>${lessonsCount}</strong>
             </div>
-            <div class="kpi-pill">
-              <span class="kpi-label">Mocks Attempted</span>
+            <div class="t-stat">
+              <span>Mocks</span>
               <strong>${mocksCount}</strong>
             </div>
-            <div class="kpi-pill">
-              <span class="kpi-label">SQL Queries Passed</span>
+            <div class="t-stat">
+              <span>SQL Solved</span>
               <strong>${sqlCount}/8</strong>
             </div>
-            <div class="kpi-pill">
-              <span class="kpi-label">Auto-Synced Additions</span>
-              <strong>${(APP_STATE.progress.customConcepts || []).length + (APP_STATE.progress.customMocks || []).length} live</strong>
+            <div class="t-stat">
+              <span>Auto-Synced</span>
+              <strong>${(APP_STATE.progress.customConcepts || []).length + (APP_STATE.progress.customMocks || []).length}</strong>
             </div>
           </div>
         </div>
+      </div>
+    </div>
 
-        <div class="hero-gauge-card">
-          <svg class="readiness-ring" viewBox="0 0 120 120" width="124" height="124" aria-label="Readiness Percentage">
-            <defs>
-              <linearGradient id="zto-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#6366f1" />
-                <stop offset="50%" stop-color="#06b6d4" />
-                <stop offset="100%" stop-color="#10b981" />
-              </linearGradient>
-            </defs>
-            <circle class="ring-track" cx="60" cy="60" r="${ringRadius}" />
-            <circle
-              class="ring-progress"
-              cx="60"
-              cy="60"
-              r="${ringRadius}"
-              stroke="url(#zto-ring-grad)"
-              stroke-dasharray="${ringCircumference.toFixed(2)}"
-              stroke-dashoffset="${ringOffset.toFixed(2)}"
-            />
-            <text x="60" y="56" text-anchor="middle" class="ring-pct">${pct}%</text>
-            <text x="60" y="73" text-anchor="middle" class="ring-sub">READY</text>
-          </svg>
-          <div style="text-align:center;">
-            <div style="font-weight:700; font-size:0.95rem;">30-Day Blueprint</div>
-            <div class="muted" style="font-size:0.8rem;">${doneChecklist} of ${totalChecklist} milestones ticked</div>
+    <div class="step-cards-row" style="margin-bottom:22px;">
+      <button type="button" class="action-card step-card tone-indigo quick-jump" data-jump="aptitude">
+        <div>
+          <div class="step-card-top">
+            <span class="step-pill">STEP 01</span>
+            <span class="step-tag">Foundations</span>
           </div>
+          <h3 style="margin:10px 0 4px; font-size:0.98rem;">Learn From Scratch</h3>
+          <div class="muted" style="font-size:0.82rem;">Quant, Reasoning, Coding From Zero, Core CS, Math &amp; AI Atlas.</div>
         </div>
-      </div>
-
-      <div class="step-cards-row">
-        <button type="button" class="action-card step-card tone-indigo quick-jump" data-jump="aptitude">
-          <div>
-            <div class="step-card-top">
-              <span class="step-num">01</span>
-              <span class="badge">STEP 1 • ZERO BASICS</span>
-            </div>
-            <h3 style="margin:10px 0 4px; font-size:1rem;">Learn From Scratch</h3>
-            <div class="muted" style="font-size:0.82rem;">Quant, Reasoning, Coding From Zero, Core CS, Math &amp; AI Atlas.</div>
+        <span class="action-card-cta">Start Step 1 →</span>
+      </button>
+      <button type="button" class="action-card step-card tone-emerald quick-jump" data-jump="daily">
+        <div>
+          <div class="step-card-top">
+            <span class="step-pill">STEP 02</span>
+            <span class="step-tag">15m / Day</span>
           </div>
-          <span class="action-card-cta">Start Step 1 →</span>
-        </button>
-        <button type="button" class="action-card step-card tone-emerald quick-jump" data-jump="daily">
-          <div>
-            <div class="step-card-top">
-              <span class="step-num">02</span>
-              <span class="badge green">STEP 2 • 15 MIN / DAY</span>
-            </div>
-            <h3 style="margin:10px 0 4px; font-size:1rem;">Daily Exposure Gauntlet</h3>
-            <div class="muted" style="font-size:0.82rem;">Repeat short reshuffled drills until test anxiety disappears forever.</div>
+          <h3 style="margin:10px 0 4px; font-size:0.98rem;">Daily Exposure Gauntlet</h3>
+          <div class="muted" style="font-size:0.82rem;">Short reshuffled sprints every day until test panic vanishes.</div>
+        </div>
+        <span class="action-card-cta">Open Daily Drill →</span>
+      </button>
+      <button type="button" class="action-card step-card tone-violet quick-jump" data-jump="gate25">
+        <div>
+          <div class="step-card-top">
+            <span class="step-pill">STEP 03</span>
+            <span class="step-tag">Target Drives</span>
           </div>
-          <span class="action-card-cta">Open Daily Drill →</span>
-        </button>
-        <button type="button" class="action-card step-card tone-violet quick-jump" data-jump="gate25">
-          <div>
-            <div class="step-card-top">
-              <span class="step-num">03</span>
-              <span class="badge">STEP 3 • TARGET &amp; GATE</span>
-            </div>
-            <h3 style="margin:10px 0 4px; font-size:1rem;">GATE (CS/DA), Prodesk &amp; Mocks</h3>
-            <div class="muted" style="font-size:0.82rem;">GATE NAT/MSQ drills, 25+ LPA System Design, Capgemini &amp; PYQ mocks.</div>
+          <h3 style="margin:10px 0 4px; font-size:0.98rem;">GATE, Prodesk &amp; Mocks</h3>
+          <div class="muted" style="font-size:0.82rem;">GATE NAT/MSQ, 25+ LPA System Design, Capgemini &amp; PYQs.</div>
+        </div>
+        <span class="action-card-cta">Open Hub →</span>
+      </button>
+      <button type="button" class="action-card step-card tone-amber quick-jump" data-jump="interview">
+        <div>
+          <div class="step-card-top">
+            <span class="step-pill">STEP 04</span>
+            <span class="step-tag">Finish Strong</span>
           </div>
-          <span class="action-card-cta">Open GATE &amp; 25+ LPA →</span>
-        </button>
-        <button type="button" class="action-card step-card tone-amber quick-jump" data-jump="interview">
-          <div>
-            <div class="step-card-top">
-              <span class="step-num">04</span>
-              <span class="badge amber">STEP 4 • SPEAK &amp; APPLY</span>
-            </div>
-            <h3 style="margin:10px 0 4px; font-size:1rem;">GD, Resume &amp; Auto-Apply</h3>
-            <div class="muted" style="font-size:0.82rem;">Upgrade ATS bullets, rehearse GD/JAM speaking &amp; apply smartly.</div>
-          </div>
-          <span class="action-card-cta">Finish Step 4 →</span>
-        </button>
-      </div>
+          <h3 style="margin:10px 0 4px; font-size:0.98rem;">GD, Resume &amp; Apply</h3>
+          <div class="muted" style="font-size:0.82rem;">ATS bullets, GD/JAM voice timers &amp; smart auto-apply tools.</div>
+        </div>
+        <span class="action-card-cta">Finish Step 4 →</span>
+      </button>
     </div>
 
     <div class="decoder-grid" style="margin-bottom:22px;">
