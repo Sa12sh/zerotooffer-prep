@@ -1,15 +1,15 @@
 {
   "autoSyncEnabled": true,
-  "lastSyncDate": "2026-12-26",
-  "lastSyncAt": "2026-12-26 02:16",
-  "lastStatus": "full_gemini_sync",
+  "lastSyncDate": "2026-12-25",
+  "lastSyncAt": "2026-12-25 21:03",
+  "lastStatus": "web_synced_no_gemini",
   "inventorySnapshot": {
-    "scannedAt": "2026-12-26 02:16",
+    "scannedAt": "2026-12-25 21:03",
     "dataModulesCount": 10,
     "builtinConceptCount": 14,
-    "customConceptCount": 3,
+    "customConceptCount": 0,
     "builtinMockCount": 8,
-    "customMockCount": 3,
+    "customMockCount": 0,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -29,11 +29,7 @@
       "13. Neural Networks, Backpropagation & Gradient Descent",
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
-    "customConceptTitles": [
-      "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
-      "GraphRAG & Knowledge Graph Retrieval",
-      "15. OpenTelemetry & LLM Tracing (Observability for Agents)"
-    ],
+    "customConceptTitles": [],
     "builtinMockTitles": [
       "GATE CSE/DA & 25+ LPA Product Screening Mock",
       "Prodesk IT — Full Stack 11–26 LPA (5-Round Mock)",
@@ -44,11 +40,7 @@
       "Wipro / Cognizant / Capgemini",
       "AMCAT / CoCubes / Core CS Tech"
     ],
-    "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
-      "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
-      "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability"
-    ],
+    "customMockTitles": [],
     "gateSubjects": [
       "1. Discrete Mathematics & Graph Theory",
       "2. C Programming & Data Structures",
@@ -72,45 +64,52 @@
   },
   "radarFeed": [
     {
+      "title": "mlflow/mlflow",
+      "source": "GitHub (30271★)",
+      "url": "https://github.com/mlflow/mlflow",
+      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "date": "2026-12-25"
+    },
+    {
       "title": "future-agi/future-agi",
       "source": "GitHub (5772★)",
       "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Unified platforms combining tracing, evals, and guardrails under Apache 2.0 license are becoming standard for self-hosted enterprise agent deployments.",
-      "date": "2026-12-26"
+      "takeaway": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+      "date": "2026-12-25"
     },
     {
       "title": "microsoft/waza",
       "source": "GitHub (1564★)",
       "url": "https://github.com/microsoft/waza",
       "takeaway": "CLI for testing and evaluating AI agent workflows, custom agents, and skills with repeatable scenarios, graders, evidence, and CI integration.",
-      "date": "2026-12-26"
+      "date": "2026-12-25"
+    },
+    {
+      "title": "Q00/ouroboros",
+      "source": "GitHub (6458★)",
+      "url": "https://github.com/Q00/ouroboros",
+      "takeaway": "Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evolution loop. MCP server, 14 runtimes: Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot, Kiro and more.",
+      "date": "2026-12-25"
     },
     {
       "title": "langfuse/langfuse",
       "source": "GitHub (39057★)",
       "url": "https://github.com/langfuse/langfuse",
-      "takeaway": "Native integration with OpenTelemetry allows engineering teams to hook AI gateway calls directly into existing corporate APM pipelines.",
-      "date": "2026-12-26"
+      "takeaway": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+      "date": "2026-12-25"
     },
     {
-      "title": "mlflow/mlflow",
-      "source": "GitHub (30262★)",
-      "url": "https://github.com/mlflow/mlflow",
-      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
-      "date": "2026-12-26"
+      "title": "Can you prove why your AI declined a customer?",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+      "takeaway": "If your product uses AI to make a decision about a person, write down why it made that decision at...",
+      "date": "2026-12-25"
     },
     {
       "title": "promptfoo/promptfoo",
       "source": "GitHub (28867★)",
       "url": "https://github.com/promptfoo/promptfoo",
       "takeaway": "Automated red teaming and vulnerability scanning via declarative configs are now mandatory prerequisites for shipping production LLM and RAG apps.",
-      "date": "2026-12-26"
-    },
-    {
-      "title": "Can you prove why your AI declined a customer?",
-      "source": "Dev.to AI",
-      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
-      "takeaway": "Auditing and deterministic audit trails for automated AI decisions are critical to satisfy regulatory compliance and consumer protection laws.",
       "date": "2026-12-26"
     },
     {
@@ -136,6 +135,17 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 21:03",
+      "status": "web_synced_no_gemini",
+      "webSignalsCount": 10,
+      "addedConcepts": [],
+      "addedMocks": [],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Fetched 10 live web links cleanly (add GEMINI_API_KEY in ~/.env to enable AI concept/test authoring)."
+    },
     {
       "date": "2026-12-26",
       "timestamp": "2026-12-26 02:16",
