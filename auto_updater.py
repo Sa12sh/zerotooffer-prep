@@ -104,6 +104,45 @@ def load_ledger() -> dict[str, Any]:
             return dict(DEFAULT_LEDGER)
 
 
+def _load_public_sync() -> dict[str, Any]:
+    """Load existing public synced feed so CI runs preserve accumulated auto-concepts and mocks."""
+    if not PUBLIC_SYNC_STORE.exists():
+        return {"autoConcepts": [], "autoMocks": []}
+    try:
+        with PUBLIC_SYNC_STORE.open("r", encoding="utf-8") as fh:
+            data = json.load(fh)
+        return data if isinstance(data, dict) else {"autoConcepts": [], "autoMocks": []}
+    except (OSError, json.JSONDecodeError):
+        return {"autoConcepts": [], "autoMocks": []}
+
+
+def _merge_public_items(
+    primary: list[dict[str, Any]],
+    secondary: list[dict[str, Any]],
+    key_field: str,
+    limit: int,
+) -> list[dict[str, Any]]:
+    """Combine and deduplicate items by id and normalized title without dropping history."""
+    merged: list[dict[str, Any]] = []
+    seen_ids: set[str] = set()
+    seen_titles: set[str] = set()
+    for item in [*(primary or []), *(secondary or [])]:
+        if not isinstance(item, dict):
+            continue
+        iid = str(item.get("id") or "")
+        title_norm = re.sub(r"[^a-z0-9]+", " ", str(item.get(key_field) or "").lower()).strip()
+        if (iid and iid in seen_ids) or (title_norm and title_norm in seen_titles):
+            continue
+        if iid:
+            seen_ids.add(iid)
+        if title_norm:
+            seen_titles.add(title_norm)
+        merged.append(item)
+        if len(merged) >= limit:
+            break
+    return merged
+
+
 def save_ledger(ledger: dict[str, Any]) -> dict[str, Any]:
     """Save persistent bookkeeping & auto-sync ledger atomically and export public feed."""
     with DATA_LOCK:
@@ -114,8 +153,21 @@ def save_ledger(ledger: dict[str, Any]) -> dict[str, Any]:
             json.dump(merged, fh, indent=2, ensure_ascii=False)
         tmp_path.replace(LEDGER_STORE)
 
-        # Also export public non-PII daily synced slice for static hosting (GitHub Pages / Cloudflare)
+        # Merge local user_progress auto items with existing public feed so CI never wipes history
         progress = load_progress()
+        existing_public = _load_public_sync()
+        auto_concepts = _merge_public_items(
+            [c for c in (progress.get("customConcepts") or []) if c.get("isAutoSynced")],
+            existing_public.get("autoConcepts") or [],
+            "title",
+            30,
+        )
+        auto_mocks = _merge_public_items(
+            [m for m in (progress.get("customMocks") or []) if m.get("isAutoSynced")],
+            existing_public.get("autoMocks") or [],
+            "company",
+            25,
+        )
         public_payload = {
             "lastSyncDate": merged.get("lastSyncDate", ""),
             "lastSyncAt": merged.get("lastSyncAt", ""),
@@ -124,8 +176,8 @@ def save_ledger(ledger: dict[str, Any]) -> dict[str, Any]:
             "inventorySnapshot": merged.get("inventorySnapshot", {}),
             "radarFeed": merged.get("radarFeed", []),
             "runs": merged.get("runs", []),
-            "autoConcepts": [c for c in (progress.get("customConcepts") or []) if c.get("isAutoSynced")],
-            "autoMocks": [m for m in (progress.get("customMocks") or []) if m.get("isAutoSynced")],
+            "autoConcepts": auto_concepts,
+            "autoMocks": auto_mocks,
         }
         tmp_pub = PUBLIC_SYNC_STORE.with_suffix(".tmp")
         with tmp_pub.open("w", encoding="utf-8") as fh:
@@ -220,8 +272,21 @@ def scan_app_inventory() -> dict[str, Any]:
     gate_cse = re.findall(r'id:\s*"gate-cse-[^"]+",\s*\n\s*name:\s*"([^"]+)"', gate_text)
     gate_da = re.findall(r'id:\s*"gate-da-[^"]+",\s*\n\s*name:\s*"([^"]+)"', gate_text)
 
-    custom_concepts = [c.get("title", "") for c in (progress.get("customConcepts") or []) if c.get("title")]
-    custom_mocks = [m.get("company", "") for m in (progress.get("customMocks") or []) if m.get("company")]
+    existing_public = _load_public_sync()
+    merged_concepts = _merge_public_items(
+        progress.get("customConcepts") or [],
+        existing_public.get("autoConcepts") or [],
+        "title",
+        40,
+    )
+    merged_mocks = _merge_public_items(
+        progress.get("customMocks") or [],
+        existing_public.get("autoMocks") or [],
+        "company",
+        30,
+    )
+    custom_concepts = [c.get("title", "") for c in merged_concepts if c.get("title")]
+    custom_mocks = [m.get("company", "") for m in merged_mocks if m.get("company")]
     pending_reqs = [r for r in (progress.get("contentRequests") or []) if r.get("status") != "auto_generated"]
 
     data_files = sorted(p.name for p in STATIC_DATA_DIR.glob("*.js")) if STATIC_DATA_DIR.exists() else []

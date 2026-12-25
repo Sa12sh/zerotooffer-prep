@@ -4,12 +4,12 @@
   "lastStatus": "web_synced_no_gemini",
   "autoSyncEnabled": true,
   "inventorySnapshot": {
-    "scannedAt": "2026-12-25 21:03",
+    "scannedAt": "2026-12-26 02:35",
     "dataModulesCount": 10,
     "builtinConceptCount": 14,
-    "customConceptCount": 0,
+    "customConceptCount": 3,
     "builtinMockCount": 8,
-    "customMockCount": 0,
+    "customMockCount": 3,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -29,7 +29,11 @@
       "13. Neural Networks, Backpropagation & Gradient Descent",
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
-    "customConceptTitles": [],
+    "customConceptTitles": [
+      "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
+      "GraphRAG & Knowledge Graph Retrieval",
+      "15. OpenTelemetry & LLM Tracing (Observability for Agents)"
+    ],
     "builtinMockTitles": [
       "GATE CSE/DA & 25+ LPA Product Screening Mock",
       "Prodesk IT — Full Stack 11–26 LPA (5-Round Mock)",
@@ -40,7 +44,11 @@
       "Wipro / Cognizant / Capgemini",
       "AMCAT / CoCubes / Core CS Tech"
     ],
-    "customMockTitles": [],
+    "customMockTitles": [
+      "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
+      "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
+      "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability"
+    ],
     "gateSubjects": [
       "1. Discrete Mathematics & Graph Theory",
       "2. C Programming & Data Structures",
@@ -192,6 +200,336 @@
       "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
     }
   ],
-  "autoConcepts": [],
-  "autoMocks": []
+  "autoConcepts": [
+    {
+      "id": "auto_c_1798231617192",
+      "category": "Advanced LLM Post-Training & Alignment",
+      "title": "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
+      "tagline": "The mathematical and algorithmic mechanics behind aligning base foundation models with human preferences, values, and reasoning trajectories.",
+      "whatItDoes": "Post-training alignment takes a pre-trained base LLM that only knows how to predict the next word and transforms it into a helpful, harmless, and honest assistant. While Supervised Fine-Tuning (SFT) teaches format, Preference Tuning techniques like RLHF (Reinforcement Learning from Human Feedback), DPO (Direct Preference Optimization), and GRPO (Group Relative Policy Optimization) shape the model's behavioral distribution based on comparative rankings and reward signals.",
+      "workflow": [
+        "Phase 1: Supervised Fine-Tuning (SFT) on curated instruction-response datasets to establish desired formatting and conversational styles.",
+        "Phase 2 (Optional in RLHF/GRPO): Train a separate Reward Model (RM) on human pairwise preference datasets (prompt + response A vs response B) to score outputs.",
+        "Phase 3: Policy Optimization where the LLM (policy) generates completions, is scored by the reward model (or group relative scoring), and updates its weights via PPO, DPO, or GRPO algorithms."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Beta / KL Divergence Penalty in DPO",
+          "effect": "Controls how much the aligned model is allowed to deviate from the original reference model policy, preventing reward hacking and catastrophic forgetting."
+        },
+        {
+          "change": "Group Size in GRPO (Group Relative Policy Optimization)",
+          "effect": "Eliminates the need for a separate critic/value model by sampling a group of outputs for a single prompt and normalizing their rewards relative to the group mean."
+        }
+      ],
+      "useCases": [
+        "Aligning open-source base models (like Llama or DeepSeek) to act as safe conversational assistants or coding agents.",
+        "Maximizing reasoning trace accuracy in mathematical and logic problems via reinforcement learning reward signals.",
+        "Mitigating toxic outputs, hallucinations, and jailbreak vulnerabilities before enterprise deployment."
+      ],
+      "vsAndTraps": "A common trap is Reward Hacking, where the policy learns to exploit flaws in the reward model rather than truly generating better answers. Unlike traditional RLHF which requires four simultaneous models in memory (Actor, Critic, Reward, Reference), DPO directly optimizes policy on static preference pairs without a reward model, while GRPO scales efficient reasoning without a critic model.",
+      "generatedAt": "2026-12-26 02:16",
+      "isAutoSynced": true
+    },
+    {
+      "category": "Advanced RAG & System Architecture",
+      "generatedAt": "2026-12-25 00:19",
+      "id": "auto_c_1798138200889",
+      "isAutoSynced": true,
+      "knobsAndChanges": [
+        {
+          "change": "Increasing community resolution levels in Leiden algorithm",
+          "effect": "Yields finer-grained thematic clusters, improving precise entity retrieval at the cost of higher preprocessing token consumption."
+        },
+        {
+          "change": "Combining hybrid BM25 lexical search with Graph traversal traversal depths",
+          "effect": "Allows multi-hop queries to bridge disconnected document clusters by traversing intermediate entity edges."
+        }
+      ],
+      "tagline": "Unlocking global dataset synthesis by combining vector similarity search with structured knowledge graphs for multi-hop reasoning.",
+      "title": "GraphRAG & Knowledge Graph Retrieval",
+      "useCases": [
+        "Enterprise compliance auditing across millions of fragmented legal contracts.",
+        "Biomedical discovery linking disparate protein interactions across decades of research papers.",
+        "Customer support intelligence synthesizing overarching product failure trends from thousands of disjointed support tickets."
+      ],
+      "vsAndTraps": "Trap: Assuming GraphRAG replaces vector RAG entirely; vector search is still superior for precise pin-point fact lookup. Versus Vector RAG: GraphRAG solves the 'lost in the middle' and global synthesis bottlenecks by leveraging structured relational schemas instead of flat similarity scores.",
+      "whatItDoes": "Standard vector RAG excels at finding specific snippets matching a localized query but fails at holistic, global questions (e.g., 'What are the overarching themes connecting all financial reports?'). GraphRAG constructs a knowledge graph from text using LLMs, extracts entities and relationships, community-detects hierarchical clusters, and pre-summarizes them so both local entity queries and global thematic queries succeed.",
+      "workflow": [
+        "Document Ingestion & Chunking: Break raw source texts into manageable text units.",
+        "Entity & Relationship Extraction: Prompt an LLM to extract nodes (people, places, concepts) and edges (actions, relations) from text units.",
+        "Graph Construction & Community Detection: Build the entity-relationship network and run Leiden/Louvain algorithms to cluster tightly connected concepts into hierarchical communities.",
+        "Community Summarization: Generate rich thematic summaries for each graph community using LLMs prior to query time.",
+        "Query Execution: Route user queries to either local vector search or global community map-reduce map passes depending on query scope."
+      ]
+    },
+    {
+      "category": "AI Infrastructure & MLOps",
+      "generatedAt": "2026-12-24 17:14",
+      "id": "auto_c_1798112689661",
+      "isAutoSynced": true,
+      "knobsAndChanges": [
+        {
+          "change": "Enabling detailed payload logging (prompts/completions)",
+          "effect": "Provides absolute visibility into input drift and guardrail failures, but requires strict data-masking pipelines to avoid leaking PII."
+        },
+        {
+          "change": "Sampling rate tuning (e.g., 100% for error traces, 5% for successful health checks)",
+          "effect": "Reduces collector ingestion network costs and backend storage bloating while preserving high-fidelity diagnostics for edge-case failures."
+        }
+      ],
+      "tagline": "Standardized telemetry for tracking every span, token, prompt, and tool invocation across complex multi-agent LLM workflows.",
+      "title": "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "useCases": [
+        "Debugging infinite loops in autonomous ReAct multi-agent swarms by tracing inter-agent message passing.",
+        "Auditing enterprise compliance to prove why an LLM denied a user request or triggered a security guardrail.",
+        "Cost attribution and optimization by tracking token consumption per team, feature flag, or customer tier."
+      ],
+      "vsAndTraps": "Unlike traditional APM tracing which only tracks CPU and network I/O, LLM tracing must handle massive string payloads and non-deterministic outputs. Trap: Blindly shipping un-redacted user prompts to external telemetry providers, creating severe enterprise data privacy vulnerabilities.",
+      "whatItDoes": "OpenTelemetry (OTel) for LLMs extends traditional distributed tracing to capture semantic conventions specific to generative AI. Instead of just tracking microservice HTTP requests, OTel LLM tracing records exact prompt strings, system instructions, token consumption (input/output/cached), latency per generation step, retriever context hits, and tool/function execution payloads within a unified span hierarchy.",
+      "workflow": [
+        "1. Instrumentation Layer: SDKs or automatic wrappers hook into LLM calls (e.g., OpenAI, Anthropic, LangChain, LlamaIndex) using OpenTelemetry standards.",
+        "2. Span Creation: Every model invocation, RAG retrieval step, and tool call creates a child span with custom attributes (tokens, costs, model version).",
+        "3. Context Propagation: Trace contexts are passed across distributed asynchronous worker queues and multi-agent delegation boundaries.",
+        "4. Collector Export: Spans are batched and shipped via OTLP exporters to backend visualization platforms like Langfuse, Opik, or Jaeger.",
+        "5. Analysis & Debugging: Engineers inspect waterfall charts to spot prompt bottleneck latencies, hallucination triggers, or runaway agent loops."
+      ]
+    }
+  ],
+  "autoMocks": [
+    {
+      "id": "auto-mock-1798231617192",
+      "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
+      "badge": "Auto-Synced 2026-12-26",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "Assessing advanced concepts in preference tuning, AI red teaming, OpenTelemetry tracing, and agent evaluation frameworks.",
+      "questions": [
+        {
+          "id": "autoq_1798231617192_0",
+          "section": "LLM Alignment & Post-Training",
+          "question": "Which alignment technique eliminates the requirement of training a separate reward model and running complex PPO actor-critic loops?",
+          "options": [
+            "Supervised Fine-Tuning (SFT)",
+            "Direct Preference Optimization (DPO)",
+            "LoRA (Low-Rank Adaptation)",
+            "KV Cache Quantization"
+          ],
+          "answerIndex": 1,
+          "explanation": "DPO (Direct Preference Optimization) mathematically bypasses the need to train a separate reward model or run reinforcement learning (PPO), instead optimizing the policy directly on preference pairs."
+        },
+        {
+          "id": "autoq_1798231617192_1",
+          "section": "AI Security & Red Teaming",
+          "question": "In automated AI security and vulnerability testing (red teaming), what is the primary purpose of declarative configuration files?",
+          "options": [
+            "To compile CUDA kernels for faster inference",
+            "To define reproducible test suites, adversarial prompts, and expected assertions in CI/CD",
+            "To compress vector database indices for hybrid search",
+            "To manage distributed cluster node failover in Kubernetes"
+          ],
+          "answerIndex": 1,
+          "explanation": "Promptfoo and similar testing frameworks use declarative configuration files to automate vulnerability scanning, prompt injection testing, and regression testing for LLMs and agents in CI/CD pipelines."
+        },
+        {
+          "id": "autoq_1798231617192_2",
+          "section": "Agent Observability & Tracing",
+          "question": "Why are open-source AI engineering platforms built on top of OpenTelemetry for agent tracing?",
+          "options": [
+            "To enforce proprietary data lock-in with a single cloud vendor",
+            "To provide vendor-neutral, standardized spans and metrics across distributed LLM calls and tool executions",
+            "To eliminate the need for embedding generation in RAG pipelines",
+            "To dynamically quantize neural network weights down to 1-bit"
+          ],
+          "answerIndex": 1,
+          "explanation": "OpenTelemetry provides vendor-neutral tracing standards, allowing platforms like Langfuse and MLflow to capture distributed spans across multi-step agent tool calls and LLM API requests."
+        },
+        {
+          "id": "autoq_1798231617192_3",
+          "section": "GRPO & Reasoning Models",
+          "question": "What is the key efficiency advantage of Group Relative Policy Optimization (GRPO) used in advanced reasoning models?",
+          "options": [
+            "It requires zero training data of any kind",
+            "It completely removes the need for a separate critic/value model by using group mean normalization",
+            "It replaces the Transformer architecture with linear recurrent units",
+            "It guarantees 100% zero latency during token decoding"
+          ],
+          "answerIndex": 1,
+          "explanation": "GRPO (Group Relative Policy Optimization) evaluates a group of generated outputs against their group average, removing the memory overhead of a separate value function critic model."
+        },
+        {
+          "id": "autoq_1798231617192_4",
+          "section": "AI Decision Compliance & Auditing",
+          "question": "When deploying AI models that make automated decisions affecting individuals, why is maintaining detailed decision provenance logs critical?",
+          "options": [
+            "To reduce GPU memory consumption during batch inference",
+            "To satisfy compliance, explainability requirements, and legal accountability for automated outcomes",
+            "To bypass the need for vector embeddings in document retrieval",
+            "To increase the token generation speed of the base model"
+          ],
+          "answerIndex": 1,
+          "explanation": "When an AI system makes critical automated decisions impacting users (like credit or loan declines), maintaining deterministic decision audit logs ensures explainability and regulatory compliance."
+        }
+      ],
+      "generatedAt": "2026-12-26 02:16",
+      "isAutoSynced": true
+    },
+    {
+      "badge": "Auto-Synced 2026-12-25",
+      "company": "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
+      "cutoffPercent": 65,
+      "description": "A high-bar 25 LPA product engineering and GATE CSE/DA screening assessment covering GraphRAG architectures, LLM security red teaming, and agent observability primitives.",
+      "durationMinutes": 7,
+      "generatedAt": "2026-12-25 00:19",
+      "id": "auto-mock-1798138200889",
+      "isAutoSynced": true,
+      "negativeMarking": 0,
+      "questions": [
+        {
+          "answerIndex": 1,
+          "explanation": "GraphRAG performs hierarchical community detection (e.g., via the Leiden algorithm) on extracted entity relationship graphs, generating pre-computed summaries for global thematic queries that flat vector search misses.",
+          "id": "autoq_1798138200889_0",
+          "options": [
+            "It completely eliminates the need for any embedding generation models.",
+            "It uses hierarchical community detection and graph clustering to synthesize answers for overarching thematic questions.",
+            "It executes queries 100x faster by storing all embeddings in relational SQL databases.",
+            "It relies entirely on exact keyword matching without involving LLM calls during indexing."
+          ],
+          "question": "What is the primary architectural advantage of GraphRAG over traditional vector RAG when answering global dataset-wide queries?",
+          "section": "Advanced RAG Architectures"
+        },
+        {
+          "answerIndex": 1,
+          "explanation": "Automated red teaming tools like promptfoo simulate adversarial user inputs, prompt injections, and jailbreaks against LLM and agent applications in CI/CD pipelines to measure vulnerability rates.",
+          "id": "autoq_1798138200889_1",
+          "options": [
+            "To transpile Python agent code directly into C++ for lower latency execution.",
+            "To automatically run declarative test suites assessing prompt robustness, jailbreaks, and hallucinations in CI/CD.",
+            "To replace vector databases with compressed graph nodes.",
+            "To handle distributed GPU model sharding across multiple cloud regions."
+          ],
+          "question": "In the context of AI evaluation and pentesting, what is the primary purpose of tools like promptfoo?",
+          "section": "AI Security & Red Teaming"
+        },
+        {
+          "answerIndex": 2,
+          "explanation": "OpenTelemetry provides open-source vendor-neutral tracing standards, allowing platforms like Langfuse and Opik to capture every AI call, prompt, token cost, and tool invocation seamlessly.",
+          "id": "autoq_1798138200889_2",
+          "options": [
+            "To enforce proprietary vendor lock-in for cloud storage.",
+            "To guarantee zero token consumption during inference.",
+            "To enable standardized, interoperable tracing and telemetry across diverse LLM calls and agent steps without proprietary SDK lock-in.",
+            "To replace standard HTTP/REST protocols with gRPC exclusively."
+          ],
+          "question": "Why are modern AI engineering platforms increasingly built directly on top of OpenTelemetry standards?",
+          "section": "Agent Observability & Tracing"
+        },
+        {
+          "answerIndex": 1,
+          "explanation": "Community detection algorithms like Louvain and Leiden operate on graphs to maximize modularity and discover dense sub-networks of connected entities.",
+          "id": "autoq_1798138200889_3",
+          "options": [
+            "It sorts all vertices alphabetically for binary search.",
+            "It partitions the graph into dense clusters of tightly interconnected nodes sharing common contextual themes.",
+            "It finds the single shortest path between two distant leaf nodes.",
+            "It converts directed cyclic graphs into directed acyclic graphs (DAGs)."
+          ],
+          "question": "In a graph representing entity relationships for GraphRAG, what does a modularity-maximizing community detection algorithm achieve?",
+          "section": "GATE CSE / Data Structures"
+        },
+        {
+          "answerIndex": 1,
+          "explanation": "Enterprise compliance requires deterministic decision logs and verifiable rationale whenever an automated AI system makes critical decisions affecting individuals.",
+          "id": "autoq_1798138200889_4",
+          "options": [
+            "Ensuring the model weights are encrypted using homomorphic encryption.",
+            "Generating a verifiable, structured log of the exact prompt context, evaluation rules, and decision rationale.",
+            "Deleting all inference traces immediately to save storage.",
+            "Routing the request through at least five different LLM providers simultaneously."
+          ],
+          "question": "When an AI system declines a customer transaction or loan application, what is a crucial compliance requirement in modern enterprise architecture?",
+          "section": "System Design & Explainability"
+        }
+      ]
+    },
+    {
+      "badge": "Auto-Synced 2026-12-24",
+      "company": "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "cutoffPercent": 65,
+      "description": "A 5-question high-bar technical assessment focusing on distributed tracing, LLM telemetry standards, and production AI engineering practices.",
+      "durationMinutes": 7,
+      "generatedAt": "2026-12-24 17:14",
+      "id": "auto-mock-1798112689661",
+      "isAutoSynced": true,
+      "negativeMarking": 0,
+      "questions": [
+        {
+          "answerIndex": 1,
+          "explanation": "OpenTelemetry uses spans to represent contiguous segments of work. In LLM applications, a span captures specific semantic metadata such as prompt tokens, completion tokens, model names, and pricing costs.",
+          "id": "autoq_1798112689661_0",
+          "options": [
+            "A static configuration file for prompt templates",
+            "A single operation or unit of work within a distributed trace, such as an LLM call or tool execution",
+            "The total memory allocation of the vector database index",
+            "The maximum token context window allowed by the model provider"
+          ],
+          "question": "In OpenTelemetry-based LLM tracing, what does a 'Span' primarily represent?",
+          "section": "Observability & Tracing"
+        },
+        {
+          "answerIndex": 0,
+          "explanation": "Shipping raw prompts and completions directly to tracing backends can expose PII, API keys, or proprietary source code. Client-side sanitization and data masking are mandatory before export.",
+          "id": "autoq_1798112689661_1",
+          "options": [
+            "Inadvertent leakage of sensitive user PII or proprietary prompts into third-party telemetry storage",
+            "Decreasing the decoding temperature of the underlying language model",
+            "Causing deadlocks in the PostgreSQL connection pool",
+            "Accelerating GPU memory fragmentation during backpropagation"
+          ],
+          "question": "What is a primary security hazard when implementing automatic OpenTelemetry exporters for production LLM apps?",
+          "section": "Data Privacy & Security"
+        },
+        {
+          "answerIndex": 2,
+          "explanation": "Multi-agent systems execute asynchronous, cyclical, and branching workflows (ReAct loops). Context propagation ensures that child agent calls correctly inherit parent trace IDs.",
+          "id": "autoq_1798112689661_2",
+          "options": [
+            "It forces all agents to run synchronously on a single CPU core",
+            "It eliminates the need for vector embeddings in RAG pipelines",
+            "It links asynchronous agent delegation steps and tool calls back to the original user request trace tree",
+            "It automatically fine-tunes open-source weights using direct preference optimization"
+          ],
+          "question": "Why is distributed context propagation critical when debugging multi-agent LLM systems?",
+          "section": "Agentic Architecture"
+        },
+        {
+          "answerIndex": 1,
+          "explanation": "Because high-throughput production LLM applications generate millions of large text strings per day, capturing 100% of payloads can overwhelm storage. Tail-based or head-based sampling helps control overhead.",
+          "id": "autoq_1798112689661_3",
+          "options": [
+            "By switching from transformer models to bag-of-words classifiers",
+            "By implementing intelligent sampling strategies (e.g., full logging on errors/anomalies, lower sampling on routine requests)",
+            "By disabling tokenization entirely during inference",
+            "By running all inference locally on CPU-only edge devices"
+          ],
+          "question": "How do engineering teams typically mitigate the massive storage and bandwidth costs of logging 100% of LLM trace payloads?",
+          "section": "System Design & Cost"
+        },
+        {
+          "answerIndex": 2,
+          "explanation": "OTLP (OpenTelemetry Protocol) relies on efficient transport layers. gRPC over HTTP/2 is commonly preferred over REST/JSON for high-throughput telemetry exporters due to binary serialization and multiplexing.",
+          "id": "autoq_1798112689661_4",
+          "options": [
+            "SMTP",
+            "FTP",
+            "gRPC over HTTP/2",
+            "Telnet"
+          ],
+          "question": "Which network protocol is most commonly leveraged by OTLP exporters for high-performance, low-latency telemetry transmission?",
+          "section": "GATE CSE / Distributed Systems"
+        }
+      ]
+    }
+  ]
 }
