@@ -314,9 +314,9 @@ function getTimeGreeting() {
 }
 
 function buildSkillRadarSvg(axes) {
-  const cx = 110;
+  const cx = 132;
   const cy = 104;
-  const rMax = 68;
+  const rMax = 58;
   const n = axes.length;
   const pointAt = (idx, ratio) => {
     const angle = (-Math.PI / 2) + (idx * 2 * Math.PI) / n;
@@ -338,7 +338,7 @@ function buildSkillRadarSvg(axes) {
   const vertices = axes.map((a, i) => {
     const [x, y] = pointAt(i, Math.max(0.18, Math.min(1, a.val)));
     const [lx, ly] = pointAt(i, 1.24);
-    const anchor = lx < cx - 12 ? "end" : lx > cx + 12 ? "start" : "middle";
+    const anchor = lx < cx - 10 ? "end" : lx > cx + 10 ? "start" : "middle";
     return `
       <circle class="radar-vertex" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" />
       <text class="radar-label" x="${lx.toFixed(1)}" y="${(ly + 3).toFixed(1)}" text-anchor="${anchor}">${escapeHtml(a.label)}</text>
@@ -346,7 +346,7 @@ function buildSkillRadarSvg(axes) {
   }).join("");
 
   return `
-    <svg class="radar-svg" viewBox="0 0 220 206" width="212" height="196" aria-label="5-Axis Skill Mastery Radar">
+    <svg class="radar-svg" viewBox="0 0 264 206" width="246" height="192" aria-label="5-Axis Skill Mastery Radar">
       <defs>
         <linearGradient id="zto-radar-fill" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="rgba(99, 102, 241, 0.55)" />
@@ -409,8 +409,7 @@ function renderDashboard(root) {
       <div class="hero-grid">
         <div class="hero-main">
           <div class="hero-kicker">
-            <span class="kicker-dot" aria-hidden="true"></span>
-            <span>${escapeHtml(getTimeGreeting())} • 2027 PLACEMENT &amp; GATE OS</span>
+            <span style="display:inline-flex; align-items:center; gap:7px;"><span class="kicker-dot" aria-hidden="true"></span><span>${escapeHtml(getTimeGreeting())} • 2027 OS</span></span>
             <span class="kicker-sep">•</span>
             <span>${streak}-DAY STREAK</span>
           </div>
