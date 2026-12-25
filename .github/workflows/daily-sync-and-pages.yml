@@ -32,6 +32,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Ensure latest branch tip
+        run: git pull --rebase origin "${{ github.ref_name }}"
+
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
