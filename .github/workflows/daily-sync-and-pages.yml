@@ -7,6 +7,11 @@ on:
   push:
     branches: ["main", "master"]
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Force a new Gemini & web sync even if already synced today"
+        type: boolean
+        default: true
 
 permissions:
   contents: write
@@ -38,7 +43,12 @@ jobs:
       - name: Run Autonomous Daily Web & Gemini Content Sync
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python auto_updater.py --sync
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.force }}" = "true" ]; then
+            python auto_updater.py --force
+          else
+            python auto_updater.py --sync
+          fi
 
       - name: Build static site bundle in docs/
         run: python build_static.py

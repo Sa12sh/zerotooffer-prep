@@ -402,7 +402,13 @@ def run_daily_sync(
     now_str = time.strftime("%Y-%m-%d %H:%M")
     ledger = load_ledger()
 
-    if not force and ledger.get("lastSyncDate") == today and ledger.get("lastStatus") in ("full_gemini_sync", "web_synced_no_gemini"):
+    api_key, _ = resolve_gemini_key(explicit_key)
+    already_synced_today = ledger.get("lastSyncDate") == today
+    can_skip = (
+        ledger.get("lastStatus") == "full_gemini_sync"
+        or (ledger.get("lastStatus") == "web_synced_no_gemini" and not api_key)
+    )
+    if not force and already_synced_today and can_skip:
         return {
             "ok": True,
             "skipped": True,
@@ -441,7 +447,6 @@ def run_daily_sync(
             "date": today,
         })
 
-    api_key, _ = resolve_gemini_key(explicit_key)
     if api_key and genai is not None:
         try:
             schema = {
