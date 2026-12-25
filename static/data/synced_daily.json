@@ -219,38 +219,6 @@
   ],
   "autoConcepts": [
     {
-      "id": "auto_c_1798233159025",
-      "category": "Agentic AI & System Reliability",
-      "title": "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops",
-      "tagline": "How to continuously test, grade, and evolve self-improving AI agent workflows without introducing silent regressions.",
-      "whatItDoes": "Autonomous Agent CI/CD manages the lifecycle of self-improving AI agents by combining repeatable scenario test runners, evidence graders, and interview-gated evolution loops. It prevents prompt drift and hallucination loops by running deterministic regression tests and semantic assertions on every agentic PR before deployment.",
-      "workflow": [
-        "Developer pushes agentic tool definitions or prompt updates to a Git repository.",
-        "CI runner spins up isolated agent runtimes across diverse environments (e.g., Claude Code, Codex, Custom MCP servers).",
-        "Scenario tests execute predefined user simulations against the agent, recording intermediate tool calls and state transitions.",
-        "Evidence graders evaluate agent outputs using deterministic assertions and LLM-as-a-judge rubrics.",
-        "An interview gate requires human sign-off or policy verification if breaking changes or high-risk state mutations are detected before merging."
-      ],
-      "knobsAndChanges": [
-        {
-          "change": "Stricter Scenario Grader Thresholds",
-          "effect": "Reduces false-positive agent passes by demanding verifiable proof of tool call success and exact state synchronization."
-        },
-        {
-          "change": "Budgeted Evolution Loops",
-          "effect": "Caps the maximum number of self-correction iterations an agent can execute on a single task, preventing infinite cost loops and hallucinations."
-        }
-      ],
-      "useCases": [
-        "Continuous integration testing for custom MCP servers and external API tool bindings.",
-        "Safely deploying autonomous software engineering agents that write, test, and commit code patches.",
-        "Enterprise compliance auditing for AI workflows making automated financial or healthcare decisions."
-      ],
-      "vsAndTraps": "Trap: Treating agent testing like traditional unit tests by asserting exact string matches rather than semantic intent and robust fallback behavior. VS Traditional CI/CD: Traditional CI tests deterministic code paths; Agent CI tests probabilistic reasoning paths under variable environmental noise.",
-      "generatedAt": "2026-12-25 21:12",
-      "isAutoSynced": true
-    },
-    {
       "id": "auto_c_1798231617192",
       "category": "Advanced LLM Post-Training & Alignment",
       "title": "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
@@ -343,87 +311,41 @@
         "4. Collector Export: Spans are batched and shipped via OTLP exporters to backend visualization platforms like Langfuse, Opik, or Jaeger.",
         "5. Analysis & Debugging: Engineers inspect waterfall charts to spot prompt bottleneck latencies, hallucination triggers, or runaway agent loops."
       ]
+    },
+    {
+      "id": "auto_c_1798233159025",
+      "category": "Agentic AI & System Reliability",
+      "title": "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops",
+      "tagline": "How to continuously test, grade, and evolve self-improving AI agent workflows without introducing silent regressions.",
+      "whatItDoes": "Autonomous Agent CI/CD manages the lifecycle of self-improving AI agents by combining repeatable scenario test runners, evidence graders, and interview-gated evolution loops. It prevents prompt drift and hallucination loops by running deterministic regression tests and semantic assertions on every agentic PR before deployment.",
+      "workflow": [
+        "Developer pushes agentic tool definitions or prompt updates to a Git repository.",
+        "CI runner spins up isolated agent runtimes across diverse environments (e.g., Claude Code, Codex, Custom MCP servers).",
+        "Scenario tests execute predefined user simulations against the agent, recording intermediate tool calls and state transitions.",
+        "Evidence graders evaluate agent outputs using deterministic assertions and LLM-as-a-judge rubrics.",
+        "An interview gate requires human sign-off or policy verification if breaking changes or high-risk state mutations are detected before merging."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Stricter Scenario Grader Thresholds",
+          "effect": "Reduces false-positive agent passes by demanding verifiable proof of tool call success and exact state synchronization."
+        },
+        {
+          "change": "Budgeted Evolution Loops",
+          "effect": "Caps the maximum number of self-correction iterations an agent can execute on a single task, preventing infinite cost loops and hallucinations."
+        }
+      ],
+      "useCases": [
+        "Continuous integration testing for custom MCP servers and external API tool bindings.",
+        "Safely deploying autonomous software engineering agents that write, test, and commit code patches.",
+        "Enterprise compliance auditing for AI workflows making automated financial or healthcare decisions."
+      ],
+      "vsAndTraps": "Trap: Treating agent testing like traditional unit tests by asserting exact string matches rather than semantic intent and robust fallback behavior. VS Traditional CI/CD: Traditional CI tests deterministic code paths; Agent CI tests probabilistic reasoning paths under variable environmental noise.",
+      "generatedAt": "2026-12-25 21:12",
+      "isAutoSynced": true
     }
   ],
   "autoMocks": [
-    {
-      "id": "auto-mock-1798233159025",
-      "company": "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance",
-      "badge": "Auto-Synced 2026-12-25",
-      "durationMinutes": 7,
-      "negativeMarking": 0,
-      "cutoffPercent": 65,
-      "description": "A high-bar technical assessment covering agentic testing frameworks, evaluation graders, observability pipelines, and system reliability.",
-      "questions": [
-        {
-          "id": "autoq_1798233159025_0",
-          "section": "Agent CI/CD & Testing",
-          "question": "Why do traditional unit testing frameworks fall short when evaluating autonomous AI agent workflows?",
-          "options": [
-            "Agents execute too quickly for standard debuggers to attach.",
-            "Agent outputs are probabilistic and involve multi-step tool calls requiring semantic evaluation rather than exact string matching.",
-            "Unit tests cannot be executed inside containerized environments.",
-            "Programming languages used for agents do not support assertions."
-          ],
-          "answerIndex": 1,
-          "explanation": "Agentic CI/CD pipelines require scenario graders and test runners that evaluate multi-turn tool interactions and intermediate thought processes rather than just final string outputs."
-        },
-        {
-          "id": "autoq_1798233159025_1",
-          "section": "Guardrails & Decision Auditing",
-          "question": "When an automated AI system declines a customer transaction, what architectural component is essential for regulatory audit compliance?",
-          "options": [
-            "A higher model parameter count for better intuition.",
-            "An immutable tracing and evidence logging pipeline that records inputs, tool outputs, and decision rationales.",
-            "Increasing the decoding temperature to explore diverse alternative decisions.",
-            "Removing all vector databases to simplify the inference graph."
-          ],
-          "answerIndex": 1,
-          "explanation": "Regulatory frameworks mandate explainable AI decisions, requiring immutable audit trails that capture the precise prompt, retrieved context, and reasoning steps leading to a decision."
-        },
-        {
-          "id": "autoq_1798233159025_2",
-          "section": "Evolution Loops & Safety",
-          "question": "What is the primary purpose of a 'budgeted evolution loop' in self-improving agent systems?",
-          "options": [
-            "To reduce the GPU memory footprint during model pre-training.",
-            "To enforce hard limits on self-correction iterations and API expenditure, preventing infinite agentic loops.",
-            "To automatically negotiate lower cloud provider billing rates.",
-            "To eliminate the need for human-in-the-loop review entirely."
-          ],
-          "answerIndex": 1,
-          "explanation": "Budgeted evolution loops restrict the maximum recursion depth or compute spend an agent can use during self-correction to avoid infinite loops and runaway API costs."
-        },
-        {
-          "id": "autoq_1798233159025_3",
-          "section": "Observability & Tracing",
-          "question": "How do OpenTelemetry-based LLM observability platforms improve debugging for distributed agent systems?",
-          "options": [
-            "By automatically rewriting inefficient Python code into C++.",
-            "By propagating trace contexts across distributed microservices and LLM provider APIs to isolate latency and hallucination sources.",
-            "By compressing vector embeddings into binary files.",
-            "By preventing all prompt injection attacks at the network layer."
-          ],
-          "answerIndex": 1,
-          "explanation": "OpenTelemetry-native AI engineering platforms trace every LLM call, prompt template rendering, and tool execution to pinpoint latency bottlenecks and failure modes."
-        },
-        {
-          "id": "autoq_1798233159025_4",
-          "section": "Model Context Protocol (MCP)",
-          "question": "In a Model Context Protocol (MCP) architecture, what security risk is mitigated by interview-gated tool execution?",
-          "options": [
-            "Unintended file deletions or unauthorized database mutations executed autonomously by the agent.",
-            "Excessive token consumption caused by long system prompts.",
-            "Slow network round-trips to remote vector stores.",
-            "Incompatible JSON schema parsing errors."
-          ],
-          "answerIndex": 0,
-          "explanation": "MCP standardizes how AI models connect to data sources and tools, requiring secure permission scoping and structured schema validation."
-        }
-      ],
-      "generatedAt": "2026-12-25 21:12",
-      "isAutoSynced": true
-    },
     {
       "id": "auto-mock-1798231617192",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
@@ -657,6 +579,84 @@
           "section": "GATE CSE / Distributed Systems"
         }
       ]
+    },
+    {
+      "id": "auto-mock-1798233159025",
+      "company": "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance",
+      "badge": "Auto-Synced 2026-12-25",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "A high-bar technical assessment covering agentic testing frameworks, evaluation graders, observability pipelines, and system reliability.",
+      "questions": [
+        {
+          "id": "autoq_1798233159025_0",
+          "section": "Agent CI/CD & Testing",
+          "question": "Why do traditional unit testing frameworks fall short when evaluating autonomous AI agent workflows?",
+          "options": [
+            "Agents execute too quickly for standard debuggers to attach.",
+            "Agent outputs are probabilistic and involve multi-step tool calls requiring semantic evaluation rather than exact string matching.",
+            "Unit tests cannot be executed inside containerized environments.",
+            "Programming languages used for agents do not support assertions."
+          ],
+          "answerIndex": 1,
+          "explanation": "Agentic CI/CD pipelines require scenario graders and test runners that evaluate multi-turn tool interactions and intermediate thought processes rather than just final string outputs."
+        },
+        {
+          "id": "autoq_1798233159025_1",
+          "section": "Guardrails & Decision Auditing",
+          "question": "When an automated AI system declines a customer transaction, what architectural component is essential for regulatory audit compliance?",
+          "options": [
+            "A higher model parameter count for better intuition.",
+            "An immutable tracing and evidence logging pipeline that records inputs, tool outputs, and decision rationales.",
+            "Increasing the decoding temperature to explore diverse alternative decisions.",
+            "Removing all vector databases to simplify the inference graph."
+          ],
+          "answerIndex": 1,
+          "explanation": "Regulatory frameworks mandate explainable AI decisions, requiring immutable audit trails that capture the precise prompt, retrieved context, and reasoning steps leading to a decision."
+        },
+        {
+          "id": "autoq_1798233159025_2",
+          "section": "Evolution Loops & Safety",
+          "question": "What is the primary purpose of a 'budgeted evolution loop' in self-improving agent systems?",
+          "options": [
+            "To reduce the GPU memory footprint during model pre-training.",
+            "To enforce hard limits on self-correction iterations and API expenditure, preventing infinite agentic loops.",
+            "To automatically negotiate lower cloud provider billing rates.",
+            "To eliminate the need for human-in-the-loop review entirely."
+          ],
+          "answerIndex": 1,
+          "explanation": "Budgeted evolution loops restrict the maximum recursion depth or compute spend an agent can use during self-correction to avoid infinite loops and runaway API costs."
+        },
+        {
+          "id": "autoq_1798233159025_3",
+          "section": "Observability & Tracing",
+          "question": "How do OpenTelemetry-based LLM observability platforms improve debugging for distributed agent systems?",
+          "options": [
+            "By automatically rewriting inefficient Python code into C++.",
+            "By propagating trace contexts across distributed microservices and LLM provider APIs to isolate latency and hallucination sources.",
+            "By compressing vector embeddings into binary files.",
+            "By preventing all prompt injection attacks at the network layer."
+          ],
+          "answerIndex": 1,
+          "explanation": "OpenTelemetry-native AI engineering platforms trace every LLM call, prompt template rendering, and tool execution to pinpoint latency bottlenecks and failure modes."
+        },
+        {
+          "id": "autoq_1798233159025_4",
+          "section": "Model Context Protocol (MCP)",
+          "question": "In a Model Context Protocol (MCP) architecture, what security risk is mitigated by interview-gated tool execution?",
+          "options": [
+            "Unintended file deletions or unauthorized database mutations executed autonomously by the agent.",
+            "Excessive token consumption caused by long system prompts.",
+            "Slow network round-trips to remote vector stores.",
+            "Incompatible JSON schema parsing errors."
+          ],
+          "answerIndex": 0,
+          "explanation": "MCP standardizes how AI models connect to data sources and tools, requiring secure permission scoping and structured schema validation."
+        }
+      ],
+      "generatedAt": "2026-12-25 21:12",
+      "isAutoSynced": true
     }
   ]
 }
