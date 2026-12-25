@@ -310,8 +310,14 @@ function renderDashboard(root) {
   const totalChecklist = THIRTY_DAY_PLAN.reduce((acc, w) => acc + w.tasks.length, 0);
   const doneChecklist = Object.values(APP_STATE.progress.checklist || {}).filter(Boolean).length;
   const codeSolved = (APP_STATE.progress.solvedProblems || []).length;
-  const vocabSolved = (APP_STATE.progress.knownVocab || []).length;
-  const combinedPct = Math.min(
+  const mocksCount = (APP_STATE.progress.mockHistory || []).length;
+  const sqlCount = (APP_STATE.progress.sqlSolved || []).length;
+  const lessonsCount = (APP_STATE.progress.completedLessons || []).length;
+  const streak = APP_STATE.progress.dailyStreak || APP_STATE.progress.streakDays || 1;
+  const selectedTrack = APP_STATE.progress.targetTrack || "service";
+  const trackObj = COMPANY_PATTERNS.find((c) => c.id === selectedTrack) || COMPANY_PATTERNS[0];
+
+  const pct = Math.min(
     100,
     Math.round(
       ((doneChecklist / Math.max(1, totalChecklist)) * 0.4 +
@@ -322,13 +328,6 @@ function renderDashboard(root) {
         100
     )
   );
-  const pct = combinedPct;
-  const selectedTrack = APP_STATE.progress.targetTrack || "service";
-  const trackObj = COMPANY_PATTERNS.find((c) => c.id === selectedTrack) || COMPANY_PATTERNS[0];
-  const streak = APP_STATE.progress.dailyStreak || APP_STATE.progress.streakDays || 1;
-  const mocksCount = (APP_STATE.progress.mockHistory || []).length;
-  const sqlCount = (APP_STATE.progress.sqlSolved || []).length;
-  const lessonsCount = (APP_STATE.progress.completedLessons || []).length;
 
   const ringRadius = 48;
   const ringCircumference = 2 * Math.PI * ringRadius;
