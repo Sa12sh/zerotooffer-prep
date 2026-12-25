@@ -1,15 +1,15 @@
 {
   "autoSyncEnabled": true,
   "lastSyncDate": "2026-12-25",
-  "lastSyncAt": "2026-12-25 21:03",
-  "lastStatus": "web_synced_no_gemini",
+  "lastSyncAt": "2026-12-25 21:12",
+  "lastStatus": "full_gemini_sync",
   "inventorySnapshot": {
-    "scannedAt": "2026-12-26 02:35",
+    "scannedAt": "2026-12-25 21:12",
     "dataModulesCount": 10,
     "builtinConceptCount": 14,
-    "customConceptCount": 3,
+    "customConceptCount": 4,
     "builtinMockCount": 8,
-    "customMockCount": 3,
+    "customMockCount": 4,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,6 +30,7 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
+      "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
       "15. OpenTelemetry & LLM Tracing (Observability for Agents)"
@@ -45,6 +46,7 @@
       "AMCAT / CoCubes / Core CS Tech"
     ],
     "customMockTitles": [
+      "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
       "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability"
@@ -72,6 +74,13 @@
   },
   "radarFeed": [
     {
+      "title": "future-agi/future-agi",
+      "source": "GitHub (5774★)",
+      "url": "https://github.com/future-agi/future-agi",
+      "takeaway": "Future-AGI provides an open-source, end-to-end framework combining tracing, simulations, and guardrails to harden production LLM and multi-agent workflows against silent regressions.",
+      "date": "2026-12-25"
+    },
+    {
       "title": "mlflow/mlflow",
       "source": "GitHub (30271★)",
       "url": "https://github.com/mlflow/mlflow",
@@ -79,24 +88,17 @@
       "date": "2026-12-25"
     },
     {
-      "title": "future-agi/future-agi",
-      "source": "GitHub (5772★)",
-      "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
-      "date": "2026-12-25"
-    },
-    {
       "title": "microsoft/waza",
       "source": "GitHub (1564★)",
       "url": "https://github.com/microsoft/waza",
-      "takeaway": "CLI for testing and evaluating AI agent workflows, custom agents, and skills with repeatable scenarios, graders, evidence, and CI integration.",
+      "takeaway": "Microsoft Waza introduces CLI-driven scenario testing and evidence grading for autonomous agent skills, bridging the gap between ad-hoc prompting and deterministic CI pipelines.",
       "date": "2026-12-25"
     },
     {
       "title": "Q00/ouroboros",
       "source": "GitHub (6458★)",
       "url": "https://github.com/Q00/ouroboros",
-      "takeaway": "Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evolution loop. MCP server, 14 runtimes: Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot, Kiro and more.",
+      "takeaway": "Ouroboros implements an interview-gated and budgeted evolution loop across 14 runtimes, allowing autonomous agents to systematically upgrade their own codebase and reasoning loops safely.",
       "date": "2026-12-25"
     },
     {
@@ -110,7 +112,7 @@
       "title": "Can you prove why your AI declined a customer?",
       "source": "Dev.to AI",
       "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
-      "takeaway": "If your product uses AI to make a decision about a person, write down why it made that decision at...",
+      "takeaway": "Regulatory scrutiny on autonomous AI financial and lending decisions requires immutable decision trails, making transparent tracing and verifiable guardrails a top-tier system design requirement.",
       "date": "2026-12-25"
     },
     {
@@ -143,6 +145,21 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-25",
+      "timestamp": "2026-12-25 21:12",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
     {
       "date": "2026-12-25",
       "timestamp": "2026-12-25 21:03",
