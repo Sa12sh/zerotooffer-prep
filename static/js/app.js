@@ -260,25 +260,48 @@ const FOCUS_TO_TAB = {
   "SQL Joins & Aggregations": "advmathcs",
 };
 
+const VEC = {
+  calc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="13" x2="10" y2="13"/><line x1="14" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="10" y2="17"/><line x1="14" y1="17" x2="16" y2="17"/></svg>`,
+  logic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><rect x="7" y="7" width="10" height="10" rx="2"/></svg>`,
+  book: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>`,
+  code: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="8 7 3 12 8 17"/><polyline points="16 7 21 12 16 17"/><line x1="14" y1="4" x2="10" y2="20"/></svg>`,
+  db: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>`,
+  nn: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2L10.8 15.8M15.8 7.2L13.2 15.8M8.5 6h7"/></svg>`,
+  hex: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L20 7v10l-8 5-8-5V7l8-5z"/><path d="M12 22V12M20 7l-8 5-8-5"/></svg>`,
+  bolt: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+  radar: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>`,
+  doc: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>`,
+  grad: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 2.5 9 2.5 12 0v-5"/></svg>`,
+  rocket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg>`,
+  gem: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 12 12 22 2 12 12 2"/><circle cx="12" cy="12" r="3"/></svg>`,
+  trophy: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>`,
+  chat: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`,
+  mic: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`,
+  users: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>`,
+  briefcase: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
+  building: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="9" y1="6" x2="9" y2="6.01"/><line x1="15" y1="6" x2="15" y2="6.01"/><line x1="9" y1="10" x2="9" y2="10.01"/><line x1="15" y1="10" x2="15" y2="10.01"/><line x1="9" y1="14" x2="9" y2="14.01"/><line x1="15" y1="14" x2="15" y2="14.01"/></svg>`,
+  chart: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`,
+};
+
 const DASHBOARD_MODULES = [
-  { tab: "aptitude", step: "step1", icon: "🧮", title: "1. Quantitative Aptitude", desc: "Fraction shortcuts, LCM Chocolate Method & timed Round-1 sprints.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
-  { tab: "reasoning", step: "step1", icon: "🧩", title: "2. Logical Reasoning", desc: "Visual family trees, syllogisms, series & seating logic.", badge: "Step 1 • Base", targets: ["service"] },
-  { tab: "verbal", step: "step1", icon: "📚", title: "3. Vocab & Verbal", desc: "12 roots -> 100+ words, 30 flashcards & grammar traps.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
-  { tab: "coding", step: "step1", icon: "💻", title: "4. Coding From Zero + Lab", desc: "Variables/loops from zero + live Python/JS/C++ runner.", badge: "Step 1 • Base", targets: ["service", "product", "gate_25lpa"] },
-  { tab: "advmathcs", step: "step1", icon: "📐", title: "5. Adv Math, OS, CN & SQL", desc: "Eigenvalues/Bayes, OS Paging, Subnetting & Live SQLite sandbox.", badge: "Step 1 • Core CS", targets: ["product", "analyst", "gate_25lpa"] },
-  { tab: "aiml", step: "step1", icon: "🧠", title: "6. AI/ML & Fill-in-Blanks", desc: "18 NumPy/Pandas/Sklearn/PyTorch blanks + live Python ML tests.", badge: "Step 1 • AI/ML", targets: ["product", "gate_25lpa"] },
-  { tab: "aiatlas", step: "step1", icon: "🧬", title: "7. AI & GenAI Concepts Atlas", desc: "14 concepts (RAG, Agentic AI, LoRA, MCP, Eval) + What-If knob simulator.", badge: "Step 1 • GenAI", highlight: true, targets: ["product", "service", "gate_25lpa"] },
-  { tab: "daily", step: "step2", icon: "🔥", title: "Daily Exposure Gauntlet", desc: "Short 5–20m daily drills across all rounds — repeat endlessly.", badge: "Step 2 • Daily Habit", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
-  { tab: "autosync", step: "step2", icon: "🛰️", title: "Auto-Sync & Tech Radar", desc: "Gemini tracks inventory, searches web trends & adds fresh daily tests/tech.", badge: "Step 2 • Auto-Update", highlight: true, targets: ["product", "gate_25lpa"] },
-  { tab: "cheats", step: "step2", icon: "⚡", title: "Exam Shortcut Vault", desc: "Searchable last-minute Quant, GATE, System Design & SQL formulas.", badge: "Step 2 • Speed", targets: ["service", "product", "gate_25lpa"] },
-  { tab: "gate25", step: "step3", icon: "🎓", title: "GATE CS/DA & 25+ LPA Hub", desc: "GATE CSE & DA syllabi, NAT/MSQ drills, Striver/Karpathy/NPTEL/GateOverflow links.", badge: "Step 3 • GATE + 25 LPA", highlight: true, targets: ["product", "gate_25lpa"] },
-  { tab: "prodesk", step: "step3", icon: "🚀", title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design, Machine Coding & Accordion Lab.", badge: "Step 3 • Company War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
-  { tab: "capgemini", step: "step3", icon: "💠", title: "Capgemini Exceller Hub", desc: "5 stages, AI Literacy, Debugging, AI Prompt Coach & 5 Cognitive Games.", badge: "Step 3 • Company War Room", targets: ["service"] },
-  { tab: "mocks", step: "step3", icon: "🏆", title: "Previous Papers & Mocks", desc: "Timed GATE/25LPA, Prodesk, Capgemini, TCS, Infosys & AMCAT mocks.", badge: "Step 3 • Full Simulation", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
-  { tab: "gd", step: "step4", icon: "🗣️", title: "Group Discussion (GD)", desc: "SPELT structure, polite entry scripts & mic practice timer.", badge: "Step 4 • Speaking", targets: ["analyst", "service"] },
-  { tab: "presentation", step: "step4", icon: "🎤", title: "Presentation & JAM Lab", desc: "60-second project pitch builder & Extempore speaking timer.", badge: "Step 4 • Speaking", targets: ["analyst"] },
-  { tab: "interview", step: "step4", icon: "🤝", title: "HR, CS & ATS Resume", desc: "14 HR scripts, CS analogies & interactive XYZ resume rewriter.", badge: "Step 4 • Interview", targets: ["service", "product", "analyst", "gate_25lpa"] },
-  { tab: "jobs", step: "step4", icon: "🤖", title: "Auto-Apply & Job Tracker", desc: "Verified GitHub auto-apply setup, YAML config & Round-1 outcome log.", badge: "Step 4 • Apply", targets: ["service", "product", "analyst", "gate_25lpa"] },
+  { tab: "aptitude", step: "step1", icon: VEC.calc, title: "1. Quantitative Aptitude", desc: "Fraction shortcuts, LCM Chocolate Method & timed Round-1 sprints.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
+  { tab: "reasoning", step: "step1", icon: VEC.logic, title: "2. Logical Reasoning", desc: "Visual family trees, syllogisms, series & seating logic.", badge: "Step 1 • Base", targets: ["service"] },
+  { tab: "verbal", step: "step1", icon: VEC.book, title: "3. Vocab & Verbal", desc: "12 roots → 100+ words, 30 flashcards & grammar traps.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
+  { tab: "coding", step: "step1", icon: VEC.code, title: "4. Coding From Zero + Lab", desc: "Variables/loops from zero + live Python/JS/C++ runner.", badge: "Step 1 • Base", targets: ["service", "product", "gate_25lpa"] },
+  { tab: "advmathcs", step: "step1", icon: VEC.db, title: "5. Adv Math, OS, CN & SQL", desc: "Eigenvalues/Bayes, OS Paging, Subnetting & Live SQLite sandbox.", badge: "Step 1 • Core CS", targets: ["product", "analyst", "gate_25lpa"] },
+  { tab: "aiml", step: "step1", icon: VEC.nn, title: "6. AI/ML & Fill-in-Blanks", desc: "18 NumPy/Pandas/Sklearn/PyTorch blanks + live Python ML tests.", badge: "Step 1 • AI/ML", targets: ["product", "gate_25lpa"] },
+  { tab: "aiatlas", step: "step1", icon: VEC.hex, title: "7. AI & GenAI Concepts Atlas", desc: "Interactive concepts (RAG, Agentic AI, LoRA, MCP) + What-If simulator.", badge: "Step 1 • GenAI", highlight: true, targets: ["product", "service", "gate_25lpa"] },
+  { tab: "daily", step: "step2", icon: VEC.bolt, title: "Daily Exposure Gauntlet", desc: "Short 5–20m daily drills across all rounds — repeat endlessly.", badge: "Step 2 • Daily Habit", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
+  { tab: "autosync", step: "step2", icon: VEC.radar, title: "Auto-Sync & Tech Radar", desc: "Gemini tracks inventory, searches web trends & adds fresh daily tests.", badge: "Step 2 • Auto-Update", highlight: true, targets: ["product", "gate_25lpa"] },
+  { tab: "cheats", step: "step2", icon: VEC.doc, title: "Exam Shortcut Vault", desc: "Searchable last-minute Quant, GATE, System Design & SQL formulas.", badge: "Step 2 • Speed", targets: ["service", "product", "gate_25lpa"] },
+  { tab: "gate25", step: "step3", icon: VEC.grad, title: "GATE CS/DA & 25+ LPA Hub", desc: "GATE CSE & DA syllabi, NAT/MSQ drills & 25+ LPA prep links.", badge: "Step 3 • GATE + 25 LPA", highlight: true, targets: ["product", "gate_25lpa"] },
+  { tab: "prodesk", step: "step3", icon: VEC.rocket, title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design & Machine Coding.", badge: "Step 3 • War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
+  { tab: "capgemini", step: "step3", icon: VEC.gem, title: "Capgemini Exceller Hub", desc: "5 stages, AI Literacy, Debugging, AI Prompt Coach & Cognitive Games.", badge: "Step 3 • War Room", targets: ["service"] },
+  { tab: "mocks", step: "step3", icon: VEC.trophy, title: "Previous Papers & Mocks", desc: "Timed GATE/25LPA, Prodesk, Capgemini, TCS, Infosys & AMCAT mocks.", badge: "Step 3 • Simulation", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
+  { tab: "gd", step: "step4", icon: VEC.chat, title: "Group Discussion (GD)", desc: "SPELT structure, polite entry scripts & mic practice timer.", badge: "Step 4 • Speaking", targets: ["analyst", "service"] },
+  { tab: "presentation", step: "step4", icon: VEC.mic, title: "Presentation & JAM Lab", desc: "60-second project pitch builder & Extempore speaking timer.", badge: "Step 4 • Speaking", targets: ["analyst"] },
+  { tab: "interview", step: "step4", icon: VEC.users, title: "HR, CS & ATS Resume", desc: "14 HR scripts, CS analogies & interactive XYZ resume rewriter.", badge: "Step 4 • Interview", targets: ["service", "product", "analyst", "gate_25lpa"] },
+  { tab: "jobs", step: "step4", icon: VEC.briefcase, title: "Auto-Apply & Job Tracker", desc: "Verified GitHub auto-apply setup, YAML config & outcome log.", badge: "Step 4 • Apply", targets: ["service", "product", "analyst", "gate_25lpa"] },
 ];
 
 let dashFilter = "recommended";
@@ -286,7 +309,20 @@ let dashFilter = "recommended";
 function renderDashboard(root) {
   const totalChecklist = THIRTY_DAY_PLAN.reduce((acc, w) => acc + w.tasks.length, 0);
   const doneChecklist = Object.values(APP_STATE.progress.checklist || {}).filter(Boolean).length;
-  const pct = Math.round((doneChecklist / totalChecklist) * 100);
+  const codeSolved = (APP_STATE.progress.solvedProblems || []).length;
+  const vocabSolved = (APP_STATE.progress.knownVocab || []).length;
+  const combinedPct = Math.min(
+    100,
+    Math.round(
+      ((doneChecklist / Math.max(1, totalChecklist)) * 0.4 +
+        Math.min(1, codeSolved / 15) * 0.25 +
+        Math.min(1, sqlCount / 8) * 0.15 +
+        Math.min(1, mocksCount / 4) * 0.1 +
+        Math.min(1, lessonsCount / 15) * 0.1) *
+        100
+    )
+  );
+  const pct = combinedPct;
   const selectedTrack = APP_STATE.progress.targetTrack || "service";
   const trackObj = COMPANY_PATTERNS.find((c) => c.id === selectedTrack) || COMPANY_PATTERNS[0];
   const streak = APP_STATE.progress.dailyStreak || APP_STATE.progress.streakDays || 1;
@@ -313,7 +349,7 @@ function renderDashboard(root) {
             <span class="kicker-dot" aria-hidden="true"></span>
             <span>2027 PLACEMENT &amp; GATE AI OS</span>
             <span class="kicker-sep">•</span>
-            <span>🔥 ${streak}-DAY STREAK</span>
+            <span>${streak}-DAY STREAK</span>
           </div>
           <h2>From Absolute Zero to <span class="gradient-text">25+ LPA &amp; GATE Mastery</span></h2>
           <p class="hero-lead">
@@ -321,8 +357,8 @@ function renderDashboard(root) {
           </p>
 
           <div class="row-wrap">
-            <button type="button" class="btn-primary quick-jump" data-jump="daily">🔥 Start Today's 15m Gauntlet →</button>
-            <button type="button" class="btn-secondary quick-jump" data-jump="aiatlas">🧬 AI &amp; GenAI Atlas</button>
+            <button type="button" class="btn-primary quick-jump" data-jump="daily">${VEC.bolt} <span>Start Today's 15m Gauntlet →</span></button>
+            <button type="button" class="btn-secondary quick-jump" data-jump="aiatlas">${VEC.hex} <span>AI &amp; GenAI Atlas</span></button>
           </div>
         </div>
 
@@ -432,7 +468,7 @@ function renderDashboard(root) {
         <div class="stack-sm">
           ${COMPANY_PATTERNS.map((c) => `
             <button type="button" class="track-pill track-btn ${c.id === selectedTrack ? "active" : ""}" data-track="${c.id}">
-              <span class="track-ico">${c.id === "service" ? "🏢" : c.id === "product" ? "🚀" : c.id === "gate_25lpa" ? "🎓" : "📊"}</span>
+              <span class="track-ico">${c.id === "service" ? VEC.building : c.id === "product" ? VEC.rocket : c.id === "gate_25lpa" ? VEC.grad : VEC.chart}</span>
               <span>${escapeHtml(c.name.split("(")[0].trim())}</span>
             </button>
           `).join("")}
@@ -588,28 +624,28 @@ function getCommandPaletteItems() {
   }));
   const conceptItems = [...AI_CONCEPTS_ATLAS, ...(APP_STATE.progress.customConcepts || [])].map((c) => ({
     kind: "AI Concept",
-    icon: "🧬",
+    icon: VEC.hex,
     title: c.title,
     sub: c.tagline || c.category || "GenAI & ML Architecture",
     tab: "aiatlas",
   }));
   const codingItems = CODING_PROBLEMS.map((p) => ({
     kind: `Coding (${p.difficulty || "Medium"})`,
-    icon: "💻",
+    icon: VEC.code,
     title: p.title,
     sub: p.pattern || p.description?.slice(0, 80) || "Live Python/JS/C++ Problem",
     tab: "coding",
   }));
   const mockItems = [...MOCK_PAPERS, ...(APP_STATE.progress.customMocks || [])].map((m) => ({
     kind: "Mock Exam",
-    icon: "🏆",
+    icon: VEC.trophy,
     title: m.company,
     sub: `${m.badge || "Timed Paper"} • ${(m.questions || []).length} Qs`,
     tab: "mocks",
   }));
   const gateItems = [...GATE_CSE_SUBJECTS, ...GATE_DA_SUBJECTS].map((g) => ({
     kind: "GATE Syllabus",
-    icon: "🎓",
+    icon: VEC.grad,
     title: g.name,
     sub: g.weightage || "GATE CSE / DA Mastery Hub",
     tab: "gate25",
@@ -781,6 +817,16 @@ async function init() {
 
   document.querySelectorAll("[data-jump]").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.jump));
+  });
+
+  // Subtle cursor spotlight hover glow on glass cards
+  const viewport = document.getElementById("content-viewport");
+  viewport?.addEventListener("pointermove", (e) => {
+    const target = e.target.closest?.(".hero-banner, .action-card, .card");
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    target.style.setProperty("--mx", `${Math.round(e.clientX - rect.left)}px`);
+    target.style.setProperty("--my", `${Math.round(e.clientY - rect.top)}px`);
   });
 
   setupCommandPalette();

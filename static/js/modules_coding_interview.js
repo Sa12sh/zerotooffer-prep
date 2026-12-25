@@ -169,7 +169,14 @@ export function renderCodingModule(root) {
 
             <div id="hint-box" class="callout" style="display:none;">${escapeHtml(prob.hint)}</div>
 
-            <textarea class="code-editor" id="code-editor" spellcheck="false">${escapeHtml(currentCode)}</textarea>
+            <div class="ide-frame">
+              <div class="ide-bar">
+                <div class="ide-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+                <span class="ide-filename">${lang === "python" ? "solution.py" : lang === "javascript" ? "solution.js" : "main.cpp"}</span>
+                <span class="badge" style="margin-left:auto;">${lang.toUpperCase()} SANDBOX</span>
+              </div>
+              <textarea class="code-editor ide-editor" id="code-editor" spellcheck="false">${escapeHtml(currentCode)}</textarea>
+            </div>
 
             <div class="row-wrap" style="justify-content:space-between;">
               <button class="btn-primary" id="run-tests-btn">▶ Run &amp; Grade All Test Cases</button>

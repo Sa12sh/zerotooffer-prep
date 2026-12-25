@@ -291,8 +291,19 @@ export function renderAIAtlasModule(root) {
             </div>
 
             <div>
-              <strong>2. Exact Step-by-Step Workflow:</strong>
-              <pre class="code-block" style="white-space:pre-wrap; line-height:1.6;">${escapeHtml(activeConcept.workflow.join("\n"))}</pre>
+              <strong>2. Visual Step-by-Step Pipeline:</strong>
+              <div class="workflow-pipeline" style="margin-top:8px;">
+                ${activeConcept.workflow
+                  .map(
+                    (stepTxt, si) => `
+                  <div class="workflow-node">
+                    <span class="workflow-step-idx">${String(si + 1).padStart(2, "0")}</span>
+                    <div class="workflow-step-body">${formatRichText(stepTxt.replace(/^\d+[\).\s-]*/, ""))}</div>
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
             </div>
 
             <div>

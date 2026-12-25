@@ -317,6 +317,9 @@ export function renderGate25LpaModule(root) {
           ${subjects
             .map((subj) => {
               const done = isLessonDone(subj.id);
+              const nums = (subj.weightage || "").match(/\d+/g) || [];
+              const maxWeight = nums.length ? Math.min(28, Number(nums[nums.length - 1])) : 12;
+              const weightPct = Math.max(18, Math.round((maxWeight / 26) * 100));
               return `
               <div class="card stack-sm">
                 <div class="row-wrap" style="justify-content:space-between;">
@@ -326,6 +329,9 @@ export function renderGate25LpaModule(root) {
                   </button>
                 </div>
                 <h3 style="margin:4px 0;">${escapeHtml(subj.name)}</h3>
+                <div class="progress-bar-track" style="height:6px; margin:2px 0 6px;" title="Relative exam weightage">
+                  <div class="progress-bar-fill" style="width:${weightPct}%"></div>
+                </div>
                 <ul style="margin:0; padding-left:18px; font-size:0.86rem;">
                   ${subj.topics.map((t) => `<li style="margin-bottom:5px;">${formatRichText(t)}</li>`).join("")}
                 </ul>
