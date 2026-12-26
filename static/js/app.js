@@ -98,13 +98,59 @@ export function burstCelebration(originX = window.innerWidth * 0.5, originY = wi
   requestAnimationFrame(tick);
 }
 
-export function showToast(message) {
+export function playChime(kind = "success") {
+  if (localStorage.getItem("zerotooffer_sound") === "off") return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    if (!window.__ztoAudioCtx) window.__ztoAudioCtx = new AudioCtx();
+    const ctx = window.__ztoAudioCtx;
+    if (ctx.state === "suspended") ctx.resume().catch(() => {});
+    const notes = kind === "fanfare" ? [523.25, 659.25, 783.99, 1046.5] : kind === "click" ? [440] : [523.25, 659.25, 783.99];
+    const stepDur = kind === "fanfare" ? 0.085 : 0.065;
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, ctx.currentTime + i * stepDur);
+      gain.gain.setValueAtTime(0.001, ctx.currentTime + i * stepDur);
+      gain.gain.exponentialRampToValueAtTime(kind === "click" ? 0.025 : 0.055, ctx.currentTime + i * stepDur + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + i * stepDur + (kind === "click" ? 0.07 : 0.24));
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(ctx.currentTime + i * stepDur);
+      osc.stop(ctx.currentTime + i * stepDur + 0.26);
+    });
+  } catch {
+    // Audio playback optional when blocked by browser autoplay policy
+  }
+}
+
+export function recordDailyWin() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (APP_STATE.progress.dailyWinsDate !== today) {
+    APP_STATE.progress.dailyWinsDate = today;
+    APP_STATE.progress.dailyWinsCount = 0;
+  }
+  const next = (APP_STATE.progress.dailyWinsCount || 0) + 1;
+  APP_STATE.progress.dailyWinsCount = next;
+  saveProgress();
+  if (next === 5) {
+    playChime("fanfare");
+    burstCelebration(window.innerWidth * 0.5, window.innerHeight * 0.22);
+    showToast("5/5 Daily Micro-Wins Goal Smashed! Keep the momentum going!", { skipWinCount: true });
+  }
+}
+
+export function showToast(message, opts = {}) {
   const el = document.getElementById("toast");
   if (!el) return;
   el.textContent = message;
   el.classList.add("show");
-  if (/passed|mastered|generated|saved|complete|cleared|🎉/i.test(message)) {
+  if (!opts.skipWinCount && /passed|mastered|generated|saved|complete|cleared|🎉|exact nat|exact msq|pinned/i.test(message)) {
+    playChime("success");
     burstCelebration();
+    recordDailyWin();
   }
   if (toastTimer) clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
@@ -150,6 +196,10 @@ export const APP_STATE = {
     contentRequests: [],
     targetTrack: "service",
     preferredLang: "python",
+    examName: "Capgemini / GATE Exam",
+    examDate: "",
+    dailyWinsDate: "",
+    dailyWinsCount: 0,
   },
 };
 
@@ -427,24 +477,56 @@ function renderDashboard(root) {
   const sqlCount = (APP_STATE.progress.sqlSolved || []).length;
   const lessonsCount = (APP_STATE.progress.completedLessons || []).length;
   const vocabSolved = (APP_STATE.progress.knownVocab || []).length;
+  const gate10Count = (APP_STATE.progress.gate10Solved || []).length;
+  const cgCount = (APP_STATE.progress.capgeminiSolved || []).length;
   const streak = APP_STATE.progress.dailyStreak || APP_STATE.progress.streakDays || 1;
   const selectedTrack = APP_STATE.progress.targetTrack || "service";
   const trackObj = COMPANY_PATTERNS.find((c) => c.id === selectedTrack) || COMPANY_PATTERNS[0];
 
-  const xp = lessonsCount * 25 + codeSolved * 60 + sqlCount * 45 + vocabSolved * 15 + mocksCount * 100 + doneChecklist * 30;
+  const todayIso = new Date().toISOString().slice(0, 10);
+  const winsToday = APP_STATE.progress.dailyWinsDate === todayIso ? APP_STATE.progress.dailyWinsCount || 0 : 0;
+  const examName = APP_STATE.progress.examName || "Capgemini / GATE Exam";
+  const examDate = APP_STATE.progress.examDate || "";
+  const daysLeft = examDate ? Math.ceil((new Date(`${examDate}T00:00:00`) - new Date(`${todayIso}T00:00:00`)) / 86400000) : null;
+
+  const xp =
+    lessonsCount * 25 +
+    codeSolved * 60 +
+    sqlCount * 45 +
+    vocabSolved * 15 +
+    mocksCount * 100 +
+    doneChecklist * 30 +
+    gate10Count * 40 +
+    cgCount * 30;
   const level = Math.floor(xp / 250) + 1;
   const levelFloor = (level - 1) * 250;
   const levelPct = Math.min(100, Math.round(((xp - levelFloor) / 250) * 100));
   const rankTitle = level >= 8 ? "25+ LPA Titan" : level >= 5 ? "Interview Ready" : level >= 3 ? "Track Contender" : level >= 2 ? "Rising Builder" : "Launch Initiate";
 
+  const badges = [
+    { ico: "⚡", name: "First Note Saved", ok: lessonsCount >= 1 },
+    { ico: "💎", name: "Capgemini Ready", ok: cgCount >= 3 || (APP_STATE.progress.completedLessons || []).filter((id) => id.startsWith("cg-")).length >= 3 },
+    { ico: "🎓", name: "GATE Scholar", ok: gate10Count >= 2 },
+    { ico: "💻", name: "Bug Terminator", ok: codeSolved + sqlCount >= 2 },
+    { ico: "🧠", name: "Daily Warrior", ok: winsToday >= 5 || mocksCount >= 1 },
+  ];
+
+  const cgCompletedCnt = (APP_STATE.progress.completedLessons || []).filter((id) => id.startsWith("cg-")).length;
+  const smartReco =
+    cgCompletedCnt < 8
+      ? { label: `Continue Capgemini From Zero (${cgCompletedCnt}/8 Saved)`, tab: "capgemini" }
+      : gate10Count < 5
+        ? { label: `Practice 10-Yr GATE CS & DA (${gate10Count}/34 Solved)`, tab: "gate25" }
+        : { label: `Review Your ${lessonsCount} Saved Short Notes`, tab: "cheats" };
+
   const pct = Math.min(
     100,
     Math.round(
-      ((doneChecklist / Math.max(1, totalChecklist)) * 0.4 +
-        Math.min(1, codeSolved / 15) * 0.25 +
-        Math.min(1, sqlCount / 8) * 0.15 +
+      ((doneChecklist / Math.max(1, totalChecklist)) * 0.35 +
+        Math.min(1, codeSolved / 15) * 0.22 +
+        Math.min(1, sqlCount / 8) * 0.13 +
         Math.min(1, mocksCount / 4) * 0.1 +
-        Math.min(1, lessonsCount / 15) * 0.1) *
+        Math.min(1, (lessonsCount + gate10Count + cgCount) / 18) * 0.2) *
         100
     )
   );
@@ -493,9 +575,18 @@ function renderDashboard(root) {
             <div class="xp-bar-track"><div class="xp-bar-fill" style="width:${Math.max(8, levelPct)}%"></div></div>
           </div>
 
+          <div class="achievement-row" aria-label="Study Milestones">
+            ${badges
+              .map(
+                (b) => `<span class="ach-pill ${b.ok ? "unlocked" : ""}" title="${b.ok ? "Unlocked!" : "Keep solving to unlock"}">${b.ico} ${escapeHtml(b.name)}</span>`
+              )
+              .join("")}
+          </div>
+
           <div class="row-wrap" style="margin-bottom:18px;">
             <button type="button" class="btn-primary btn-shine quick-jump" data-jump="daily">${VEC.bolt} <span>Start Today's 15m Gauntlet →</span></button>
-            <button type="button" class="btn-secondary quick-jump" data-jump="aiatlas">${VEC.hex} <span>AI &amp; GenAI Atlas</span></button>
+            <button type="button" class="btn-secondary quick-jump" data-jump="capgemini">${VEC.gem} <span>Capgemini 10-Yr Prep</span></button>
+            <button type="button" class="btn-secondary quick-jump" data-jump="cheats">${VEC.doc} <span>My Short Notes (${lessonsCount})</span></button>
           </div>
 
           <div class="hero-mini-metrics">
@@ -538,6 +629,52 @@ function renderDashboard(root) {
               <div class="muted" style="font-size:0.78rem;">${doneChecklist} / ${totalChecklist} checklist tasks</div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="command-coach-strip" style="margin-bottom:18px;">
+      <div class="card coach-panel stack-sm">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <span class="badge amber">🗓 TARGET EXAM COUNTDOWN</span>
+          ${
+            daysLeft !== null
+              ? `<span class="badge ${daysLeft <= 10 ? "red" : daysLeft <= 25 ? "amber" : "green"}">${daysLeft > 0 ? `${daysLeft} DAYS LEFT` : daysLeft === 0 ? "EXAM DAY!" : "PASSED"}</span>`
+              : `<span class="badge">Set Exam Date</span>`
+          }
+        </div>
+        <div class="row-wrap" style="gap:8px;">
+          <select id="coach-exam-name" style="flex:1; padding:6px 10px; font-size:0.82rem;">
+            ${["Capgemini / GATE Exam", "Capgemini Exceller Drive", "GATE CSE / DA Exam", "Prodesk IT / Campus Drive"]
+              .map((opt) => `<option value="${escapeHtml(opt)}" ${examName === opt ? "selected" : ""}>${escapeHtml(opt)}</option>`)
+              .join("")}
+          </select>
+          <input type="date" id="coach-exam-date" value="${escapeHtml(examDate)}" style="width:auto; padding:6px 9px; font-size:0.8rem;" aria-label="Target exam date" />
+        </div>
+        <div class="muted" style="font-size:0.77rem;">
+          ${daysLeft !== null && daysLeft <= 14 ? "Tight runway mode: prioritize 10-Yr PYQs + Completed Short Notes daily." : "Set your upcoming test date to pace daily short notes & mock reviews."}
+        </div>
+      </div>
+
+      <div class="card coach-panel stack-sm">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <span class="badge green">🎯 TODAY'S 5-WIN GOAL</span>
+          <strong style="font-size:0.84rem; color:${winsToday >= 5 ? "var(--green)" : "var(--accent-hover)"};">${Math.min(5, winsToday)} / 5 Wins</strong>
+        </div>
+        <div class="win-pips-row" aria-label="Today's 5 micro-wins">
+          ${[1, 2, 3, 4, 5].map((n) => `<div class="win-pip ${winsToday >= n ? "done" : ""}"></div>`).join("")}
+        </div>
+        <div class="muted" style="font-size:0.78rem;">
+          ${winsToday >= 5 ? `🎉 Goal crushed today (${winsToday} total wins)! Lock it in via Short Notes.` : `Complete any ${Math.max(1, 5 - winsToday)} more concept, PYQ, or coding task today!`}
+        </div>
+      </div>
+
+      <div class="card coach-panel stack-sm">
+        <span class="badge">🚀 RECOMMENDED NEXT CLICK</span>
+        <div style="font-weight:700; font-size:0.93rem;">${escapeHtml(smartReco.label)}</div>
+        <div class="row-wrap">
+          <button type="button" class="btn-primary btn-sm quick-jump" data-jump="${smartReco.tab}">Launch Now →</button>
+          <button type="button" class="btn-secondary btn-sm quick-jump" data-jump="cheats">📌 Pin Sheet (${lessonsCount})</button>
         </div>
       </div>
     </div>
@@ -733,6 +870,18 @@ function renderDashboard(root) {
   `;
 
   root.querySelector("#hero-cmdk-btn")?.addEventListener("click", openCommandPalette);
+
+  root.querySelector("#coach-exam-name")?.addEventListener("change", (e) => {
+    APP_STATE.progress.examName = e.target.value;
+    saveProgress();
+    renderDashboard(root);
+  });
+  root.querySelector("#coach-exam-date")?.addEventListener("change", (e) => {
+    APP_STATE.progress.examDate = e.target.value;
+    saveProgress();
+    showToast("Exam countdown updated!", { skipWinCount: true });
+    renderDashboard(root);
+  });
 
   root.querySelectorAll(".df-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1114,6 +1263,89 @@ async function init() {
     document.body.classList.toggle("theme-dark", !isLight);
     localStorage.setItem("zerotooffer_theme", isLight ? "light" : "dark");
   });
+
+  // Sound toggle (soft Web Audio chimes)
+  const soundBtn = document.getElementById("sound-toggle");
+  if (soundBtn) {
+    const syncSoundIcon = () => {
+      const off = localStorage.getItem("zerotooffer_sound") === "off";
+      soundBtn.textContent = off ? "🔇" : "🔊";
+      soundBtn.title = off ? "Chimes muted (click to unmute)" : "Chimes enabled (click to mute)";
+    };
+    syncSoundIcon();
+    soundBtn.addEventListener("click", () => {
+      const off = localStorage.getItem("zerotooffer_sound") === "off";
+      localStorage.setItem("zerotooffer_sound", off ? "on" : "off");
+      syncSoundIcon();
+      if (off) playChime("success");
+    });
+  }
+
+  // Live Topbar 15:00 Focus Sprint Timer
+  const sprintBtn = document.getElementById("sprint-timer-btn");
+  const sprintLabel = document.getElementById("sprint-timer-label");
+  if (sprintBtn && sprintLabel) {
+    let sprintSec = 900;
+    let sprintRunning = false;
+    let sprintTid = null;
+    const renderSprint = () => {
+      const m = String(Math.floor(sprintSec / 60)).padStart(2, "0");
+      const s = String(sprintSec % 60).padStart(2, "0");
+      sprintLabel.textContent = sprintRunning ? `${m}:${s} • Focus` : sprintSec === 900 ? "⏱ 15:00 Sprint" : `${m}:${s} Paused`;
+      sprintBtn.classList.toggle("running", sprintRunning);
+    };
+    sprintBtn.addEventListener("click", () => {
+      playChime("click");
+      if (sprintRunning) {
+        clearInterval(sprintTid);
+        sprintRunning = false;
+      } else {
+        if (sprintSec <= 0) sprintSec = 900;
+        sprintRunning = true;
+        sprintTid = setInterval(() => {
+          sprintSec -= 1;
+          if (sprintSec <= 0) {
+            clearInterval(sprintTid);
+            sprintRunning = false;
+            sprintSec = 900;
+            playChime("fanfare");
+            burstCelebration(window.innerWidth * 0.5, 90);
+            showToast("15-Min Focus Sprint Completed! Earned a Daily Win!");
+          }
+          renderSprint();
+        }, 1000);
+      }
+      renderSprint();
+    });
+    sprintBtn.addEventListener("dblclick", () => {
+      clearInterval(sprintTid);
+      sprintRunning = false;
+      sprintSec = 900;
+      renderSprint();
+      showToast("Focus Sprint reset to 15:00", { skipWinCount: true });
+    });
+  }
+
+  // Scroll Reading Progress Bar + Back-to-Top FAB
+  const readBar = document.getElementById("read-progress-fill");
+  const topFab = document.getElementById("scroll-top-fab");
+  let scrollRaf = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollRaf) return;
+      scrollRaf = true;
+      requestAnimationFrame(() => {
+        scrollRaf = false;
+        const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const pct = Math.min(100, Math.round((window.scrollY / maxScroll) * 100));
+        if (readBar) readBar.style.width = `${pct}%`;
+        if (topFab) topFab.classList.toggle("visible", window.scrollY > 300);
+      });
+    },
+    { passive: true }
+  );
+  topFab?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   document.getElementById("mobile-menu-btn").addEventListener("click", () => {
     const open = document.getElementById("sidebar").classList.toggle("open");

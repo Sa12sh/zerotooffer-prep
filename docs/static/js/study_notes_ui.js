@@ -64,7 +64,10 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
                   }
 
                   <div class="short-notes-box">
-                    <div class="study-eyebrow indigo">⚡ 2-Minute Short Notes (Must-Know Formulas &amp; Rules)</div>
+                    <div class="row-wrap" style="justify-content:space-between; margin-bottom:6px;">
+                      <div class="study-eyebrow indigo" style="margin-bottom:0;">⚡ 2-Minute Short Notes (Must-Know Formulas &amp; Rules)</div>
+                      <button type="button" class="btn-secondary btn-sm sd-copy-btn" data-id="${escapeHtml(g.id)}" title="Copy 2-minute summary">📋 Copy</button>
+                    </div>
                     <ul style="margin:0; padding-left:18px; font-size:0.87rem;">
                       ${g.shortNotes.map((s) => `<li style="margin-bottom:5px;">${formatRichText(s)}</li>`).join("")}
                     </ul>
@@ -89,6 +92,19 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
     });
     container.querySelector("#sd-open-cheats-btn")?.addEventListener("click", () => {
       switchTab("cheats");
+    });
+    container.querySelectorAll(".sd-copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const g = guides.find((x) => x.id === btn.dataset.id);
+        if (!g) return;
+        const txt = `${g.topic}\n${g.shortNotes.map((s) => `• ${s}`).join("\n")}\n${g.workedExample ? `Example: ${g.workedExample}\n` : ""}${g.trap || ""}`.trim();
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast("Copied Short Notes to clipboard! 📋", { skipWinCount: true });
+        } catch {
+          showToast("Ready to copy — select text from the card!", { skipWinCount: true });
+        }
+      });
     });
     container.querySelectorAll(".sd-rev-btn").forEach((btn) => {
       btn.addEventListener("click", () => {

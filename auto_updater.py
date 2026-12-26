@@ -48,6 +48,10 @@ DEFAULT_PROGRESS: dict[str, Any] = {
     "contentRequests": [],
     "targetTrack": "service",
     "preferredLang": "python",
+    "examName": "Capgemini / GATE Exam",
+    "examDate": "",
+    "dailyWinsDate": "",
+    "dailyWinsCount": 0,
     "streakDays": 1,
     "lastVisit": "",
 }

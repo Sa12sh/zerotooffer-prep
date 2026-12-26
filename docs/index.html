@@ -131,6 +131,7 @@
             <button type="button" class="accent-dot-btn" data-accent="emerald" style="--swatch:#10b981;" title="Aurora Emerald"></button>
             <button type="button" class="accent-dot-btn" data-accent="rose" style="--swatch:#ec4899;" title="Electric Rose"></button>
           </div>
+          <button type="button" class="btn-secondary btn-sm" id="sound-toggle" title="Toggle soft completion chimes">🔊</button>
           <button type="button" class="btn-secondary btn-sm" id="theme-toggle" style="margin-left:auto;">☀ / ☾</button>
         </div>
       </div>
@@ -148,6 +149,10 @@
           </div>
         </div>
         <div class="topbar-metrics">
+          <button type="button" class="sprint-timer-pill" id="sprint-timer-btn" title="Click to start/pause 15-min focus sprint (Double-click to reset)">
+            <span class="sprint-dot" aria-hidden="true"></span>
+            <span id="sprint-timer-label">⏱ 15:00 Sprint</span>
+          </button>
           <button type="button" class="cmdk-trigger" id="cmdk-open-btn" title="Quick Search modules, AI concepts, problems &amp; mocks (Ctrl+K)">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
             <span>Search topics…</span>
@@ -174,6 +179,7 @@
             <strong id="stat-jobs">0</strong>
           </button>
         </div>
+        <div class="read-progress-track" aria-hidden="true"><div class="read-progress-fill" id="read-progress-fill"></div></div>
       </header>
 
       <nav class="flow-bar" id="flow-bar" aria-label="Recommended Study Flow">
@@ -206,6 +212,7 @@
     </div>
   </div>
 
+  <button type="button" class="scroll-top-fab" id="scroll-top-fab" title="Back to top" aria-label="Scroll back to top">↑ Top</button>
   <div class="toast" id="toast"></div>
   <script type="module" src="./static/js/app.js"></script>
 </body>

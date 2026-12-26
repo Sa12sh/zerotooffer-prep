@@ -84,6 +84,7 @@ export function renderCheatVaultModule(root) {
   let domainFilter = "All";
   let shortOnly = false;
   let completedOnly = false;
+  let recallMask = false;
   let searchText = "";
 
   const DOMAIN_LABELS = {
@@ -139,7 +140,7 @@ export function renderCheatVaultModule(root) {
     if (pinnedBtn) pinnedBtn.textContent = `📌 My Completed Only (${pinnedNotes.length})`;
 
     notebookBox.innerHTML = `
-      <div class="card study-deck-shell" style="border-color: rgba(52, 211, 153, 0.42);">
+      <div class="card study-deck-shell ${recallMask ? "recall-mask" : ""}" style="border-color: rgba(52, 211, 153, 0.42);">
         <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
           <div>
             <span class="badge green">AUTO-SYNCED PERSONAL REVISION SHEET • ${pinnedNotes.length} COMPLETED CONCEPT${pinnedNotes.length === 1 ? "" : "S"}</span>
@@ -147,6 +148,12 @@ export function renderCheatVaultModule(root) {
             <p class="muted" style="margin:0; font-size:0.84rem;">Everything you finished studying lives right here in 2-minute bullet form so you never forget before the exam.</p>
           </div>
           <div class="row-wrap">
+            ${
+              pinnedNotes.length
+                ? `<button type="button" class="btn-sm ${recallMask ? "btn-primary" : "btn-secondary"}" id="nb-recall-btn" title="Blur bullets & hover/click to test your memory!">${recallMask ? "👁 Reveal All Notes" : "🧠 Test Recall Mode"}</button>
+                   <button type="button" class="btn-sm btn-secondary" id="nb-copy-all-btn">📋 Copy All (${pinnedNotes.length})</button>`
+                : ""
+            }
             <button type="button" class="btn-secondary btn-sm" id="nb-go-capgemini">💎 Capgemini Concepts →</button>
           </div>
         </div>
@@ -156,7 +163,7 @@ export function renderCheatVaultModule(root) {
                 ${pinnedNotes
                   .map(
                     (p) => `
-                  <div class="card study-guide-card stack-sm" style="border-color: rgba(52, 211, 153, 0.35);">
+                  <div class="card study-guide-card recall-item-card stack-sm" style="border-color: rgba(52, 211, 153, 0.35);">
                     <div class="row-wrap" style="justify-content:space-between;">
                       <div class="row-wrap">
                         <span class="badge green">✓ Saved</span>
@@ -165,13 +172,13 @@ export function renderCheatVaultModule(root) {
                       <button type="button" class="btn-sm btn-secondary nb-unpin-btn" data-id="${escapeHtml(p.id)}" title="Remove from Completed">Unpin</button>
                     </div>
                     <h4 style="margin:2px 0;">${escapeHtml(p.topic)}</h4>
-                    <div class="short-notes-box">
+                    <div class="short-notes-box recall-target">
                       <ul style="margin:0; padding-left:18px; font-size:0.84rem;">
                         ${(p.shortNotes || []).map((s) => `<li style="margin-bottom:4px;">${formatRichText(s)}</li>`).join("")}
                       </ul>
                     </div>
-                    ${p.workedExample ? `<div class="callout good" style="margin:0; font-size:0.82rem;"><strong>Example:</strong> ${formatRichText(p.workedExample)}</div>` : ""}
-                    ${p.trap ? `<div class="callout warn" style="margin:0; font-size:0.81rem;">${formatRichText(p.trap)}</div>` : ""}
+                    ${p.workedExample ? `<div class="callout good recall-target" style="margin:0; font-size:0.82rem;"><strong>Example:</strong> ${formatRichText(p.workedExample)}</div>` : ""}
+                    ${p.trap ? `<div class="callout warn recall-target" style="margin:0; font-size:0.81rem;">${formatRichText(p.trap)}</div>` : ""}
                   </div>
                 `
                   )
@@ -184,6 +191,29 @@ export function renderCheatVaultModule(root) {
       </div>
     `;
 
+    notebookBox.querySelector("#nb-recall-btn")?.addEventListener("click", () => {
+      recallMask = !recallMask;
+      paint();
+    });
+    notebookBox.querySelectorAll(".recall-item-card").forEach((cardEl) => {
+      cardEl.addEventListener("click", () => {
+        if (recallMask) cardEl.classList.toggle("peeked");
+      });
+    });
+    notebookBox.querySelector("#nb-copy-all-btn")?.addEventListener("click", async () => {
+      const sheet = pinnedNotes
+        .map(
+          (p) =>
+            `=== ${p.topic} ===\n${(p.shortNotes || []).map((s) => `- ${s}`).join("\n")}\n${p.workedExample ? `Example: ${p.workedExample}\n` : ""}${p.trap || ""}`
+        )
+        .join("\n\n");
+      try {
+        await navigator.clipboard.writeText(sheet);
+        showToast(`Copied all ${pinnedNotes.length} saved Short Notes to clipboard! 📋`, { skipWinCount: true });
+      } catch {
+        showToast("Clipboard unavailable here; use browser selection.", { skipWinCount: true });
+      }
+    });
     notebookBox.querySelector("#nb-go-capgemini")?.addEventListener("click", () => switchTab("capgemini"));
     notebookBox.querySelectorAll(".nb-unpin-btn").forEach((b) => {
       b.addEventListener("click", () => {

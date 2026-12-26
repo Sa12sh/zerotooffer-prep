@@ -2196,3 +2196,201 @@ body.theme-light .progress-bar-track {
   border: 1px solid rgba(52, 211, 153, 0.35);
   background: rgba(16, 185, 129, 0.06);
 }
+
+/* ==================== Tactile Delight, Sprint Timer, Command Strip & Recall Blur ==================== */
+.read-progress-track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: transparent;
+  pointer-events: none;
+}
+
+.read-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--green));
+  box-shadow: 0 0 10px var(--accent-2);
+  transition: width 0.08s linear;
+}
+
+.sprint-timer-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.045);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+body.theme-light .sprint-timer-pill {
+  background: #ffffff;
+}
+
+.sprint-timer-pill:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.sprint-timer-pill.running {
+  border-color: rgba(34, 211, 238, 0.55);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(34, 211, 238, 0.14));
+  color: var(--accent-2);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.22);
+}
+
+.sprint-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.sprint-timer-pill.running .sprint-dot {
+  background: var(--cyan);
+  animation: radarPing 1.6s ease-out infinite;
+}
+
+.scroll-top-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 45;
+  padding: 9px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  backdrop-filter: blur(16px);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--shadow-glow);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.scroll-top-fab.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.scroll-top-fab:hover {
+  border-color: var(--accent-2);
+  transform: translateY(-2px);
+}
+
+.achievement-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.ach-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text-muted);
+  opacity: 0.56;
+  transition: all 0.2s ease;
+}
+
+body.theme-light .ach-pill {
+  background: #f8fafc;
+}
+
+.ach-pill.unlocked {
+  opacity: 1;
+  border-color: rgba(52, 211, 153, 0.48);
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(34, 211, 238, 0.1));
+  color: var(--green);
+  box-shadow: 0 2px 12px rgba(16, 185, 129, 0.18);
+}
+
+.command-coach-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.coach-panel {
+  padding: 16px 18px;
+  border-radius: 16px;
+}
+
+.win-pips-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+  margin: 4px 0;
+}
+
+.win-pip {
+  height: 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body.theme-light .win-pip {
+  background: #e2e8f0;
+}
+
+.win-pip.done {
+  background: linear-gradient(90deg, var(--green), var(--cyan));
+  border-color: transparent;
+  box-shadow: 0 0 12px rgba(16, 185, 129, 0.42);
+}
+
+.recall-mask .recall-target {
+  filter: blur(5.5px);
+  user-select: none;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.recall-mask .recall-item-card:hover .recall-target,
+.recall-mask .recall-item-card.peeked .recall-target {
+  filter: blur(0);
+  user-select: text;
+}
+
+.btn-primary:active, .btn-secondary:active, .quiz-option:active:not(:disabled), .subtab:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.card:hover {
+  border-color: rgba(129, 140, 248, 0.22);
+}
+
+input[type="date"] {
+  background: rgba(4, 7, 19, 0.75);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  color-scheme: dark;
+}
+
+body.theme-light input[type="date"] {
+  background: #f8fafc;
+  color-scheme: light;
+}
