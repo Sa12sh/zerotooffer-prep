@@ -44,13 +44,67 @@ function runTabCleanups() {
   }
 }
 
+export function burstCelebration(originX = window.innerWidth * 0.5, originY = window.innerHeight * 0.28) {
+  if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+  const canvas = document.createElement("canvas");
+  canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:260;";
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext("2d");
+  const colors = ["#818cf8", "#22d3ee", "#34d399", "#fbbf24", "#f472b6"];
+  const parts = Array.from({ length: 38 }, (_, i) => {
+    const ang = (Math.PI * 2 * i) / 38 + (Math.random() - 0.5) * 0.35;
+    const spd = 3.2 + Math.random() * 5.8;
+    return {
+      x: originX,
+      y: originY,
+      vx: Math.cos(ang) * spd,
+      vy: Math.sin(ang) * spd - 2.6,
+      size: 4 + Math.random() * 4,
+      rot: Math.random() * Math.PI,
+      vr: (Math.random() - 0.5) * 0.25,
+      color: colors[i % colors.length],
+      alpha: 1,
+    };
+  });
+  let frame = 0;
+  function tick() {
+    frame += 1;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    let alive = false;
+    for (const p of parts) {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.18;
+      p.vx *= 0.985;
+      p.rot += p.vr;
+      p.alpha = Math.max(0, 1 - frame / 52);
+      if (p.alpha > 0.02) alive = true;
+      ctx.save();
+      ctx.globalAlpha = p.alpha;
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+      ctx.restore();
+    }
+    if (alive && frame < 60) requestAnimationFrame(tick);
+    else canvas.remove();
+  }
+  requestAnimationFrame(tick);
+}
+
 export function showToast(message) {
   const el = document.getElementById("toast");
   if (!el) return;
   el.textContent = message;
   el.classList.add("show");
+  if (/passed|mastered|generated|saved|complete|cleared|🎉/i.test(message)) {
+    burstCelebration();
+  }
   if (toastTimer) clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2700);
 }
 
 export function escapeHtml(str) {
@@ -373,6 +427,12 @@ function renderDashboard(root) {
   const selectedTrack = APP_STATE.progress.targetTrack || "service";
   const trackObj = COMPANY_PATTERNS.find((c) => c.id === selectedTrack) || COMPANY_PATTERNS[0];
 
+  const xp = lessonsCount * 25 + codeSolved * 60 + sqlCount * 45 + vocabSolved * 15 + mocksCount * 100 + doneChecklist * 30;
+  const level = Math.floor(xp / 250) + 1;
+  const levelFloor = (level - 1) * 250;
+  const levelPct = Math.min(100, Math.round(((xp - levelFloor) / 250) * 100));
+  const rankTitle = level >= 8 ? "25+ LPA Titan" : level >= 5 ? "Interview Ready" : level >= 3 ? "Track Contender" : level >= 2 ? "Rising Builder" : "Launch Initiate";
+
   const pct = Math.min(
     100,
     Math.round(
@@ -406,29 +466,40 @@ function renderDashboard(root) {
 
   root.innerHTML = `
     <div class="hero-banner hero-studio">
+      <canvas class="hero-canvas" id="hero-constellation" aria-hidden="true"></canvas>
       <div class="hero-grid">
         <div class="hero-main">
           <div class="hero-kicker">
             <span style="display:inline-flex; align-items:center; gap:7px;"><span class="kicker-dot" aria-hidden="true"></span><span>${escapeHtml(getTimeGreeting())} • 2027 OS</span></span>
             <span class="kicker-sep">•</span>
             <span>${streak}-DAY STREAK</span>
+            <span class="kicker-sep">•</span>
+            <span class="focus-ticker" id="hero-focus-cycle">Round-1 Aptitude &amp; Speed</span>
           </div>
           <h2>From Absolute Zero to <span class="gradient-text">25+ LPA &amp; GATE Mastery</span></h2>
           <p class="hero-lead">
             Your end-to-end daily arena: zero-prerequisite lessons, live Python/JS/C++/SQL sandboxes, interactive AI system pipelines, and timed GATE/product mocks.
           </p>
 
+          <div class="xp-strip">
+            <div class="xp-header">
+              <span class="xp-rank-pill">LV ${level} • ${escapeHtml(rankTitle)}</span>
+              <span class="muted" style="font-size:0.76rem;"><strong style="color:var(--text);" data-countup="${xp}">${xp}</strong> XP • ${250 - (xp - levelFloor)} XP to Lv ${level + 1}</span>
+            </div>
+            <div class="xp-bar-track"><div class="xp-bar-fill" style="width:${Math.max(8, levelPct)}%"></div></div>
+          </div>
+
           <div class="row-wrap" style="margin-bottom:18px;">
-            <button type="button" class="btn-primary quick-jump" data-jump="daily">${VEC.bolt} <span>Start Today's 15m Gauntlet →</span></button>
+            <button type="button" class="btn-primary btn-shine quick-jump" data-jump="daily">${VEC.bolt} <span>Start Today's 15m Gauntlet →</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="aiatlas">${VEC.hex} <span>AI &amp; GenAI Atlas</span></button>
           </div>
 
           <div class="hero-mini-metrics">
-            <div class="mini-stat"><span>Lessons</span><strong>${lessonsCount}</strong></div>
-            <div class="mini-stat"><span>Code Solved</span><strong>${codeSolved}/26</strong></div>
-            <div class="mini-stat"><span>SQL Passed</span><strong>${sqlCount}/8</strong></div>
-            <div class="mini-stat"><span>Mocks Taken</span><strong>${mocksCount}</strong></div>
-            <div class="mini-stat"><span>Auto-Synced</span><strong>${(APP_STATE.progress.customConcepts || []).length + (APP_STATE.progress.customMocks || []).length} live</strong></div>
+            <div class="mini-stat"><span>Lessons</span><strong data-countup="${lessonsCount}">${lessonsCount}</strong></div>
+            <div class="mini-stat"><span>Code Solved</span><strong><span data-countup="${codeSolved}">${codeSolved}</span>/26</strong></div>
+            <div class="mini-stat"><span>SQL Passed</span><strong><span data-countup="${sqlCount}">${sqlCount}</span>/8</strong></div>
+            <div class="mini-stat"><span>Mocks Taken</span><strong data-countup="${mocksCount}">${mocksCount}</strong></div>
+            <div class="mini-stat"><span>Auto-Synced</span><strong><span data-countup="${(APP_STATE.progress.customConcepts || []).length + (APP_STATE.progress.customMocks || []).length}">${(APP_STATE.progress.customConcepts || []).length + (APP_STATE.progress.customMocks || []).length}</span> live</strong></div>
           </div>
         </div>
 
@@ -467,8 +538,27 @@ function renderDashboard(root) {
       </div>
     </div>
 
-    <div class="step-cards-row" style="margin-bottom:22px;">
-      <button type="button" class="action-card step-card tone-indigo quick-jump" data-jump="aptitude">
+    <div class="marquee-shell" aria-label="Platform Live Capabilities Ticker">
+      <div class="marquee-track">
+        ${[0, 1]
+          .map(
+            () => `
+          <div class="marquee-group">
+            <button type="button" class="marquee-chip quick-jump" data-jump="aiatlas"><span class="m-dot cyan"></span>${14 + (APP_STATE.progress.customConcepts || []).length} Interactive AI &amp; GenAI Pipelines</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="coding"><span class="m-dot indigo"></span>26 Live Coding Sandboxes (Pyodide • JS • C++)</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="advmathcs"><span class="m-dot emerald"></span>In-Browser SQLite Engine &amp; Core CS</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>GATE CSE &amp; GATE DA (NAT / MSQ Drills)</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="autosync"><span class="m-dot green"></span>Daily 9:00 AM IST Autonomous Gemini Sync</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${8 + (APP_STATE.progress.customMocks || []).length} Timed Mock Papers &amp; PYQs</button>
+          </div>
+        `
+          )
+          .join("")}
+      </div>
+    </div>
+
+    <div class="step-cards-row stagger-grid" style="margin-bottom:22px;">
+      <button type="button" class="action-card shine-card step-card tone-indigo quick-jump" style="--stagger:0;" data-jump="aptitude">
         <div>
           <div class="step-card-top">
             <span class="step-pill">STEP 01</span>
@@ -479,7 +569,7 @@ function renderDashboard(root) {
         </div>
         <span class="action-card-cta">Start Step 1 →</span>
       </button>
-      <button type="button" class="action-card step-card tone-emerald quick-jump" data-jump="daily">
+      <button type="button" class="action-card shine-card step-card tone-emerald quick-jump" style="--stagger:1;" data-jump="daily">
         <div>
           <div class="step-card-top">
             <span class="step-pill">STEP 02</span>
@@ -490,7 +580,7 @@ function renderDashboard(root) {
         </div>
         <span class="action-card-cta">Open Daily Drill →</span>
       </button>
-      <button type="button" class="action-card step-card tone-violet quick-jump" data-jump="gate25">
+      <button type="button" class="action-card shine-card step-card tone-violet quick-jump" style="--stagger:2;" data-jump="gate25">
         <div>
           <div class="step-card-top">
             <span class="step-pill">STEP 03</span>
@@ -501,7 +591,7 @@ function renderDashboard(root) {
         </div>
         <span class="action-card-cta">Open Hub →</span>
       </button>
-      <button type="button" class="action-card step-card tone-amber quick-jump" data-jump="interview">
+      <button type="button" class="action-card shine-card step-card tone-amber quick-jump" style="--stagger:3;" data-jump="interview">
         <div>
           <div class="step-card-top">
             <span class="step-pill">STEP 04</span>
@@ -585,11 +675,11 @@ function renderDashboard(root) {
           <button type="button" class="btn-sm ${dashFilter === "all" ? "btn-primary" : "btn-secondary"} df-btn" data-df="all">All 18 Tools</button>
         </div>
       </div>
-      <div class="grid-3">
+      <div class="grid-3 stagger-grid">
         ${visibleModules
           .map(
-            (m) => `
-          <button type="button" class="action-card bento-card quick-jump ${m.highlight ? "bento-featured" : ""}" data-jump="${m.tab}">
+            (m, mi) => `
+          <button type="button" class="action-card shine-card bento-card quick-jump ${m.highlight ? "bento-featured" : ""}" style="--stagger:${Math.min(mi, 10)};" data-jump="${m.tab}">
             <div>
               <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
                 <span class="tool-icon-box">${m.icon}</span>
@@ -663,9 +753,137 @@ function renderDashboard(root) {
       APP_STATE.progress.checklist = APP_STATE.progress.checklist || {};
       APP_STATE.progress.checklist[cb.dataset.key] = cb.checked;
       saveProgress();
+      if (cb.checked) {
+        const rect = cb.getBoundingClientRect();
+        burstCelebration(rect.left + 8, rect.top + 8);
+      }
       renderDashboard(root);
     });
   });
+
+  // Animated count-up on numeric hero stats
+  if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    root.querySelectorAll("[data-countup]").forEach((el) => {
+      const target = Number(el.dataset.countup || 0);
+      if (target <= 0) return;
+      const start = performance.now();
+      const dur = 520;
+      const stepNum = (now) => {
+        const t = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - t, 3);
+        el.textContent = String(Math.round(target * eased));
+        if (t < 1) requestAnimationFrame(stepNum);
+        else el.textContent = String(target);
+      };
+      requestAnimationFrame(stepNum);
+    });
+  }
+
+  // Dynamic rotating Hero focus badge
+  const focusCycleEl = root.querySelector("#hero-focus-cycle");
+  if (focusCycleEl) {
+    const topics = [
+      "Round-1 Aptitude & Speed",
+      "Python / JS / C++ / SQL Labs",
+      "AI & GenAI Architectures",
+      "GATE CS & DA (NAT / MSQ)",
+      "Prodesk 11–26 LPA Prep",
+    ];
+    let fi = 0;
+    const tid = setInterval(() => {
+      fi = (fi + 1) % topics.length;
+      focusCycleEl.classList.add("swap");
+      setTimeout(() => {
+        focusCycleEl.textContent = topics[fi];
+        focusCycleEl.classList.remove("swap");
+      }, 160);
+    }, 3200);
+    registerTabCleanup(() => clearInterval(tid));
+  }
+
+  // Interactive 60fps Neural Constellation Canvas inside Hero
+  const heroCanvas = root.querySelector("#hero-constellation");
+  if (heroCanvas && !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    const ctx = heroCanvas.getContext("2d");
+    const heroBox = heroCanvas.parentElement;
+    let rafId = 0;
+    let mx = -999;
+    let my = -999;
+    const resize = () => {
+      heroCanvas.width = heroBox.clientWidth || 900;
+      heroCanvas.height = heroBox.clientHeight || 300;
+    };
+    resize();
+    const nodes = Array.from({ length: 26 }, () => ({
+      x: Math.random() * heroCanvas.width,
+      y: Math.random() * heroCanvas.height,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: (Math.random() - 0.5) * 0.42,
+      r: 1.5 + Math.random() * 1.6,
+    }));
+    const onMove = (e) => {
+      const r = heroCanvas.getBoundingClientRect();
+      mx = e.clientX - r.left;
+      my = e.clientY - r.top;
+    };
+    const onLeave = () => {
+      mx = -999;
+      my = -999;
+    };
+    heroBox.addEventListener("pointermove", onMove);
+    heroBox.addEventListener("pointerleave", onLeave);
+    window.addEventListener("resize", resize);
+
+    const drawFrame = () => {
+      ctx.clearRect(0, 0, heroCanvas.width, heroCanvas.height);
+      const isLight = document.body.classList.contains("theme-light");
+      const dotCol = isLight ? "rgba(79, 70, 229, 0.38)" : "rgba(129, 140, 248, 0.55)";
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > heroCanvas.width) a.vx *= -1;
+        if (a.y < 0 || a.y > heroCanvas.height) a.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = dotCol;
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const d = Math.hypot(a.x - b.x, a.y - b.y);
+          if (d < 115) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = isLight
+              ? `rgba(79, 70, 229, ${(1 - d / 115) * 0.14})`
+              : `rgba(34, 211, 238, ${(1 - d / 115) * 0.22})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+        const dm = Math.hypot(a.x - mx, a.y - my);
+        if (dm < 140) {
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(mx, my);
+          ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - dm / 140) * 0.35})`;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+      rafId = requestAnimationFrame(drawFrame);
+    };
+    rafId = requestAnimationFrame(drawFrame);
+
+    registerTabCleanup(() => {
+      cancelAnimationFrame(rafId);
+      heroBox.removeEventListener("pointermove", onMove);
+      heroBox.removeEventListener("pointerleave", onLeave);
+      window.removeEventListener("resize", resize);
+    });
+  }
 }
 
 function getCommandPaletteItems() {
