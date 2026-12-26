@@ -6,11 +6,11 @@ import {
   GATE_EXAM_RULES,
   GATE_NAT_MSQ_DRILLS,
   TWENTY_FIVE_LPA_BLUEPRINT,
-} from "../data/gate_25lpa.js?v=1798315192";
-import { GATE_10YR_INDEX, GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798315192";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798315192";
-import { generateConceptSmart } from "./runtime_client.js?v=1798315192";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798315192";
+} from "../data/gate_25lpa.js?v=1798316092";
+import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js?v=1798316092";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798316092";
+import { generateConceptSmart } from "./runtime_client.js?v=1798316092";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798316092";
 
 function mountGateQuiz(container) {
   let list = [...GATE_25LPA_QUIZ].sort(() => Math.random() - 0.5);
@@ -302,7 +302,32 @@ function mount10YrPyqVault(container) {
           <div class="row-wrap">
             <button type="button" class="btn-sm ${!studyAllMode ? "btn-primary" : "btn-secondary"}" id="g10-mode-prac">🧪 Interactive Practice</button>
             <button type="button" class="btn-sm ${studyAllMode ? "btn-primary" : "btn-secondary"}" id="g10-mode-study">📖 Study All Solutions + Short Notes</button>
+            <button type="button" class="btn-sm btn-primary" id="g10-launch-65m">🏆 65-Q Full Mock →</button>
           </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px; border-color: rgba(34,211,238,0.35);">
+        <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <span class="badge">FULL OFFICIAL PDF COMPENDIUMS (1,000+ QUESTIONS • FREE OPEN ARCHIVES)</span>
+            <h3 style="margin:6px 0 2px;">Complete Official Full-Paper Downloads (GATEOverflow + PracticePYQ)</h3>
+            <p class="muted" style="margin:0; font-size:0.84rem;">Download complete official multi-decade GATE CSE &amp; GATE DA PDF volumes for offline deep drills alongside our ${GATE_10YR_PYQS.length} solved interactive problems below.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          ${GATE_OFFICIAL_PDF_VOLUMES.map(
+            (v) => `
+            <div class="callout" style="margin:0; display:flex; flex-direction:column; gap:6px; justify-content:space-between;">
+              <div>
+                <span class="badge green" style="font-size:0.68rem;">${escapeHtml(v.tag)}</span>
+                <strong style="display:block; margin-top:4px; font-size:0.88rem;">${escapeHtml(v.title)}</strong>
+                <div class="muted" style="font-size:0.78rem; margin-top:2px;">${escapeHtml(v.scope)}</div>
+              </div>
+              <a href="${escapeHtml(v.url)}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm" style="text-decoration:none; align-self:flex-start;">Open Official PDF / Archive ↗</a>
+            </div>
+          `
+          ).join("")}
         </div>
       </div>
 
@@ -471,6 +496,7 @@ function mount10YrPyqVault(container) {
       studyAllMode = true;
       paint();
     });
+    container.querySelector("#g10-launch-65m")?.addEventListener("click", () => switchTab("mocks"));
     container.querySelector("#g10-clr-yr")?.addEventListener("click", () => {
       yearFilter = "All";
       paint();

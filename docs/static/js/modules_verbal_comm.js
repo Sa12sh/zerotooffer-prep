@@ -5,9 +5,9 @@ import {
   VERBAL_QUIZ,
   VOCAB_FLASHCARDS,
   VOCAB_ROOTS,
-} from "../data/verbal_gd_comm.js?v=1798315192";
-import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798315192";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798315192";
+} from "../data/verbal_gd_comm.js?v=1798316092";
+import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798316092";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798316092";
 
 function mountSimpleQuiz(container, questions, key, title) {
   let idx = 0;

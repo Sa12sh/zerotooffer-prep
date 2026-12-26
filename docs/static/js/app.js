@@ -1,25 +1,25 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798315192";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798315192";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798315192";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798315192";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798315192";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798315192";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798315192";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798315192";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798315192";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798315192";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798315192";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798315192";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798315192";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798315192";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798315192";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798315192";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798315192";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798315192";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798315192";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798315192";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798315192";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798315192";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798316092";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798316092";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798316092";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798316092";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798316092";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798316092";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798316092";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798316092";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798316092";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798316092";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798316092";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798316092";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798316092";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798316092";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798316092";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798316092";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798316092";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798316092";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798316092";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798316092";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798316092";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798316092";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -27,7 +27,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798315192";
+} from "./runtime_client.js?v=1798316092";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
@@ -699,7 +699,7 @@ function renderDashboard(root) {
             <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>10-Yr GATE CS &amp; DA Archive (2017–2026)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="cheats"><span class="m-dot indigo"></span>Detailed Guides &amp; 2-Min Short Notes</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="autosync"><span class="m-dot green"></span>Daily 9:00 AM IST Autonomous Gemini Sync</button>
-            <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${8 + (APP_STATE.progress.customMocks || []).length} Timed Mock Papers &amp; PYQs</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${12 + (APP_STATE.progress.customMocks || []).length} Company Mocks + 65-Q GATE Marathon</button>
           </div>
         `
           )

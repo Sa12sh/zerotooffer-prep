@@ -480,6 +480,307 @@ export const CAPGEMINI_10YR_PYQS = [
     stepByStep: [
       "RAG embeds policy PDFs into a vector store, fetches top-K relevant snippets per query, and grounds LLM answers with citations."
     ]
+  },
+
+  // ---------- Expanded Deep Multi-Era Capgemini Question Bank (#21..#42) ----------
+  {
+    id: "cgp-17-2",
+    era: "2017–2019",
+    yearTag: "Capgemini 2017 PYQ",
+    category: "Pseudocode",
+    question: "What is printed?\nInteger a = 5, b = 3, c = 2\nif ((a > b) && (b++ > 3))\n    c = c + 1\nPrint a, b, c",
+    options: ["5, 4, 3", "5, 4, 2", "5, 3, 3", "5, 3, 2"],
+    answerIndex: 1,
+    shortNote: "Post-increment `b++ > 3` compares BEFORE incrementing! `3 > 3` is FALSE, yet `b` STILL becomes `4`!",
+    stepByStep: [
+      "Step 1: LHS `(5 > 3)` is True -> must evaluate RHS because operator is `&&`.",
+      "Step 2: Post-increment evaluates `b > 3` (`3 > 3` = FALSE), then increments `b` to `4`.",
+      "Step 3: Condition is False, so `c` stays `2` -> Output: `5, 4, 2`."
+    ]
+  },
+  {
+    id: "cgp-17-3",
+    era: "2017–2019",
+    yearTag: "Capgemini 2017 PYQ",
+    category: "Pseudocode",
+    question: "Trace bitwise XOR & Left-Shift precedence:\nInteger x = 2, y = 5\ny = y ^ (x << 1)\nPrint y",
+    options: ["1", "3", "7", "9"],
+    answerIndex: 0,
+    shortNote: "`2 << 1 = 4 (100)`, XOR with `5 (101)` flips only 1 bit -> `001` (`1`).",
+    stepByStep: [
+      "`x << 1 = 2 * 2 = 4` (`100_2`).",
+      "`5 ^ 4 = 101_2 ^ 100_2 = 001_2 = 1`."
+    ]
+  },
+  {
+    id: "cgp-18-2",
+    era: "2017–2019",
+    yearTag: "Capgemini 2018 PYQ",
+    category: "Pseudocode",
+    question: "What will this loop print?\nInteger i\nfor (i = 1; i <= 5; i++)\n    if (i == 3) continue\n    print i",
+    options: ["1 2", "1 2 4 5", "1 2 3 4 5", "1 2 4"],
+    answerIndex: 1,
+    shortNote: "`continue` skips ONLY the rest of iteration `i = 3` and continues cleanly with `4` and `5`.",
+    stepByStep: ["i=1 prints 1; i=2 prints 2; i=3 hits `continue` (skips print); i=4,5 print 4 5."]
+  },
+  {
+    id: "cgp-18-3",
+    era: "2017–2019",
+    yearTag: "Capgemini 2018 CoCubes PYQ",
+    category: "Core CS & Cloud",
+    question: "Which CPU scheduling algorithm minimizes average waiting time across all non-preemptive / preemptive processes (if burst lengths are known)?",
+    options: ["Round Robin", "FCFS", "Shortest Job First / SRTF", "Priority Aging"],
+    answerIndex: 2,
+    shortNote: "SJF (non-preemptive) & SRTF (preemptive) are provably optimal for minimum average waiting time.",
+    stepByStep: ["Serving short jobs first cuts downstream wait penalties for everyone waiting behind them."]
+  },
+  {
+    id: "cgp-19-4",
+    era: "2017–2019",
+    yearTag: "Capgemini 2019 PYQ",
+    category: "Core CS & Cloud",
+    question: "Which data structure is used internally to convert an infix expression `(a + b) * c` to postfix AND evaluate recursion calls?",
+    options: ["Queue", "Stack", "Binary Search Tree", "Hash Map"],
+    answerIndex: 1,
+    shortNote: "LIFO Stack handles expression operator precedence, balanced brackets & call frames.",
+    stepByStep: ["Operator stack holds pending operators while call stack stores return frames in LIFO order."]
+  },
+  {
+    id: "cgp-19-5",
+    era: "2017–2019",
+    yearTag: "Capgemini 2019 PYQ",
+    category: "Quant & Reasoning",
+    question: "A train 150 m long passes a standing pole in 10 seconds. How long will it take to pass a 300 m long platform at the same speed?",
+    options: ["20 sec", "25 sec", "30 sec", "35 sec"],
+    answerIndex: 2,
+    shortNote: "Speed = `150 / 10 = 15 m/s`. Passing platform covers `Train + Platform = 150 + 300 = 450 m` -> `450 / 15 = 30s`!",
+    stepByStep: ["v = 150/10 = 15 m/s; Time = (150 + 300) / 15 = 450 / 15 = 30 sec."]
+  },
+  {
+    id: "cgp-20-3",
+    era: "2020–2022",
+    yearTag: "Capgemini 2020 PYQ",
+    category: "Pseudocode",
+    question: "Trace recursive return value for `f(4)`:\nInteger f(Integer n)\n    if (n <= 1) return 1\n    return n + f(n - 1)",
+    options: ["4", "9", "10", "24"],
+    answerIndex: 2,
+    shortNote: "`f(4) = 4 + 3 + 2 + 1 = 10`.",
+    stepByStep: ["f(1)=1 -> f(2)=3 -> f(3)=6 -> f(4)=10."]
+  },
+  {
+    id: "cgp-20-4",
+    era: "2020–2022",
+    yearTag: "Capgemini 2020 PYQ",
+    category: "Pseudocode",
+    question: "Trace pointer / array indexing in C:\nint arr[] = {10, 20, 30, 40};\nint *p = arr;\nprintf(\"%d\", *(p + 2));",
+    options: ["10", "20", "30", "Address of 30"],
+    answerIndex: 2,
+    shortNote: "`p` points to `arr[0]`; `*(p + 2)` = `arr[2]` = `30`.",
+    stepByStep: ["Pointer arithmetic adds `2 * sizeof(int)` -> dereferences element index 2 (`30`)."]
+  },
+  {
+    id: "cgp-21-3",
+    era: "2020–2022",
+    yearTag: "Capgemini 2021 PYQ",
+    category: "Pseudocode",
+    question: "What does `fun(13)` print (repeated mod-2 recursion)?\nvoid fun(int n) {\n  if (n == 0) return;\n  fun(n / 2);\n  printf(\"%d\", n % 2);\n}",
+    options: ["1011", "1101", "1110", "13"],
+    answerIndex: 1,
+    shortNote: "Calling `fun(n/2)` BEFORE `printf(n%2)` reverses remainders -> prints exact BINARY representation (`13 = 1101`)!",
+    stepByStep: ["13->6(rem 1)->3(rem 0)->1(rem 1)->0. Unwinds back up printing `1 1 0 1` -> `1101`."]
+  },
+  {
+    id: "cgp-21-4",
+    era: "2020–2022",
+    yearTag: "Capgemini 2021 PYQ",
+    category: "Pseudocode",
+    question: "What is printed?\nInteger a = 7, b = 2\nInteger c = (a & b) + (a | b)\nPrint c",
+    options: ["7", "8", "9", "5"],
+    answerIndex: 2,
+    shortNote: "Bitwise identity: `(a & b) + (a | b) = a + b` ALWAYS!! (`7 + 2 = 9`!)",
+    stepByStep: ["`7=111, 2=010 -> 7&2=010(2), 7|2=111(7) -> 2 + 7 = 9`."]
+  },
+  {
+    id: "cgp-21-5",
+    era: "2020–2022",
+    yearTag: "Capgemini 2021 PYQ",
+    category: "DBMS & Security",
+    question: "Which ACID property guarantees that once a bank transfer commits, its data survives even an immediate power crash?",
+    options: ["Atomicity", "Consistency", "Isolation", "Durability"],
+    answerIndex: 3,
+    shortNote: "Durability persists committed state to non-volatile disk via Write-Ahead Logging (WAL).",
+    stepByStep: ["Atomicity = all/none on rollback; Isolation = concurrent safety; Durability = crash survival."]
+  },
+  {
+    id: "cgp-22-4",
+    era: "2020–2022",
+    yearTag: "Capgemini 2022 PYQ",
+    category: "Core CS & Cloud",
+    question: "Which networking device operates strictly at OSI Layer 2 (MAC forwarding) vs OSI Layer 3 (IP routing)?",
+    options: [
+      "Hub = Layer 3, Router = Layer 2",
+      "Switch = Layer 2, Router = Layer 3",
+      "Repeater = Layer 3, Switch = Layer 4",
+      "Router = Layer 1, Firewall = Layer 2"
+    ],
+    answerIndex: 1,
+    shortNote: "Switches inspect MAC frames (L2); Routers inspect IP packets across subnets (L3).",
+    stepByStep: ["Hub/Repeater = L1 physical; Switch/Bridge = L2 Data Link; Router = L3 Network."]
+  },
+  {
+    id: "cgp-22-5",
+    era: "2020–2022",
+    yearTag: "Capgemini 2022 PYQ",
+    category: "Quant & Reasoning",
+    question: "A takes 12 days and B takes 18 days to finish a microservice. Working together, how many days will they need?",
+    options: ["6.5 days", "7.2 days", "8 days", "15 days"],
+    answerIndex: 1,
+    shortNote: "LCM Chocolate Method: Total = `LCM(12,18) = 36` units. A=3/d, B=2/d -> Together 5/d -> `36/5 = 7.2` days!",
+    stepByStep: ["Work = 36; Combined speed = 3 + 2 = 5 units/day; Days = 36 / 5 = 7.2."]
+  },
+  {
+    id: "cgp-23-3",
+    era: "2023–2026",
+    yearTag: "Capgemini Exceller 2023 PYQ",
+    category: "Pseudocode",
+    question: "Predict exact output:\nInteger n = 36, count = 0\nwhile (n > 1)\n    if (n % 2 == 0) n = n / 2\n    else n = n - 1\n    count = count + 1\nPrint count",
+    options: ["5", "6", "7", "8"],
+    answerIndex: 1,
+    shortNote: "Trace cleanly: `36 -> 18 (1) -> 9 (2) -> 8 (3) -> 4 (4) -> 2 (5) -> 1 (6)`. Loop exits at `1 > 1` False -> prints `6`.",
+    stepByStep: [
+      "Step 1: `n=36` even -> `n=18`, `cnt=1`.",
+      "Step 2: `n=18` even -> `n=9`, `cnt=2`.",
+      "Step 3: `n=9` odd -> `n=8`, `cnt=3`.",
+      "Step 4: `n=8 -> 4 (cnt=4) -> 2 (cnt=5) -> 1 (cnt=6)`. Now `1 > 1` is False -> prints `6`."
+    ]
+  },
+  {
+    id: "cgp-24-3",
+    era: "2023–2026",
+    yearTag: "Capgemini Exceller 2024 PYQ",
+    category: "Core CS & Cloud",
+    question: "Why does a Docker container typically start in milliseconds compared to minutes for a Virtual Machine?",
+    options: [
+      "Docker disables all CPU scheduling",
+      "Containers share the host OS kernel instead of booting an entire separate Guest OS via a Hypervisor",
+      "VMs cannot run Linux binaries",
+      "Containers require special GPU virtualization"
+    ],
+    answerIndex: 1,
+    shortNote: "Containers isolate processes via namespaces/cgroups on the host kernel — zero guest OS boot overhead.",
+    stepByStep: ["VM = App + Bins + Full Guest OS kernel; Container = App + Bins sharing Host OS kernel."]
+  },
+  {
+    id: "cgp-24-4",
+    era: "2023–2026",
+    yearTag: "Capgemini Exceller 2024 PYQ",
+    category: "DBMS & Security",
+    question: "In SQL, what is the critical functional difference between `WHERE` and `HAVING`?",
+    options: [
+      "`WHERE` filters groups after aggregation; `HAVING` filters rows first",
+      "`WHERE` filters individual rows BEFORE `GROUP BY`; `HAVING` filters aggregated groups AFTER `GROUP BY`",
+      "Both require `ORDER BY` to run",
+      "Neither works with `COUNT(*)`"
+    ],
+    answerIndex: 1,
+    shortNote: "Execution order: `FROM -> WHERE (rows) -> GROUP BY -> HAVING (aggregates) -> SELECT -> ORDER BY`.",
+    stepByStep: ["Putting `WHERE AVG(salary) > 50000` throws an SQL error; aggregates belong in `HAVING`."]
+  },
+  {
+    id: "cgp-25-3",
+    era: "2023–2026",
+    yearTag: "Capgemini Exceller 2025 PYQ",
+    category: "Core CS & Cloud",
+    question: "What is the time complexity of recurrence `T(n) = 2T(n/2) + n` (used in Merge Sort)?",
+    options: ["O(n)", "O(n log n)", "O(n^2)", "O(log n)"],
+    answerIndex: 1,
+    shortNote: "Master Theorem Case 2 (`n^(log_2 2) == n`): `Θ(n log n)`.",
+    stepByStep: ["`log2(n)` levels each doing `n` merge work total -> `O(n log n)`."]
+  },
+  {
+    id: "cgp-25-4",
+    era: "2023–2026",
+    yearTag: "Capgemini Exceller 2025 PYQ",
+    category: "English & Verbal",
+    question: "Choose the sentence FREE from preposition errors:",
+    options: [
+      "We discussed about the deployment failure in detail.",
+      "She is good in debugging Java threads.",
+      "Despite of being tired, he revised all Short Notes.",
+      "We discussed the deployment failure in detail."
+    ],
+    answerIndex: 3,
+    shortNote: "`Discuss` takes NO `about`; `good AT`; `Despite` takes NO `of`!",
+    stepByStep: ["Say `discussed the failure`, `good AT debugging`, `Despite being tired`."]
+  },
+  {
+    id: "cgp-25-5",
+    era: "2023–2026",
+    yearTag: "Capgemini Exceller 2025 PYQ",
+    category: "Quant & Reasoning",
+    question: "Statements: All developers are thinkers. Some thinkers are artists.\nConclusions: (I) Some developers are artists. (II) Some artists are thinkers.",
+    options: ["Only I follows", "Only II follows", "Both follow", "Neither follows"],
+    answerIndex: 1,
+    shortNote: "`Some thinkers are artists` always guarantees converse `Some artists are thinkers` — developers and artists need not overlap!",
+    stepByStep: ["Draw minimum-overlap Venn circles: D strictly inside T, A overlaps only T -> I false, II true."]
+  },
+  {
+    id: "cgp-26-3",
+    era: "2023–2026",
+    yearTag: "Capgemini Exceller 2026 PYQ",
+    category: "Core CS & Cloud",
+    question: "In Git version control, what is the key difference between `git merge` and `git rebase`?",
+    options: [
+      "`merge` preserves full branch history via a merge commit; `rebase` replays commits cleanly onto a linear tip (rewrite history)",
+      "`rebase` deletes the remote repository",
+      "`merge` only works offline",
+      "Both produce identical SHA commit hashes"
+    ],
+    answerIndex: 0,
+    shortNote: "Never `rebase` shared public branches teammates already pulled from; `rebase` shines on your private feature branch.",
+    stepByStep: ["`merge` = diamond commit history; `rebase` = straight-line linear commit replay."]
+  },
+  {
+    id: "cgp-26-4",
+    era: "2023–2026",
+    yearTag: "Capgemini Exceller 2026 PYQ",
+    category: "DBMS & Security",
+    question: "An attacker enters `' OR '1'='1` in a login box and dumps the database. Which defense eliminates SQL Injection?",
+    options: [
+      "Hiding input boxes with CSS",
+      "Using Parameterized Queries / Prepared Statements (separating SQL structure from user data)",
+      "Encoding URLs in Base64 on frontend only",
+      "Disabling HTTPS"
+    ],
+    answerIndex: 1,
+    shortNote: "Prepared statements bind parameters safely as literal data — input can never mutate SQL query syntax!",
+    stepByStep: ["Always avoid string-concatenating user input directly into SQL queries (`SELECT ... + user_input`)."]
+  },
+  {
+    id: "cgp-26-5",
+    era: "2023–2026",
+    yearTag: "Capgemini Exceller 2026 PYQ",
+    category: "English & Verbal",
+    question: "Select the word closest in meaning (Synonym) to PRAGMATIC:",
+    options: ["Practical & realistic", "Reckless", "Overly theoretical", "Ambiguous"],
+    answerIndex: 0,
+    shortNote: "Pragmatic = dealing with things sensibly and practically rather than purely ideally.",
+    stepByStep: ["Used commonly in Capgemini essays & HR feedback ('pragmatic engineering solution')."]
+  }
+];
+
+export const CAPGEMINI_WET_ESSAYS = [
+  {
+    title: "1. Impact of Generative AI on Software Engineering Freshers",
+    structure: "160–200 Words • PEEL Template (Point -> Evidence -> Explanation -> Link)",
+    sample:
+      "Generative AI is reshaping how entry-level engineers build and verify software, shifting value away from memorizing boilerplate syntax toward strong fundamentals and careful code review. First, AI assistants accelerate initial scaffolding, unit-test creation, and documentation lookups, allowing small teams to ship prototypes significantly faster. However, speed without engineering judgment introduces hidden defects: generated snippets frequently miss edge cases such as empty arrays, concurrent race conditions, or SQL injection vectors. Consequently, hiring frameworks like Capgemini Exceller emphasize debugging, pseudocode tracing, and structured problem framing over blind copy-pasting. Freshers who pair solid data structures, system intuition, and clear communication with AI tools gain leverage, whereas relying solely on automated output weakens long-term reliability. Ultimately, generative AI serves best as a force multiplier for engineers who inspect every assumption thoroughly."
+  },
+  {
+    title: "2. Hybrid Work vs Fully On-Site Culture for Early-Career Graduates",
+    structure: "160–200 Words • Balanced Perspective",
+    sample:
+      "Hybrid work combines the focused deep-work autonomy of remote environments with the rapid mentorship essential for early-career graduates. During initial onboarding, on-site collaboration accelerates growth because freshers observe senior engineers debug live systems, participate organically in whiteboarding sessions, and build cross-team trust. At the same time, rigid five-day commuting drains time and energy that employees could invest in upskilling or uninterrupted coding blocks. A structured hybrid schedule—dedicating three overlapping office days to design reviews, sprint planning, and pair programming while keeping two remote days for execution—captures both benefits. Organizations adopting intentional communication norms achieve high accountability without sacrificing flexibility or developer wellbeing."
   }
 ];
 
@@ -544,6 +845,66 @@ export const CAPGEMINI_CODING_PYQS = [
     testCases: [
       { input: "3\n4 2\n4 0\n1 2\n", expected: "20 16 8" },
       { input: "2\n0 5\n3 1\n", expected: "10 14" }
+    ]
+  },
+  {
+    id: "cg-code-4",
+    title: "Spiral Matrix Traversal (Clockwise Row-Col Peeling)",
+    era: "2023–2026",
+    difficulty: "Medium",
+    pattern: "2D Boundary Shrink",
+    description: "Given rows `R` and cols `C` on line 1, followed by `R` lines of `C` integers, print all elements in clockwise spiral order separated by spaces.",
+    starter: {
+      python: "r, c = map(int, input().split())\nmat = [list(map(int, input().split())) for _ in range(r)]\nres = []\n# Track top, bottom, left, right boundaries cleanly\n\nprint(*res)\n",
+      cpp: "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int r, c; cin >> r >> c;\n    vector<vector<int>> m(r, vector<int>(c));\n    for (int i=0;i<r;i++) for (int j=0;j<c;j++) cin >> m[i][j];\n    vector<int> res;\n    // Traverse spiral boundaries\n    for (int i=0;i<(int)res.size();i++) cout << res[i] << (i+1<(int)res.size()?\" \":\"\");\n    return 0;\n}\n"
+    },
+    solution: {
+      python: "r, c = map(int, input().split())\nmat = [list(map(int, input().split())) for _ in range(r)]\nres = []\ntop, bottom, left, right = 0, r - 1, 0, c - 1\nwhile top <= bottom and left <= right:\n    for j in range(left, right + 1): res.append(mat[top][j])\n    top += 1\n    for i in range(top, bottom + 1): res.append(mat[i][right])\n    right -= 1\n    if top <= bottom:\n        for j in range(right, left - 1, -1): res.append(mat[bottom][j])\n        bottom -= 1\n    if left <= right:\n        for i in range(bottom, top - 1, -1): res.append(mat[i][left])\n        left += 1\nprint(*res)\n",
+      cpp: "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int r, c; cin >> r >> c;\n    vector<vector<int>> m(r, vector<int>(c));\n    for (int i=0;i<r;i++) for (int j=0;j<c;j++) cin >> m[i][j];\n    vector<int> res;\n    int top=0, bottom=r-1, left=0, right=c-1;\n    while (top<=bottom && left<=right) {\n        for (int j=left;j<=right;j++) res.push_back(m[top][j]);\n        top++;\n        for (int i=top;i<=bottom;i++) res.push_back(m[i][right]);\n        right--;\n        if (top<=bottom) { for (int j=right;j>=left;j--) res.push_back(m[bottom][j]); bottom--; }\n        if (left<=right) { for (int i=bottom;i>=top;i--) res.push_back(m[i][left]); left++; }\n    }\n    for (int i=0;i<(int)res.size();i++) cout << res[i] << (i+1<(int)res.size()?\" \":\"\");\n    return 0;\n}\n"
+    },
+    testCases: [
+      { input: "3 3\n1 2 3\n4 5 6\n7 8 9\n", expected: "1 2 3 6 9 8 7 4 5" },
+      { input: "2 4\n1 2 3 4\n5 6 7 8\n", expected: "1 2 3 4 8 7 6 5" }
+    ]
+  },
+  {
+    id: "cg-code-5",
+    title: "Frequency of Each Element (First-Seen Order)",
+    era: "2020–2026",
+    difficulty: "Easy",
+    pattern: "Ordered Hash Map O(N)",
+    description: "Given `N` on line 1 and `N` space-separated integers on line 2, print `<val>:<count>` pairs in order of first appearance (classic repeated Capgemini PYQ!).",
+    starter: {
+      python: "n = int(input())\narr = list(map(int, input().split()))\nfreq = {}\n# Count frequency keeping first-seen order\n\nprint(' '.join(f'{k}:{v}' for k, v in freq.items()))\n",
+      cpp: "#include <iostream>\n#include <vector>\n#include <unordered_map>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> a(n), order;\n    unordered_map<int, int> cnt;\n    for (int i=0;i<n;i++) { cin >> a[i]; if (!cnt.count(a[i])) order.push_back(a[i]); cnt[a[i]]++; }\n    for (int i=0;i<(int)order.size();i++) cout << order[i] << \":\" << cnt[order[i]] << (i+1<(int)order.size()?\" \":\"\");\n    return 0;\n}\n"
+    },
+    solution: {
+      python: "n = int(input())\narr = list(map(int, input().split()))\nfreq = {}\nfor x in arr:\n    freq[x] = freq.get(x, 0) + 1\nprint(' '.join(f'{k}:{v}' for k, v in freq.items()))\n",
+      cpp: "#include <iostream>\n#include <vector>\n#include <unordered_map>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<int> a(n), order;\n    unordered_map<int, int> cnt;\n    for (int i=0;i<n;i++) { cin >> a[i]; if (!cnt.count(a[i])) order.push_back(a[i]); cnt[a[i]]++; }\n    for (int i=0;i<(int)order.size();i++) cout << order[i] << \":\" << cnt[order[i]] << (i+1<(int)order.size()?\" \":\"\");\n    return 0;\n}\n"
+    },
+    testCases: [
+      { input: "7\n1 2 3 3 4 1 1\n", expected: "1:3 2:1 3:2 4:1" },
+      { input: "4\n5 5 5 5\n", expected: "5:4" }
+    ]
+  },
+  {
+    id: "cg-code-6",
+    title: "Array Equilibrium Index (Prefix vs Suffix Sum)",
+    era: "2022–2026",
+    difficulty: "Easy–Medium",
+    pattern: "Running Prefix Sum O(N)",
+    description: "Given `N` and an array of `N` integers, print the FIRST 0-based index `i` where sum of elements to its left equals sum to its right (or `-1` if none exists).",
+    starter: {
+      python: "n = int(input())\na = list(map(int, input().split()))\ntotal = sum(a)\nleft = 0\nans = -1\n# Check total - left - a[i] == left\n\nprint(ans)\n",
+      cpp: "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<long long> a(n);\n    long long total = 0, left = 0;\n    for (int i=0;i<n;i++) { cin >> a[i]; total += a[i]; }\n    int ans = -1;\n    for (int i=0;i<n;i++) { if (left == total - left - a[i]) { ans = i; break; } left += a[i]; }\n    cout << ans;\n    return 0;\n}\n"
+    },
+    solution: {
+      python: "n = int(input())\na = list(map(int, input().split()))\ntotal = sum(a)\nleft = 0\nans = -1\nfor i, x in enumerate(a):\n    if left == total - left - x:\n        ans = i\n        break\n    left += x\nprint(ans)\n",
+      cpp: "#include <iostream>\n#include <vector>\nusing namespace std;\nint main() {\n    int n; cin >> n;\n    vector<long long> a(n);\n    long long total = 0, left = 0;\n    for (int i=0;i<n;i++) { cin >> a[i]; total += a[i]; }\n    int ans = -1;\n    for (int i=0;i<n;i++) { if (left == total - left - a[i]) { ans = i; break; } left += a[i]; }\n    cout << ans;\n    return 0;\n}\n"
+    },
+    testCases: [
+      { input: "7\n-7 1 5 2 -4 3 0\n", expected: "3" },
+      { input: "3\n1 2 3\n", expected: "-1" }
     ]
   }
 ];

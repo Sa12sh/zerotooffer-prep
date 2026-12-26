@@ -7,16 +7,17 @@ import {
   CAPGEMINI_STAGE1_ENGLISH,
   CAPGEMINI_TECH_NOTES,
   CAPGEMINI_TECH_QUIZ,
-} from "../data/capgemini_exceller.js?v=1798315192";
+} from "../data/capgemini_exceller.js?v=1798316092";
 import {
   CAPGEMINI_10YR_PYQS,
   CAPGEMINI_10YR_TIMELINE,
   CAPGEMINI_CODING_PYQS,
   CAPGEMINI_CONCEPTS_FROM_ZERO,
-} from "../data/capgemini_10yr_academy.js?v=1798315192";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798315192";
-import { runCodeSmart } from "./runtime_client.js?v=1798315192";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798315192";
+  CAPGEMINI_WET_ESSAYS,
+} from "../data/capgemini_10yr_academy.js?v=1798316092";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798316092";
+import { runCodeSmart } from "./runtime_client.js?v=1798316092";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798316092";
 
 function mountRepeatableQuiz(container, questions, title) {
   let order = [...questions].sort(() => Math.random() - 0.5);
@@ -562,6 +563,7 @@ function mountCapgemini10YrVault(container) {
           <div class="row-wrap">
             <button type="button" class="btn-sm ${!studyAllMode ? "btn-primary" : "btn-secondary"}" id="cg10-prac-btn">🧪 Practice Mode</button>
             <button type="button" class="btn-sm ${studyAllMode ? "btn-primary" : "btn-secondary"}" id="cg10-study-btn">📖 Study All Traces + Short Notes</button>
+            <button type="button" class="btn-sm btn-primary" id="cg10-launch-55m">💎 55-Q Full Mock →</button>
           </div>
         </div>
       </div>
@@ -675,6 +677,7 @@ function mountCapgemini10YrVault(container) {
 
     container.querySelector("#cg10-prac-btn")?.addEventListener("click", () => { studyAllMode = false; paint(); });
     container.querySelector("#cg10-study-btn")?.addEventListener("click", () => { studyAllMode = true; paint(); });
+    container.querySelector("#cg10-launch-55m")?.addEventListener("click", () => switchTab("mocks"));
     container.querySelectorAll(".gate-year-pill").forEach((card) => {
       card.addEventListener("click", () => {
         eraFilter = eraFilter === card.dataset.era ? "All" : card.dataset.era;
@@ -909,6 +912,23 @@ export function renderCapgeminiModule(root) {
           </div>
         </div>
         <div id="cg-eng-quiz"></div>
+        <div class="card" style="margin-top:18px;">
+          <span class="badge amber">WRITTEN ENGLISH TEST (WET) • ESSAY TEMPLATES</span>
+          <h3 style="margin:6px 0 10px;">Model Capgemini 160-Word Essays (PEEL Format)</h3>
+          <div class="stack-md">
+            ${CAPGEMINI_WET_ESSAYS.map(
+              (es) => `
+              <div class="callout" style="margin:0;">
+                <div class="row-wrap" style="justify-content:space-between; margin-bottom:4px;">
+                  <strong>${escapeHtml(es.title)}</strong>
+                  <span class="badge">${escapeHtml(es.structure)}</span>
+                </div>
+                <p style="margin:0; font-size:0.88rem; line-height:1.6;">${escapeHtml(es.sample)}</p>
+              </div>
+            `
+            ).join("")}
+          </div>
+        </div>
       `;
 
       body.querySelectorAll(".speak-sent-btn").forEach((btn) => {

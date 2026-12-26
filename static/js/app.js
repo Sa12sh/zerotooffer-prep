@@ -699,7 +699,7 @@ function renderDashboard(root) {
             <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>10-Yr GATE CS &amp; DA Archive (2017–2026)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="cheats"><span class="m-dot indigo"></span>Detailed Guides &amp; 2-Min Short Notes</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="autosync"><span class="m-dot green"></span>Daily 9:00 AM IST Autonomous Gemini Sync</button>
-            <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${8 + (APP_STATE.progress.customMocks || []).length} Timed Mock Papers &amp; PYQs</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${12 + (APP_STATE.progress.customMocks || []).length} Company Mocks + 65-Q GATE Marathon</button>
           </div>
         `
           )

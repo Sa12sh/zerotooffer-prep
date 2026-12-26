@@ -1,3 +1,15 @@
+import {
+  ADVANCED_MATH_QUIZ,
+  CN_QUIZ,
+  DBMS_QUIZ,
+  OS_QUIZ,
+} from "../data/aiml_advmath_cs.js";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_STAGE1_ENGLISH, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js";
+import { ENGLISH_MASTERY_QUIZ } from "../data/english_mastery.js";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js";
 import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js";
 import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js";
 import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js";
@@ -8,10 +20,14 @@ const MOCK_LADDER_ORDER = [
   { id: "infosys-pyq", stage: "Stage 2 • Logic & Puzzles", goal: "Step up into Infosys reasoning, cryptarithmetic, and SE/DSE coding patterns." },
   { id: "accenture-pyq", stage: "Stage 3 • Cognitive & Grammar Speed", goal: "Master rapid Round-1 elimination filters under strict clock discipline." },
   { id: "wipro-cognizant-capgemini-pyq", stage: "Stage 4 • IT Services Mixed Screening", goal: "Handle mixed Pseudocode, English, SQL & Aptitude in one test." },
-  { id: "amcat-cocubes-cs-pyq", stage: "Stage 5 • Engineering Core CS & Math", goal: "Strengthen OS, DBMS, CN, OOPs & technical debugging depth." },
-  { id: "capgemini-exceller-2026", stage: "Stage 6 • Capgemini Exceller 2026", goal: "Full 5-stage simulation incl. AI Literacy, Debugging & Prompt quality." },
-  { id: "prodesk-fullstack-26lpa", stage: "Stage 7 • Prodesk 11–26 LPA Full Stack & AI", goal: "Step into higher packages: REST/gRPC, Redis/Postgres, React & Agentic AI." },
-  { id: "gate-cse-da-25lpa", stage: "Stage 8 • Elite GATE CS/DA & 25+ LPA Bar", goal: "Final boss: COA, TOC, Compiler, Prob/Linear Algebra, ML, A* & System Design." },
+  { id: "deloitte-nla-2026", stage: "Stage 5 • Deloitte NLA Screening", goal: "Sharpen business Quant, Syllogisms, Formal English & SQL/Cloud rigor." },
+  { id: "cognizant-genc-next", stage: "Stage 6 • Cognizant GenC & GenC Next", goal: "Clear Automata Debug, Core Java OOPs, SQL & AWS basics." },
+  { id: "ibm-hcl-techm", stage: "Stage 7 • IBM / HCL / Tech Mahindra", goal: "Master C pointers, Linux permissions, Virtual Memory & Enterprise DBMS." },
+  { id: "amcat-cocubes-cs-pyq", stage: "Stage 8 • AMCAT / CoCubes Core CS", goal: "Strengthen OS, DBMS, CN, OOPs & technical debugging depth." },
+  { id: "capgemini-exceller-2026", stage: "Stage 9 • Capgemini Exceller 2026", goal: "Full 5-stage simulation incl. AI Literacy, Debugging & Prompt quality." },
+  { id: "prodesk-fullstack-26lpa", stage: "Stage 10 • Prodesk IT 11–26 LPA", goal: "Step into higher packages: REST/gRPC, Redis/Postgres, React & Agentic AI." },
+  { id: "product-oa-25lpa", stage: "Stage 11 • Tier-1 Product OA (25+ LPA)", goal: "Amazon/Flipkart/Atlassian bar: Sliding Window, DP, Locks, Caching & AI Scale." },
+  { id: "gate-cse-da-25lpa", stage: "Stage 12 • Elite GATE CS/DA & 25+ LPA", goal: "Final boss: COA, TOC, Compiler, Prob/Linear Algebra, ML, A* & System Design." },
 ];
 
 function getOrderedLadderPapers() {
@@ -63,20 +79,93 @@ function computeSafeExpression(expr) {
   return String(Number(out.toFixed(6)));
 }
 
+function dedupeShuffle(list, maxCount) {
+  const seen = new Set();
+  const unique = [];
+  for (const q of list) {
+    const k = (q.question || "").trim();
+    if (!k || seen.has(k) || !Array.isArray(q.options) || typeof q.answerIndex !== "number") continue;
+    seen.add(k);
+    unique.push(q);
+  }
+  return [...unique].sort(() => Math.random() - 0.5).slice(0, maxCount);
+}
+
 function buildMixedPaper() {
   const pool = MOCK_PAPERS.flatMap((p) =>
     p.questions.map((q) => ({ ...q, section: `${p.company.split("(")[0].trim()} • ${q.section}` }))
   );
-  const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 25);
   return {
     id: "mixed-mega-pyq",
-    company: "All-India Mixed Placement Survival Mock",
-    badge: "25 Random PYQs • Multi-Company",
-    durationMinutes: 25,
+    company: "All-India 60-Q Multi-Company Survival Marathon",
+    badge: "60 Shuffled Qs • 12 Companies",
+    durationMinutes: 60,
     negativeMarking: 0,
     cutoffPercent: 65,
-    description: "25 shuffled previous-year questions drawn across TCS NQT, Infosys, Accenture, Wipro/Cognizant/Capgemini, and AMCAT/CoCubes.",
-    questions: shuffled,
+    description: "60 shuffled questions drawn evenly across all 12 Company & Product placement papers (TCS, Infosys, Accenture, Deloitte, Cognizant, Capgemini, IBM, Prodesk, Product OA & GATE).",
+    questions: dedupeShuffle(pool, 60),
+  };
+}
+
+function buildFullGateMarathon() {
+  const gateMockQs = (MOCK_PAPERS.find((p) => p.id === "gate-cse-da-25lpa")?.questions || []).map((q) => ({ ...q, section: q.section }));
+  const pyqMcqs = GATE_10YR_PYQS.filter((q) => q.type === "MCQ").map((q) => ({
+    id: q.id,
+    section: `GATE ${q.year} ${q.stream} • ${q.subject}`,
+    question: q.question,
+    options: q.options,
+    answerIndex: q.answerIndex,
+    explanation: `${q.shortNote} ${(q.stepByStep || []).join(" ")}`,
+  }));
+  const corePool = [
+    ...gateMockQs,
+    ...pyqMcqs,
+    ...GATE_25LPA_QUIZ.map((q) => ({ ...q, section: `GATE 25 LPA • ${q.topic}` })),
+    ...ADVANCED_MATH_QUIZ.map((q) => ({ ...q, section: `GATE Math • ${q.topic}` })),
+    ...OS_QUIZ.map((q) => ({ ...q, section: `GATE OS • ${q.topic}` })),
+    ...CN_QUIZ.map((q) => ({ ...q, section: `GATE CN • ${q.topic}` })),
+    ...DBMS_QUIZ.map((q) => ({ ...q, section: `GATE DBMS • ${q.topic}` })),
+    ...APTITUDE_QUIZ.slice(0, 15).map((q) => ({ ...q, section: `GATE General Aptitude • ${q.topic}` })),
+  ];
+  return {
+    id: "marathon-gate-65",
+    company: "Full 65-Question GATE CS / DS+AI Marathon Blueprint",
+    badge: "65 Qs • 180 Mins • Calculator Included",
+    durationMinutes: 180,
+    negativeMarking: 0.33,
+    cutoffPercent: 60,
+    description: "True full-paper 65-question endurance mock combining 10-Yr GATE CS/DA PYQs, Gen Aptitude, Engg Math, OS, DBMS, CN, Algos, TOC, Compilers, ML & AI.",
+    questions: dedupeShuffle(corePool, 65),
+  };
+}
+
+function buildFullCapgeminiMarathon() {
+  const cgMockQs = MOCK_PAPERS.find((p) => p.id === "capgemini-exceller-2026")?.questions || [];
+  const pool = [
+    ...cgMockQs,
+    ...CAPGEMINI_10YR_PYQS.map((q) => ({
+      id: q.id,
+      section: `${q.era} • ${q.category}`,
+      question: q.question,
+      options: q.options,
+      answerIndex: q.answerIndex,
+      explanation: `${q.shortNote} ${(q.stepByStep || []).join(" ")}`,
+    })),
+    ...CAPGEMINI_TECH_QUIZ.map((q) => ({ ...q, section: `Stage 2B Tech • ${q.topic}` })),
+    ...CAPGEMINI_AI_LITERACY_QUIZ.map((q) => ({ ...q, section: `Stage 2A AI • ${q.topic}` })),
+    ...CAPGEMINI_STAGE1_ENGLISH.englishQuiz.map((q) => ({ ...q, section: `Stage 1 English • ${q.topic}` })),
+    ...ENGLISH_MASTERY_QUIZ.slice(0, 10).map((q) => ({ ...q, section: `Verbal Pro • ${q.topic}` })),
+    ...REASONING_QUIZ.slice(0, 6).map((q) => ({ ...q, section: `Reasoning • ${q.topic}` })),
+  ];
+  return {
+    id: "marathon-capgemini-55",
+    company: "Full 55-Question Capgemini 10-Yr & Exceller Marathon",
+    badge: "55 Qs • 75 Mins • All Rounds",
+    durationMinutes: 75,
+    negativeMarking: 0,
+    cutoffPercent: 70,
+    description: "Comprehensive 55-question Capgemini simulation across Pseudocode, Core CS/Cloud/SQL, AI Literacy, English Grammar, and Quant/Reasoning.",
+    questions: dedupeShuffle(pool, 55),
   };
 }
 
@@ -513,7 +602,7 @@ export function renderMockExamModule(root) {
 
     root.innerHTML = `
       <div class="subtabs">
-        <button type="button" class="subtab ${lobbyTab === "ladder" ? "active" : ""}" data-lt="ladder">1. Progressive Mock Ladder (Stage 1 → 8)</button>
+        <button type="button" class="subtab ${lobbyTab === "ladder" ? "active" : ""}" data-lt="ladder">1. Progressive Mock Ladder (Stage 1 → 12)</button>
         <button type="button" class="subtab ${lobbyTab === "gemini" ? "active" : ""}" data-lt="gemini">2. ✨ Gemini Infinite Mock Generator</button>
         <button type="button" class="subtab ${lobbyTab === "requests" ? "active" : ""}" data-lt="requests">3. 📩 Request New Content / Update (${(APP_STATE.progress.contentRequests || []).length})</button>
       </div>
@@ -537,7 +626,7 @@ export function renderMockExamModule(root) {
               <span class="badge green">FAMILIARIZE ONE BY ONE • STAGE ${recommendedPaper.ladderStep} RECOMMENDED NEXT</span>
               <h2 style="margin-top:8px;">Progressive Placement &amp; GATE Mock Ladder (${clearedCount}/${paperStats.length} Cleared)</h2>
               <p class="muted" style="margin:0; max-width:780px;">
-                Instead of random difficulty spikes, climb these <strong>8 stages in order</strong> — start with Stage 1 Warmup (or Study Mode first if you feel nervous), hit the cutoff, then advance to Prodesk 26 LPA &amp; GATE CS/DA!
+                Instead of random difficulty spikes, climb these <strong>12 company stages in order</strong> (or jump into the <strong>55-Q / 60-Q / 65-Q Full Marathon Exams</strong> below!).
               </p>
             </div>
             <div class="row-wrap">
@@ -630,48 +719,72 @@ export function renderMockExamModule(root) {
             : ""
         }
 
-        <div class="grid-2">
+        <div class="grid-3" style="margin-bottom:20px;">
           <div class="card stack-sm" style="border-color: rgba(99,102,241,0.45); background: linear-gradient(145deg, var(--bg-card), var(--bg-soft));">
             <div class="row-wrap" style="justify-content:space-between;">
-              <span class="badge green">BONUS SURVIVAL DRILL</span>
-              <span class="badge">25 Questions • 25 Mins</span>
+              <span class="badge green">GATE MARATHON</span>
+              <span class="badge">65 Qs • 180 Mins</span>
             </div>
-            <h3 style="margin:4px 0;">All-India Mixed Placement Survival Mock</h3>
-            <p class="muted" style="font-size:0.86rem; margin:0;">
-              Draws 25 shuffled questions across all 8 papers — use after clearing Stages 1–6 to test real-world adaptability!
-            </p>
+            <h3 style="margin:4px 0;">Full 65-Q GATE CS / DA Exam</h3>
+            <p class="muted" style="font-size:0.84rem; margin:0;">Full-length endurance simulation drawing from 10-Yr PYQs, Engg Math, Core CS, ML/AI &amp; GA.</p>
             <div class="row-wrap" style="margin-top:auto;">
-              <button type="button" class="btn-primary btn-sm" id="start-mixed-exam">Mixed Timed Exam</button>
-              <button type="button" class="btn-secondary btn-sm" id="start-mixed-study">Mixed Study Mode</button>
+              <button type="button" class="btn-primary btn-sm" id="start-gate65-exam">Start 65-Q Timed</button>
+              <button type="button" class="btn-secondary btn-sm" id="start-gate65-study">Study Mode</button>
             </div>
           </div>
 
-          <div class="card">
-            <h3>Recent Mock Exam History</h3>
-            ${
-              history.length
-                ? `
-              <table class="data-table">
-                <thead><tr><th>Mock Paper</th><th>Score</th><th>Accuracy</th></tr></thead>
-                <tbody>
-                  ${history
-                    .slice(0, 6)
-                    .map(
-                      (h) => `
-                    <tr>
-                      <td><strong>${escapeHtml(h.company)}</strong></td>
-                      <td>${escapeHtml(h.score)}</td>
-                      <td><span class="badge ${h.pct >= 65 ? "green" : "amber"}">${h.pct}%</span></td>
-                    </tr>
-                  `
-                    )
-                    .join("")}
-                </tbody>
-              </table>
-            `
-                : `<p class="muted" style="margin:0;">Complete Stage 1 in Study Mode first, then Timed Exam to record your score!</p>`
-            }
+          <div class="card stack-sm" style="border-color: rgba(16,185,129,0.45); background: linear-gradient(145deg, var(--bg-card), var(--green-soft));">
+            <div class="row-wrap" style="justify-content:space-between;">
+              <span class="badge amber">CAPGEMINI MARATHON</span>
+              <span class="badge">55 Qs • 75 Mins</span>
+            </div>
+            <h3 style="margin:4px 0;">Full 55-Q Capgemini 10-Yr Mock</h3>
+            <p class="muted" style="font-size:0.84rem; margin:0;">All Capgemini rounds combined: Pseudocode, AI Literacy, Cloud/SQL, English &amp; Logic.</p>
+            <div class="row-wrap" style="margin-top:auto;">
+              <button type="button" class="btn-primary btn-sm" id="start-cg55-exam">Start 55-Q Timed</button>
+              <button type="button" class="btn-secondary btn-sm" id="start-cg55-study">Study Mode</button>
+            </div>
           </div>
+
+          <div class="card stack-sm" style="border-color: rgba(34,211,238,0.45); background: linear-gradient(145deg, var(--bg-card), var(--bg-soft));">
+            <div class="row-wrap" style="justify-content:space-between;">
+              <span class="badge">ALL-COMPANY SURVIVAL</span>
+              <span class="badge">60 Qs • 60 Mins</span>
+            </div>
+            <h3 style="margin:4px 0;">All-India 12-Company Mega Mix</h3>
+            <p class="muted" style="font-size:0.84rem; margin:0;">Draws 60 shuffled questions across TCS, Infosys, Deloitte, Cognizant, Capgemini, Product OA &amp; GATE!</p>
+            <div class="row-wrap" style="margin-top:auto;">
+              <button type="button" class="btn-primary btn-sm" id="start-mixed-exam">60-Q Timed Exam</button>
+              <button type="button" class="btn-secondary btn-sm" id="start-mixed-study">Study Mode</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Recent Mock Exam History</h3>
+          ${
+            history.length
+              ? `
+            <table class="data-table">
+              <thead><tr><th>Mock Paper</th><th>Score</th><th>Accuracy</th></tr></thead>
+              <tbody>
+                ${history
+                  .slice(0, 6)
+                  .map(
+                    (h) => `
+                  <tr>
+                    <td><strong>${escapeHtml(h.company)}</strong></td>
+                    <td>${escapeHtml(h.score)}</td>
+                    <td><span class="badge ${h.pct >= 65 ? "green" : "amber"}">${h.pct}%</span></td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          `
+              : `<p class="muted" style="margin:0;">Complete Stage 1 in Study Mode first, then Timed Exam to record your score!</p>`
+          }
         </div>
       `;
 
@@ -699,6 +812,10 @@ export function renderMockExamModule(root) {
         lobbyTab = "gemini";
         renderLobby();
       });
+      body.querySelector("#start-gate65-exam")?.addEventListener("click", () => startPaper(buildFullGateMarathon(), "exam"));
+      body.querySelector("#start-gate65-study")?.addEventListener("click", () => startPaper(buildFullGateMarathon(), "study"));
+      body.querySelector("#start-cg55-exam")?.addEventListener("click", () => startPaper(buildFullCapgeminiMarathon(), "exam"));
+      body.querySelector("#start-cg55-study")?.addEventListener("click", () => startPaper(buildFullCapgeminiMarathon(), "study"));
       body.querySelector("#start-mixed-exam").addEventListener("click", () => startPaper(buildMixedPaper(), "exam"));
       body.querySelector("#start-mixed-study").addEventListener("click", () => startPaper(buildMixedPaper(), "study"));
     } else if (lobbyTab === "gemini") {

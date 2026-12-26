@@ -1,6 +1,51 @@
 // 10-Year Traceable GATE CSE (2017–2026) & GATE Data Science + AI (2024–2026) Vault.
 // Note on exam history: GATE CSE ran all 10 years (2017–2026); GATE DA launched as a dedicated paper in 2024 (2024–2026).
 
+export const GATE_OFFICIAL_PDF_VOLUMES = [
+  {
+    id: "go-cs-v1",
+    title: "GATEOverflow CSE Complete Vol. 1 PDF",
+    scope: "Gen Aptitude, Discrete Math, Digital Logic, COA, C & Data Structures (30+ Years Official Key Compendium)",
+    tag: "1,000+ Official Qs Free",
+    url: "https://github.com/GATEOverflow/GO-PDFs/releases/download/gatecse-2027/filter1_volume1.pdf"
+  },
+  {
+    id: "go-cs-v2",
+    title: "GATEOverflow CSE Complete Vol. 2 PDF",
+    scope: "Algorithms, TOC, Compiler Design, Operating Systems, DBMS & Computer Networks (Official Keys + Community Proofs)",
+    tag: "Full Core CS PDF",
+    url: "https://github.com/GATEOverflow/GO-PDFs/releases/download/gatecse-2027/filter1_volume2.pdf"
+  },
+  {
+    id: "go-da-full",
+    title: "GATEOverflow DA Complete Book PDF (DS + AI/ML)",
+    scope: "All Official GATE DA Papers & Solutions: Probability, Linear Algebra, Calculus, Python DSA, DBMS, ML & AI",
+    tag: "Complete GATE DA",
+    url: "https://github.com/GATEOverflow/GO-PDFs/releases/download/gateda-2027/da.pdf"
+  },
+  {
+    id: "go-em-full",
+    title: "GATE Engineering Mathematics Compendium PDF",
+    scope: "Discrete Math, Linear Algebra, Calculus & Probability across all official GATE papers",
+    tag: "All Math PYQs",
+    url: "https://github.com/GATEOverflow/GO-PDFs/releases/download/gate-2027-common/em.pdf"
+  },
+  {
+    id: "go-apt-full",
+    title: "GATE General Aptitude Volume 1 PDF",
+    scope: "Quant, Analytical Reasoning & Verbal GA 15-mark scoring questions across streams",
+    tag: "15-Mark GA Prep",
+    url: "https://github.com/GATEOverflow/GO-PDFs/releases/download/cat-2026/aptitude-volume1.pdf"
+  },
+  {
+    id: "practice-pyq-db",
+    title: "PracticePYQ Interactive 1,600+ GATE DB",
+    scope: "Filter official GATE CS & DA questions year-by-year and subject-by-subject interactively",
+    tag: "1,600+ Interactive DB",
+    url: "https://practicepyq.com/"
+  }
+];
+
 export const GATE_10YR_INDEX = [
   {
     year: 2026,
@@ -861,5 +906,371 @@ export const GATE_10YR_PYQS = [
       "Step 2 (Maximum Height): Right- or left-skewed linear chain of 15 nodes has 14 edges => height = 15 - 1 = 14."
     ],
     trap: "Always verify height base convention! Single node height = 0 gives (3, 14); single node height = 1 would shift both by +1 to (4, 15)."
+  },
+
+  // ==================== EXPANDED SUBJECT COVERAGE (C, Digital Logic, TOC, Compiler, Discrete, GA, AI Search, ML) ====================
+  {
+    id: "g20-cs-c1",
+    year: 2020,
+    stream: "CS",
+    paperTag: "GATE CS 2020 (IIT Delhi)",
+    subject: "Algorithms & DS",
+    type: "NAT",
+    marks: 2,
+    question: "Consider the C functions:\nint fun1(int n) { static int i = 0; if (n > 0) { ++i; fun1(n - 1); } return i; }\nint fun2(int n) { static int i = 0; if (n > 0) { i = i + fun1(n); fun2(n - 1); } return i; }\nWhat integer is returned by `fun2(5)`?",
+    natAnswer: 55,
+    natMin: 55,
+    natMax: 55,
+    shortNote: "`static int i` inside `fun1` is initialized ONLY once for the entire program — its value accumulates across separate `fun1` calls!",
+    stepByStep: [
+      "Step 1: Trace calls from `fun2(5)`: calls `fun1(5)` (increments `fun1.i` 5 times -> 5), then `fun2(4)`.",
+      "Step 2: `fun1(4)` starts with `fun1.i = 5` and adds 4 -> returns 9; similarly `fun1(3)->12`, `fun1(2)->14`, `fun1(1)->15`.",
+      "Step 3: `fun2.i` accumulates `5 + 9 + 12 + 14 + 15 = 55`."
+    ],
+    trap: "Resetting `static int i = 0` inside `fun1` back to 0 on every outer call gives `5+4+3+2+1 = 15` (wrong!)."
+  },
+  {
+    id: "g20-cs-c2",
+    year: 2020,
+    stream: "CS",
+    paperTag: "GATE CS 2020 (IIT Delhi)",
+    subject: "Algorithms & DS",
+    type: "NAT",
+    marks: 1,
+    question: "In C: `int a[4][5] = {{1,2,3,4,5}, {6,7,8,9,10}, {11,12,13,14,15}, {16,17,18,19,20}};` What is printed by `printf(\"%d\", *(*(a + **a + 2) + 3));`?",
+    natAnswer: 19,
+    natMin: 19,
+    natMax: 19,
+    shortNote: "Collapse `*(ptr + k)` to `ptr[k]` cleanly! `**a` is `a[0][0] = 1`, so expression reduces to `a[1 + 2][3] = a[3][3]`.",
+    stepByStep: [
+      "Step 1: `**a` = `*(*a)` = `a[0][0]` = `1`.",
+      "Step 2: Substitute: `*(*(a + 1 + 2) + 3)` = `*(*(a + 3) + 3)`.",
+      "Step 3: `*(a + 3)` points to row index 3 -> `a[3][3]` = `19` (0-indexed!)."
+    ],
+    trap: "Using 1-based row/column indexing gives column `3` in row `3` wrong — C arrays are ALWAYS 0-indexed!"
+  },
+  {
+    id: "g21-cs-c3",
+    year: 2021,
+    stream: "CS",
+    paperTag: "GATE CS 2021 Set 2 (IIT Bombay)",
+    subject: "Algorithms & DS",
+    type: "NAT",
+    marks: 2,
+    question: "Consider C function:\nint f(int x, int y) { if (x==1 || y==1) return 1; if (x==y) return x; if (x>y) return f(x-y, y); return f(x, y-x); }\nWhat does `f(15, 255)` return?",
+    natAnswer: 15,
+    natMin: 15,
+    natMax: 15,
+    shortNote: "Repeated subtraction recursion computes Euclid's `GCD(x, y)`! Check `255 % 15 = 0` -> converges directly at `15`.",
+    stepByStep: [
+      "Step 1: Notice `f` subtracts the smaller integer from the larger until both equal `GCD(x, y)`.",
+      "Step 2: `255 = 15 × 17`, so subtracting 15 repeatedly sixteen times leaves `f(15, 15) = 15`."
+    ],
+    trap: "Subtracting by hand blindly 16 times wastes 45 seconds — recognize Euclidean subtraction immediately!"
+  },
+  {
+    id: "g23-dl-1",
+    year: 2023,
+    stream: "CS",
+    paperTag: "GATE CS 2023 Q.45 (IIT Kanpur)",
+    subject: "Computer Organization",
+    type: "MCQ",
+    marks: 2,
+    question: "Consider two IEEE-754 single-precision floating point numbers `P = 0xC1800000` and `Q = 0x3F5C2EF4`. What is `P × Q` in IEEE-754 single precision?",
+    options: ["0x404C2EF4", "0x405C2EF4", "0xC15C2EF4", "0xC14C2EF4"],
+    answerIndex: 2,
+    shortNote: "Multiply signs (XOR), ADD unbiased exponents, multiply `1.M_P × 1.M_Q`! Notice `P = -16 = -2^4` has `M_P = 0` cleanly!",
+    stepByStep: [
+      "Step 1: Unpack `P = C1800000`: sign = `1` (neg), biased exp `10000011_2 = 131` (true exp `131 - 127 = 4`), mantissa = `0` => `P = -1.0 × 2^4`.",
+      "Step 2: Unpack `Q = 3F5C2EF4`: sign = `0` (pos), biased exp `01111110_2 = 126` (true exp `-1`), mantissa = `5C2EF4`.",
+      "Step 3: Multiply: sign = `1 XOR 0 = 1` (starts with `C` or `8`+), true exp = `4 + (-1) = 3` (biased `3 + 127 = 130 = 10000010_2`), mantissa stays `1.0 × 1.5C2EF4 = 1.5C2EF4`!",
+      "Step 4: Pack `[1][10000010][101 1100 0010 1110 1111 0100]` in hex nibbles = `1100 0001 0101 ...` = `0xC15C2EF4`."
+    ],
+    trap: "Notice converting `P` to decimal only works cleanly here because `P`'s mantissa bits are all 0 (`1.0 × 2^4`), so `Q`'s mantissa stays IDENTICAL (`5C2EF4`)!"
+  },
+  {
+    id: "g18-dl-1",
+    year: 2018,
+    stream: "CS",
+    paperTag: "GATE CS 2018 Q.49 (IIT Guwahati)",
+    subject: "Computer Organization",
+    type: "NAT",
+    marks: 2,
+    question: "For Boolean function `F(P,Q,R,S) = Σm(0, 2, 5, 7, 9, 11) + d(3, 8, 10, 12, 14)`, how many Essential Prime Implicants (EPIs) exist?",
+    natAnswer: 3,
+    natMin: 3,
+    natMax: 3,
+    shortNote: "Don't-cares `d(...)` NEVER create extra required minterms — only real minterms `m(...)` require coverage to prove an EPI!",
+    stepByStep: [
+      "Step 1: Minterm `0 (0000)` is ONLY inside prime implicant quad `{0, 2, 8, 10}` (`Q'S'`) => EPI #1.",
+      "Step 2: Minterm `5 (0101)` is ONLY inside prime implicant pair `{5, 7}` (`P'QS`) because 13 and 15 are 0 => EPI #2.",
+      "Step 3: Minterm `9 (1001)` is ONLY inside prime implicant quad `{8, 9, 10, 11}` (`PQ'`) => EPI #3. Together all 6 minterms are covered -> 3 EPIs."
+    ],
+    trap: "Creating an unnecessary quad `{8,10,12,14}` solely from don't-cares!"
+  },
+  {
+    id: "g25-da-b1",
+    year: 2025,
+    stream: "DA",
+    paperTag: "GATE DA 2025 Q.31 (IIT Roorkee)",
+    subject: "AI/ML & Probability",
+    type: "NAT",
+    marks: 2,
+    question: "Box-1 has (2 black, 1 white), Box-2 has (1 black, 2 white), Box-3 has (3 black, 3 white). Box priors: P(B1)=1/2, P(B2)=1/6, P(B3)=1/3. A box is chosen at random and 1 white ball is drawn. Find P(Box-2 | White). (2 decimals)",
+    natAnswer: 0.25,
+    natMin: 0.24,
+    natMax: 0.26,
+    shortNote: "Bayes Rule: P(B2 | W) = [P(B2)P(W|B2)] / Σ_i [P(Bi)P(W|Bi)].",
+    stepByStep: [
+      "Step 1: Joint White probabilities: B1 -> (1/2)*(1/3) = 1/6; B2 -> (1/6)*(2/3) = 1/9; B3 -> (1/3)*(3/6) = 1/6.",
+      "Step 2: Total P(White) = 1/6 + 1/9 + 1/6 = 2/6 + 1/9 = 3/9 + 1/9 = 4/9.",
+      "Step 3: P(Box-2 | W) = (1/9) / (4/9) = 1/4 = 0.25."
+    ],
+    trap: "Assuming equal prior `1/3` per box when explicit uneven priors `1/2, 1/6, 1/3` were given."
+  },
+  {
+    id: "g24-da-b2",
+    year: 2024,
+    stream: "DA",
+    paperTag: "GATE DA 2024 Q.64 (IISc Bengaluru)",
+    subject: "AI/ML & Probability",
+    type: "NAT",
+    marks: 2,
+    question: "In a 4-node Bayesian Network (`U -> V`, `U -> W`, and `V, W -> Z`), CPTs give: P(U=1)=0.5, P(V=1|U=1)=0.5, P(W=1|U=1)=1.0, and P(Z=1|V=1,W=1)=0.5. Compute the joint probability P(U=1, V=1, W=1, Z=1).",
+    natAnswer: 0.125,
+    natMin: 0.124,
+    natMax: 0.126,
+    shortNote: "Bayesian Network Factorization: P(X_1..X_n) = Π_i P(X_i | Parents(X_i)).",
+    stepByStep: [
+      "Step 1: Chain factorizes cleanly by DAG parents: P(U,V,W,Z) = P(U) · P(V|U) · P(W|U) · P(Z|V,W).",
+      "Step 2: Substitute all =1 values: 0.5 × 0.5 × 1.0 × 0.5 = 0.125."
+    ],
+    trap: "Multiplying extra unused CPT rows (`U=0`, `V=0`) instead of evaluating ONLY parents at `1`."
+  },
+  {
+    id: "g24-da-ai1",
+    year: 2024,
+    stream: "DA",
+    paperTag: "GATE DA 2024 (IISc Bengaluru)",
+    subject: "AI/ML & Linear Algebra",
+    type: "MCQ",
+    marks: 1,
+    question: "Let `h1(n)` and `h2(n)` be two non-negative ADMISSIBLE heuristics (`0 <= h1(n) <= h*(n)` and `0 <= h2(n) <= h*(n)`) for A* graph search. Which derived heuristic is ALWAYS guaranteed to remain admissible?",
+    options: [
+      "h1(n) + h2(n)",
+      "max(h1(n), h2(n))",
+      "h1(n) × h2(n)",
+      "2 × max(h1(n), h2(n))"
+    ],
+    answerIndex: 1,
+    shortNote: "Admissible means `h(n) <= true cost h*(n)` for every node! If both `h1, h2 <= h*`, their `max` (and `min` or average) is ALWAYS `<= h*`!",
+    stepByStep: [
+      "Step 1: Suppose `h1(n) = 4, h2(n) = 4` and exact cost `h*(n) = 5` (both admissible).",
+      "Step 2: Sum = `8 > 5` (inadmissible!), Product = `16 > 5` (inadmissible!), `2*max = 8 > 5` (inadmissible!).",
+      "Step 3: Since both `h1 <= h*` and `h2 <= h*`, `max(h1, h2) <= h*` ALWAYS holds AND tightly dominates both!"
+    ],
+    trap: "Picking `h1 + h2` thinking stronger heuristics add cleanly — summing admissible heuristics often overestimates `h*` and breaks A* optimality!"
+  },
+  {
+    id: "g25-da-sql",
+    year: 2025,
+    stream: "DA",
+    paperTag: "GATE DA 2025 Q.33 Pattern (IIT Roorkee)",
+    subject: "DBMS & SQL",
+    type: "NAT",
+    marks: 1,
+    question: "Relation `Loan(id, branch, amount)` has 5 rows: `(1,'SR Nagar',1200)`, `(2,'SR Nagar',2000)`, `(3,'Madhapur',2500)`, `(4,'Banjara',3000)`, `(5,'Madhapur',2100)`. How many rows are returned by:\n`SELECT id FROM Loan WHERE amount > (SELECT MAX(amount) FROM Loan WHERE branch='SR Nagar');`",
+    natAnswer: 3,
+    natMin: 3,
+    natMax: 3,
+    shortNote: "Inner scalar subquery evaluates ONCE (`MAX = 2000`), then outer `WHERE` filters strictly `amount > 2000`.",
+    stepByStep: [
+      "Step 1: Inner subquery filters `branch = 'SR Nagar'` -> rows {1200, 2000} -> `MAX(amount) = 2000`.",
+      "Step 2: Outer query selects rows with `amount > 2000` -> ids 3 (2500), 4 (3000), 5 (2100) => 3 rows."
+    ],
+    trap: "Using `>=` instead of `>` accidentally includes `2000` (`4` rows instead of `3`)."
+  },
+  {
+    id: "g24-da-dt",
+    year: 2024,
+    stream: "DA",
+    paperTag: "GATE DA 2024 ML Core (IISc Bengaluru)",
+    subject: "AI/ML & Probability",
+    type: "NAT",
+    marks: 2,
+    question: "A 4-sample dataset has 2 Positive and 2 Negative labels. Splitting on binary feature `F` creates Left child `(2 Pos, 0 Neg)` and Right child `(0 Pos, 2 Neg)`. Compute `InformationGain(Y, F)` in bits (log base 2).",
+    natAnswer: 1,
+    natMin: 1,
+    natMax: 1,
+    shortNote: "Information Gain = `H(Parent) - WeightedSum(H(Children))`. Even 50/50 split has max binary entropy `H = 1.0 bit`; pure leaf has `H = 0`!",
+    stepByStep: [
+      "Step 1: Parent entropy `H(2/4, 2/4) = -(0.5 log2 0.5 + 0.5 log2 0.5) = 1.0` bit.",
+      "Step 2: Left child is pure `(2,0)` -> `H = 0`; Right child is pure `(0,2)` -> `H = 0`.",
+      "Step 3: `IG = 1.0 - (0.5 * 0 + 0.5 * 0) = 1.0` bit."
+    ],
+    trap: "Confusing Gini Impurity (`0.5`) with Shannon Entropy (`1.0`)."
+  },
+  {
+    id: "g26-da-opt",
+    year: 2026,
+    stream: "DA",
+    paperTag: "GATE DA 2026 Optimization Drill",
+    subject: "AI/ML & Linear Algebra",
+    type: "NAT",
+    marks: 2,
+    question: "Consider minimizing `f(x) = x^2 - 6x + 14` via Gradient Descent starting at `x_0 = 0` with step size (learning rate) `α = 0.2`. What is `x_2` after 2 iterations? (Exact decimals)",
+    natAnswer: 1.92,
+    natMin: 1.91,
+    natMax: 1.93,
+    shortNote: "GD update: `x_{t+1} = x_t - α · f'(x_t)`. Compute `f'(x) = 2x - 6` cleanly at each iterate.",
+    stepByStep: [
+      "Step 1: Gradient `f'(x) = 2x - 6`.",
+      "Step 2: At `x_0 = 0`, `f'(0) = -6` => `x_1 = 0 - 0.2(-6) = 1.2`.",
+      "Step 3: At `x_1 = 1.2`, `f'(1.2) = 2(1.2) - 6 = -3.6` => `x_2 = 1.2 - 0.2(-3.6) = 1.2 + 0.72 = 1.92`."
+    ],
+    trap: "Adding instead of subtracting the gradient (`0 + (-1.2)` moves UP the convex bowl away from minimum `x* = 3`!)."
+  },
+  {
+    id: "g21-dm-1",
+    year: 2021,
+    stream: "CS",
+    paperTag: "GATE CS 2021 Discrete Math Drill",
+    subject: "Algorithms & DS",
+    type: "NAT",
+    marks: 1,
+    question: "A simple connected planar graph has `V = 12` vertices and `E = 22` edges. Into how many regions (faces) `F` does it divide the plane?",
+    natAnswer: 12,
+    natMin: 12,
+    natMax: 12,
+    shortNote: "Euler's Planar Graph Formula: `V - E + F = 2` (always includes the unbounded outer region!).",
+    stepByStep: [
+      "Step 1: Apply `V - E + F = 2` for a connected planar graph.",
+      "Step 2: `12 - 22 + F = 2` => `-10 + F = 2` => `F = 12` faces."
+    ],
+    trap: "Forgetting the infinite outer face -> subtracting 1 wrongly (`11` instead of `12`)."
+  },
+  {
+    id: "g19-algo-2",
+    year: 2019,
+    stream: "CS",
+    paperTag: "GATE CS 2019 Recurrence Drill",
+    subject: "Algorithms & DS",
+    type: "MCQ",
+    marks: 2,
+    question: "Solve the divide-and-conquer recurrence `T(n) = 2T(n/2) + n log2(n)` (with `T(1) = 1`):",
+    options: ["Θ(n log n)", "Θ(n log^2 n)", "Θ(n^2)", "Θ(n)"],
+    answerIndex: 1,
+    shortNote: "Extended Master Theorem Case 2: if `f(n) = Θ(n^(log_b a) · log^k n)`, solution adds 1 power -> `Θ(n^(log_b a) · log^(k+1) n)`!",
+    stepByStep: [
+      "Step 1: `a = 2, b = 2 => n^(log_2 2) = n^1`.",
+      "Step 2: Compare `f(n) = n · (log n)^1` with `n^1`: exact Case 2 match with `k = 1`.",
+      "Step 3: `T(n) = Θ(n · log^(1+1) n) = Θ(n log^2 n)`."
+    ],
+    trap: "Trying Master Case 3 blindly (`n log n` is NOT polynomially larger than `n^1` by any `n^ε`, `ε > 0`!)."
+  },
+  {
+    id: "g22-toc-dcfl",
+    year: 2022,
+    stream: "CS",
+    paperTag: "GATE CS 2022 TOC Closure Drill",
+    subject: "TOC & Compilers",
+    type: "MCQ",
+    marks: 1,
+    question: "Which formal language class is CLOSED under Complement yet NOT closed under Union or Intersection?",
+    options: [
+      "Regular Languages",
+      "Context-Free Languages (CFL)",
+      "Deterministic Context-Free Languages (DCFL)",
+      "Recursive Languages"
+    ],
+    answerIndex: 2,
+    shortNote: "DCFLs can flip accept/non-accept states cleanly (`closed under Complement`) — yet intersecting `{a^n b^n c^m}` and `{a^m b^n c^n}` escapes CFL completely!",
+    stepByStep: [
+      "Regular & Recursive languages are closed under Union, Intersection AND Complement.",
+      "General CFLs are closed under Union, NOT under Intersection or Complement.",
+      "DCFLs (accepted by DPDA) ARE closed under Complement cleanly, NOT under Union or Intersection."
+    ],
+    trap: "Assuming Complement closure automatically implies Union closure — De Morgan requires Intersection closure too!"
+  },
+  {
+    id: "g23-cd-sdd",
+    year: 2023,
+    stream: "CS",
+    paperTag: "GATE CS 2023 Compiler SDD Drill",
+    subject: "TOC & Compilers",
+    type: "MCQ",
+    marks: 1,
+    question: "Which statement accurately differentiates S-attributed vs L-attributed Syntax-Directed Definitions (SDD)?",
+    options: [
+      "S-attributed allows only synthesized attributes (works bottom-up with LR parsers); L-attributed also permits inherited attributes strictly from parent or left siblings",
+      "L-attributed attributes may freely depend on right siblings",
+      "S-attributed uses inherited attributes from children",
+      "L-attributed cannot be evaluated during DFS parse-tree traversal"
+    ],
+    answerIndex: 0,
+    shortNote: "S-attributed ⊂ L-attributed! Bottom-up `LR` loves S-attributed (postorder evaluation); top-down `LL` supports L-attributed in one left-to-right DFS pass.",
+    stepByStep: [
+      "S-attributed SDD depends strictly on children's synthesized attributes.",
+      "L-attributed SDD permits synthesized attributes AND inherited attributes depending only on parent or siblings to the LEFT."
+    ],
+    trap: "Thinking right-sibling dependencies are valid in L-attributed (`L` literally stands for Left-to-right!)."
+  },
+  {
+    id: "g25-ga-1",
+    year: 2025,
+    stream: "CS",
+    paperTag: "GATE 2025 General Aptitude",
+    subject: "General Aptitude",
+    type: "NAT",
+    marks: 1,
+    question: "Find the positive real value of `x` satisfying `log2(x) + log2(x - 2) = 3`.",
+    natAnswer: 4,
+    natMin: 4,
+    natMax: 4,
+    shortNote: "Combine logs (`log a + log b = log(ab)`), then verify argument positivity (`x > 2`) before accepting roots!",
+    stepByStep: [
+      "Step 1: `log2(x(x - 2)) = 3` => `x(x - 2) = 2^3 = 8`.",
+      "Step 2: `x^2 - 2x - 8 = 0` => `(x - 4)(x + 2) = 0` -> `x = 4` or `x = -2`.",
+      "Step 3: Domain requires `x > 2` -> `x = 4` only."
+    ],
+    trap: "Accepting negative root `-2` without checking log domain (`log(-2)` is undefined over reals!)."
+  },
+  {
+    id: "g26-ga-2",
+    year: 2026,
+    stream: "CS",
+    paperTag: "GATE 2026 General Aptitude",
+    subject: "General Aptitude",
+    type: "NAT",
+    marks: 1,
+    question: "The arithmetic mean of 5 observations is 24. If one observation recorded as 16 is corrected to 26, what is the updated mean?",
+    natAnswer: 26,
+    natMin: 26,
+    natMax: 26,
+    shortNote: "Mean Delta Shortcut: `NewMean = OldMean + (NetChange / N)` = `24 + (26 - 16)/5 = 26`!",
+    stepByStep: [
+      "Step 1: Net sum increase = `26 - 16 = +10`.",
+      "Step 2: Divide +10 evenly across 5 items => `+2` to average -> `24 + 2 = 26`."
+    ],
+    trap: "Adding `(26 - 16)` without dividing by N=5."
+  },
+  {
+    id: "g24-cs-tree",
+    year: 2024,
+    stream: "CS",
+    paperTag: "GATE CS 2024 Graph Span Drill",
+    subject: "Algorithms & DS",
+    type: "NAT",
+    marks: 2,
+    question: "A connected undirected simple graph has `N = 10` vertices and `E = 15` edges. How many minimum edges MUST be removed so every cycle disappears while keeping all 10 vertices connected?",
+    natAnswer: 6,
+    natMin: 6,
+    natMax: 6,
+    shortNote: "Cycle Rank / Nullity of a connected graph = `E - (N - 1)` = chords outside a Spanning Tree.",
+    stepByStep: [
+      "Step 1: A connected acyclic graph spanning all `N = 10` vertices is a tree, having `N - 1 = 9` edges.",
+      "Step 2: Number of cycle edges to remove = `15 - 9 = 6`."
+    ],
+    trap: "Removing `E - N = 5` leaves 10 edges -> guarantees at least one cycle still exists!"
   }
 ];
