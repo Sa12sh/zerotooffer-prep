@@ -8,8 +8,15 @@ import {
   CAPGEMINI_TECH_NOTES,
   CAPGEMINI_TECH_QUIZ,
 } from "../data/capgemini_exceller.js";
-import { APP_STATE, escapeHtml, saveProgress, showToast } from "./app.js";
+import {
+  CAPGEMINI_10YR_PYQS,
+  CAPGEMINI_10YR_TIMELINE,
+  CAPGEMINI_CODING_PYQS,
+  CAPGEMINI_CONCEPTS_FROM_ZERO,
+} from "../data/capgemini_10yr_academy.js";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js";
 import { runCodeSmart } from "./runtime_client.js";
+import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 function mountRepeatableQuiz(container, questions, title) {
   let order = [...questions].sort(() => Math.random() - 0.5);
@@ -520,8 +527,234 @@ function mountCognitiveGamesArena(container) {
   renderArena();
 }
 
+function mountCapgemini10YrVault(container) {
+  let eraFilter = "All";
+  let catFilter = "All";
+  let studyAllMode = false;
+  const openSolIds = new Set();
+  const pickedMap = {};
+  let codeIdx = 0;
+  let codeLang = APP_STATE.progress.preferredLang === "cpp" ? "cpp" : "python";
+
+  function getSolvedSet() {
+    return new Set(APP_STATE.progress.capgeminiSolved || []);
+  }
+
+  function paint() {
+    const solvedSet = getSolvedSet();
+    const eras = ["All", ...CAPGEMINI_10YR_TIMELINE.map((e) => e.era)];
+    const cats = ["All", ...new Set(CAPGEMINI_10YR_PYQS.map((q) => q.category))];
+    const filtered = CAPGEMINI_10YR_PYQS.filter((q) => {
+      if (eraFilter !== "All" && q.era !== eraFilter) return false;
+      if (catFilter !== "All" && q.category !== catFilter) return false;
+      return true;
+    });
+    const codeProb = CAPGEMINI_CODING_PYQS[codeIdx];
+
+    container.innerHTML = `
+      <div class="hero-banner" style="margin-bottom:16px;">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <div>
+            <span class="badge green">10-YEAR ARCHIVE (2017–2026) • ${solvedSet.size}/${CAPGEMINI_10YR_PYQS.length} PYQs SOLVED</span>
+            <h2 style="margin-top:8px;">Past 10 Years Capgemini Questions &amp; Step-by-Step Traces</h2>
+            <p class="muted" style="margin:0; max-width:820px;">Traced across CoCubes (2017–19), Online Pseudocode &amp; Games (2020–22), and Exceller + AI Literacy + Coding (2023–26).</p>
+          </div>
+          <div class="row-wrap">
+            <button type="button" class="btn-sm ${!studyAllMode ? "btn-primary" : "btn-secondary"}" id="cg10-prac-btn">🧪 Practice Mode</button>
+            <button type="button" class="btn-sm ${studyAllMode ? "btn-primary" : "btn-secondary"}" id="cg10-study-btn">📖 Study All Traces + Short Notes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:16px;">
+        ${CAPGEMINI_10YR_TIMELINE.map((e) => {
+          const cnt = CAPGEMINI_10YR_PYQS.filter((q) => q.era === e.era).length;
+          const act = eraFilter === e.era;
+          return `
+            <div class="card gate-year-pill ${act ? "active" : ""}" data-era="${escapeHtml(e.era)}" role="button" tabindex="0">
+              <div class="row-wrap" style="justify-content:space-between;">
+                <span class="badge amber">${escapeHtml(e.era)}</span>
+                <span class="badge">${cnt} PYQs</span>
+              </div>
+              <h4 style="margin:8px 0 4px;">${escapeHtml(e.patternName)}</h4>
+              <div class="muted" style="font-size:0.8rem; margin-bottom:4px;">${escapeHtml(e.weightageFocus)}</div>
+              <div style="font-size:0.82rem;"><strong>Focus:</strong> ${escapeHtml(e.takeaway)}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <div class="row-wrap">
+            <span class="muted" style="font-size:0.8rem; font-weight:700;">ERA:</span>
+            ${eras.map((er) => `<button type="button" class="btn-sm ${eraFilter === er ? "btn-primary" : "btn-secondary"} cg10-era-btn" data-er="${escapeHtml(er)}">${escapeHtml(er)}</button>`).join("")}
+          </div>
+          <div class="row-wrap">
+            <span class="muted" style="font-size:0.8rem; font-weight:700;">TOPIC:</span>
+            ${cats.map((ct) => `<button type="button" class="btn-sm ${catFilter === ct ? "btn-primary" : "btn-secondary"} cg10-cat-btn" data-ct="${escapeHtml(ct)}">${escapeHtml(ct)}</button>`).join("")}
+          </div>
+        </div>
+      </div>
+
+      <div class="stack-md" style="margin-bottom:22px;">
+        ${filtered
+          .map((q, idx) => {
+            const picked = pickedMap[q.id];
+            const isOpen = studyAllMode || openSolIds.has(q.id);
+            const isSolved = solvedSet.has(q.id);
+            return `
+            <div class="card gate-pyq-card">
+              <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
+                <div class="row-wrap">
+                  <span class="badge amber">${escapeHtml(q.era)}</span>
+                  <span class="badge">${escapeHtml(q.category)}</span>
+                  <span class="muted" style="font-size:0.8rem;">#${idx + 1} • ${escapeHtml(q.yearTag)}</span>
+                </div>
+                ${isSolved ? `<span class="badge green">✓ Solved</span>` : ""}
+              </div>
+              <div class="code-block" style="font-family:var(--font-mono); font-size:0.91rem; white-space:pre-wrap; line-height:1.58;">${formatRichText(q.question)}</div>
+              <div class="stack-sm" style="margin-top:10px;">
+                ${q.options
+                  .map((opt, oi) => {
+                    const cls = picked !== undefined ? (oi === q.answerIndex ? " correct" : oi === picked ? " wrong" : "") : "";
+                    return `<button type="button" class="quiz-option cg10-opt${cls}" data-qid="${q.id}" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`;
+                  })
+                  .join("")}
+              </div>
+              <div class="row-wrap" style="justify-content:space-between; margin-top:10px;">
+                <button type="button" class="btn-secondary btn-sm cg10-sol-btn" data-qid="${q.id}">
+                  ${isOpen ? "▲ Hide Step-by-Step Trace" : "📖 Reveal Trick & Step-by-Step Trace"}
+                </button>
+              </div>
+              ${
+                isOpen
+                  ? `<div class="gate-solution-box">
+                      <div style="font-weight:700; color:var(--green); margin-bottom:6px;">✅ Answer: ${String.fromCharCode(65 + q.answerIndex)}. ${escapeHtml(q.options[q.answerIndex])}</div>
+                      <div class="short-notes-box" style="margin-bottom:8px;">
+                        <div class="study-eyebrow indigo">⚡ Fast Exam Trick</div>
+                        <div style="font-size:0.88rem;">${formatRichText(q.shortNote)}</div>
+                      </div>
+                      <ol style="margin:0; padding-left:20px; font-size:0.87rem;">
+                        ${q.stepByStep.map((s) => `<li style="margin-bottom:4px;">${formatRichText(s)}</li>`).join("")}
+                      </ol>
+                    </div>`
+                  : ""
+              }
+            </div>
+          `;
+          })
+          .join("")}
+      </div>
+
+      <div class="card stack-md">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <div>
+            <span class="badge green">LIVE CODING PYQ SANDBOX (PYTHON 3 / C++17)</span>
+            <h3 style="margin:6px 0 2px;">Most Repeated Capgemini Coding Round Problems</h3>
+            <p class="muted" style="margin:0; font-size:0.85rem;">Solve these 3 classic Capgemini coding PYQs live to build zero-panic confidence.</p>
+          </div>
+          <select id="cg-code-lang" style="width:auto;">
+            <option value="python" ${codeLang === "python" ? "selected" : ""}>Python 3</option>
+            <option value="cpp" ${codeLang === "cpp" ? "selected" : ""}>C++17</option>
+          </select>
+        </div>
+        <div class="row-wrap">
+          ${CAPGEMINI_CODING_PYQS.map((p, i) => `<button type="button" class="btn-sm ${i === codeIdx ? "btn-primary" : "btn-secondary"} cg-code-pick" data-ci="${i}">${escapeHtml(p.title)}</button>`).join("")}
+        </div>
+        <div class="callout">${escapeHtml(codeProb.description)}</div>
+        <textarea class="code-editor" id="cg-code-ed" spellcheck="false" style="min-height:165px;">${escapeHtml(codeProb.starter[codeLang])}</textarea>
+        <div class="row-wrap">
+          <button type="button" class="btn-primary" id="cg-code-run">▶ Run Test Cases</button>
+          <button type="button" class="btn-secondary btn-sm" id="cg-code-sol">👁 Load Clean Solution</button>
+          <button type="button" class="btn-secondary btn-sm" id="cg-code-rst">↺ Reset</button>
+        </div>
+        <div id="cg-code-out" class="stack-sm"></div>
+      </div>
+    `;
+
+    container.querySelector("#cg10-prac-btn")?.addEventListener("click", () => { studyAllMode = false; paint(); });
+    container.querySelector("#cg10-study-btn")?.addEventListener("click", () => { studyAllMode = true; paint(); });
+    container.querySelectorAll(".gate-year-pill").forEach((card) => {
+      card.addEventListener("click", () => {
+        eraFilter = eraFilter === card.dataset.era ? "All" : card.dataset.era;
+        paint();
+      });
+    });
+    container.querySelectorAll(".cg10-era-btn").forEach((b) => {
+      b.addEventListener("click", () => { eraFilter = b.dataset.er; paint(); });
+    });
+    container.querySelectorAll(".cg10-cat-btn").forEach((b) => {
+      b.addEventListener("click", () => { catFilter = b.dataset.ct; paint(); });
+    });
+    container.querySelectorAll(".cg10-sol-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (openSolIds.has(b.dataset.qid)) openSolIds.delete(b.dataset.qid);
+        else openSolIds.add(b.dataset.qid);
+        paint();
+      });
+    });
+    container.querySelectorAll(".cg10-opt").forEach((b) => {
+      b.addEventListener("click", () => {
+        const qid = b.dataset.qid;
+        const chosen = Number(b.dataset.oi);
+        const q = CAPGEMINI_10YR_PYQS.find((x) => x.id === qid);
+        if (!q) return;
+        pickedMap[qid] = chosen;
+        openSolIds.add(qid);
+        if (chosen === q.answerIndex) {
+          const s = getSolvedSet();
+          const fresh = !s.has(qid);
+          s.add(qid);
+          APP_STATE.progress.capgeminiSolved = Array.from(s);
+          saveProgress();
+          if (fresh) {
+            const r = b.getBoundingClientRect();
+            burstCelebration(r.left + r.width / 2, Math.max(80, r.top));
+            showToast("Correct! Trace revealed below.");
+          }
+        }
+        paint();
+      });
+    });
+
+    container.querySelectorAll(".cg-code-pick").forEach((b) => {
+      b.addEventListener("click", () => { codeIdx = Number(b.dataset.ci); paint(); });
+    });
+    container.querySelector("#cg-code-lang")?.addEventListener("change", (e) => { codeLang = e.target.value; paint(); });
+    container.querySelector("#cg-code-sol")?.addEventListener("click", () => {
+      container.querySelector("#cg-code-ed").value = codeProb.solution[codeLang];
+    });
+    container.querySelector("#cg-code-rst")?.addEventListener("click", () => {
+      container.querySelector("#cg-code-ed").value = codeProb.starter[codeLang];
+    });
+    container.querySelector("#cg-code-run")?.addEventListener("click", async () => {
+      const out = container.querySelector("#cg-code-out");
+      out.innerHTML = `<div class="callout">Running test cases...</div>`;
+      const data = await runCodeSmart({
+        language: codeLang,
+        code: container.querySelector("#cg-code-ed").value,
+        testCases: codeProb.testCases,
+      });
+      if (data.compileError) {
+        out.innerHTML = `<div class="callout bad"><pre class="code-block">${escapeHtml(data.compileError)}</pre></div>`;
+        return;
+      }
+      if (data.allPassed) showToast(`Passed all tests for ${codeProb.title}!`);
+      out.innerHTML = `
+        <div class="callout ${data.allPassed ? "good" : "warn"}"><strong>${data.allPassed ? "✅ ALL CAPGEMINI CODING TESTS PASSED!" : `Passed ${data.passedCount || 0}/${data.totalCount || 0}`}</strong></div>
+        ${(data.results || [])
+          .map((r) => `<div class="test-result-row ${r.passed ? "pass" : "fail"}">Input: ${escapeHtml(r.input.trim())} | Expected: ${escapeHtml(r.expected)} | Got: ${escapeHtml(r.actual || "(empty)")}</div>`)
+          .join("")}
+      `;
+    });
+  }
+
+  paint();
+}
+
 export function renderCapgeminiModule(root) {
-  let subtab = "journey";
+  let subtab = "start";
   let dbgIdx = 0;
   let dbgLang = "python";
   let aicIdx = 0;
@@ -529,6 +762,8 @@ export function renderCapgeminiModule(root) {
   function draw() {
     root.innerHTML = `
       <div class="subtabs">
+        <button class="subtab ${subtab === "start" ? "active" : ""}" data-st="start">🔥 0. Learn Concepts (From Zero)</button>
+        <button class="subtab ${subtab === "pyq10" ? "active" : ""}" data-st="pyq10">📜 10-Yr PYQs (${CAPGEMINI_10YR_PYQS.length}) + Coding</button>
         <button class="subtab ${subtab === "journey" ? "active" : ""}" data-st="journey">5-Stage Framework</button>
         <button class="subtab ${subtab === "s1" ? "active" : ""}" data-st="s1">1. English Comm</button>
         <button class="subtab ${subtab === "s2ai" ? "active" : ""}" data-st="s2ai">2A. AI Literacy (20 Qs)</button>
@@ -549,7 +784,50 @@ export function renderCapgeminiModule(root) {
 
     const body = root.querySelector("#cg-body");
 
-    if (subtab === "journey") {
+    if (subtab === "start") {
+      const doneCount = CAPGEMINI_CONCEPTS_FROM_ZERO.filter((c) => isLessonDone(c.id)).length;
+      body.innerHTML = `
+        <div class="hero-banner" style="margin-bottom:18px;">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <div>
+              <span class="badge green" id="cg-zero-badge">SHORT EXAM RUNWAY? START HERE • ${doneCount}/${CAPGEMINI_CONCEPTS_FROM_ZERO.length} SAVED IN SHORT NOTES</span>
+              <h2 style="margin-top:8px;">Capgemini Zero-to-Offer Fast-Track + Auto Short Notes</h2>
+              <p class="muted" style="margin:0; max-width:800px;">
+                Built specifically for tight prep timelines: understand each high-weightage Capgemini concept from absolute zero with concrete traces, then click <strong>"✓ Mark Completed &amp; Save Short Note"</strong> so every finished concept stays pinned on your <strong>Short Notes</strong> page for instant last-hour review.
+              </p>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn-primary" id="cg-jump-pyq10">📜 Practice 10-Yr PYQs →</button>
+              <button type="button" class="btn-secondary" id="cg-jump-cheats">📌 Open My Short Notes →</button>
+            </div>
+          </div>
+          <div class="grid-3" style="margin-top:14px;">
+            <div class="callout" style="margin:0;"><strong>Priority 1 (Must-Crack):</strong> Concepts 1–2 (Bitwise, Shifts, Loops, Recursion Stack) clear mass elimination.</div>
+            <div class="callout" style="margin:0;"><strong>Priority 2 (Exceller Core):</strong> Concepts 4–7 (DSA/OOPs, Cloud IaaS/PaaS/SaaS, SQL/TLS, Stage 4 Prompting).</div>
+            <div class="callout good" style="margin:0;"><strong>Priority 3 (Speed + Offer):</strong> Concept 3 (5 Cognitive Games heuristics) + Concept 8 (Coding PYQ templates).</div>
+          </div>
+        </div>
+        <div id="cg-zero-concepts-slot"></div>
+      `;
+
+      body.querySelector("#cg-jump-pyq10")?.addEventListener("click", () => {
+        subtab = "pyq10";
+        draw();
+      });
+      body.querySelector("#cg-jump-cheats")?.addEventListener("click", () => switchTab("cheats"));
+      mountStudyGuideDeck(body.querySelector("#cg-zero-concepts-slot"), "capgemini", {
+        heading: "8 Capgemini Concepts From Zero (Click Complete -> Auto-Pins to Short Notes!)",
+        onToggleComplete: () => {
+          const b = body.querySelector("#cg-zero-badge");
+          if (b) {
+            const c = CAPGEMINI_CONCEPTS_FROM_ZERO.filter((x) => isLessonDone(x.id)).length;
+            b.textContent = `SHORT EXAM RUNWAY? START HERE • ${c}/${CAPGEMINI_CONCEPTS_FROM_ZERO.length} SAVED IN SHORT NOTES`;
+          }
+        },
+      });
+    } else if (subtab === "pyq10") {
+      mountCapgemini10YrVault(body);
+    } else if (subtab === "journey") {
       const stageButtons = [
         [{ target: "s1", label: "Open Stage 1 Practice →" }],
         [

@@ -1,9 +1,9 @@
-import { MODULE_STUDY_GUIDES } from "../data/study_notes_bank.js";
-import { escapeHtml, formatRichText, isLessonDone, showToast, toggleLessonDone } from "./app.js";
+import { COMPLETE_SHORT_NOTES_CATALOG, MODULE_STUDY_GUIDES } from "../data/study_notes_bank.js";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, showToast, switchTab, toggleLessonDone } from "./app.js";
 
 /**
  * Reusable interactive Detailed Guide <-> 2-Min Short Notes study renderer.
- * Injects cleanly into Quant, Reasoning, Verbal, Coding, AdvMath/CS, AI/ML & GATE views.
+ * Injects cleanly into Quant, Reasoning, Verbal, Coding, AdvMath/CS, AI/ML, GATE & Capgemini views.
  */
 export function mountStudyGuideDeck(container, domainKey, options = {}) {
   if (!container) return;
@@ -18,17 +18,21 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
 
   function render() {
     const revisedCount = guides.filter((g) => isLessonDone(g.id)).length;
+    const completedSet = new Set(APP_STATE.progress.completedLessons || []);
+    const allSavedCount = COMPLETE_SHORT_NOTES_CATALOG.filter((n) => completedSet.has(n.id)).length;
+
     container.innerHTML = `
       <div class="study-deck-shell">
         <div class="row-wrap" style="justify-content:space-between; margin-bottom:12px;">
           <div>
-            <span class="badge">DEEP-DIVE EXPLANATIONS + 2-MIN SHORT NOTES (${revisedCount}/${guides.length} REVISED)</span>
+            <span class="badge green">DEEP-DIVE EXPLANATIONS + AUTO SHORT NOTES SYNC (${revisedCount}/${guides.length} DONE)</span>
             <h3 style="margin:6px 0 2px;">${escapeHtml(options.heading || "Detailed Concepts & Quick Short Notes")}</h3>
-            <p class="muted" style="margin:0; font-size:0.84rem;">Switch between full intuitive derivations + worked examples or crisp 2-minute revision short notes.</p>
+            <p class="muted" style="margin:0; font-size:0.84rem;">Every concept you mark completed automatically pins its 2-minute Short Notes to your Short Notes page for rapid pre-exam review.</p>
           </div>
           <div class="row-wrap">
             <button type="button" class="btn-sm ${!compactMode ? "btn-primary" : "btn-secondary"}" id="sd-full-btn">📖 Detailed Study View</button>
             <button type="button" class="btn-sm ${compactMode ? "btn-primary" : "btn-secondary"}" id="sd-short-btn">⚡ 2-Min Short Notes Only</button>
+            <button type="button" class="btn-sm btn-secondary" id="sd-open-cheats-btn">📌 My Short Notes (${allSavedCount}) →</button>
           </div>
         </div>
         <div class="${compactMode ? "grid-2" : "stack-md"}">
@@ -36,11 +40,11 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
             .map((g) => {
               const done = isLessonDone(g.id);
               return `
-                <div class="card study-guide-card stack-sm">
+                <div class="card study-guide-card stack-sm" style="${done ? "border-color: rgba(52, 211, 153, 0.5);" : ""}">
                   <div class="row-wrap" style="justify-content:space-between;">
                     <span class="badge amber">${escapeHtml(g.badge)}</span>
                     <button type="button" class="btn-sm ${done ? "btn-success" : "btn-secondary"} sd-rev-btn" data-id="${escapeHtml(g.id)}">
-                      ${done ? "✓ Revised" : "Mark Revised"}
+                      ${done ? "✓ Completed • In Short Notes" : "✓ Mark Completed & Save Short Note"}
                     </button>
                   </div>
                   <h3 style="margin:2px 0;">${escapeHtml(g.topic)}</h3>
@@ -50,7 +54,7 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
                       ? ""
                       : `
                     <div class="study-deep-box">
-                      <div class="study-eyebrow cyan">Deep Concept Breakdown</div>
+                      <div class="study-eyebrow cyan">Deep Concept Breakdown (From Zero)</div>
                       ${g.detailedConcept.map((p) => `<p style="margin:0 0 8px; font-size:0.9rem; line-height:1.58;">${formatRichText(p)}</p>`).join("")}
                       <div class="callout good" style="margin-top:6px;">
                         <strong>Worked Example:</strong> ${formatRichText(g.workedExample)}
@@ -83,11 +87,22 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
       compactMode = true;
       render();
     });
+    container.querySelector("#sd-open-cheats-btn")?.addEventListener("click", () => {
+      switchTab("cheats");
+    });
     container.querySelectorAll(".sd-rev-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const wasDone = isLessonDone(btn.dataset.id);
         toggleLessonDone(btn.dataset.id);
-        showToast("Study note marked revised!");
+        if (!wasDone) {
+          const r = btn.getBoundingClientRect();
+          burstCelebration(r.left + r.width / 2, Math.max(80, r.top));
+          showToast("Completed! Pinned automatically to your Short Notes page 📌");
+        } else {
+          showToast("Removed from Completed Short Notes.");
+        }
         render();
+        if (typeof options.onToggleComplete === "function") options.onToggleComplete();
       });
     });
   }

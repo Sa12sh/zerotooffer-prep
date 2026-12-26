@@ -1,4 +1,5 @@
 import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js";
 import { CODING_PROBLEMS } from "../data/coding_cs.js";
 import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js";
 import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js";
@@ -198,8 +199,8 @@ const TAB_META = {
     subtitle: "Gemini audits your inventory, searches live web trends, and auto-adds fresh tests & new tech every day",
   },
   capgemini: {
-    title: "Capgemini Exceller Hub (5-Stage Prep + PYQs)",
-    subtitle: "English Comm, AI Literacy, Tech MCQs, Debugging, AI-Assisted Prompt Coach & 5 Playable Games",
+    title: "Capgemini 10-Year Academy & Exceller Hub (2017–2026)",
+    subtitle: "Learn every concept from zero (auto-saved to Short Notes), 2017–2026 Capgemini PYQs, runnable Coding lab, Debugging & 5 Games",
   },
   aiatlas: {
     title: "AI, ML & GenAI Concepts Atlas (Zero to Production)",
@@ -353,7 +354,7 @@ const DASHBOARD_MODULES = [
   { tab: "cheats", step: "step2", icon: VEC.doc, title: "Short Notes & Formula Vault", desc: "Detailed explanations, 2-min short notes & Quant/GATE/CS cheat sheets.", badge: "Step 2 • Study + Speed", highlight: true, targets: ["service", "product", "gate_25lpa"] },
   { tab: "gate25", step: "step3", icon: VEC.grad, title: "10-Yr GATE CS/DA & 25+ LPA Hub", desc: "2017–2026 GATE CS & DA papers with step-by-step keys & short notes.", badge: "Step 3 • 10-Yr GATE", highlight: true, targets: ["product", "gate_25lpa"] },
   { tab: "prodesk", step: "step3", icon: VEC.rocket, title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design & Machine Coding.", badge: "Step 3 • War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
-  { tab: "capgemini", step: "step3", icon: VEC.gem, title: "Capgemini Exceller Hub", desc: "5 stages, AI Literacy, Debugging, AI Prompt Coach & Cognitive Games.", badge: "Step 3 • War Room", targets: ["service"] },
+  { tab: "capgemini", step: "step3", icon: VEC.gem, title: "Capgemini 10-Yr Academy", desc: "2017–2026 PYQs, Zero-to-Hero lessons auto-synced to Short Notes & 5 Games.", badge: "Step 3 • War Room", highlight: true, targets: ["service"] },
   { tab: "mocks", step: "step3", icon: VEC.trophy, title: "Previous Papers & Mocks", desc: "Timed GATE/25LPA, Prodesk, Capgemini, TCS, Infosys & AMCAT mocks.", badge: "Step 3 • Simulation", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "gd", step: "step4", icon: VEC.chat, title: "Group Discussion (GD)", desc: "SPELT structure, polite entry scripts & mic practice timer.", badge: "Step 4 • Speaking", targets: ["analyst", "service"] },
   { tab: "presentation", step: "step4", icon: VEC.mic, title: "Presentation & JAM Lab", desc: "60-second project pitch builder & Extempore speaking timer.", badge: "Step 4 • Speaking", targets: ["analyst"] },
@@ -940,7 +941,14 @@ function getCommandPaletteItems() {
     sub: s.shortNotes[0] || s.badge,
     tab: "cheats",
   }));
-  return [...modItems, ...shortNoteItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
+  const capgeminiPyqItems = CAPGEMINI_10YR_PYQS.map((c) => ({
+    kind: `Capgemini ${c.era}`,
+    icon: VEC.gem,
+    title: `${c.yearTag} — ${c.category}`,
+    sub: c.shortNote,
+    tab: "capgemini",
+  }));
+  return [...modItems, ...shortNoteItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
 
 function setupCommandPalette() {

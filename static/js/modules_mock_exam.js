@@ -1,6 +1,6 @@
 import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js";
-import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, toggleLessonDone } from "./app.js";
+import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js";
 import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js";
 
 const MOCK_LADDER_ORDER = [
@@ -83,10 +83,12 @@ function buildMixedPaper() {
 export function renderCheatVaultModule(root) {
   let domainFilter = "All";
   let shortOnly = false;
+  let completedOnly = false;
   let searchText = "";
 
   const DOMAIN_LABELS = {
     All: "All Domains",
+    capgemini: "Capgemini 10-Yr",
     aptitude: "Quant Aptitude",
     reasoning: "Logical Reasoning",
     verbal: "Verbal & RC",
@@ -97,16 +99,19 @@ export function renderCheatVaultModule(root) {
   };
 
   root.innerHTML = `
+    <div id="my-completed-notebook" style="margin-bottom:18px;"></div>
+
     <div class="card" style="margin-bottom:16px;">
       <div class="row-wrap" style="justify-content:space-between; margin-bottom:12px;">
         <div>
           <span class="badge green">COMPLETE REVISION HUB • ${COMPLETE_SHORT_NOTES_CATALOG.length} DEEP GUIDES + FORMULA TABLES</span>
           <h2 style="margin:8px 0 4px;">Short Notes Library &amp; Formula Cheat Vault</h2>
-          <p class="muted" style="margin:0;">Every formula, detailed intuition, worked example &amp; trap across GATE CS/DA, AI/ML, Coding, CS Core &amp; Aptitude in one searchable library.</p>
+          <p class="muted" style="margin:0;">Every concept you mark completed across Capgemini or any module auto-pins at the top for fast before-exam revision.</p>
         </div>
         <div class="row-wrap">
-          <button type="button" class="btn-sm ${!shortOnly ? "btn-primary" : "btn-secondary"}" id="cv-full-btn">📖 Detailed + Short Notes</button>
+          <button type="button" class="btn-sm ${!shortOnly && !completedOnly ? "btn-primary" : "btn-secondary"}" id="cv-full-btn">📖 Detailed + Short Notes</button>
           <button type="button" class="btn-sm ${shortOnly ? "btn-primary" : "btn-secondary"}" id="cv-short-btn">⚡ 2-Min Short Notes Only</button>
+          <button type="button" class="btn-sm ${completedOnly ? "btn-primary" : "btn-secondary"}" id="cv-pinned-only-btn">📌 My Completed Only</button>
         </div>
       </div>
       <div class="row-wrap" style="justify-content:space-between;">
@@ -115,7 +120,7 @@ export function renderCheatVaultModule(root) {
             .map(([k, lbl]) => `<button type="button" class="btn-sm ${domainFilter === k ? "btn-primary" : "btn-secondary"} cv-dom-btn" data-dom="${k}">${escapeHtml(lbl)}</button>`)
             .join("")}
         </div>
-        <input type="text" id="cheat-search" style="max-width:340px;" placeholder="Search (e.g. LRU, Dijkstra, BCNF, Bayes, Sliding, train)..." />
+        <input type="text" id="cheat-search" style="max-width:340px;" placeholder="Search (e.g. bitwise, XOR, LRU, Dijkstra, BCNF, Bayes)..." />
       </div>
     </div>
     <div id="cheat-study-notes" class="stack-md" style="margin-bottom:20px;"></div>
@@ -124,10 +129,72 @@ export function renderCheatVaultModule(root) {
 
   function paint() {
     const q = searchText.trim().toLowerCase();
+    const notebookBox = root.querySelector("#my-completed-notebook");
     const studyBox = root.querySelector("#cheat-study-notes");
     const box = root.querySelector("#cheat-sections");
+    const completedSet = new Set(APP_STATE.progress.completedLessons || []);
 
-    const filteredNotes = COMPLETE_SHORT_NOTES_CATALOG.filter((n) => {
+    const pinnedNotes = ALL_PINNABLE_SHORT_NOTES.filter((n) => completedSet.has(n.id));
+    const pinnedBtn = root.querySelector("#cv-pinned-only-btn");
+    if (pinnedBtn) pinnedBtn.textContent = `📌 My Completed Only (${pinnedNotes.length})`;
+
+    notebookBox.innerHTML = `
+      <div class="card study-deck-shell" style="border-color: rgba(52, 211, 153, 0.42);">
+        <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <span class="badge green">AUTO-SYNCED PERSONAL REVISION SHEET • ${pinnedNotes.length} COMPLETED CONCEPT${pinnedNotes.length === 1 ? "" : "S"}</span>
+            <h3 style="margin:6px 0 2px;">📌 My Completed Short Notes Notebook</h3>
+            <p class="muted" style="margin:0; font-size:0.84rem;">Everything you finished studying lives right here in 2-minute bullet form so you never forget before the exam.</p>
+          </div>
+          <div class="row-wrap">
+            <button type="button" class="btn-secondary btn-sm" id="nb-go-capgemini">💎 Capgemini Concepts →</button>
+          </div>
+        </div>
+        ${
+          pinnedNotes.length
+            ? `<div class="grid-2">
+                ${pinnedNotes
+                  .map(
+                    (p) => `
+                  <div class="card study-guide-card stack-sm" style="border-color: rgba(52, 211, 153, 0.35);">
+                    <div class="row-wrap" style="justify-content:space-between;">
+                      <div class="row-wrap">
+                        <span class="badge green">✓ Saved</span>
+                        <span class="badge">${escapeHtml(DOMAIN_LABELS[p.domain] || p.domain)}</span>
+                      </div>
+                      <button type="button" class="btn-sm btn-secondary nb-unpin-btn" data-id="${escapeHtml(p.id)}" title="Remove from Completed">Unpin</button>
+                    </div>
+                    <h4 style="margin:2px 0;">${escapeHtml(p.topic)}</h4>
+                    <div class="short-notes-box">
+                      <ul style="margin:0; padding-left:18px; font-size:0.84rem;">
+                        ${(p.shortNotes || []).map((s) => `<li style="margin-bottom:4px;">${formatRichText(s)}</li>`).join("")}
+                      </ul>
+                    </div>
+                    ${p.workedExample ? `<div class="callout good" style="margin:0; font-size:0.82rem;"><strong>Example:</strong> ${formatRichText(p.workedExample)}</div>` : ""}
+                    ${p.trap ? `<div class="callout warn" style="margin:0; font-size:0.81rem;">${formatRichText(p.trap)}</div>` : ""}
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>`
+            : `<div class="callout" style="margin:0;">
+                <strong>Nothing completed yet!</strong> Click <strong>"✓ Mark Completed &amp; Save Short Note"</strong> on any Capgemini lesson or topic guide below, and its 2-minute revision sheet will appear right here automatically.
+              </div>`
+        }
+      </div>
+    `;
+
+    notebookBox.querySelector("#nb-go-capgemini")?.addEventListener("click", () => switchTab("capgemini"));
+    notebookBox.querySelectorAll(".nb-unpin-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        toggleLessonDone(b.dataset.id);
+        showToast("Updated Completed Short Notes.");
+        paint();
+      });
+    });
+
+    const sourceList = completedOnly ? ALL_PINNABLE_SHORT_NOTES.filter((n) => completedSet.has(n.id)) : COMPLETE_SHORT_NOTES_CATALOG;
+    const filteredNotes = sourceList.filter((n) => {
       const matchDom = domainFilter === "All" || n.domain === domainFilter;
       if (!matchDom) return false;
       if (!q) return true;
@@ -144,14 +211,14 @@ export function renderCheatVaultModule(root) {
           .map((g) => {
             const done = isLessonDone(g.id);
             return `
-            <div class="card study-guide-card stack-sm">
+            <div class="card study-guide-card stack-sm" style="${done ? "border-color: rgba(52, 211, 153, 0.5);" : ""}">
               <div class="row-wrap" style="justify-content:space-between;">
                 <div class="row-wrap">
                   <span class="badge">${escapeHtml(DOMAIN_LABELS[g.domain] || g.domain)}</span>
                   <span class="badge amber">${escapeHtml(g.badge)}</span>
                 </div>
                 <button type="button" class="btn-sm ${done ? "btn-success" : "btn-secondary"} cv-rev-btn" data-id="${escapeHtml(g.id)}">
-                  ${done ? "✓ Revised" : "Mark Revised"}
+                  ${done ? "✓ Completed • In Short Notes" : "✓ Mark Completed & Save"}
                 </button>
               </div>
               <h3 style="margin:2px 0;">${escapeHtml(g.topic)}</h3>
@@ -161,36 +228,37 @@ export function renderCheatVaultModule(root) {
                   : `
                 <div class="study-deep-box">
                   <div class="study-eyebrow cyan">Detailed Study Concept</div>
-                  ${g.detailedConcept.map((p) => `<p style="margin:0 0 8px; font-size:0.9rem; line-height:1.58;">${formatRichText(p)}</p>`).join("")}
-                  <div class="callout good"><strong>Worked Example:</strong> ${formatRichText(g.workedExample)}</div>
+                  ${(g.detailedConcept || []).map((p) => `<p style="margin:0 0 8px; font-size:0.9rem; line-height:1.58;">${formatRichText(p)}</p>`).join("")}
+                  ${g.workedExample ? `<div class="callout good"><strong>Worked Example:</strong> ${formatRichText(g.workedExample)}</div>` : ""}
                 </div>
               `
               }
               <div class="short-notes-box">
                 <div class="study-eyebrow indigo">⚡ 2-Minute Short Notes</div>
                 <ul style="margin:0; padding-left:18px; font-size:0.87rem;">
-                  ${g.shortNotes.map((s) => `<li style="margin-bottom:5px;">${formatRichText(s)}</li>`).join("")}
+                  ${(g.shortNotes || []).map((s) => `<li style="margin-bottom:5px;">${formatRichText(s)}</li>`).join("")}
                 </ul>
               </div>
-              <div class="callout warn" style="margin:0; font-size:0.85rem;">${formatRichText(g.trap)}</div>
+              ${g.trap ? `<div class="callout warn" style="margin:0; font-size:0.85rem;">${formatRichText(g.trap)}</div>` : ""}
             </div>
           `;
           })
           .join("")}
       </div>
     `
-      : `<div class="card">No detailed study guides match "${escapeHtml(searchText)}".</div>`;
+      : `<div class="card">${completedOnly ? "No completed concepts match this filter yet — mark any topic completed above!" : `No detailed study guides match "${escapeHtml(searchText)}".`}</div>`;
 
     studyBox.querySelectorAll(".cv-rev-btn").forEach((b) => {
       b.addEventListener("click", () => {
+        const wasDone = isLessonDone(b.dataset.id);
         toggleLessonDone(b.dataset.id);
-        showToast("Revision status saved!");
+        showToast(wasDone ? "Removed from Completed Short Notes." : "Completed & saved to My Short Notes! 📌");
         paint();
       });
     });
 
     box.innerHTML =
-      domainFilter === "All" || q
+      !completedOnly && (domainFilter === "All" || q)
         ? EXAM_CHEAT_VAULT.map((cat) => {
             const rows = cat.items.filter(
               (it) =>
@@ -224,16 +292,26 @@ export function renderCheatVaultModule(root) {
         : "";
   }
 
+  function syncModeButtons() {
+    root.querySelector("#cv-full-btn").className = `btn-sm ${!shortOnly && !completedOnly ? "btn-primary" : "btn-secondary"}`;
+    root.querySelector("#cv-short-btn").className = `btn-sm ${shortOnly ? "btn-primary" : "btn-secondary"}`;
+    root.querySelector("#cv-pinned-only-btn").className = `btn-sm ${completedOnly ? "btn-primary" : "btn-secondary"}`;
+  }
+
   root.querySelector("#cv-full-btn").addEventListener("click", () => {
     shortOnly = false;
-    root.querySelector("#cv-full-btn").className = "btn-sm btn-primary";
-    root.querySelector("#cv-short-btn").className = "btn-sm btn-secondary";
+    completedOnly = false;
+    syncModeButtons();
     paint();
   });
   root.querySelector("#cv-short-btn").addEventListener("click", () => {
-    shortOnly = true;
-    root.querySelector("#cv-short-btn").className = "btn-sm btn-primary";
-    root.querySelector("#cv-full-btn").className = "btn-sm btn-secondary";
+    shortOnly = !shortOnly;
+    syncModeButtons();
+    paint();
+  });
+  root.querySelector("#cv-pinned-only-btn").addEventListener("click", () => {
+    completedOnly = !completedOnly;
+    syncModeButtons();
     paint();
   });
   root.querySelectorAll(".cv-dom-btn").forEach((b) => {

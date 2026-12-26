@@ -1,7 +1,12 @@
 // Comprehensive Detailed Study Guides & 2-Minute Short Notes across EVERY domain in ZeroToOffer.
 // Organized so both individual subject tabs and the Searchable Short Notes Vault stay 100% in sync.
 
+import { APTITUDE_LESSONS, REASONING_LESSONS } from "./aptitude_reasoning.js";
+import { CAPGEMINI_CONCEPTS_FROM_ZERO } from "./capgemini_10yr_academy.js";
+import { CODING_FOUNDATIONS } from "./coding_cs.js";
+
 export const MODULE_STUDY_GUIDES = {
+  capgemini: CAPGEMINI_CONCEPTS_FROM_ZERO,
   aptitude: [
     {
       id: "sg-apt-core",
@@ -341,3 +346,40 @@ export const COMPLETE_SHORT_NOTES_CATALOG = Object.entries(MODULE_STUDY_GUIDES).
     ...item,
   }))
 );
+
+// Normalized lookup across BOTH Deep Study Guides AND base Foundation Lessons so completing ANY concept puts it in Short Notes!
+export const ALL_PINNABLE_SHORT_NOTES = [
+  ...COMPLETE_SHORT_NOTES_CATALOG,
+  ...APTITUDE_LESSONS.map((l) => ({
+    id: l.id,
+    domain: "aptitude",
+    topic: l.title,
+    badge: `Quant Lesson • ${l.level || "From Zero"}`,
+    detailedConcept: [l.bigIdea, ...(l.fromScratch || [])],
+    workedExample: l.workedExample
+      ? `${l.workedExample.question} -> ${(l.workedExample.steps || []).join(" ")}`
+      : "",
+    shortNotes: [l.bigIdea, ...(l.fromScratch || []).slice(0, 3)],
+    trap: l.trap || "",
+  })),
+  ...REASONING_LESSONS.map((l) => ({
+    id: l.id,
+    domain: "reasoning",
+    topic: l.title,
+    badge: "Reasoning Lesson",
+    detailedConcept: [l.bigIdea, ...(l.steps || [])],
+    workedExample: l.example || "",
+    shortNotes: [l.bigIdea, ...(l.steps || []).slice(0, 3)],
+    trap: "",
+  })),
+  ...CODING_FOUNDATIONS.map((f) => ({
+    id: f.id,
+    domain: "coding",
+    topic: f.title,
+    badge: `Coding Base • ${f.level || "Zero"}`,
+    detailedConcept: [f.summary, ...(f.points || [])],
+    workedExample: f.miniTrace || "",
+    shortNotes: [f.summary, ...(f.points || []).slice(0, 3)],
+    trap: "",
+  })),
+];
