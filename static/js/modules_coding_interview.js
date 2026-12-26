@@ -2,6 +2,7 @@ import { CODING_FOUNDATIONS, CODING_PROBLEMS, CORE_CS_CARDS, PSEUDOCODE_QUIZ } f
 import { HR_QUESTIONS } from "../data/verbal_gd_comm.js";
 import { APP_STATE, escapeHtml, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js";
 import { runCodeSmart } from "./runtime_client.js";
+import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 const CODE_DRAFT_CACHE = {};
 
@@ -32,6 +33,7 @@ export function renderCodingModule(root) {
 
     if (subtab === "foundations") {
       body.innerHTML = `
+        <div id="coding-study-slot" style="margin-bottom:18px;"></div>
         <div class="stack-md">
           ${CODING_FOUNDATIONS.map((f) => {
             const done = isLessonDone(f.id);
@@ -54,6 +56,9 @@ export function renderCodingModule(root) {
           }).join("")}
         </div>
       `;
+      mountStudyGuideDeck(body.querySelector("#coding-study-slot"), "coding", {
+        heading: "10 Core DSA Patterns, Trees/Graphs/DP & OOPs Deep Guides + Short Notes",
+      });
       body.querySelectorAll(".toggle-cf-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           toggleLessonDone(btn.dataset.id);
@@ -310,6 +315,7 @@ export function renderCodingModule(root) {
       });
     } else {
       body.innerHTML = `
+        <div id="coding-oops-study-slot" style="margin-bottom:18px;"></div>
         <div class="stack-md">
           ${CORE_CS_CARDS.map(
             (c) => `
@@ -332,6 +338,10 @@ export function renderCodingModule(root) {
           ).join("")}
         </div>
       `;
+      mountStudyGuideDeck(body.querySelector("#coding-oops-study-slot"), "coding", {
+        onlyIds: ["sg-oops-design"],
+        heading: "OOPs, Runtime Polymorphism & SOLID Short Notes",
+      });
     }
   }
 

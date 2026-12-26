@@ -259,37 +259,6 @@
   ],
   "autoConcepts": [
     {
-      "id": "auto_c_1798268766381",
-      "category": "Agentic AI Engineering & DevOps",
-      "title": "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
-      "tagline": "Turning real-world production agent failures into automated, hermetic regression test suites that block broken PRs.",
-      "whatItDoes": "Trace-native CI/CD is an advanced deployment pipeline architecture specifically built for autonomous AI agents and complex LLM systems. Instead of relying solely on static unit tests or generic evaluation datasets, it automatically captures production failures, clusters similar root-cause errors, replays them as hermetic sandbox environments, and injects them as mandatory regression checks inside the CI/CD pull request gate.",
-      "workflow": [
-        "Production agent encounters an unhandled tool hallucination, infinite loop, or policy violation in customer workflows.",
-        "The telemetry and tracing layer captures the exact prompt, memory state, model version, and tool responses.",
-        "Clustering algorithms group similar runtime failures into canonical bug signatures and freeze them into hermetic mock fixtures.",
-        "The CI/CD pipeline triggers on the next developer pull request, spinning up the frozen test case to evaluate agent behavior against the regression patch for near-zero cost."
-      ],
-      "knobsAndChanges": [
-        {
-          "change": "Moving from static benchmark datasets to live production trace extraction",
-          "effect": "Eliminates data drift and ensures evaluation suites directly reflect real user edge cases."
-        },
-        {
-          "change": "Implementing hermetic replaying of third-party tool and API calls",
-          "effect": "Reduces test execution costs to near-zero while preventing flaky network dependencies during CI gates."
-        }
-      ],
-      "useCases": [
-        "Preventing autonomous coding agents from introducing regression bugs into production codebases.",
-        "Automating compliance check failures when customer data isolation boundaries are breached.",
-        "Validating multi-step agent tool execution graphs before releasing prompt or model updates."
-      ],
-      "vsAndTraps": "Unlike traditional software CI/CD which tests deterministic code paths, trace-native CI/CD must account for non-deterministic model generation. A common trap is failing to mock external APIs securely, leading to high API costs or flaky test results due to changing external states.",
-      "generatedAt": "2026-12-26 07:05",
-      "isAutoSynced": true
-    },
-    {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
       "title": "Deterministic Red Teaming & Automated LLM Guardrails",
@@ -420,6 +389,37 @@
       ]
     },
     {
+      "id": "auto_c_1798268766381",
+      "category": "Agentic AI Engineering & DevOps",
+      "title": "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
+      "tagline": "Turning real-world production agent failures into automated, hermetic regression test suites that block broken PRs.",
+      "whatItDoes": "Trace-native CI/CD is an advanced deployment pipeline architecture specifically built for autonomous AI agents and complex LLM systems. Instead of relying solely on static unit tests or generic evaluation datasets, it automatically captures production failures, clusters similar root-cause errors, replays them as hermetic sandbox environments, and injects them as mandatory regression checks inside the CI/CD pull request gate.",
+      "workflow": [
+        "Production agent encounters an unhandled tool hallucination, infinite loop, or policy violation in customer workflows.",
+        "The telemetry and tracing layer captures the exact prompt, memory state, model version, and tool responses.",
+        "Clustering algorithms group similar runtime failures into canonical bug signatures and freeze them into hermetic mock fixtures.",
+        "The CI/CD pipeline triggers on the next developer pull request, spinning up the frozen test case to evaluate agent behavior against the regression patch for near-zero cost."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Moving from static benchmark datasets to live production trace extraction",
+          "effect": "Eliminates data drift and ensures evaluation suites directly reflect real user edge cases."
+        },
+        {
+          "change": "Implementing hermetic replaying of third-party tool and API calls",
+          "effect": "Reduces test execution costs to near-zero while preventing flaky network dependencies during CI gates."
+        }
+      ],
+      "useCases": [
+        "Preventing autonomous coding agents from introducing regression bugs into production codebases.",
+        "Automating compliance check failures when customer data isolation boundaries are breached.",
+        "Validating multi-step agent tool execution graphs before releasing prompt or model updates."
+      ],
+      "vsAndTraps": "Unlike traditional software CI/CD which tests deterministic code paths, trace-native CI/CD must account for non-deterministic model generation. A common trap is failing to mock external APIs securely, leading to high API costs or flaky test results due to changing external states.",
+      "generatedAt": "2026-12-26 07:05",
+      "isAutoSynced": true
+    },
+    {
       "id": "auto_c_1798233159025",
       "category": "Agentic AI & System Reliability",
       "title": "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops",
@@ -453,84 +453,6 @@
     }
   ],
   "autoMocks": [
-    {
-      "id": "auto-mock-1798268766381",
-      "company": "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
-      "badge": "Auto-Synced 2026-12-26",
-      "durationMinutes": 7,
-      "negativeMarking": 0,
-      "cutoffPercent": 65,
-      "description": "Assessing architectural principles behind trace-native CI/CD pipelines, production failure clustering, and hermetic agent regression testing.",
-      "questions": [
-        {
-          "id": "autoq_1798268766381_0",
-          "section": "Agent Observability & CI/CD",
-          "question": "What is the primary objective of a trace-native CI/CD pipeline in AI agent development?",
-          "options": [
-            "To fine-tune underlying foundation models directly on consumer hardware",
-            "To automatically convert production runtime failures into hermetic regression tests for PR gates",
-            "To compress model context windows using KV cache quantization",
-            "To replace static code analyzers with zero-shot prompt engineering"
-          ],
-          "answerIndex": 1,
-          "explanation": "Trace-native CI/CD specifically intercepts production execution anomalies, freezes them into deterministic mock fixtures, and runs them inside PR gates to prevent identical failures."
-        },
-        {
-          "id": "autoq_1798268766381_1",
-          "section": "Hermetic Testing",
-          "question": "Why are replayed production failure test cases designed to be 'hermetic'?",
-          "options": [
-            "To encrypt developer prompt histories against unauthorized model distillation",
-            "To isolate the test environment from external network state changes and reduce execution costs",
-            "To maximize the token context window during evaluation",
-            "To prevent human-in-the-loop intervention during multi-agent handoffs"
-          ],
-          "answerIndex": 1,
-          "explanation": "Hermetic testing in agent pipelines records all external API responses and tool outputs during production failures so they can be replayed deterministically without hitting live endpoints."
-        },
-        {
-          "id": "autoq_1798268766381_2",
-          "section": "Failure Clustering",
-          "question": "In large-scale agent systems, what is the purpose of clustering telemetry traces before creating regression tests?",
-          "options": [
-            "To reduce thousands of noisy runtime exceptions into distinct, actionable root-cause bug signatures",
-            "To automatically optimize model weights using gradient descent over embeddings",
-            "To load-balance incoming inference requests across multiple regional GPU clusters",
-            "To convert unstructured customer chat logs into structured vector embeddings"
-          ],
-          "answerIndex": 0,
-          "explanation": "Clustering raw telemetry traces helps engineers group thousands of unique runtime exceptions into canonical root causes, streamlining debugging and test case generation."
-        },
-        {
-          "id": "autoq_1798268766381_3",
-          "section": "Non-Deterministic Replay",
-          "question": "Which challenge is unique to evaluating agent PR regression tests compared to traditional software unit tests?",
-          "options": [
-            "Lack of high-level programming language syntax support",
-            "Stochastic model generation leading to non-deterministic outputs requiring semantic or assertion-based checks",
-            "Inability to execute code on local development machines",
-            "Mandatory requirement for physical GPU accelerators inside CI runners"
-          ],
-          "answerIndex": 1,
-          "explanation": "Evaluating stochastic LLM outputs requires assertions that test semantic intent or structural JSON compliance rather than strict string matching against historical outputs."
-        },
-        {
-          "id": "autoq_1798268766381_4",
-          "section": "System Architecture",
-          "question": "What architectural safeguard is essential when integrating automated agent repair loops with cloud infrastructure access?",
-          "options": [
-            "Running all agent steps at maximum context window length",
-            "Disabling OpenTelemetry tracing to improve inference speed",
-            "Enforcing strict cloud-trail auditing, execution guardrails, and trace-backed approval gates",
-            "Replacing vector databases with relational SQL tables"
-          ],
-          "answerIndex": 2,
-          "explanation": "Without automated safety gates and regression testing derived from live failures, giving agents autonomous permissions can lead to repeated destructive actions in cloud environments."
-        }
-      ],
-      "generatedAt": "2026-12-26 07:05",
-      "isAutoSynced": true
-    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
@@ -842,6 +764,84 @@
           "section": "GATE CSE / Distributed Systems"
         }
       ]
+    },
+    {
+      "id": "auto-mock-1798268766381",
+      "company": "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
+      "badge": "Auto-Synced 2026-12-26",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "Assessing architectural principles behind trace-native CI/CD pipelines, production failure clustering, and hermetic agent regression testing.",
+      "questions": [
+        {
+          "id": "autoq_1798268766381_0",
+          "section": "Agent Observability & CI/CD",
+          "question": "What is the primary objective of a trace-native CI/CD pipeline in AI agent development?",
+          "options": [
+            "To fine-tune underlying foundation models directly on consumer hardware",
+            "To automatically convert production runtime failures into hermetic regression tests for PR gates",
+            "To compress model context windows using KV cache quantization",
+            "To replace static code analyzers with zero-shot prompt engineering"
+          ],
+          "answerIndex": 1,
+          "explanation": "Trace-native CI/CD specifically intercepts production execution anomalies, freezes them into deterministic mock fixtures, and runs them inside PR gates to prevent identical failures."
+        },
+        {
+          "id": "autoq_1798268766381_1",
+          "section": "Hermetic Testing",
+          "question": "Why are replayed production failure test cases designed to be 'hermetic'?",
+          "options": [
+            "To encrypt developer prompt histories against unauthorized model distillation",
+            "To isolate the test environment from external network state changes and reduce execution costs",
+            "To maximize the token context window during evaluation",
+            "To prevent human-in-the-loop intervention during multi-agent handoffs"
+          ],
+          "answerIndex": 1,
+          "explanation": "Hermetic testing in agent pipelines records all external API responses and tool outputs during production failures so they can be replayed deterministically without hitting live endpoints."
+        },
+        {
+          "id": "autoq_1798268766381_2",
+          "section": "Failure Clustering",
+          "question": "In large-scale agent systems, what is the purpose of clustering telemetry traces before creating regression tests?",
+          "options": [
+            "To reduce thousands of noisy runtime exceptions into distinct, actionable root-cause bug signatures",
+            "To automatically optimize model weights using gradient descent over embeddings",
+            "To load-balance incoming inference requests across multiple regional GPU clusters",
+            "To convert unstructured customer chat logs into structured vector embeddings"
+          ],
+          "answerIndex": 0,
+          "explanation": "Clustering raw telemetry traces helps engineers group thousands of unique runtime exceptions into canonical root causes, streamlining debugging and test case generation."
+        },
+        {
+          "id": "autoq_1798268766381_3",
+          "section": "Non-Deterministic Replay",
+          "question": "Which challenge is unique to evaluating agent PR regression tests compared to traditional software unit tests?",
+          "options": [
+            "Lack of high-level programming language syntax support",
+            "Stochastic model generation leading to non-deterministic outputs requiring semantic or assertion-based checks",
+            "Inability to execute code on local development machines",
+            "Mandatory requirement for physical GPU accelerators inside CI runners"
+          ],
+          "answerIndex": 1,
+          "explanation": "Evaluating stochastic LLM outputs requires assertions that test semantic intent or structural JSON compliance rather than strict string matching against historical outputs."
+        },
+        {
+          "id": "autoq_1798268766381_4",
+          "section": "System Architecture",
+          "question": "What architectural safeguard is essential when integrating automated agent repair loops with cloud infrastructure access?",
+          "options": [
+            "Running all agent steps at maximum context window length",
+            "Disabling OpenTelemetry tracing to improve inference speed",
+            "Enforcing strict cloud-trail auditing, execution guardrails, and trace-backed approval gates",
+            "Replacing vector databases with relational SQL tables"
+          ],
+          "answerIndex": 2,
+          "explanation": "Without automated safety gates and regression testing derived from live failures, giving agents autonomous permissions can lead to repeated destructive actions in cloud environments."
+        }
+      ],
+      "generatedAt": "2026-12-26 07:05",
+      "isAutoSynced": true
     },
     {
       "id": "auto-mock-1798233159025",

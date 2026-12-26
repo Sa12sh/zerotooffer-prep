@@ -2116,3 +2116,83 @@ body.theme-light .progress-bar-track {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ==================== Detailed Study Guides, Short Notes & 10-Yr GATE Vault ==================== */
+.study-deck-shell {
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(129, 140, 248, 0.24);
+  background: linear-gradient(145deg, rgba(99, 102, 241, 0.08), rgba(6, 182, 212, 0.04));
+}
+
+.study-guide-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.study-deep-box {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.35);
+}
+
+.theme-light .study-deep-box {
+  background: rgba(248, 250, 252, 0.85);
+}
+
+.short-notes-box {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px dashed rgba(129, 140, 248, 0.45);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+.theme-light .short-notes-box {
+  background: rgba(238, 242, 255, 0.72);
+}
+
+.study-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  margin-bottom: 6px;
+}
+
+.study-eyebrow.cyan { color: var(--cyan); }
+.study-eyebrow.indigo { color: var(--accent-hover); }
+
+.gate-year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(142px, 1fr));
+  gap: 10px;
+}
+
+.gate-year-pill {
+  padding: 10px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.gate-year-pill:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.gate-year-pill.active {
+  border-color: var(--accent);
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.22), rgba(6, 182, 212, 0.12));
+  box-shadow: 0 6px 22px -6px rgba(99, 102, 241, 0.45);
+}
+
+.gate-solution-box {
+  margin-top: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  background: rgba(16, 185, 129, 0.06);
+}

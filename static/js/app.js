@@ -1,8 +1,10 @@
 import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js";
 import { CODING_PROBLEMS } from "../data/coding_cs.js";
 import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js";
 import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js";
 import { MOCK_PAPERS } from "../data/mock_papers.js";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js";
 import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js";
 import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js";
 import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js";
@@ -140,6 +142,7 @@ export const APP_STATE = {
     dailyRoundsToday: [],
     mlBlanksSolved: [],
     sqlSolved: [],
+    gate10Solved: [],
     gamesBest: {},
     customMocks: [],
     customConcepts: [],
@@ -183,8 +186,8 @@ const TAB_META = {
     subtitle: "5 Selection Rounds, System Design (REST/gRPC/Redis/Postgres/Docker), Agentic AI & Live Machine Coding",
   },
   gate25: {
-    title: "GATE CSE / GATE DA (AI-ML) & 25+ LPA Mastery Hub",
-    subtitle: "Official GATE syllabi & weightages, NAT/MSQ simulator, 25+ LPA System Design/DSA/AI playbook & curated web resources",
+    title: "10-Year GATE CSE & DS+AI Papers + 25+ LPA Hub",
+    subtitle: "2017–2026 solved GATE CS & GATE DA papers (MCQ/MSQ/NAT + short notes), syllabi, 25+ LPA roadmap & curated web resources",
   },
   daily: {
     title: "Daily Placement Exposure Gauntlet",
@@ -215,8 +218,8 @@ const TAB_META = {
     subtitle: "Authentic TCS NQT, Infosys, Accenture, Wipro/Cognizant/Capgemini & AMCAT/CoCubes PYQ papers",
   },
   cheats: {
-    title: "Exam Shortcut & Formula Cheat Vault",
-    subtitle: "Searchable last-minute formulas, reasoning rules, grammar traps & SQL/Big-O sheets",
+    title: "Short Notes Library & Formula Cheat Vault",
+    subtitle: "Detailed concepts, 2-minute revision short notes, worked examples, reasoning rules, grammar traps & SQL/Big-O sheets",
   },
   aptitude: {
     title: "Quantitative Aptitude (From Zero)",
@@ -347,8 +350,8 @@ const DASHBOARD_MODULES = [
   { tab: "aiatlas", step: "step1", icon: VEC.hex, title: "7. AI & GenAI Concepts Atlas", desc: "Interactive concepts (RAG, Agentic AI, LoRA, MCP) + What-If simulator.", badge: "Step 1 • GenAI", highlight: true, targets: ["product", "service", "gate_25lpa"] },
   { tab: "daily", step: "step2", icon: VEC.bolt, title: "Daily Exposure Gauntlet", desc: "Short 5–20m daily drills across all rounds — repeat endlessly.", badge: "Step 2 • Daily Habit", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "autosync", step: "step2", icon: VEC.radar, title: "Auto-Sync & Tech Radar", desc: "Gemini tracks inventory, searches web trends & adds fresh daily tests.", badge: "Step 2 • Auto-Update", highlight: true, targets: ["product", "gate_25lpa"] },
-  { tab: "cheats", step: "step2", icon: VEC.doc, title: "Exam Shortcut Vault", desc: "Searchable last-minute Quant, GATE, System Design & SQL formulas.", badge: "Step 2 • Speed", targets: ["service", "product", "gate_25lpa"] },
-  { tab: "gate25", step: "step3", icon: VEC.grad, title: "GATE CS/DA & 25+ LPA Hub", desc: "GATE CSE & DA syllabi, NAT/MSQ drills & 25+ LPA prep links.", badge: "Step 3 • GATE + 25 LPA", highlight: true, targets: ["product", "gate_25lpa"] },
+  { tab: "cheats", step: "step2", icon: VEC.doc, title: "Short Notes & Formula Vault", desc: "Detailed explanations, 2-min short notes & Quant/GATE/CS cheat sheets.", badge: "Step 2 • Study + Speed", highlight: true, targets: ["service", "product", "gate_25lpa"] },
+  { tab: "gate25", step: "step3", icon: VEC.grad, title: "10-Yr GATE CS/DA & 25+ LPA Hub", desc: "2017–2026 GATE CS & DA papers with step-by-step keys & short notes.", badge: "Step 3 • 10-Yr GATE", highlight: true, targets: ["product", "gate_25lpa"] },
   { tab: "prodesk", step: "step3", icon: VEC.rocket, title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design & Machine Coding.", badge: "Step 3 • War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
   { tab: "capgemini", step: "step3", icon: VEC.gem, title: "Capgemini Exceller Hub", desc: "5 stages, AI Literacy, Debugging, AI Prompt Coach & Cognitive Games.", badge: "Step 3 • War Room", targets: ["service"] },
   { tab: "mocks", step: "step3", icon: VEC.trophy, title: "Previous Papers & Mocks", desc: "Timed GATE/25LPA, Prodesk, Capgemini, TCS, Infosys & AMCAT mocks.", badge: "Step 3 • Simulation", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
@@ -547,7 +550,8 @@ function renderDashboard(root) {
             <button type="button" class="marquee-chip quick-jump" data-jump="aiatlas"><span class="m-dot cyan"></span>${14 + (APP_STATE.progress.customConcepts || []).length} Interactive AI &amp; GenAI Pipelines</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="coding"><span class="m-dot indigo"></span>26 Live Coding Sandboxes (Pyodide • JS • C++)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="advmathcs"><span class="m-dot emerald"></span>In-Browser SQLite Engine &amp; Core CS</button>
-            <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>GATE CSE &amp; GATE DA (NAT / MSQ Drills)</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>10-Yr GATE CS &amp; DA Archive (2017–2026)</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="cheats"><span class="m-dot indigo"></span>Detailed Guides &amp; 2-Min Short Notes</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="autosync"><span class="m-dot green"></span>Daily 9:00 AM IST Autonomous Gemini Sync</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${8 + (APP_STATE.progress.customMocks || []).length} Timed Mock Papers &amp; PYQs</button>
           </div>
@@ -922,7 +926,21 @@ function getCommandPaletteItems() {
     sub: g.weightage || "GATE CSE / DA Mastery Hub",
     tab: "gate25",
   }));
-  return [...modItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
+  const gatePyqItems = GATE_10YR_PYQS.map((q) => ({
+    kind: `GATE ${q.year} ${q.stream}`,
+    icon: VEC.grad,
+    title: `${q.paperTag} — ${q.subject} (${q.type})`,
+    sub: q.shortNote,
+    tab: "gate25",
+  }));
+  const shortNoteItems = COMPLETE_SHORT_NOTES_CATALOG.map((s) => ({
+    kind: "Short Notes",
+    icon: VEC.doc,
+    title: s.topic,
+    sub: s.shortNotes[0] || s.badge,
+    tab: "cheats",
+  }));
+  return [...modItems, ...shortNoteItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
 
 function setupCommandPalette() {

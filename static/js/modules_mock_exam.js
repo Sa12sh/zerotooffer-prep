@@ -1,5 +1,6 @@
 import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js";
-import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast } from "./app.js";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, toggleLessonDone } from "./app.js";
 import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js";
 
 const MOCK_LADDER_ORDER = [
@@ -80,58 +81,176 @@ function buildMixedPaper() {
 }
 
 export function renderCheatVaultModule(root) {
+  let domainFilter = "All";
+  let shortOnly = false;
+  let searchText = "";
+
+  const DOMAIN_LABELS = {
+    All: "All Domains",
+    aptitude: "Quant Aptitude",
+    reasoning: "Logical Reasoning",
+    verbal: "Verbal & RC",
+    coding: "Coding, DSA & OOPs",
+    advmathcs: "OS, DBMS, CN & Math",
+    aiml: "AI/ML & GenAI",
+    gate25: "GATE COA & TOC",
+  };
+
   root.innerHTML = `
     <div class="card" style="margin-bottom:16px;">
-      <div class="row-wrap" style="justify-content:space-between;">
+      <div class="row-wrap" style="justify-content:space-between; margin-bottom:12px;">
         <div>
-          <span class="badge">LAST-MINUTE REVISION</span>
-          <h2 style="margin:8px 0 4px;">Exam Shortcut &amp; Formula Cheat Vault</h2>
-          <p class="muted" style="margin:0;">Search any formula, grammar rule, SQL clause, or complexity rule 10 minutes before your test.</p>
+          <span class="badge green">COMPLETE REVISION HUB • ${COMPLETE_SHORT_NOTES_CATALOG.length} DEEP GUIDES + FORMULA TABLES</span>
+          <h2 style="margin:8px 0 4px;">Short Notes Library &amp; Formula Cheat Vault</h2>
+          <p class="muted" style="margin:0;">Every formula, detailed intuition, worked example &amp; trap across GATE CS/DA, AI/ML, Coding, CS Core &amp; Aptitude in one searchable library.</p>
         </div>
-        <input type="text" id="cheat-search" style="max-width:340px;" placeholder="Filter (e.g. train, clock, SQL, FIFO, hardly)..." />
+        <div class="row-wrap">
+          <button type="button" class="btn-sm ${!shortOnly ? "btn-primary" : "btn-secondary"}" id="cv-full-btn">📖 Detailed + Short Notes</button>
+          <button type="button" class="btn-sm ${shortOnly ? "btn-primary" : "btn-secondary"}" id="cv-short-btn">⚡ 2-Min Short Notes Only</button>
+        </div>
+      </div>
+      <div class="row-wrap" style="justify-content:space-between;">
+        <div class="row-wrap" id="cv-domain-pills">
+          ${Object.entries(DOMAIN_LABELS)
+            .map(([k, lbl]) => `<button type="button" class="btn-sm ${domainFilter === k ? "btn-primary" : "btn-secondary"} cv-dom-btn" data-dom="${k}">${escapeHtml(lbl)}</button>`)
+            .join("")}
+        </div>
+        <input type="text" id="cheat-search" style="max-width:340px;" placeholder="Search (e.g. LRU, Dijkstra, BCNF, Bayes, Sliding, train)..." />
       </div>
     </div>
+    <div id="cheat-study-notes" class="stack-md" style="margin-bottom:20px;"></div>
     <div id="cheat-sections" class="stack-md"></div>
   `;
 
-  function paint(filterText = "") {
-    const q = filterText.trim().toLowerCase();
+  function paint() {
+    const q = searchText.trim().toLowerCase();
+    const studyBox = root.querySelector("#cheat-study-notes");
     const box = root.querySelector("#cheat-sections");
+
+    const filteredNotes = COMPLETE_SHORT_NOTES_CATALOG.filter((n) => {
+      const matchDom = domainFilter === "All" || n.domain === domainFilter;
+      if (!matchDom) return false;
+      if (!q) return true;
+      const hay = [n.topic, n.badge, ...(n.shortNotes || []), ...(n.detailedConcept || []), n.workedExample || "", n.trap || ""]
+        .join(" ")
+        .toLowerCase();
+      return hay.includes(q);
+    });
+
+    studyBox.innerHTML = filteredNotes.length
+      ? `
+      <div class="${shortOnly ? "grid-2" : "stack-md"}">
+        ${filteredNotes
+          .map((g) => {
+            const done = isLessonDone(g.id);
+            return `
+            <div class="card study-guide-card stack-sm">
+              <div class="row-wrap" style="justify-content:space-between;">
+                <div class="row-wrap">
+                  <span class="badge">${escapeHtml(DOMAIN_LABELS[g.domain] || g.domain)}</span>
+                  <span class="badge amber">${escapeHtml(g.badge)}</span>
+                </div>
+                <button type="button" class="btn-sm ${done ? "btn-success" : "btn-secondary"} cv-rev-btn" data-id="${escapeHtml(g.id)}">
+                  ${done ? "✓ Revised" : "Mark Revised"}
+                </button>
+              </div>
+              <h3 style="margin:2px 0;">${escapeHtml(g.topic)}</h3>
+              ${
+                shortOnly
+                  ? ""
+                  : `
+                <div class="study-deep-box">
+                  <div class="study-eyebrow cyan">Detailed Study Concept</div>
+                  ${g.detailedConcept.map((p) => `<p style="margin:0 0 8px; font-size:0.9rem; line-height:1.58;">${formatRichText(p)}</p>`).join("")}
+                  <div class="callout good"><strong>Worked Example:</strong> ${formatRichText(g.workedExample)}</div>
+                </div>
+              `
+              }
+              <div class="short-notes-box">
+                <div class="study-eyebrow indigo">⚡ 2-Minute Short Notes</div>
+                <ul style="margin:0; padding-left:18px; font-size:0.87rem;">
+                  ${g.shortNotes.map((s) => `<li style="margin-bottom:5px;">${formatRichText(s)}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="callout warn" style="margin:0; font-size:0.85rem;">${formatRichText(g.trap)}</div>
+            </div>
+          `;
+          })
+          .join("")}
+      </div>
+    `
+      : `<div class="card">No detailed study guides match "${escapeHtml(searchText)}".</div>`;
+
+    studyBox.querySelectorAll(".cv-rev-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        toggleLessonDone(b.dataset.id);
+        showToast("Revision status saved!");
+        paint();
+      });
+    });
+
     box.innerHTML =
-      EXAM_CHEAT_VAULT.map((cat) => {
-        const rows = cat.items.filter(
-          (it) =>
-            !q ||
-            it.label.toLowerCase().includes(q) ||
-            it.formula.toLowerCase().includes(q) ||
-            cat.category.toLowerCase().includes(q)
-        );
-        if (!rows.length) return "";
-        return `
-          <div class="card">
-            <h3>${escapeHtml(cat.category)}</h3>
-            <table class="data-table">
-              <thead><tr><th style="width:220px;">Topic</th><th>Shortcut / Rule</th></tr></thead>
-              <tbody>
-                ${rows
-                  .map(
-                    (r) => `
-                  <tr>
-                    <td><strong>${escapeHtml(r.label)}</strong></td>
-                    <td><code>${escapeHtml(r.formula)}</code></td>
-                  </tr>
-                `
-                  )
-                  .join("")}
-              </tbody>
-            </table>
-          </div>
-        `;
-      }).join("") || `<div class="card">No matching shortcuts found.</div>`;
+      domainFilter === "All" || q
+        ? EXAM_CHEAT_VAULT.map((cat) => {
+            const rows = cat.items.filter(
+              (it) =>
+                !q ||
+                it.label.toLowerCase().includes(q) ||
+                it.formula.toLowerCase().includes(q) ||
+                cat.category.toLowerCase().includes(q)
+            );
+            if (!rows.length) return "";
+            return `
+              <div class="card">
+                <h3>${escapeHtml(cat.category)}</h3>
+                <table class="data-table">
+                  <thead><tr><th style="width:220px;">Topic</th><th>Shortcut / Rule</th></tr></thead>
+                  <tbody>
+                    ${rows
+                      .map(
+                        (r) => `
+                      <tr>
+                        <td><strong>${escapeHtml(r.label)}</strong></td>
+                        <td><code>${escapeHtml(r.formula)}</code></td>
+                      </tr>
+                    `
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>
+            `;
+          }).join("")
+        : "";
   }
 
-  paint("");
-  root.querySelector("#cheat-search").addEventListener("input", (e) => paint(e.target.value));
+  root.querySelector("#cv-full-btn").addEventListener("click", () => {
+    shortOnly = false;
+    root.querySelector("#cv-full-btn").className = "btn-sm btn-primary";
+    root.querySelector("#cv-short-btn").className = "btn-sm btn-secondary";
+    paint();
+  });
+  root.querySelector("#cv-short-btn").addEventListener("click", () => {
+    shortOnly = true;
+    root.querySelector("#cv-short-btn").className = "btn-sm btn-primary";
+    root.querySelector("#cv-full-btn").className = "btn-sm btn-secondary";
+    paint();
+  });
+  root.querySelectorAll(".cv-dom-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      domainFilter = b.dataset.dom;
+      root.querySelectorAll(".cv-dom-btn").forEach((x) => {
+        x.className = `btn-sm ${x.dataset.dom === domainFilter ? "btn-primary" : "btn-secondary"} cv-dom-btn`;
+      });
+      paint();
+    });
+  });
+
+  paint();
+  root.querySelector("#cheat-search").addEventListener("input", (e) => {
+    searchText = e.target.value;
+    paint();
+  });
 }
 
 export function renderMockExamModule(root) {

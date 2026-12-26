@@ -7,6 +7,7 @@ import {
 } from "../data/aptitude_reasoning.js";
 import { DI_CURRICULUM } from "../data/mock_papers.js";
 import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js";
+import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0) {
   let idx = 0;
@@ -214,6 +215,7 @@ export function renderAptitudeModule(root) {
       `;
     } else if (subtab === "lessons") {
       body.innerHTML = `
+        <div id="apt-study-slot" style="margin-bottom:18px;"></div>
         <div class="stack-md">
           ${APTITUDE_LESSONS.map((l) => {
             const done = isLessonDone(l.id);
@@ -251,6 +253,9 @@ export function renderAptitudeModule(root) {
           showToast("Lesson status updated!");
           draw();
         });
+      });
+      mountStudyGuideDeck(body.querySelector("#apt-study-slot"), "aptitude", {
+        heading: "Quantitative Aptitude Deep-Dives & 2-Minute Short Notes",
       });
     } else if (subtab === "di") {
       body.innerHTML = `
@@ -309,6 +314,7 @@ export function renderReasoningModule(root) {
     const body = root.querySelector("#rea-body");
     if (subtab === "lessons") {
       body.innerHTML = `
+        <div id="rea-study-slot" style="margin-bottom:18px;"></div>
         <div class="stack-md">
           ${REASONING_LESSONS.map((l) => {
             const done = isLessonDone(l.id);
@@ -336,6 +342,9 @@ export function renderReasoningModule(root) {
           showToast("Reasoning lesson updated!");
           draw();
         });
+      });
+      mountStudyGuideDeck(body.querySelector("#rea-study-slot"), "reasoning", {
+        heading: "Reasoning Patterns, Clocks & Data Sufficiency Short Notes",
       });
     } else if (subtab === "di") {
       body.innerHTML = `

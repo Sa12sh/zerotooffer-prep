@@ -12,8 +12,9 @@ import {
   OS_QUIZ,
   SQL_SANDBOX_PROBLEMS,
 } from "../data/aiml_advmath_cs.js";
-import { APP_STATE, escapeHtml, saveProgress, showToast } from "./app.js";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js";
 import { runCodeSmart, runSqlSmart } from "./runtime_client.js";
+import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 function mountRepeatableSubjectQuiz(container, questions, title) {
   let list = [...questions].sort(() => Math.random() - 0.5);
@@ -113,19 +114,23 @@ export function renderAIMLModule(root) {
 
     if (subtab === "zero") {
       body.innerHTML = `
+        <div id="aiml-study-slot" style="margin-bottom:18px;"></div>
         <div class="grid-2">
           ${AIML_FROM_ZERO.map(
             (card) => `
             <div class="card">
               <h3>${escapeHtml(card.title)}</h3>
               <ul style="padding-left:18px; margin:0; font-size:0.9rem;">
-                ${card.points.map((p) => `<li style="margin-bottom:8px;">${escapeHtml(p)}</li>`).join("")}
+                ${card.points.map((p) => `<li style="margin-bottom:8px;">${formatRichText(p)}</li>`).join("")}
               </ul>
             </div>
           `
           ).join("")}
         </div>
       `;
+      mountStudyGuideDeck(body.querySelector("#aiml-study-slot"), "aiml", {
+        heading: "ML, Deep Learning & Transformers Detailed Guides + 2-Min Short Notes",
+      });
     } else if (subtab === "blanks") {
       const cats = ["All", ...new Set(ML_FILL_BLANKS.map((m) => m.category))];
       const items = ML_FILL_BLANKS.filter((m) => catFilter === "All" || m.category === catFilter);
@@ -303,13 +308,14 @@ export function renderAdvMathCSModule(root) {
 
     if (subtab === "advmath") {
       body.innerHTML = `
+        <div id="am-study-slot" style="margin-bottom:18px;"></div>
         <div class="grid-2" style="margin-bottom:18px;">
           ${ADVANCED_MATH_NOTES.map(
             (n) => `
             <div class="card">
               <h3>${escapeHtml(n.title)}</h3>
               <ul style="padding-left:18px; margin:0; font-size:0.89rem;">
-                ${n.points.map((p) => `<li style="margin-bottom:7px;">${escapeHtml(p)}</li>`).join("")}
+                ${n.points.map((p) => `<li style="margin-bottom:7px;">${formatRichText(p)}</li>`).join("")}
               </ul>
             </div>
           `
@@ -317,16 +323,21 @@ export function renderAdvMathCSModule(root) {
         </div>
         <div id="am-quiz-slot"></div>
       `;
+      mountStudyGuideDeck(body.querySelector("#am-study-slot"), "advmathcs", {
+        onlyIds: ["sg-math-la-prob"],
+        heading: "Linear Algebra, Eigenvalues, Calculus & Probability Short Notes",
+      });
       mountRepeatableSubjectQuiz(body.querySelector("#am-quiz-slot"), ADVANCED_MATH_QUIZ, "Advanced Engineering & ML Math");
     } else if (subtab === "os") {
       body.innerHTML = `
+        <div id="os-study-slot" style="margin-bottom:18px;"></div>
         <div class="grid-3" style="margin-bottom:18px;">
           ${OS_NOTES.map(
             (n) => `
             <div class="card">
               <h3>${escapeHtml(n.title)}</h3>
               <ul style="padding-left:18px; margin:0; font-size:0.89rem;">
-                ${n.points.map((p) => `<li style="margin-bottom:7px;">${escapeHtml(p)}</li>`).join("")}
+                ${n.points.map((p) => `<li style="margin-bottom:7px;">${formatRichText(p)}</li>`).join("")}
               </ul>
             </div>
           `
@@ -334,16 +345,21 @@ export function renderAdvMathCSModule(root) {
         </div>
         <div id="os-quiz-slot"></div>
       `;
+      mountStudyGuideDeck(body.querySelector("#os-study-slot"), "advmathcs", {
+        onlyIds: ["sg-os-deep"],
+        heading: "Operating Systems Deep-Dive + 2-Minute Short Notes",
+      });
       mountRepeatableSubjectQuiz(body.querySelector("#os-quiz-slot"), OS_QUIZ, "Operating Systems Drill");
     } else if (subtab === "cn") {
       body.innerHTML = `
+        <div id="cn-study-slot" style="margin-bottom:18px;"></div>
         <div class="grid-3" style="margin-bottom:18px;">
           ${CN_NOTES.map(
             (n) => `
             <div class="card">
               <h3>${escapeHtml(n.title)}</h3>
               <ul style="padding-left:18px; margin:0; font-size:0.89rem;">
-                ${n.points.map((p) => `<li style="margin-bottom:7px;">${escapeHtml(p)}</li>`).join("")}
+                ${n.points.map((p) => `<li style="margin-bottom:7px;">${formatRichText(p)}</li>`).join("")}
               </ul>
             </div>
           `
@@ -351,18 +367,23 @@ export function renderAdvMathCSModule(root) {
         </div>
         <div id="cn-quiz-slot"></div>
       `;
+      mountStudyGuideDeck(body.querySelector("#cn-study-slot"), "advmathcs", {
+        onlyIds: ["sg-cn-deep"],
+        heading: "Computer Networks, CIDR Subnetting & TCP Short Notes",
+      });
       mountRepeatableSubjectQuiz(body.querySelector("#cn-quiz-slot"), CN_QUIZ, "Computer Networks & Subnetting Drill");
     } else {
       const prob = SQL_SANDBOX_PROBLEMS[sqlIdx];
       const solvedSql = new Set(APP_STATE.progress.sqlSolved || []);
       body.innerHTML = `
+        <div id="dbms-study-slot" style="margin-bottom:18px;"></div>
         <div class="grid-2" style="margin-bottom:18px;">
           ${DBMS_NOTES.map(
             (n) => `
             <div class="card">
               <h3>${escapeHtml(n.title)}</h3>
               <ul style="padding-left:18px; margin:0; font-size:0.89rem;">
-                ${n.points.map((p) => `<li style="margin-bottom:7px;">${escapeHtml(p)}</li>`).join("")}
+                ${n.points.map((p) => `<li style="margin-bottom:7px;">${formatRichText(p)}</li>`).join("")}
               </ul>
             </div>
           `
@@ -441,6 +462,10 @@ export function renderAdvMathCSModule(root) {
       });
 
       mountRepeatableSubjectQuiz(body.querySelector("#dbms-quiz-slot"), DBMS_QUIZ, "DBMS Concept Traps");
+      mountStudyGuideDeck(body.querySelector("#dbms-study-slot"), "advmathcs", {
+        onlyIds: ["sg-dbms-deep"],
+        heading: "DBMS Normal Forms, B+ Trees & SQL Execution Short Notes",
+      });
     }
   }
 

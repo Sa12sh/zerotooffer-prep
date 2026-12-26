@@ -41,6 +41,7 @@ DEFAULT_PROGRESS: dict[str, Any] = {
     "capgeminiSolved": [],
     "mlBlanksSolved": [],
     "sqlSolved": [],
+    "gate10Solved": [],
     "gamesBest": {},
     "customMocks": [],
     "customConcepts": [],

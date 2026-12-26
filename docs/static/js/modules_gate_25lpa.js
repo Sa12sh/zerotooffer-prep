@@ -7,8 +7,10 @@ import {
   GATE_NAT_MSQ_DRILLS,
   TWENTY_FIVE_LPA_BLUEPRINT,
 } from "../data/gate_25lpa.js";
-import { escapeHtml, formatRichText, isLessonDone, showToast, switchTab, toggleLessonDone } from "./app.js";
+import { GATE_10YR_INDEX, GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js";
 import { generateConceptSmart } from "./runtime_client.js";
+import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 function mountGateQuiz(container) {
   let list = [...GATE_25LPA_QUIZ].sort(() => Math.random() - 0.5);
@@ -247,8 +249,344 @@ function mountNatMsqDrills(container) {
   render();
 }
 
+function mount10YrPyqVault(container) {
+  let yearFilter = "All";
+  let streamFilter = "All";
+  let subjFilter = "All";
+  let typeFilter = "All";
+  let studyAllMode = false;
+  const openSolIds = new Set();
+  const feedbackMap = {};
+  const natDrafts = {};
+  const msqDrafts = {};
+  const mcqDrafts = {};
+
+  function getSolvedSet() {
+    return new Set(APP_STATE.progress.gate10Solved || []);
+  }
+
+  function markSolved(qid, eventEl) {
+    const s = getSolvedSet();
+    const fresh = !s.has(qid);
+    s.add(qid);
+    APP_STATE.progress.gate10Solved = Array.from(s);
+    saveProgress();
+    if (fresh && eventEl) {
+      const r = eventEl.getBoundingClientRect();
+      burstCelebration(r.left + r.width / 2, Math.max(90, r.top));
+    }
+  }
+
+  function paint() {
+    const solvedSet = getSolvedSet();
+    const subjects = ["All", ...new Set(GATE_10YR_PYQS.map((q) => q.subject))];
+
+    const filtered = GATE_10YR_PYQS.filter((q) => {
+      if (yearFilter !== "All" && q.year !== Number(yearFilter)) return false;
+      if (streamFilter !== "All" && q.stream !== streamFilter) return false;
+      if (subjFilter !== "All" && q.subject !== subjFilter) return false;
+      if (typeFilter !== "All" && q.type !== typeFilter) return false;
+      return true;
+    });
+
+    container.innerHTML = `
+      <div class="hero-banner" style="margin-bottom:16px;">
+        <div class="row-wrap" style="justify-content:space-between;">
+          <div>
+            <span class="badge green">10-YEAR ARCHIVE • GATE CSE (2017–2026) &amp; GATE DA (2024–2026) • ${solvedSet.size}/${GATE_10YR_PYQS.length} SOLVED</span>
+            <h2 style="margin-top:8px;">10-Year Traceable GATE CSE &amp; DS+AI Solved Papers</h2>
+            <p class="muted" style="margin:0; max-width:820px;">
+              <strong>Authentic Exam Timeline:</strong> GATE CSE has run all 10 years (<strong>2017–2026</strong>). GATE Data Science &amp; AI (<strong>DA</strong>) was officially introduced in <strong>2024</strong> (2024–2026), and pairs directly with GATE CS Algorithms, DBMS &amp; Engineering Math across all 10 years.
+            </p>
+          </div>
+          <div class="row-wrap">
+            <button type="button" class="btn-sm ${!studyAllMode ? "btn-primary" : "btn-secondary"}" id="g10-mode-prac">🧪 Interactive Practice</button>
+            <button type="button" class="btn-sm ${studyAllMode ? "btn-primary" : "btn-secondary"}" id="g10-mode-study">📖 Study All Solutions + Short Notes</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
+          <strong>10-Year Organizing Institutes (Click any year to filter Qs)</strong>
+          ${yearFilter !== "All" ? `<button type="button" class="btn-sm btn-secondary" id="g10-clr-yr">Show All 10 Years</button>` : ""}
+        </div>
+        <div class="gate-year-grid">
+          ${GATE_10YR_INDEX.map((y) => {
+            const yrQs = GATE_10YR_PYQS.filter((q) => q.year === y.year);
+            const yrSolved = yrQs.filter((q) => solvedSet.has(q.id)).length;
+            const active = yearFilter === String(y.year);
+            return `
+              <div class="gate-year-pill ${active ? "active" : ""}" data-yr="${y.year}" role="button" tabindex="0">
+                <div class="row-wrap" style="justify-content:space-between; gap:4px;">
+                  <strong>${y.year}</strong>
+                  <span class="badge ${y.daAvailable ? "green" : ""}" style="font-size:0.68rem;">${y.daAvailable ? "CS + DA" : "CS"}</span>
+                </div>
+                <div style="font-size:0.77rem; font-weight:600; margin-top:3px;">${escapeHtml(y.institute)}</div>
+                <div class="muted" style="font-size:0.72rem; margin-top:2px;">${yrSolved}/${yrQs.length} solved</div>
+                <div class="row-wrap" style="gap:6px; margin-top:6px;">
+                  <a href="${escapeHtml(y.officialUrl)}" target="_blank" rel="noopener noreferrer" class="muted" style="font-size:0.7rem;" onclick="event.stopPropagation()">IIT Site ↗</a>
+                  <a href="${escapeHtml(y.archiveUrl)}" target="_blank" rel="noopener noreferrer" class="muted" style="font-size:0.7rem;" onclick="event.stopPropagation()">Archive ↗</a>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div class="row-wrap" style="justify-content:space-between; gap:10px;">
+          <div class="row-wrap">
+            <span class="muted" style="font-size:0.82rem; font-weight:700;">STREAM:</span>
+            ${["All", "CS", "DA"]
+              .map((st) => `<button type="button" class="btn-sm ${streamFilter === st ? "btn-primary" : "btn-secondary"} g10-st-btn" data-st="${st}">${st === "All" ? "All Streams" : st === "CS" ? "GATE CSE" : "GATE DS + AI"}</button>`)
+              .join("")}
+          </div>
+          <div class="row-wrap">
+            <span class="muted" style="font-size:0.82rem; font-weight:700;">TYPE:</span>
+            ${["All", "MCQ", "MSQ", "NAT"]
+              .map((tp) => `<button type="button" class="btn-sm ${typeFilter === tp ? "btn-primary" : "btn-secondary"} g10-tp-btn" data-tp="${tp}">${tp}</button>`)
+              .join("")}
+          </div>
+        </div>
+        <div class="row-wrap" style="margin-top:10px;">
+          <span class="muted" style="font-size:0.82rem; font-weight:700;">SUBJECT:</span>
+          ${subjects
+            .map((sb) => `<button type="button" class="btn-sm ${subjFilter === sb ? "btn-primary" : "btn-secondary"} g10-sb-btn" data-sb="${escapeHtml(sb)}">${escapeHtml(sb)}</button>`)
+            .join("")}
+        </div>
+      </div>
+
+      <div class="stack-md">
+        ${filtered.length
+          ? filtered
+              .map((q, idx) => {
+                const isSolOpen = studyAllMode || openSolIds.has(q.id);
+                const isSolved = solvedSet.has(q.id);
+                const fb = feedbackMap[q.id];
+                const ansDesc =
+                  q.type === "NAT"
+                    ? q.natMin === q.natMax
+                      ? String(q.natAnswer)
+                      : `${q.natAnswer} (accepted ${q.natMin} to ${q.natMax})`
+                    : q.type === "MSQ"
+                      ? (q.answerIndices || []).map((i) => `${String.fromCharCode(65 + i)}) ${q.options[i]}`).join(" ; ")
+                      : `${String.fromCharCode(65 + q.answerIndex)}) ${q.options[q.answerIndex]}`;
+
+                return `
+                  <div class="card gate-pyq-card" id="g10-card-${q.id}">
+                    <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
+                      <div class="row-wrap">
+                        <span class="badge green">${q.year} • ${escapeHtml(q.stream)}</span>
+                        <span class="badge">${escapeHtml(q.subject)}</span>
+                        <span class="badge amber">${escapeHtml(q.type)} • ${q.marks} Mark${q.marks > 1 ? "s" : ""}</span>
+                      </div>
+                      <div class="row-wrap">
+                        <span class="muted" style="font-size:0.8rem;">#${idx + 1} • ${escapeHtml(q.paperTag)}</span>
+                        ${isSolved ? `<span class="badge green">✓ Solved</span>` : ""}
+                      </div>
+                    </div>
+
+                    <div class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft); line-height:1.58;">${formatRichText(q.question)}</div>
+
+                    ${
+                      q.type === "MCQ"
+                        ? `<div class="stack-sm" style="margin-top:10px;">
+                            ${q.options
+                              .map(
+                                (opt, oi) => {
+                                  const pickedMcq = mcqDrafts[q.id];
+                                  const extraCls = pickedMcq !== undefined ? (oi === q.answerIndex ? " correct" : oi === pickedMcq ? " wrong" : "") : "";
+                                  return `<button type="button" class="quiz-option g10-mcq-opt${extraCls}" data-qid="${q.id}" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`;
+                                }
+                              )
+                              .join("")}
+                          </div>`
+                        : q.type === "MSQ"
+                          ? `<div class="stack-sm" style="margin-top:10px;">
+                              ${q.options
+                                .map(
+                                  (opt, oi) => {
+                                    const checked = (msqDrafts[q.id] || []).includes(oi) ? "checked" : "";
+                                    return `
+                                  <label class="quiz-option" style="display:flex; align-items:center; gap:10px; cursor:pointer;">
+                                    <input type="checkbox" class="g10-msq-chk-${q.id}" value="${oi}" ${checked} style="width:auto;" />
+                                    <span><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</span>
+                                  </label>
+                                `;
+                                  }
+                                )
+                                .join("")}
+                              <div>
+                                <button type="button" class="btn-primary btn-sm g10-msq-chk-btn" data-qid="${q.id}">Check MSQ Answer</button>
+                              </div>
+                            </div>`
+                          : `<div class="row-wrap" style="margin-top:10px;">
+                              <input type="number" step="any" class="g10-nat-in" id="g10-nat-${q.id}" value="${escapeHtml(natDrafts[q.id] ?? "")}" placeholder="Enter numeric value (NAT)..." style="max-width:260px; font-family:var(--font-mono);" />
+                              <button type="button" class="btn-primary btn-sm g10-nat-chk-btn" data-qid="${q.id}">Verify NAT</button>
+                            </div>`
+                    }
+
+                    ${fb ? `<div class="callout ${fb.ok ? "good" : "warn"}" style="margin-top:10px;">${escapeHtml(fb.msg)}</div>` : ""}
+
+                    <div class="row-wrap" style="justify-content:space-between; margin-top:12px;">
+                      <button type="button" class="btn-secondary btn-sm g10-toggle-sol" data-qid="${q.id}">
+                        ${isSolOpen ? "▲ Hide Step-by-Step Solution" : "📖 View Short Note & Step-by-Step Solution"}
+                      </button>
+                    </div>
+
+                    ${
+                      isSolOpen
+                        ? `
+                      <div class="gate-solution-box">
+                        <div style="font-weight:700; color:var(--green); margin-bottom:6px;">✅ Official Key: ${escapeHtml(ansDesc)}</div>
+                        <div class="short-notes-box" style="margin-bottom:10px;">
+                          <div class="study-eyebrow indigo">⚡ Key Concept Short Note</div>
+                          <div style="font-size:0.88rem;">${formatRichText(q.shortNote)}</div>
+                        </div>
+                        <div style="font-size:0.88rem; margin-bottom:8px;">
+                          <strong>Clear Step-by-Step Derivation:</strong>
+                          <ol style="margin:6px 0 0; padding-left:20px;">
+                            ${q.stepByStep.map((st) => `<li style="margin-bottom:4px;">${formatRichText(st)}</li>`).join("")}
+                          </ol>
+                        </div>
+                        <div class="callout warn" style="margin:0; font-size:0.84rem;"><strong>⚠ Watch Out (Exam Trap):</strong> ${formatRichText(q.trap)}</div>
+                      </div>
+                    `
+                        : ""
+                    }
+                  </div>
+                `;
+              })
+              .join("")
+          : `<div class="card">No GATE questions match this filter combination. Click "Show All 10 Years" or reset filters.</div>`}
+      </div>
+    `;
+
+    container.querySelector("#g10-mode-prac")?.addEventListener("click", () => {
+      studyAllMode = false;
+      paint();
+    });
+    container.querySelector("#g10-mode-study")?.addEventListener("click", () => {
+      studyAllMode = true;
+      paint();
+    });
+    container.querySelector("#g10-clr-yr")?.addEventListener("click", () => {
+      yearFilter = "All";
+      paint();
+    });
+
+    container.querySelectorAll(".gate-year-pill").forEach((pill) => {
+      const selectYr = () => {
+        const y = pill.dataset.yr;
+        yearFilter = yearFilter === y ? "All" : y;
+        paint();
+      };
+      pill.addEventListener("click", selectYr);
+      pill.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectYr();
+        }
+      });
+    });
+
+    container.querySelectorAll(".g10-st-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        streamFilter = b.dataset.st;
+        paint();
+      });
+    });
+    container.querySelectorAll(".g10-tp-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        typeFilter = b.dataset.tp;
+        paint();
+      });
+    });
+    container.querySelectorAll(".g10-sb-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        subjFilter = b.dataset.sb;
+        paint();
+      });
+    });
+
+    container.querySelectorAll(".g10-toggle-sol").forEach((b) => {
+      b.addEventListener("click", () => {
+        const qid = b.dataset.qid;
+        if (openSolIds.has(qid)) openSolIds.delete(qid);
+        else openSolIds.add(qid);
+        paint();
+      });
+    });
+
+    container.querySelectorAll(".g10-mcq-opt").forEach((b) => {
+      b.addEventListener("click", () => {
+        const qid = b.dataset.qid;
+        const chosen = Number(b.dataset.oi);
+        const q = GATE_10YR_PYQS.find((x) => x.id === qid);
+        if (!q) return;
+        mcqDrafts[qid] = chosen;
+        const ok = chosen === q.answerIndex;
+        openSolIds.add(qid);
+        if (ok) markSolved(qid, b);
+        feedbackMap[qid] = {
+          ok,
+          msg: ok
+            ? `✅ Correct (+${q.marks} Mark${q.marks > 1 ? "s" : ""})! Look at the Short Note & step-by-step check below.`
+            : `❌ Chosen ${String.fromCharCode(65 + chosen)}, Official Answer is ${String.fromCharCode(65 + q.answerIndex)}. Review derivation below.`,
+        };
+        paint();
+      });
+    });
+
+    container.querySelectorAll(".g10-msq-chk-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const qid = b.dataset.qid;
+        const q = GATE_10YR_PYQS.find((x) => x.id === qid);
+        if (!q) return;
+        const picked = Array.from(container.querySelectorAll(`.g10-msq-chk-${qid}:checked`)).map((el) => Number(el.value)).sort((a, b2) => a - b2);
+        msqDrafts[qid] = picked;
+        const target = [...q.answerIndices].sort((a, b2) => a - b2);
+        const ok = picked.length === target.length && picked.every((v, i) => v === target[i]);
+        openSolIds.add(qid);
+        if (ok) markSolved(qid, b);
+        feedbackMap[qid] = {
+          ok,
+          msg: ok
+            ? `✅ Exact MSQ Match (+${q.marks} Marks)! Zero partial guessing trap caught.`
+            : `❌ 0 Marks (MSQ all-or-nothing rule). Exact set: ${target.map((i) => String.fromCharCode(65 + i)).join(", ")}.`,
+        };
+        paint();
+      });
+    });
+
+    container.querySelectorAll(".g10-nat-chk-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const qid = b.dataset.qid;
+        const q = GATE_10YR_PYQS.find((x) => x.id === qid);
+        const raw = container.querySelector(`#g10-nat-${qid}`)?.value.trim();
+        natDrafts[qid] = raw;
+        const val = Number(raw);
+        if (!q) return;
+        const ok = raw !== "" && !Number.isNaN(val) && val >= q.natMin && val <= q.natMax;
+        openSolIds.add(qid);
+        if (ok) markSolved(qid, b);
+        feedbackMap[qid] = {
+          ok,
+          msg: ok
+            ? `✅ Exact NAT Match (${q.natAnswer})! +${q.marks} Marks earned.`
+            : `❌ You entered "${raw || "empty"}". Official Answer: ${q.natAnswer} (accepted [${q.natMin}, ${q.natMax}]).`,
+        };
+        paint();
+      });
+    });
+  }
+
+  paint();
+}
+
 export function renderGate25LpaModule(root) {
-  let subtab = "syllabus";
+  let subtab = "pyq10";
   let stream = "da";
   let resFilter = "All";
   let resSearch = "";
@@ -256,6 +594,7 @@ export function renderGate25LpaModule(root) {
   function draw() {
     root.innerHTML = `
       <div class="subtabs">
+        <button type="button" class="subtab ${subtab === "pyq10" ? "active" : ""}" data-st="pyq10">🔥 10-Yr GATE CS &amp; DA Papers (${GATE_10YR_PYQS.length})</button>
         <button type="button" class="subtab ${subtab === "syllabus" ? "active" : ""}" data-st="syllabus">1. GATE CSE &amp; DA Syllabus</button>
         <button type="button" class="subtab ${subtab === "lpa25" ? "active" : ""}" data-st="lpa25">2. 25+ LPA SWE &amp; AI/ML Plan</button>
         <button type="button" class="subtab ${subtab === "resources" ? "active" : ""}" data-st="resources">3. Curated Web Resources (${GATE_25LPA_RESOURCES.length})</button>
@@ -274,7 +613,9 @@ export function renderGate25LpaModule(root) {
 
     const body = root.querySelector("#gate25-body");
 
-    if (subtab === "syllabus") {
+    if (subtab === "pyq10") {
+      mount10YrPyqVault(body);
+    } else if (subtab === "syllabus") {
       const subjects = stream === "cse" ? GATE_CSE_SUBJECTS : GATE_DA_SUBJECTS;
       const revisedCount = subjects.filter((s) => isLessonDone(s.id)).length;
       body.innerHTML = `
@@ -343,8 +684,12 @@ export function renderGate25LpaModule(root) {
             })
             .join("")}
         </div>
+        <div id="gate-study-slot" style="margin-top:20px;"></div>
       `;
 
+      mountStudyGuideDeck(body.querySelector("#gate-study-slot"), "gate25", {
+        heading: "COA Pipelining, Cache Mapping, TOC & Compiler Short Notes",
+      });
       body.querySelector("#g-open-mock-btn").addEventListener("click", () => switchTab("mocks"));
       body.querySelectorAll(".stream-pick").forEach((b) => {
         b.addEventListener("click", () => {

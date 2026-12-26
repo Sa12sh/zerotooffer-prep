@@ -7,6 +7,7 @@ import {
   VOCAB_ROOTS,
 } from "../data/verbal_gd_comm.js";
 import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js";
+import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 function mountSimpleQuiz(container, questions, key, title) {
   let idx = 0;
@@ -242,6 +243,7 @@ export function renderVerbalModule(root) {
       `;
     } else if (subtab === "grammar") {
       body.innerHTML = `
+        <div id="verbal-study-slot" style="margin-bottom:18px;"></div>
         <div class="stack-md">
           ${GRAMMAR_RULES.map(
             (g) => `
@@ -257,6 +259,9 @@ export function renderVerbalModule(root) {
           ).join("")}
         </div>
       `;
+      mountStudyGuideDeck(body.querySelector("#verbal-study-slot"), "verbal", {
+        heading: "Sentence Correction, Para-Jumbles & RC Short Notes",
+      });
     } else {
       mountSimpleQuiz(body, VERBAL_QUIZ, "verbal_quiz", "Verbal & Grammar Practice");
     }
