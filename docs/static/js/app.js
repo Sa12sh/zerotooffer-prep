@@ -1,25 +1,25 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798315159";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798315159";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798315159";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798315159";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798315159";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798315159";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798315159";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798315159";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798315159";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798315159";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798315159";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798315159";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798315159";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798315159";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798315159";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798315159";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798315159";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798315159";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798315159";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798315159";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798315159";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798315159";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798315192";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798315192";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798315192";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798315192";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798315192";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798315192";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798315192";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798315192";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798315192";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798315192";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798315192";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798315192";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798315192";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798315192";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798315192";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798315192";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798315192";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798315192";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798315192";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798315192";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798315192";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798315192";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -27,7 +27,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798315159";
+} from "./runtime_client.js?v=1798315192";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
