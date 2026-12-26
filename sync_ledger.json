@@ -1,15 +1,15 @@
 {
   "autoSyncEnabled": true,
-  "lastSyncDate": "2026-12-25",
-  "lastSyncAt": "2026-12-25 21:12",
+  "lastSyncDate": "2026-12-26",
+  "lastSyncAt": "2026-12-26 07:05",
   "lastStatus": "full_gemini_sync",
   "inventorySnapshot": {
-    "scannedAt": "2026-12-25 21:12",
+    "scannedAt": "2026-12-26 07:06",
     "dataModulesCount": 10,
     "builtinConceptCount": 14,
-    "customConceptCount": 4,
+    "customConceptCount": 6,
     "builtinMockCount": 8,
-    "customMockCount": 4,
+    "customMockCount": 6,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,10 +30,12 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops",
+      "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
+      "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
-      "15. OpenTelemetry & LLM Tracing (Observability for Agents)"
+      "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops"
     ],
     "builtinMockTitles": [
       "GATE CSE/DA & 25+ LPA Product Screening Mock",
@@ -46,10 +48,12 @@
       "AMCAT / CoCubes / Core CS Tech"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance",
+      "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
+      "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
-      "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability"
+      "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance"
     ],
     "gateSubjects": [
       "1. Discrete Mathematics & Graph Theory",
@@ -75,10 +79,45 @@
   "radarFeed": [
     {
       "title": "future-agi/future-agi",
-      "source": "GitHub (5774★)",
+      "source": "GitHub (5952★)",
       "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Future-AGI provides an open-source, end-to-end framework combining tracing, simulations, and guardrails to harden production LLM and multi-agent workflows against silent regressions.",
-      "date": "2026-12-25"
+      "takeaway": "Unified open-source platforms like Future-AGI combine tracing, evals, and guardrails to help product teams reliably self-host and govern production LLM applications.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "langwatch/langwatch",
+      "source": "GitHub (5103★)",
+      "url": "https://github.com/langwatch/langwatch",
+      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Jwuthri/Tracely-ai",
+      "source": "GitHub (1116★)",
+      "url": "https://github.com/Jwuthri/Tracely-ai",
+      "takeaway": "Trace-native CI/CD bridges the gap between production agent failures and regression testing by converting live anomalies into zero-cost hermetic test cases.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "wangmiaozero/pi-harness",
+      "source": "GitHub (370★)",
+      "url": "https://github.com/wangmiaozero/pi-harness",
+      "takeaway": "Operational supersets of coding agents extend raw agent outputs with governance, recovery mechanisms, and multi-agent orchestration needed for enterprise reliability.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Kiln-AI/Kiln",
+      "source": "GitHub (5362★)",
+      "url": "https://github.com/Kiln-AI/Kiln",
+      "takeaway": "Build, Evaluate, and Optimize AI Systems. Includes evals, RAG, agents, fine-tuning, synthetic data generation, dataset management, MCP, and more.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Can you prove why your AI declined a customer?",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+      "takeaway": "If your product uses AI to make a decision about a person, write down why it made that decision at...",
+      "date": "2026-12-26"
     },
     {
       "title": "mlflow/mlflow",
@@ -109,25 +148,11 @@
       "date": "2026-12-25"
     },
     {
-      "title": "Can you prove why your AI declined a customer?",
-      "source": "Dev.to AI",
-      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
-      "takeaway": "Regulatory scrutiny on autonomous AI financial and lending decisions requires immutable decision trails, making transparent tracing and verifiable guardrails a top-tier system design requirement.",
-      "date": "2026-12-25"
-    },
-    {
       "title": "promptfoo/promptfoo",
       "source": "GitHub (28867★)",
       "url": "https://github.com/promptfoo/promptfoo",
       "takeaway": "Automated red teaming and vulnerability scanning via declarative configs are now mandatory prerequisites for shipping production LLM and RAG apps.",
       "date": "2026-12-26"
-    },
-    {
-      "title": "langwatch/langwatch",
-      "source": "GitHub (5097★)",
-      "url": "https://github.com/langwatch/langwatch",
-      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
-      "date": "2026-12-25"
     },
     {
       "title": "comet-ml/opik",
@@ -145,6 +170,21 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-26",
+      "timestamp": "2026-12-26 07:05",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "Trace-Native CI/CD & Production-to-Regression Feedback Loops"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
     {
       "date": "2026-12-25",
       "timestamp": "2026-12-25 21:12",

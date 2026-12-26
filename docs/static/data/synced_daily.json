@@ -1,15 +1,15 @@
 {
-  "lastSyncDate": "2026-12-25",
-  "lastSyncAt": "2026-12-25 21:12",
+  "lastSyncDate": "2026-12-26",
+  "lastSyncAt": "2026-12-26 07:05",
   "lastStatus": "full_gemini_sync",
   "autoSyncEnabled": true,
   "inventorySnapshot": {
-    "scannedAt": "2026-12-25 21:12",
+    "scannedAt": "2026-12-26 07:06",
     "dataModulesCount": 10,
     "builtinConceptCount": 14,
-    "customConceptCount": 4,
+    "customConceptCount": 6,
     "builtinMockCount": 8,
-    "customMockCount": 4,
+    "customMockCount": 6,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,10 +30,12 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops",
+      "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
+      "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
-      "15. OpenTelemetry & LLM Tracing (Observability for Agents)"
+      "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops"
     ],
     "builtinMockTitles": [
       "GATE CSE/DA & 25+ LPA Product Screening Mock",
@@ -46,10 +48,12 @@
       "AMCAT / CoCubes / Core CS Tech"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance",
+      "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
+      "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
-      "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability"
+      "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance"
     ],
     "gateSubjects": [
       "1. Discrete Mathematics & Graph Theory",
@@ -75,10 +79,45 @@
   "radarFeed": [
     {
       "title": "future-agi/future-agi",
-      "source": "GitHub (5774★)",
+      "source": "GitHub (5952★)",
       "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Future-AGI provides an open-source, end-to-end framework combining tracing, simulations, and guardrails to harden production LLM and multi-agent workflows against silent regressions.",
-      "date": "2026-12-25"
+      "takeaway": "Unified open-source platforms like Future-AGI combine tracing, evals, and guardrails to help product teams reliably self-host and govern production LLM applications.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "langwatch/langwatch",
+      "source": "GitHub (5103★)",
+      "url": "https://github.com/langwatch/langwatch",
+      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Jwuthri/Tracely-ai",
+      "source": "GitHub (1116★)",
+      "url": "https://github.com/Jwuthri/Tracely-ai",
+      "takeaway": "Trace-native CI/CD bridges the gap between production agent failures and regression testing by converting live anomalies into zero-cost hermetic test cases.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "wangmiaozero/pi-harness",
+      "source": "GitHub (370★)",
+      "url": "https://github.com/wangmiaozero/pi-harness",
+      "takeaway": "Operational supersets of coding agents extend raw agent outputs with governance, recovery mechanisms, and multi-agent orchestration needed for enterprise reliability.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Kiln-AI/Kiln",
+      "source": "GitHub (5362★)",
+      "url": "https://github.com/Kiln-AI/Kiln",
+      "takeaway": "Build, Evaluate, and Optimize AI Systems. Includes evals, RAG, agents, fine-tuning, synthetic data generation, dataset management, MCP, and more.",
+      "date": "2026-12-26"
+    },
+    {
+      "title": "Can you prove why your AI declined a customer?",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+      "takeaway": "If your product uses AI to make a decision about a person, write down why it made that decision at...",
+      "date": "2026-12-26"
     },
     {
       "title": "mlflow/mlflow",
@@ -109,25 +148,11 @@
       "date": "2026-12-25"
     },
     {
-      "title": "Can you prove why your AI declined a customer?",
-      "source": "Dev.to AI",
-      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
-      "takeaway": "Regulatory scrutiny on autonomous AI financial and lending decisions requires immutable decision trails, making transparent tracing and verifiable guardrails a top-tier system design requirement.",
-      "date": "2026-12-25"
-    },
-    {
       "title": "promptfoo/promptfoo",
       "source": "GitHub (28867★)",
       "url": "https://github.com/promptfoo/promptfoo",
       "takeaway": "Automated red teaming and vulnerability scanning via declarative configs are now mandatory prerequisites for shipping production LLM and RAG apps.",
       "date": "2026-12-26"
-    },
-    {
-      "title": "langwatch/langwatch",
-      "source": "GitHub (5097★)",
-      "url": "https://github.com/langwatch/langwatch",
-      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
-      "date": "2026-12-25"
     },
     {
       "title": "comet-ml/opik",
@@ -145,6 +170,21 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-26",
+      "timestamp": "2026-12-26 07:05",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "Trace-Native CI/CD & Production-to-Regression Feedback Loops"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
     {
       "date": "2026-12-25",
       "timestamp": "2026-12-25 21:12",
@@ -218,6 +258,37 @@
     }
   ],
   "autoConcepts": [
+    {
+      "id": "auto_c_1798268766381",
+      "category": "Agentic AI Engineering & DevOps",
+      "title": "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
+      "tagline": "Turning real-world production agent failures into automated, hermetic regression test suites that block broken PRs.",
+      "whatItDoes": "Trace-native CI/CD is an advanced deployment pipeline architecture specifically built for autonomous AI agents and complex LLM systems. Instead of relying solely on static unit tests or generic evaluation datasets, it automatically captures production failures, clusters similar root-cause errors, replays them as hermetic sandbox environments, and injects them as mandatory regression checks inside the CI/CD pull request gate.",
+      "workflow": [
+        "Production agent encounters an unhandled tool hallucination, infinite loop, or policy violation in customer workflows.",
+        "The telemetry and tracing layer captures the exact prompt, memory state, model version, and tool responses.",
+        "Clustering algorithms group similar runtime failures into canonical bug signatures and freeze them into hermetic mock fixtures.",
+        "The CI/CD pipeline triggers on the next developer pull request, spinning up the frozen test case to evaluate agent behavior against the regression patch for near-zero cost."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Moving from static benchmark datasets to live production trace extraction",
+          "effect": "Eliminates data drift and ensures evaluation suites directly reflect real user edge cases."
+        },
+        {
+          "change": "Implementing hermetic replaying of third-party tool and API calls",
+          "effect": "Reduces test execution costs to near-zero while preventing flaky network dependencies during CI gates."
+        }
+      ],
+      "useCases": [
+        "Preventing autonomous coding agents from introducing regression bugs into production codebases.",
+        "Automating compliance check failures when customer data isolation boundaries are breached.",
+        "Validating multi-step agent tool execution graphs before releasing prompt or model updates."
+      ],
+      "vsAndTraps": "Unlike traditional software CI/CD which tests deterministic code paths, trace-native CI/CD must account for non-deterministic model generation. A common trap is failing to mock external APIs securely, leading to high API costs or flaky test results due to changing external states.",
+      "generatedAt": "2026-12-26 07:05",
+      "isAutoSynced": true
+    },
     {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
@@ -382,6 +453,84 @@
     }
   ],
   "autoMocks": [
+    {
+      "id": "auto-mock-1798268766381",
+      "company": "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
+      "badge": "Auto-Synced 2026-12-26",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "Assessing architectural principles behind trace-native CI/CD pipelines, production failure clustering, and hermetic agent regression testing.",
+      "questions": [
+        {
+          "id": "autoq_1798268766381_0",
+          "section": "Agent Observability & CI/CD",
+          "question": "What is the primary objective of a trace-native CI/CD pipeline in AI agent development?",
+          "options": [
+            "To fine-tune underlying foundation models directly on consumer hardware",
+            "To automatically convert production runtime failures into hermetic regression tests for PR gates",
+            "To compress model context windows using KV cache quantization",
+            "To replace static code analyzers with zero-shot prompt engineering"
+          ],
+          "answerIndex": 1,
+          "explanation": "Trace-native CI/CD specifically intercepts production execution anomalies, freezes them into deterministic mock fixtures, and runs them inside PR gates to prevent identical failures."
+        },
+        {
+          "id": "autoq_1798268766381_1",
+          "section": "Hermetic Testing",
+          "question": "Why are replayed production failure test cases designed to be 'hermetic'?",
+          "options": [
+            "To encrypt developer prompt histories against unauthorized model distillation",
+            "To isolate the test environment from external network state changes and reduce execution costs",
+            "To maximize the token context window during evaluation",
+            "To prevent human-in-the-loop intervention during multi-agent handoffs"
+          ],
+          "answerIndex": 1,
+          "explanation": "Hermetic testing in agent pipelines records all external API responses and tool outputs during production failures so they can be replayed deterministically without hitting live endpoints."
+        },
+        {
+          "id": "autoq_1798268766381_2",
+          "section": "Failure Clustering",
+          "question": "In large-scale agent systems, what is the purpose of clustering telemetry traces before creating regression tests?",
+          "options": [
+            "To reduce thousands of noisy runtime exceptions into distinct, actionable root-cause bug signatures",
+            "To automatically optimize model weights using gradient descent over embeddings",
+            "To load-balance incoming inference requests across multiple regional GPU clusters",
+            "To convert unstructured customer chat logs into structured vector embeddings"
+          ],
+          "answerIndex": 0,
+          "explanation": "Clustering raw telemetry traces helps engineers group thousands of unique runtime exceptions into canonical root causes, streamlining debugging and test case generation."
+        },
+        {
+          "id": "autoq_1798268766381_3",
+          "section": "Non-Deterministic Replay",
+          "question": "Which challenge is unique to evaluating agent PR regression tests compared to traditional software unit tests?",
+          "options": [
+            "Lack of high-level programming language syntax support",
+            "Stochastic model generation leading to non-deterministic outputs requiring semantic or assertion-based checks",
+            "Inability to execute code on local development machines",
+            "Mandatory requirement for physical GPU accelerators inside CI runners"
+          ],
+          "answerIndex": 1,
+          "explanation": "Evaluating stochastic LLM outputs requires assertions that test semantic intent or structural JSON compliance rather than strict string matching against historical outputs."
+        },
+        {
+          "id": "autoq_1798268766381_4",
+          "section": "System Architecture",
+          "question": "What architectural safeguard is essential when integrating automated agent repair loops with cloud infrastructure access?",
+          "options": [
+            "Running all agent steps at maximum context window length",
+            "Disabling OpenTelemetry tracing to improve inference speed",
+            "Enforcing strict cloud-trail auditing, execution guardrails, and trace-backed approval gates",
+            "Replacing vector databases with relational SQL tables"
+          ],
+          "answerIndex": 2,
+          "explanation": "Without automated safety gates and regression testing derived from live failures, giving agents autonomous permissions can lead to repeated destructive actions in cloud environments."
+        }
+      ],
+      "generatedAt": "2026-12-26 07:05",
+      "isAutoSynced": true
+    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
