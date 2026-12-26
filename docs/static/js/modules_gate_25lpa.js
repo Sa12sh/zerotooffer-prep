@@ -6,11 +6,11 @@ import {
   GATE_EXAM_RULES,
   GATE_NAT_MSQ_DRILLS,
   TWENTY_FIVE_LPA_BLUEPRINT,
-} from "../data/gate_25lpa.js?v=1798316092";
-import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js?v=1798316092";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798316092";
-import { generateConceptSmart } from "./runtime_client.js?v=1798316092";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798316092";
+} from "../data/gate_25lpa.js?v=1798316131";
+import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js?v=1798316131";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798316131";
+import { generateConceptSmart } from "./runtime_client.js?v=1798316131";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798316131";
 
 function mountGateQuiz(container) {
   let list = [...GATE_25LPA_QUIZ].sort(() => Math.random() - 0.5);

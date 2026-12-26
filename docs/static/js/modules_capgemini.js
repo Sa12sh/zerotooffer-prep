@@ -7,17 +7,17 @@ import {
   CAPGEMINI_STAGE1_ENGLISH,
   CAPGEMINI_TECH_NOTES,
   CAPGEMINI_TECH_QUIZ,
-} from "../data/capgemini_exceller.js?v=1798316092";
+} from "../data/capgemini_exceller.js?v=1798316131";
 import {
   CAPGEMINI_10YR_PYQS,
   CAPGEMINI_10YR_TIMELINE,
   CAPGEMINI_CODING_PYQS,
   CAPGEMINI_CONCEPTS_FROM_ZERO,
   CAPGEMINI_WET_ESSAYS,
-} from "../data/capgemini_10yr_academy.js?v=1798316092";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798316092";
-import { runCodeSmart } from "./runtime_client.js?v=1798316092";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798316092";
+} from "../data/capgemini_10yr_academy.js?v=1798316131";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798316131";
+import { runCodeSmart } from "./runtime_client.js?v=1798316131";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798316131";
 
 function mountRepeatableQuiz(container, questions, title) {
   let order = [...questions].sort(() => Math.random() - 0.5);

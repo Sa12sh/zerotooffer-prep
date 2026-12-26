@@ -4,16 +4,16 @@ import {
   DBMS_QUIZ,
   ML_FILL_BLANKS,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798316092";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798316092";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798316092";
-import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798316092";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798316092";
-import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798316092";
-import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798316092";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798316092";
-import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798316092";
-import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798316092";
+} from "../data/aiml_advmath_cs.js?v=1798316131";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798316131";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798316131";
+import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798316131";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798316131";
+import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798316131";
+import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798316131";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798316131";
+import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798316131";
+import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798316131";
 
 function sampleItems(arr, count) {
   return [...arr].sort(() => Math.random() - 0.5).slice(0, Math.min(count, arr.length));
