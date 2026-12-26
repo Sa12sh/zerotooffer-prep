@@ -1,7 +1,7 @@
-import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js";
-import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js";
-import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js";
-import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js";
+import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js?v=1798315159";
+import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798315159";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798315159";
+import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js?v=1798315159";
 
 const MOCK_LADDER_ORDER = [
   { id: "tcs-nqt-pyq", stage: "Stage 1 • Warmup Foundation", goal: "Build baseline comfort with Quant, Reasoning & Verbal without panic." },
@@ -90,6 +90,7 @@ export function renderCheatVaultModule(root) {
   const DOMAIN_LABELS = {
     All: "All Domains",
     capgemini: "Capgemini 10-Yr",
+    english: "English (Zero→Pro)",
     aptitude: "Quant Aptitude",
     reasoning: "Logical Reasoning",
     verbal: "Verbal & RC",

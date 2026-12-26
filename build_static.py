@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import re
 import shutil
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -31,13 +33,26 @@ def build_static() -> dict[str, int | str]:
         shutil.rmtree(DOCS_DIR)
     DOCS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Copy index.html to docs/index.html (and 404.html fallback)
-    src_index = STATIC_SRC / "index.html"
-    shutil.copy2(src_index, DOCS_DIR / "index.html")
-    shutil.copy2(src_index, DOCS_DIR / "404.html")
+    # Copy index.html to docs/index.html (and 404.html fallback) with build-time cache busting
+    build_tag = str(int(time.time()))
+    src_index = (STATIC_SRC / "index.html").read_text(encoding="utf-8")
+    busted_index = (
+        src_index.replace('./static/styles.css"', f'./static/styles.css?v={build_tag}"')
+        .replace('./static/js/app.js"', f'./static/js/app.js?v={build_tag}"')
+    )
+    (DOCS_DIR / "index.html").write_text(busted_index, encoding="utf-8")
+    (DOCS_DIR / "404.html").write_text(busted_index, encoding="utf-8")
 
     # Copy static/ -> docs/static/ preserving relative paths used by index.html and modules
     shutil.copytree(STATIC_SRC, DOCS_DIR / "static", ignore=_ignore_patterns)
+
+    # Cache-bust ES relative module imports inside docs/static/**/*.js so CDN never mixes stale chunks
+    imp_re = re.compile(r'^(import\s+[\s\S]*?\s+from\s+["\'])(\.\.?\/[^"\']+\.js)(["\'];?)', re.MULTILINE)
+    for js_file in (DOCS_DIR / "static").rglob("*.js"):
+        txt = js_file.read_text(encoding="utf-8")
+        new_txt = imp_re.sub(rf'\1\2?v={build_tag}\3', txt)
+        if new_txt != txt:
+            js_file.write_text(new_txt, encoding="utf-8")
 
     # GitHub Pages: disable Jekyll processing so static/js/*.js and static/data/*.json serve cleanly
     (DOCS_DIR / ".nojekyll").write_text("", encoding="utf-8")

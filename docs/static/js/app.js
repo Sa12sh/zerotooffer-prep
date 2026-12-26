@@ -1,23 +1,25 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js";
-import { CODING_PROBLEMS } from "../data/coding_cs.js";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js";
-import { MOCK_PAPERS } from "../data/mock_papers.js";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js";
-import { renderJobsHubModule } from "./modules_jobs_resources.js";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js";
-import { renderCapgeminiModule } from "./modules_capgemini.js";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js";
-import { renderProdeskModule } from "./modules_prodesk.js";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js";
-import { renderAutoSyncModule } from "./modules_autosync.js";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798315159";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798315159";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798315159";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798315159";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798315159";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798315159";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798315159";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798315159";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798315159";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798315159";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798315159";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798315159";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798315159";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798315159";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798315159";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798315159";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798315159";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798315159";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798315159";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798315159";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798315159";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798315159";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -25,7 +27,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js";
+} from "./runtime_client.js?v=1798315159";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
@@ -284,6 +286,10 @@ const TAB_META = {
     title: "Vocabulary, Grammar & Verbal Ability",
     subtitle: "Root-word memory hacks, spaced-repetition flashcards & Round-1 error spotting",
   },
+  english: {
+    title: "English Mastery (Absolute Zero to Pro Fluency)",
+    subtitle: "Complete Parts of Speech, All 12 Tenses, Modals, Conditionals, Voice/Speech, Spoken Audio & 30 Level Quizzes",
+  },
   coding: {
     title: "Coding From Absolute Zero + Live Lab",
     subtitle: "Dry-run tables, Pseudo-code tracing, Core CS/SQL & real Python/JS/C++ runner",
@@ -311,6 +317,7 @@ const TAB_FLOW_STAGE = {
   aptitude: "step1",
   reasoning: "step1",
   verbal: "step1",
+  english: "step1",
   coding: "step1",
   advmathcs: "step1",
   aiml: "step1",
@@ -395,6 +402,7 @@ const DASHBOARD_MODULES = [
   { tab: "aptitude", step: "step1", icon: VEC.calc, title: "1. Quantitative Aptitude", desc: "Fraction shortcuts, LCM Chocolate Method & timed Round-1 sprints.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
   { tab: "reasoning", step: "step1", icon: VEC.logic, title: "2. Logical Reasoning", desc: "Visual family trees, syllogisms, series & seating logic.", badge: "Step 1 • Base", targets: ["service"] },
   { tab: "verbal", step: "step1", icon: VEC.book, title: "3. Vocab & Verbal", desc: "12 roots → 100+ words, 30 flashcards & grammar traps.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
+  { tab: "english", step: "step1", icon: VEC.book, title: "3B. English (Zero → Pro)", desc: "Parts of speech, 12 tenses, voice, conditionals, idioms & spoken audio.", badge: "Step 1 • Zero to C1", highlight: true, targets: ["service", "analyst", "product", "gate_25lpa"] },
   { tab: "coding", step: "step1", icon: VEC.code, title: "4. Coding From Zero + Lab", desc: "Variables/loops from zero + live Python/JS/C++ runner.", badge: "Step 1 • Base", targets: ["service", "product", "gate_25lpa"] },
   { tab: "advmathcs", step: "step1", icon: VEC.db, title: "5. Adv Math, OS, CN & SQL", desc: "Eigenvalues/Bayes, OS Paging, Subnetting & Live SQLite sandbox.", badge: "Step 1 • Core CS", targets: ["product", "analyst", "gate_25lpa"] },
   { tab: "aiml", step: "step1", icon: VEC.nn, title: "6. AI/ML & Fill-in-Blanks", desc: "18 NumPy/Pandas/Sklearn/PyTorch blanks + live Python ML tests.", badge: "Step 1 • AI/ML", targets: ["product", "gate_25lpa"] },
@@ -1097,7 +1105,14 @@ function getCommandPaletteItems() {
     sub: c.shortNote,
     tab: "capgemini",
   }));
-  return [...modItems, ...shortNoteItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
+  const englishItems = ENGLISH_MASTERY_CONCEPTS.map((e) => ({
+    kind: e.badge || "English Mastery",
+    icon: VEC.book,
+    title: e.topic,
+    sub: e.shortNotes[0] || "Basic to Advanced English Grammar & Speaking",
+    tab: "english",
+  }));
+  return [...modItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
 
 function setupCommandPalette() {
@@ -1222,6 +1237,7 @@ function renderActiveTab() {
   else if (tab === "aptitude") renderAptitudeModule(root);
   else if (tab === "reasoning") renderReasoningModule(root);
   else if (tab === "verbal") renderVerbalModule(root);
+  else if (tab === "english") renderEnglishMasteryModule(root);
   else if (tab === "coding") renderCodingModule(root);
   else if (tab === "gd") renderGDModule(root);
   else if (tab === "presentation") renderPresentationModule(root);

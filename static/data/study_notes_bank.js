@@ -4,9 +4,11 @@
 import { APTITUDE_LESSONS, REASONING_LESSONS } from "./aptitude_reasoning.js";
 import { CAPGEMINI_CONCEPTS_FROM_ZERO } from "./capgemini_10yr_academy.js";
 import { CODING_FOUNDATIONS } from "./coding_cs.js";
+import { ENGLISH_MASTERY_CONCEPTS } from "./english_mastery.js";
 
 export const MODULE_STUDY_GUIDES = {
   capgemini: CAPGEMINI_CONCEPTS_FROM_ZERO,
+  english: ENGLISH_MASTERY_CONCEPTS,
   aptitude: [
     {
       id: "sg-apt-core",

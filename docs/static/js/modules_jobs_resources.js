@@ -1,5 +1,5 @@
-import { FREE_RESOURCES_DIRECTORY, GITHUB_AUTO_APPLY_REPOS } from "../data/github_resources.js";
-import { APP_STATE, escapeHtml, saveProgress, showToast } from "./app.js";
+import { FREE_RESOURCES_DIRECTORY, GITHUB_AUTO_APPLY_REPOS } from "../data/github_resources.js?v=1798315159";
+import { APP_STATE, escapeHtml, saveProgress, showToast } from "./app.js?v=1798315159";
 
 export function renderJobsHubModule(root) {
   let subtab = "autoapply";

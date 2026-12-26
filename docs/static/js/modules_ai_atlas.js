@@ -1,6 +1,6 @@
-import { AI_ARCHITECTURE_QUIZ, AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js";
-import { APP_STATE, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js";
-import { generateConceptSmart } from "./runtime_client.js";
+import { AI_ARCHITECTURE_QUIZ, AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798315159";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798315159";
+import { generateConceptSmart } from "./runtime_client.js?v=1798315159";
 
 const WHAT_IF_KNOBS = [
   {

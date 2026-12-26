@@ -90,6 +90,7 @@ export function renderCheatVaultModule(root) {
   const DOMAIN_LABELS = {
     All: "All Domains",
     capgemini: "Capgemini 10-Yr",
+    english: "English (Zero→Pro)",
     aptitude: "Quant Aptitude",
     reasoning: "Logical Reasoning",
     verbal: "Verbal & RC",
