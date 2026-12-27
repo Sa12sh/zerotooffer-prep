@@ -1,15 +1,15 @@
 {
   "autoSyncEnabled": true,
-  "lastSyncDate": "2026-12-26",
-  "lastSyncAt": "2026-12-26 07:05",
+  "lastSyncDate": "2026-12-27",
+  "lastSyncAt": "2026-12-27 10:34",
   "lastStatus": "full_gemini_sync",
   "inventorySnapshot": {
-    "scannedAt": "2026-12-26 07:06",
-    "dataModulesCount": 10,
+    "scannedAt": "2026-12-27 10:34",
+    "dataModulesCount": 14,
     "builtinConceptCount": 14,
-    "customConceptCount": 6,
-    "builtinMockCount": 8,
-    "customMockCount": 6,
+    "customConceptCount": 7,
+    "builtinMockCount": 12,
+    "customMockCount": 7,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,11 +30,12 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
+      "Model Context Protocol (MCP) Servers & Transport Architectures",
       "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
       "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
       "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops"
     ],
     "builtinMockTitles": [
@@ -45,14 +46,19 @@
       "Infosys (SE / DSE Pattern)",
       "Accenture (Cognitive + Technical)",
       "Wipro / Cognizant / Capgemini",
-      "AMCAT / CoCubes / Core CS Tech"
+      "AMCAT / CoCubes / Core CS Tech",
+      "Deloitte NLA (National Level Assessment)",
+      "Cognizant GenC & GenC Next",
+      "IBM / HCL / Tech Mahindra Placement Mock",
+      "Tier-1 Product OA (Amazon / Flipkart / Atlassian 25+ LPA)"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
+      "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
       "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
       "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance"
     ],
     "gateSubjects": [
@@ -79,17 +85,45 @@
   "radarFeed": [
     {
       "title": "future-agi/future-agi",
-      "source": "GitHub (5952★)",
+      "source": "GitHub (6757★)",
       "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Unified open-source platforms like Future-AGI combine tracing, evals, and guardrails to help product teams reliably self-host and govern production LLM applications.",
-      "date": "2026-12-26"
+      "takeaway": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "langfuse/langfuse",
+      "source": "GitHub (39097★)",
+      "url": "https://github.com/langfuse/langfuse",
+      "takeaway": "Langfuse provides open-source AI engineering platforms built on OpenTelemetry to seamlessly trace, evaluate, and monitor every AI call and multi-agent interaction in production.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "comet-ml/opik",
+      "source": "GitHub (23729★)",
+      "url": "https://github.com/comet-ml/opik",
+      "takeaway": "Opik offers comprehensive debugging, automated evaluations, and observability dashboards specifically tailored for complex RAG systems and autonomous agentic workflows.",
+      "date": "2026-12-27"
     },
     {
       "title": "langwatch/langwatch",
-      "source": "GitHub (5103★)",
+      "source": "GitHub (5108★)",
       "url": "https://github.com/langwatch/langwatch",
-      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
-      "date": "2026-12-26"
+      "takeaway": "LangWatch empowers platform engineering teams with open-source tools to route, test, trace, and govern every coding assistant and enterprise AI agent safely.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "P90-RushB/AgentArk",
+      "source": "GitHub (301★)",
+      "url": "https://github.com/P90-RushB/AgentArk",
+      "takeaway": "A General-Purpose Environment Framework for Scalable Multimodal Agent Evaluation and RL",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
+      "takeaway": "59,151 files. 13,271,239 lines. All deleted, zero added.  That is pull request #27 on Anthropic's...",
+      "date": "2026-12-27"
     },
     {
       "title": "Jwuthri/Tracely-ai",
@@ -141,25 +175,11 @@
       "date": "2026-12-25"
     },
     {
-      "title": "langfuse/langfuse",
-      "source": "GitHub (39057★)",
-      "url": "https://github.com/langfuse/langfuse",
-      "takeaway": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
-      "date": "2026-12-25"
-    },
-    {
       "title": "promptfoo/promptfoo",
       "source": "GitHub (28867★)",
       "url": "https://github.com/promptfoo/promptfoo",
       "takeaway": "Automated red teaming and vulnerability scanning via declarative configs are now mandatory prerequisites for shipping production LLM and RAG apps.",
       "date": "2026-12-26"
-    },
-    {
-      "title": "comet-ml/opik",
-      "source": "GitHub (23713★)",
-      "url": "https://github.com/comet-ml/opik",
-      "takeaway": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.",
-      "date": "2026-12-25"
     },
     {
       "title": "evalstate/fast-agent",
@@ -170,6 +190,21 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27 10:34",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "Model Context Protocol (MCP) Servers & Transport Architectures"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
     {
       "date": "2026-12-26",
       "timestamp": "2026-12-26 07:05",

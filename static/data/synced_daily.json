@@ -1,15 +1,15 @@
 {
-  "lastSyncDate": "2026-12-26",
-  "lastSyncAt": "2026-12-26 07:05",
+  "lastSyncDate": "2026-12-27",
+  "lastSyncAt": "2026-12-27 10:34",
   "lastStatus": "full_gemini_sync",
   "autoSyncEnabled": true,
   "inventorySnapshot": {
-    "scannedAt": "2026-12-26 07:06",
-    "dataModulesCount": 10,
+    "scannedAt": "2026-12-27 10:34",
+    "dataModulesCount": 14,
     "builtinConceptCount": 14,
-    "customConceptCount": 6,
-    "builtinMockCount": 8,
-    "customMockCount": 6,
+    "customConceptCount": 7,
+    "builtinMockCount": 12,
+    "customMockCount": 7,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,11 +30,12 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
+      "Model Context Protocol (MCP) Servers & Transport Architectures",
       "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
       "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
       "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops"
     ],
     "builtinMockTitles": [
@@ -45,14 +46,19 @@
       "Infosys (SE / DSE Pattern)",
       "Accenture (Cognitive + Technical)",
       "Wipro / Cognizant / Capgemini",
-      "AMCAT / CoCubes / Core CS Tech"
+      "AMCAT / CoCubes / Core CS Tech",
+      "Deloitte NLA (National Level Assessment)",
+      "Cognizant GenC & GenC Next",
+      "IBM / HCL / Tech Mahindra Placement Mock",
+      "Tier-1 Product OA (Amazon / Flipkart / Atlassian 25+ LPA)"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
+      "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
       "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
       "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance"
     ],
     "gateSubjects": [
@@ -79,17 +85,45 @@
   "radarFeed": [
     {
       "title": "future-agi/future-agi",
-      "source": "GitHub (5952★)",
+      "source": "GitHub (6757★)",
       "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Unified open-source platforms like Future-AGI combine tracing, evals, and guardrails to help product teams reliably self-host and govern production LLM applications.",
-      "date": "2026-12-26"
+      "takeaway": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "langfuse/langfuse",
+      "source": "GitHub (39097★)",
+      "url": "https://github.com/langfuse/langfuse",
+      "takeaway": "Langfuse provides open-source AI engineering platforms built on OpenTelemetry to seamlessly trace, evaluate, and monitor every AI call and multi-agent interaction in production.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "comet-ml/opik",
+      "source": "GitHub (23729★)",
+      "url": "https://github.com/comet-ml/opik",
+      "takeaway": "Opik offers comprehensive debugging, automated evaluations, and observability dashboards specifically tailored for complex RAG systems and autonomous agentic workflows.",
+      "date": "2026-12-27"
     },
     {
       "title": "langwatch/langwatch",
-      "source": "GitHub (5103★)",
+      "source": "GitHub (5108★)",
       "url": "https://github.com/langwatch/langwatch",
-      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
-      "date": "2026-12-26"
+      "takeaway": "LangWatch empowers platform engineering teams with open-source tools to route, test, trace, and govern every coding assistant and enterprise AI agent safely.",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "P90-RushB/AgentArk",
+      "source": "GitHub (301★)",
+      "url": "https://github.com/P90-RushB/AgentArk",
+      "takeaway": "A General-Purpose Environment Framework for Scalable Multimodal Agent Evaluation and RL",
+      "date": "2026-12-27"
+    },
+    {
+      "title": "12,000 Reactions to Deleting It: What Went Wrong With Anthropic's New Language",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
+      "takeaway": "59,151 files. 13,271,239 lines. All deleted, zero added.  That is pull request #27 on Anthropic's...",
+      "date": "2026-12-27"
     },
     {
       "title": "Jwuthri/Tracely-ai",
@@ -141,25 +175,11 @@
       "date": "2026-12-25"
     },
     {
-      "title": "langfuse/langfuse",
-      "source": "GitHub (39057★)",
-      "url": "https://github.com/langfuse/langfuse",
-      "takeaway": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
-      "date": "2026-12-25"
-    },
-    {
       "title": "promptfoo/promptfoo",
       "source": "GitHub (28867★)",
       "url": "https://github.com/promptfoo/promptfoo",
       "takeaway": "Automated red teaming and vulnerability scanning via declarative configs are now mandatory prerequisites for shipping production LLM and RAG apps.",
       "date": "2026-12-26"
-    },
-    {
-      "title": "comet-ml/opik",
-      "source": "GitHub (23713★)",
-      "url": "https://github.com/comet-ml/opik",
-      "takeaway": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.",
-      "date": "2026-12-25"
     },
     {
       "title": "evalstate/fast-agent",
@@ -170,6 +190,21 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-27",
+      "timestamp": "2026-12-27 10:34",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "Model Context Protocol (MCP) Servers & Transport Architectures"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
     {
       "date": "2026-12-26",
       "timestamp": "2026-12-26 07:05",
@@ -258,6 +293,38 @@
     }
   ],
   "autoConcepts": [
+    {
+      "id": "auto_c_1798367661387",
+      "category": "Agentic Architecture & Systems",
+      "title": "Model Context Protocol (MCP) Servers & Transport Architectures",
+      "tagline": "Standardizing secure, bidirectional context sharing between LLM clients and data sources.",
+      "whatItDoes": "Model Context Protocol (MCP) is an open standard created by Anthropic that standardizes how LLM applications connect to secure data sources, tools, and prompts. Instead of writing custom integration APIs for every tool or database per LLM provider, MCP establishes a client-server architecture where local or remote MCP Servers expose resources, prompts, and tools through a unified JSON-RPC protocol over standardized transports like stdio or Server-Sent Events (SSE).",
+      "workflow": [
+        "Client Initialization: The LLM host client launches or connects to an MCP server and negotiates protocol capabilities.",
+        "Discovery Phase: The client queries the MCP server for available resources, interactive prompts, and executable tool schemas.",
+        "Context Fetching: When a user prompt requires external data, the client requests specific resources from the server.",
+        "Tool Execution: The LLM decides to execute a function, dispatching a tool call payload through the MCP transport layer.",
+        "Secure Response: The MCP server executes the command within its isolated sandbox and returns structured observations back to the agentic loop."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Switching from custom REST integrations to MCP Server stdio transport",
+          "effect": "Eliminates boilerplate integration code and allows local CLI tools to securely expose filesystem and database access directly to desktop LLM clients."
+        },
+        {
+          "change": "Enabling SSE (Server-Sent Events) transport for remote MCP servers",
+          "effect": "Enables distributed, scalable microservice architectures where cloud-hosted agents can securely query enterprise databases via standardized endpoints."
+        }
+      ],
+      "useCases": [
+        "Connecting local IDE coding assistants directly to private git repositories and database schemas safely.",
+        "Exposing secure internal enterprise microservices as standardized tools for multi-agent workflows without modifying core prompt logic.",
+        "Standardizing plug-and-play plugins across different LLM client applications."
+      ],
+      "vsAndTraps": "Unlike traditional REST APIs that require hardcoded SDK wrappers inside prompt handlers, MCP decouples client applications from backend servers via a universal JSON-RPC contract. Trap: Neglecting authorization boundaries on MCP servers can allow prompt injection attacks to freely traverse filesystem or database tools.",
+      "generatedAt": "2026-12-27 10:34",
+      "isAutoSynced": true
+    },
     {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
@@ -453,6 +520,84 @@
     }
   ],
   "autoMocks": [
+    {
+      "id": "auto-mock-1798367661387",
+      "company": "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems",
+      "badge": "Auto-Synced 2026-12-27",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "Daily technical screening covering modern agent observability platforms, MCP transport protocols, and production AI guardrail systems.",
+      "questions": [
+        {
+          "id": "autoq_1798367661387_0",
+          "section": "Agent Observability & Tracing",
+          "question": "What is the primary role of open-source AI engineering and tracing platforms like Langfuse or Opik in production AI systems?",
+          "options": [
+            "To fine-tune underlying transformer weights using gradient descent on client hardware",
+            "To provide end-to-end tracing, evaluation, and observability for every LLM call, RAG step, and agent action",
+            "To act as a vector database indexer for sparse keyword matching",
+            "To replace traditional Kubernetes clusters with serverless GPU containers"
+          ],
+          "answerIndex": 1,
+          "explanation": "Platforms like Langfuse and OpenTelemetry trace end-to-end agentic workflows by recording spans, token counts, latencies, and tool calls across distributed model invocations."
+        },
+        {
+          "id": "autoq_1798367661387_1",
+          "section": "Model Context Protocol (MCP)",
+          "question": "Which of the following transport mechanisms are natively supported by the Model Context Protocol (MCP) for client-server communication?",
+          "options": [
+            "GraphQL subscriptions and WebRTC audio streams",
+            "gRPC streams and raw TCP sockets",
+            "Standard input/output (stdio) for local processes and Server-Sent Events (SSE) for remote servers",
+            "HTTP Long Polling and FTP file transfers"
+          ],
+          "answerIndex": 2,
+          "explanation": "MCP standardizes the connection between AI clients and data sources using JSON-RPC over reliable transports such as standard input/output (stdio) or Server-Sent Events (SSE)."
+        },
+        {
+          "id": "autoq_1798367661387_2",
+          "section": "AI Security & Guardrails",
+          "question": "When building autonomous agents with destructive tool permissions (e.g., cloud infrastructure cleanup), what is the most critical architectural safeguard?",
+          "options": [
+            "Increasing the LLM context window to 1 million tokens",
+            "Using smaller quantization bits for faster inference",
+            "Enforcing human-in-the-loop (HITL) confirmation gates and immutable audit logs before execution",
+            "Disabling temperature scaling during decoding"
+          ],
+          "answerIndex": 2,
+          "explanation": "Granting AI agents autonomous execution rights (such as database or cloud resource deletion) without deterministic guardrails and pre-execution checks risks catastrophic production outages."
+        },
+        {
+          "id": "autoq_1798367661387_3",
+          "section": "Distributed Systems & Consistency",
+          "question": "Which distributed consensus algorithm is widely used in replicated state machines and distributed coordination systems to handle node failures and split-brain scenarios?",
+          "options": [
+            "Raft",
+            "MapReduce",
+            "Bellman-Ford",
+            "Backpropagation"
+          ],
+          "answerIndex": 0,
+          "explanation": "In distributed agentic platforms requiring leader election and consensus across node clusters (e.g., distributed agent orchestrators), the Raft algorithm ensures strongly consistent state replication."
+        },
+        {
+          "id": "autoq_1798367661387_4",
+          "section": "GATE CSE / Data Engineering",
+          "question": "Why are B+ Trees predominantly preferred over Binary Search Trees (BST) for database indexing in relational and storage systems?",
+          "options": [
+            "B+ Trees require zero dynamic memory allocation",
+            "B+ Trees have high fan-out, minimizing disk disk-block I/O operations and providing efficient range queries",
+            "Binary Search Trees automatically balance themselves without rotation overhead",
+            "B+ Trees store all actual data values inside leaf nodes as unindexed heaps"
+          ],
+          "answerIndex": 1,
+          "explanation": "B+ Trees maintain sorted data with O(log n) search, insertion, and deletion complexity while optimizing disk block I/O operations through high fan-out internal nodes."
+        }
+      ],
+      "generatedAt": "2026-12-27 10:34",
+      "isAutoSynced": true
+    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
