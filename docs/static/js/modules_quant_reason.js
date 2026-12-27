@@ -4,10 +4,10 @@ import {
   APTITUDE_QUIZ,
   REASONING_LESSONS,
   REASONING_QUIZ,
-} from "../data/aptitude_reasoning.js?v=1798405566";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798405566";
-import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798405566";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798405566";
+} from "../data/aptitude_reasoning.js?v=1798406061";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798406061";
+import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798406061";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798406061";
 
 function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0) {
   let idx = 0;
