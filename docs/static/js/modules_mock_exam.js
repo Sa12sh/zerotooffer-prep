@@ -3,17 +3,19 @@ import {
   CN_QUIZ,
   DBMS_QUIZ,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798367661";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798367661";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798367661";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_STAGE1_ENGLISH, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798367661";
-import { ENGLISH_MASTERY_QUIZ } from "../data/english_mastery.js?v=1798367661";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798367661";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798367661";
-import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js?v=1798367661";
-import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798367661";
-import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798367661";
-import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js?v=1798367661";
+} from "../data/aiml_advmath_cs.js?v=1798405566";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798405566";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798405566";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_STAGE1_ENGLISH, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798405566";
+import { ENGLISH_MASTERY_QUIZ } from "../data/english_mastery.js?v=1798405566";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798405566";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798405566";
+import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js?v=1798405566";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798405566";
+import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798405566";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798405566";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798405566";
+import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js?v=1798405566";
 
 const MOCK_LADDER_ORDER = [
   { id: "tcs-nqt-pyq", stage: "Stage 1 • Warmup Foundation", goal: "Build baseline comfort with Quant, Reasoning & Verbal without panic." },
@@ -224,8 +226,13 @@ export function renderCheatVaultModule(root) {
     const studyBox = root.querySelector("#cheat-study-notes");
     const box = root.querySelector("#cheat-sections");
     const completedSet = new Set(APP_STATE.progress.completedLessons || []);
+    const customPaperNotes = (APP_STATE.progress.pinnedPaperNotes || []).map((n) => ({
+      ...n,
+      domain: "gate25",
+      isPaperNote: true,
+    }));
 
-    const pinnedNotes = ALL_PINNABLE_SHORT_NOTES.filter((n) => completedSet.has(n.id));
+    const pinnedNotes = [...customPaperNotes, ...ALL_PINNABLE_SHORT_NOTES.filter((n) => completedSet.has(n.id))];
     const pinnedBtn = root.querySelector("#cv-pinned-only-btn");
     if (pinnedBtn) pinnedBtn.textContent = `📌 My Completed Only (${pinnedNotes.length})`;
 
@@ -307,7 +314,13 @@ export function renderCheatVaultModule(root) {
     notebookBox.querySelector("#nb-go-capgemini")?.addEventListener("click", () => switchTab("capgemini"));
     notebookBox.querySelectorAll(".nb-unpin-btn").forEach((b) => {
       b.addEventListener("click", () => {
-        toggleLessonDone(b.dataset.id);
+        const pid = b.dataset.id;
+        if ((APP_STATE.progress.pinnedPaperNotes || []).some((x) => x.id === pid)) {
+          APP_STATE.progress.pinnedPaperNotes = (APP_STATE.progress.pinnedPaperNotes || []).filter((x) => x.id !== pid);
+          saveProgress();
+        } else {
+          toggleLessonDone(pid);
+        }
         showToast("Updated Completed Short Notes.");
         paint();
       });
@@ -602,6 +615,7 @@ export function renderMockExamModule(root) {
 
     root.innerHTML = `
       <div class="subtabs">
+        <button type="button" class="subtab ${lobbyTab === "vault" ? "active" : ""}" data-lt="vault">📚 Full 96-Paper Vault (${FULL_PAPERS_CATALOG.reduce((a, p) => a + p.questionCount, 0).toLocaleString()} Qs)</button>
         <button type="button" class="subtab ${lobbyTab === "ladder" ? "active" : ""}" data-lt="ladder">1. Progressive Mock Ladder (Stage 1 → 12)</button>
         <button type="button" class="subtab ${lobbyTab === "gemini" ? "active" : ""}" data-lt="gemini">2. ✨ Gemini Infinite Mock Generator</button>
         <button type="button" class="subtab ${lobbyTab === "requests" ? "active" : ""}" data-lt="requests">3. 📩 Request New Content / Update (${(APP_STATE.progress.contentRequests || []).length})</button>
@@ -618,6 +632,13 @@ export function renderMockExamModule(root) {
 
     const body = root.querySelector("#mock-lobby-body");
 
+    if (lobbyTab === "vault") {
+      mountFullPapersVault(body, {
+        heading: "Complete 10-Year PYQ Papers & Multi-Company Question Vault (96 Papers • 6,318 Questions)",
+      });
+      return;
+    }
+
     if (lobbyTab === "ladder") {
       body.innerHTML = `
         <div class="hero-banner">
@@ -632,6 +653,7 @@ export function renderMockExamModule(root) {
             <div class="row-wrap">
               <button type="button" class="btn-primary start-mock-btn" data-pid="${recommendedPaper.id}" data-mode="exam">👉 Start Stage ${recommendedPaper.ladderStep} Timed</button>
               <button type="button" class="btn-secondary start-mock-btn" data-pid="${recommendedPaper.id}" data-mode="study">Study Mode First</button>
+              <button type="button" class="btn-secondary" id="open-full-96-vault-btn">📚 Full 96-Paper Vault (6,318 Qs) →</button>
             </div>
           </div>
 
@@ -810,6 +832,10 @@ export function renderMockExamModule(root) {
       });
       body.querySelector("#jump-gen-tab")?.addEventListener("click", () => {
         lobbyTab = "gemini";
+        renderLobby();
+      });
+      body.querySelector("#open-full-96-vault-btn")?.addEventListener("click", () => {
+        lobbyTab = "vault";
         renderLobby();
       });
       body.querySelector("#start-gate65-exam")?.addEventListener("click", () => startPaper(buildFullGateMarathon(), "exam"));

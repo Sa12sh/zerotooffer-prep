@@ -7,17 +7,18 @@ import {
   CAPGEMINI_STAGE1_ENGLISH,
   CAPGEMINI_TECH_NOTES,
   CAPGEMINI_TECH_QUIZ,
-} from "../data/capgemini_exceller.js?v=1798367661";
+} from "../data/capgemini_exceller.js?v=1798405566";
 import {
   CAPGEMINI_10YR_PYQS,
   CAPGEMINI_10YR_TIMELINE,
   CAPGEMINI_CODING_PYQS,
   CAPGEMINI_CONCEPTS_FROM_ZERO,
   CAPGEMINI_WET_ESSAYS,
-} from "../data/capgemini_10yr_academy.js?v=1798367661";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798367661";
-import { runCodeSmart } from "./runtime_client.js?v=1798367661";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798367661";
+} from "../data/capgemini_10yr_academy.js?v=1798405566";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798405566";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798405566";
+import { runCodeSmart } from "./runtime_client.js?v=1798405566";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798405566";
 
 function mountRepeatableQuiz(container, questions, title) {
   let order = [...questions].sort(() => Math.random() - 0.5);
@@ -568,6 +569,8 @@ function mountCapgemini10YrVault(container) {
         </div>
       </div>
 
+      <div id="cg-full-papers-slot" style="margin-bottom:18px;"></div>
+
       <div class="grid-3" style="margin-bottom:16px;">
         ${CAPGEMINI_10YR_TIMELINE.map((e) => {
           const cnt = CAPGEMINI_10YR_PYQS.filter((q) => q.era === e.era).length;
@@ -654,7 +657,7 @@ function mountCapgemini10YrVault(container) {
           <div>
             <span class="badge green">LIVE CODING PYQ SANDBOX (PYTHON 3 / C++17)</span>
             <h3 style="margin:6px 0 2px;">Most Repeated Capgemini Coding Round Problems</h3>
-            <p class="muted" style="margin:0; font-size:0.85rem;">Solve these 3 classic Capgemini coding PYQs live to build zero-panic confidence.</p>
+            <p class="muted" style="margin:0; font-size:0.85rem;">Solve these ${CAPGEMINI_CODING_PYQS.length} classic Capgemini coding PYQs live to build zero-panic confidence.</p>
           </div>
           <select id="cg-code-lang" style="width:auto;">
             <option value="python" ${codeLang === "python" ? "selected" : ""}>Python 3</option>
@@ -751,6 +754,16 @@ function mountCapgemini10YrVault(container) {
           .join("")}
       `;
     });
+
+    const cgVaultSlot = container.querySelector("#cg-full-papers-slot");
+    if (cgVaultSlot && !cgVaultSlot.dataset.mounted) {
+      cgVaultSlot.dataset.mounted = "1";
+      mountFullPapersVault(cgVaultSlot, {
+        tracks: ["capgemini"],
+        defaultTrack: "capgemini",
+        heading: "Complete Capgemini Archive: 6 CoCubes Papers (2017–2023) + Pseudocode + AI Literacy + 785 Core Tech",
+      });
+    }
   }
 
   paint();

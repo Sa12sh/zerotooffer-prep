@@ -6,11 +6,12 @@ import {
   GATE_EXAM_RULES,
   GATE_NAT_MSQ_DRILLS,
   TWENTY_FIVE_LPA_BLUEPRINT,
-} from "../data/gate_25lpa.js?v=1798367661";
-import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js?v=1798367661";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798367661";
-import { generateConceptSmart } from "./runtime_client.js?v=1798367661";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798367661";
+} from "../data/gate_25lpa.js?v=1798405566";
+import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js?v=1798405566";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798405566";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798405566";
+import { generateConceptSmart } from "./runtime_client.js?v=1798405566";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798405566";
 
 function mountGateQuiz(container) {
   let list = [...GATE_25LPA_QUIZ].sort(() => Math.random() - 0.5);
@@ -306,6 +307,8 @@ function mount10YrPyqVault(container) {
           </div>
         </div>
       </div>
+
+      <div id="gate-full-papers-slot" style="margin-bottom:18px;"></div>
 
       <div class="card" style="margin-bottom:16px; border-color: rgba(34,211,238,0.35);">
         <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
@@ -606,6 +609,16 @@ function mount10YrPyqVault(container) {
         paint();
       });
     });
+
+    const fullSlot = container.querySelector("#gate-full-papers-slot");
+    if (fullSlot && !fullSlot.dataset.mounted) {
+      fullSlot.dataset.mounted = "1";
+      mountFullPapersVault(fullSlot, {
+        tracks: ["gate_cse", "gate_da"],
+        defaultTrack: "gate_cse",
+        heading: "Complete Official GATE CSE (2016–2026) & GATE DA (2024–2026) Full Papers",
+      });
+    }
   }
 
   paint();

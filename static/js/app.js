@@ -6,6 +6,7 @@ import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js";
 import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js";
 import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js";
 import { MOCK_PAPERS } from "../data/mock_papers.js";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js";
 import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js";
 import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js";
 import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js";
@@ -13,6 +14,7 @@ import { renderEnglishMasteryModule } from "./modules_english.js";
 import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js";
 import { renderJobsHubModule } from "./modules_jobs_resources.js";
 import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js";
+import { renderFullPapersModule } from "./full_papers_engine.js";
 import { renderCapgeminiModule } from "./modules_capgemini.js";
 import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js";
 import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js";
@@ -202,6 +204,8 @@ export const APP_STATE = {
     examDate: "",
     dailyWinsDate: "",
     dailyWinsCount: 0,
+    paperScores: {},
+    pinnedPaperNotes: [],
   },
 };
 
@@ -269,6 +273,10 @@ const TAB_META = {
   mocks: {
     title: "Previous Years' Papers & Mock Exam Simulator",
     subtitle: "Authentic TCS NQT, Infosys, Accenture, Wipro/Cognizant/Capgemini & AMCAT/CoCubes PYQ papers",
+  },
+  papers: {
+    title: "Complete 10-Year Full Question Paper Vault (96 Papers · 6,318 Qs)",
+    subtitle: "Official GATE CSE (2016–2026), GATE DA (2024–2026), Capgemini CoCubes, 11 TCS NQT & Multi-Company Full Papers",
   },
   cheats: {
     title: "Short Notes Library & Formula Cheat Vault",
@@ -414,6 +422,7 @@ const DASHBOARD_MODULES = [
   { tab: "prodesk", step: "step3", icon: VEC.rocket, title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design & Machine Coding.", badge: "Step 3 • War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
   { tab: "capgemini", step: "step3", icon: VEC.gem, title: "Capgemini 10-Yr Academy", desc: "2017–2026 PYQs, Zero-to-Hero lessons auto-synced to Short Notes & 5 Games.", badge: "Step 3 • War Room", highlight: true, targets: ["service"] },
   { tab: "mocks", step: "step3", icon: VEC.trophy, title: "Previous Papers & Mocks", desc: "Timed GATE/25LPA, Prodesk, Capgemini, TCS, Infosys & AMCAT mocks.", badge: "Step 3 • Simulation", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
+  { tab: "papers", step: "step3", icon: VEC.book, title: "Full PYQ Vault (96 Papers)", desc: "6,318 solved questions: 17 GATE CSE + 10 GATE DA + 11 TCS NQT + Capgemini + AMCAT.", badge: "Step 3 • 6,318 Real Qs", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "gd", step: "step4", icon: VEC.chat, title: "Group Discussion (GD)", desc: "SPELT structure, polite entry scripts & mic practice timer.", badge: "Step 4 • Speaking", targets: ["analyst", "service"] },
   { tab: "presentation", step: "step4", icon: VEC.mic, title: "Presentation & JAM Lab", desc: "60-second project pitch builder & Extempore speaking timer.", badge: "Step 4 • Speaking", targets: ["analyst"] },
   { tab: "interview", step: "step4", icon: VEC.users, title: "HR, CS & ATS Resume", desc: "14 HR scripts, CS analogies & interactive XYZ resume rewriter.", badge: "Step 4 • Interview", targets: ["service", "product", "analyst", "gate_25lpa"] },
@@ -696,9 +705,10 @@ function renderDashboard(root) {
             <button type="button" class="marquee-chip quick-jump" data-jump="aiatlas"><span class="m-dot cyan"></span>${14 + (APP_STATE.progress.customConcepts || []).length} Interactive AI &amp; GenAI Pipelines</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="coding"><span class="m-dot indigo"></span>26 Live Coding Sandboxes (Pyodide • JS • C++)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="advmathcs"><span class="m-dot emerald"></span>In-Browser SQLite Engine &amp; Core CS</button>
-            <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>10-Yr GATE CS &amp; DA Archive (2017–2026)</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>17 GATE CSE + 3 GATE DA Full Papers (2016–2026)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="cheats"><span class="m-dot indigo"></span>Detailed Guides &amp; 2-Min Short Notes</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="autosync"><span class="m-dot green"></span>Daily 9:00 AM IST Autonomous Gemini Sync</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="papers"><span class="m-dot cyan"></span>96 Full Papers • 6,318 Verified PYQs (GATE + TCS + Capgemini + AMCAT)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${12 + (APP_STATE.progress.customMocks || []).length} Company Mocks + 65-Q GATE Marathon</button>
           </div>
         `
@@ -814,7 +824,7 @@ function renderDashboard(root) {
       <div class="row-wrap" style="justify-content:space-between; margin-bottom:16px;">
         <div>
           <h3 style="margin:0;">Interactive Studio Modules</h3>
-          <p class="muted" style="margin:3px 0 0; font-size:0.85rem;">Showing ${visibleModules.length} curated tools — switch filter or open All 18 Tools.</p>
+          <p class="muted" style="margin:3px 0 0; font-size:0.85rem;">Showing ${visibleModules.length} curated tools — switch filter or open All ${DASHBOARD_MODULES.length} Tools.</p>
         </div>
         <div class="row-wrap">
           <button type="button" class="btn-sm ${dashFilter === "recommended" ? "btn-primary" : "btn-secondary"} df-btn" data-df="recommended">Recommended</button>
@@ -822,7 +832,7 @@ function renderDashboard(root) {
           <button type="button" class="btn-sm ${dashFilter === "step2" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step2">Step 2: Daily</button>
           <button type="button" class="btn-sm ${dashFilter === "step3" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step3">Step 3: Mocks</button>
           <button type="button" class="btn-sm ${dashFilter === "step4" ? "btn-primary" : "btn-secondary"} df-btn" data-df="step4">Step 4: Speak</button>
-          <button type="button" class="btn-sm ${dashFilter === "all" ? "btn-primary" : "btn-secondary"} df-btn" data-df="all">All 18 Tools</button>
+          <button type="button" class="btn-sm ${dashFilter === "all" ? "btn-primary" : "btn-secondary"} df-btn" data-df="all">All ${DASHBOARD_MODULES.length} Tools</button>
         </div>
       </div>
       <div class="grid-3 stagger-grid">
@@ -1112,7 +1122,14 @@ function getCommandPaletteItems() {
     sub: e.shortNotes[0] || "Basic to Advanced English Grammar & Speaking",
     tab: "english",
   }));
-  return [...modItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
+  const paperVaultItems = FULL_PAPERS_CATALOG.map((p) => ({
+    kind: `${p.company} (${p.year})`,
+    icon: VEC.doc,
+    title: p.title,
+    sub: `${p.questionCount} Qs • ${p.subtitle}`,
+    tab: "papers",
+  }));
+  return [...modItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
 
 function setupCommandPalette() {
@@ -1233,6 +1250,7 @@ function renderActiveTab() {
   else if (tab === "aiml") renderAIMLModule(root);
   else if (tab === "advmathcs") renderAdvMathCSModule(root);
   else if (tab === "mocks") renderMockExamModule(root);
+  else if (tab === "papers") renderFullPapersModule(root);
   else if (tab === "cheats") renderCheatVaultModule(root);
   else if (tab === "aptitude") renderAptitudeModule(root);
   else if (tab === "reasoning") renderReasoningModule(root);

@@ -294,38 +294,6 @@
   ],
   "autoConcepts": [
     {
-      "id": "auto_c_1798367661387",
-      "category": "Agentic Architecture & Systems",
-      "title": "Model Context Protocol (MCP) Servers & Transport Architectures",
-      "tagline": "Standardizing secure, bidirectional context sharing between LLM clients and data sources.",
-      "whatItDoes": "Model Context Protocol (MCP) is an open standard created by Anthropic that standardizes how LLM applications connect to secure data sources, tools, and prompts. Instead of writing custom integration APIs for every tool or database per LLM provider, MCP establishes a client-server architecture where local or remote MCP Servers expose resources, prompts, and tools through a unified JSON-RPC protocol over standardized transports like stdio or Server-Sent Events (SSE).",
-      "workflow": [
-        "Client Initialization: The LLM host client launches or connects to an MCP server and negotiates protocol capabilities.",
-        "Discovery Phase: The client queries the MCP server for available resources, interactive prompts, and executable tool schemas.",
-        "Context Fetching: When a user prompt requires external data, the client requests specific resources from the server.",
-        "Tool Execution: The LLM decides to execute a function, dispatching a tool call payload through the MCP transport layer.",
-        "Secure Response: The MCP server executes the command within its isolated sandbox and returns structured observations back to the agentic loop."
-      ],
-      "knobsAndChanges": [
-        {
-          "change": "Switching from custom REST integrations to MCP Server stdio transport",
-          "effect": "Eliminates boilerplate integration code and allows local CLI tools to securely expose filesystem and database access directly to desktop LLM clients."
-        },
-        {
-          "change": "Enabling SSE (Server-Sent Events) transport for remote MCP servers",
-          "effect": "Enables distributed, scalable microservice architectures where cloud-hosted agents can securely query enterprise databases via standardized endpoints."
-        }
-      ],
-      "useCases": [
-        "Connecting local IDE coding assistants directly to private git repositories and database schemas safely.",
-        "Exposing secure internal enterprise microservices as standardized tools for multi-agent workflows without modifying core prompt logic.",
-        "Standardizing plug-and-play plugins across different LLM client applications."
-      ],
-      "vsAndTraps": "Unlike traditional REST APIs that require hardcoded SDK wrappers inside prompt handlers, MCP decouples client applications from backend servers via a universal JSON-RPC contract. Trap: Neglecting authorization boundaries on MCP servers can allow prompt injection attacks to freely traverse filesystem or database tools.",
-      "generatedAt": "2026-12-27 10:34",
-      "isAutoSynced": true
-    },
-    {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
       "title": "Deterministic Red Teaming & Automated LLM Guardrails",
@@ -456,6 +424,38 @@
       ]
     },
     {
+      "id": "auto_c_1798367661387",
+      "category": "Agentic Architecture & Systems",
+      "title": "Model Context Protocol (MCP) Servers & Transport Architectures",
+      "tagline": "Standardizing secure, bidirectional context sharing between LLM clients and data sources.",
+      "whatItDoes": "Model Context Protocol (MCP) is an open standard created by Anthropic that standardizes how LLM applications connect to secure data sources, tools, and prompts. Instead of writing custom integration APIs for every tool or database per LLM provider, MCP establishes a client-server architecture where local or remote MCP Servers expose resources, prompts, and tools through a unified JSON-RPC protocol over standardized transports like stdio or Server-Sent Events (SSE).",
+      "workflow": [
+        "Client Initialization: The LLM host client launches or connects to an MCP server and negotiates protocol capabilities.",
+        "Discovery Phase: The client queries the MCP server for available resources, interactive prompts, and executable tool schemas.",
+        "Context Fetching: When a user prompt requires external data, the client requests specific resources from the server.",
+        "Tool Execution: The LLM decides to execute a function, dispatching a tool call payload through the MCP transport layer.",
+        "Secure Response: The MCP server executes the command within its isolated sandbox and returns structured observations back to the agentic loop."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Switching from custom REST integrations to MCP Server stdio transport",
+          "effect": "Eliminates boilerplate integration code and allows local CLI tools to securely expose filesystem and database access directly to desktop LLM clients."
+        },
+        {
+          "change": "Enabling SSE (Server-Sent Events) transport for remote MCP servers",
+          "effect": "Enables distributed, scalable microservice architectures where cloud-hosted agents can securely query enterprise databases via standardized endpoints."
+        }
+      ],
+      "useCases": [
+        "Connecting local IDE coding assistants directly to private git repositories and database schemas safely.",
+        "Exposing secure internal enterprise microservices as standardized tools for multi-agent workflows without modifying core prompt logic.",
+        "Standardizing plug-and-play plugins across different LLM client applications."
+      ],
+      "vsAndTraps": "Unlike traditional REST APIs that require hardcoded SDK wrappers inside prompt handlers, MCP decouples client applications from backend servers via a universal JSON-RPC contract. Trap: Neglecting authorization boundaries on MCP servers can allow prompt injection attacks to freely traverse filesystem or database tools.",
+      "generatedAt": "2026-12-27 10:34",
+      "isAutoSynced": true
+    },
+    {
       "id": "auto_c_1798268766381",
       "category": "Agentic AI Engineering & DevOps",
       "title": "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
@@ -520,84 +520,6 @@
     }
   ],
   "autoMocks": [
-    {
-      "id": "auto-mock-1798367661387",
-      "company": "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems",
-      "badge": "Auto-Synced 2026-12-27",
-      "durationMinutes": 7,
-      "negativeMarking": 0,
-      "cutoffPercent": 65,
-      "description": "Daily technical screening covering modern agent observability platforms, MCP transport protocols, and production AI guardrail systems.",
-      "questions": [
-        {
-          "id": "autoq_1798367661387_0",
-          "section": "Agent Observability & Tracing",
-          "question": "What is the primary role of open-source AI engineering and tracing platforms like Langfuse or Opik in production AI systems?",
-          "options": [
-            "To fine-tune underlying transformer weights using gradient descent on client hardware",
-            "To provide end-to-end tracing, evaluation, and observability for every LLM call, RAG step, and agent action",
-            "To act as a vector database indexer for sparse keyword matching",
-            "To replace traditional Kubernetes clusters with serverless GPU containers"
-          ],
-          "answerIndex": 1,
-          "explanation": "Platforms like Langfuse and OpenTelemetry trace end-to-end agentic workflows by recording spans, token counts, latencies, and tool calls across distributed model invocations."
-        },
-        {
-          "id": "autoq_1798367661387_1",
-          "section": "Model Context Protocol (MCP)",
-          "question": "Which of the following transport mechanisms are natively supported by the Model Context Protocol (MCP) for client-server communication?",
-          "options": [
-            "GraphQL subscriptions and WebRTC audio streams",
-            "gRPC streams and raw TCP sockets",
-            "Standard input/output (stdio) for local processes and Server-Sent Events (SSE) for remote servers",
-            "HTTP Long Polling and FTP file transfers"
-          ],
-          "answerIndex": 2,
-          "explanation": "MCP standardizes the connection between AI clients and data sources using JSON-RPC over reliable transports such as standard input/output (stdio) or Server-Sent Events (SSE)."
-        },
-        {
-          "id": "autoq_1798367661387_2",
-          "section": "AI Security & Guardrails",
-          "question": "When building autonomous agents with destructive tool permissions (e.g., cloud infrastructure cleanup), what is the most critical architectural safeguard?",
-          "options": [
-            "Increasing the LLM context window to 1 million tokens",
-            "Using smaller quantization bits for faster inference",
-            "Enforcing human-in-the-loop (HITL) confirmation gates and immutable audit logs before execution",
-            "Disabling temperature scaling during decoding"
-          ],
-          "answerIndex": 2,
-          "explanation": "Granting AI agents autonomous execution rights (such as database or cloud resource deletion) without deterministic guardrails and pre-execution checks risks catastrophic production outages."
-        },
-        {
-          "id": "autoq_1798367661387_3",
-          "section": "Distributed Systems & Consistency",
-          "question": "Which distributed consensus algorithm is widely used in replicated state machines and distributed coordination systems to handle node failures and split-brain scenarios?",
-          "options": [
-            "Raft",
-            "MapReduce",
-            "Bellman-Ford",
-            "Backpropagation"
-          ],
-          "answerIndex": 0,
-          "explanation": "In distributed agentic platforms requiring leader election and consensus across node clusters (e.g., distributed agent orchestrators), the Raft algorithm ensures strongly consistent state replication."
-        },
-        {
-          "id": "autoq_1798367661387_4",
-          "section": "GATE CSE / Data Engineering",
-          "question": "Why are B+ Trees predominantly preferred over Binary Search Trees (BST) for database indexing in relational and storage systems?",
-          "options": [
-            "B+ Trees require zero dynamic memory allocation",
-            "B+ Trees have high fan-out, minimizing disk disk-block I/O operations and providing efficient range queries",
-            "Binary Search Trees automatically balance themselves without rotation overhead",
-            "B+ Trees store all actual data values inside leaf nodes as unindexed heaps"
-          ],
-          "answerIndex": 1,
-          "explanation": "B+ Trees maintain sorted data with O(log n) search, insertion, and deletion complexity while optimizing disk block I/O operations through high fan-out internal nodes."
-        }
-      ],
-      "generatedAt": "2026-12-27 10:34",
-      "isAutoSynced": true
-    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
@@ -909,6 +831,84 @@
           "section": "GATE CSE / Distributed Systems"
         }
       ]
+    },
+    {
+      "id": "auto-mock-1798367661387",
+      "company": "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems",
+      "badge": "Auto-Synced 2026-12-27",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "Daily technical screening covering modern agent observability platforms, MCP transport protocols, and production AI guardrail systems.",
+      "questions": [
+        {
+          "id": "autoq_1798367661387_0",
+          "section": "Agent Observability & Tracing",
+          "question": "What is the primary role of open-source AI engineering and tracing platforms like Langfuse or Opik in production AI systems?",
+          "options": [
+            "To fine-tune underlying transformer weights using gradient descent on client hardware",
+            "To provide end-to-end tracing, evaluation, and observability for every LLM call, RAG step, and agent action",
+            "To act as a vector database indexer for sparse keyword matching",
+            "To replace traditional Kubernetes clusters with serverless GPU containers"
+          ],
+          "answerIndex": 1,
+          "explanation": "Platforms like Langfuse and OpenTelemetry trace end-to-end agentic workflows by recording spans, token counts, latencies, and tool calls across distributed model invocations."
+        },
+        {
+          "id": "autoq_1798367661387_1",
+          "section": "Model Context Protocol (MCP)",
+          "question": "Which of the following transport mechanisms are natively supported by the Model Context Protocol (MCP) for client-server communication?",
+          "options": [
+            "GraphQL subscriptions and WebRTC audio streams",
+            "gRPC streams and raw TCP sockets",
+            "Standard input/output (stdio) for local processes and Server-Sent Events (SSE) for remote servers",
+            "HTTP Long Polling and FTP file transfers"
+          ],
+          "answerIndex": 2,
+          "explanation": "MCP standardizes the connection between AI clients and data sources using JSON-RPC over reliable transports such as standard input/output (stdio) or Server-Sent Events (SSE)."
+        },
+        {
+          "id": "autoq_1798367661387_2",
+          "section": "AI Security & Guardrails",
+          "question": "When building autonomous agents with destructive tool permissions (e.g., cloud infrastructure cleanup), what is the most critical architectural safeguard?",
+          "options": [
+            "Increasing the LLM context window to 1 million tokens",
+            "Using smaller quantization bits for faster inference",
+            "Enforcing human-in-the-loop (HITL) confirmation gates and immutable audit logs before execution",
+            "Disabling temperature scaling during decoding"
+          ],
+          "answerIndex": 2,
+          "explanation": "Granting AI agents autonomous execution rights (such as database or cloud resource deletion) without deterministic guardrails and pre-execution checks risks catastrophic production outages."
+        },
+        {
+          "id": "autoq_1798367661387_3",
+          "section": "Distributed Systems & Consistency",
+          "question": "Which distributed consensus algorithm is widely used in replicated state machines and distributed coordination systems to handle node failures and split-brain scenarios?",
+          "options": [
+            "Raft",
+            "MapReduce",
+            "Bellman-Ford",
+            "Backpropagation"
+          ],
+          "answerIndex": 0,
+          "explanation": "In distributed agentic platforms requiring leader election and consensus across node clusters (e.g., distributed agent orchestrators), the Raft algorithm ensures strongly consistent state replication."
+        },
+        {
+          "id": "autoq_1798367661387_4",
+          "section": "GATE CSE / Data Engineering",
+          "question": "Why are B+ Trees predominantly preferred over Binary Search Trees (BST) for database indexing in relational and storage systems?",
+          "options": [
+            "B+ Trees require zero dynamic memory allocation",
+            "B+ Trees have high fan-out, minimizing disk disk-block I/O operations and providing efficient range queries",
+            "Binary Search Trees automatically balance themselves without rotation overhead",
+            "B+ Trees store all actual data values inside leaf nodes as unindexed heaps"
+          ],
+          "answerIndex": 1,
+          "explanation": "B+ Trees maintain sorted data with O(log n) search, insertion, and deletion complexity while optimizing disk block I/O operations through high fan-out internal nodes."
+        }
+      ],
+      "generatedAt": "2026-12-27 10:34",
+      "isAutoSynced": true
     },
     {
       "id": "auto-mock-1798268766381",
