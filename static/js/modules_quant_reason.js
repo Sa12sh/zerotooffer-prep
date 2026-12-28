@@ -7,6 +7,7 @@ import {
 } from "../data/aptitude_reasoning.js";
 import { DI_CURRICULUM } from "../data/mock_papers.js";
 import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0) {
@@ -115,15 +116,13 @@ function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0)
       });
       if (chosenIdx === q.answerIndex) {
         score += 1;
+      } else if (chosenIdx >= 0) {
+        recordWrongAttemptToSRS(q, chosenIdx, { source: title, kind: "mistake" });
       }
       const exp = container.querySelector("#explain-box");
       exp.style.display = "block";
-      exp.innerHTML = `
-        <div class="callout ${chosenIdx === q.answerIndex ? "good" : "warn"}">
-          <strong>${chosenIdx === q.answerIndex ? "✅ Correct!" : chosenIdx === -1 ? "⏰ Time Up!" : "❌ Not quite!"}</strong>
-          <div style="margin-top:4px; font-size:0.9rem;">${escapeHtml(q.explanation)}</div>
-        </div>
-      `;
+      exp.innerHTML = renderOptionAutopsy(q, chosenIdx, { source: title });
+      bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosenIdx, source: title });
     }
 
     container.querySelectorAll(".quiz-option").forEach((btn) => {

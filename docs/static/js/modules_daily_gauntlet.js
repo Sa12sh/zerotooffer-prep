@@ -4,16 +4,17 @@ import {
   DBMS_QUIZ,
   ML_FILL_BLANKS,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798459178";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798459178";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798459178";
-import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798459178";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798459178";
-import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798459178";
-import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798459178";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798459178";
-import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798459178";
-import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798459178";
+} from "../data/aiml_advmath_cs.js?v=1798471345";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798471345";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798471345";
+import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798471345";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798471345";
+import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798471345";
+import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798471345";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798471345";
+import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798471345";
+import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798471345";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471345";
 
 function sampleItems(arr, count) {
   return [...arr].sort(() => Math.random() - 0.5).slice(0, Math.min(count, arr.length));
@@ -304,9 +305,11 @@ export function renderDailyGauntletModule(root) {
             else if (oi === chosen) btn.classList.add("wrong");
           });
           if (chosen === item.answerIndex) score += 1;
+          else recordWrongAttemptToSRS(item, chosen, { source: `Daily Gauntlet • ${item.tag}`, kind: "mistake" });
           const fb = root.querySelector("#dg-fb");
           fb.style.display = "block";
-          fb.innerHTML = `<div class="callout ${chosen === item.answerIndex ? "good" : "warn"}"><strong>${chosen === item.answerIndex ? "✅ Correct!" : "❌ Answer:"}</strong> ${escapeHtml(item.explanation)}</div>`;
+          fb.innerHTML = renderOptionAutopsy(item, chosen, { source: `Daily Gauntlet • ${item.tag}` });
+          bindOptionAutopsyHandlers(fb, item, { chosenIndex: chosen, source: `Daily Gauntlet • ${item.tag}` });
         });
       });
     } else {

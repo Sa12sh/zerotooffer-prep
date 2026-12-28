@@ -228,6 +228,12 @@ export const MOCK_PAPERS = [
         options: ["['erp'] then ['ai']", "['erp'] then ['erp', 'ai']", "TypeError", "['ai'] then ['erp']"],
         answerIndex: 1,
         explanation: "Default mutable list `tags=[]` persists across calls! Always default to `None`.",
+        optionBreakdown: [
+          { option: "['erp'] then ['ai']", fits: false, role: "Mental Model Trap", why: "Assumes Python creates a fresh empty list on every function call, yet Python evaluates `tags=[]` ONLY ONCE at `def` compile time!", whenToUse: "`['erp'] then ['ai']` prints ONLY when you default `tags=None` and initialize `if tags is None: tags = []` inside the function.", example: "Safe pattern: `def add_tag(t, tags=None): tags = [] if tags is None else tags`." },
+          { option: "['erp'] then ['erp', 'ai']", fits: true, role: "Exact Runtime Output", why: "Both calls mutate the SAME shared default list object attached to `add_tag.__defaults__`.", whenToUse: "Remember: ALL mutable defaults (`[]`, `{}`, `set()`) share state across calls in Python.", example: "Fast-fix checklist rule: never put `=[]` or `={}` in `def` signatures!" },
+          { option: "TypeError", fits: false, role: "Invalid Exception Trap", why: "Passing 1 positional argument cleanly binds `t='erp'` while `tags` falls back to its default list without error.", whenToUse: "`TypeError` raises if calling `add_tag()` with 0 args or `add_tag('a', 123)` (`int` has no `.append`).", example: "`add_tag('ai', ())` raises AttributeError/TypeError on tuple." },
+          { option: "['ai'] then ['erp']", fits: false, role: "Order Reversal", why: "`add_tag('erp')` executes first and appends `'erp'` before `'ai'` arrives.", whenToUse: "Would only print in reverse if `add_tag('ai')` ran first inside a fresh-default `None` pattern.", example: "Always trace line-by-line execution top-to-bottom." },
+        ],
       },
       {
         id: "pdm2",
@@ -241,6 +247,12 @@ export const MOCK_PAPERS = [
         ],
         answerIndex: 0,
         explanation: "`select_related` performs a SQL JOIN in a single query.",
+        optionBreakdown: [
+          { option: "Order.objects.select_related('client')", fits: true, role: "SQL JOIN Eager Fetch (Fits!)", why: "Executes ONE SQL `INNER/LEFT JOIN` fetching orders + related client emails together in 1 query (`O(1)` queries!).", whenToUse: "Use `select_related` for single-valued `ForeignKey`/`OneToOne` links; use `prefetch_related` for `ManyToMany`/reverse sets.", example: "`select_related('client')` turns 201 DB round-trips into 1!" },
+          { option: "Order.objects.filter(id=1)", fits: false, role: "Drops 199 Records", why: "Filters down to just row `id=1` instead of fixing N+1 across all 200 orders!", whenToUse: "Use `.filter(...)` ONLY when restricting WHICH rows you want, not optimizing related FK fetches.", example: "Even with `.filter(status='open')`, you still chain `.select_related('client')`." },
+          { option: "Order.objects.delete()", fits: false, role: "Destructive Wipe!", why: "Literally deletes every Order row from PostgreSQL/SQLite instead of reading emails!", whenToUse: "Only call `.delete()` intentionally in cleanup jobs on filtered querysets.", example: "Never call `.delete()` blindly on `Model.objects`!" },
+          { option: "Remove ForeignKey indexes", fits: false, role: "Slows Queries Worse", why: "Deleting FK indexes forces full table scans WITHOUT reducing the 201 round-trips.", whenToUse: "Only drop unused write-heavy secondary indexes after measuring query plans.", example: "Keep indexes on join keys (`client_id`)." },
+        ],
       },
       {
         id: "pdm3",
@@ -455,6 +467,12 @@ export const MOCK_PAPERS = [
         options: ["(A)", "(B)", "(C)", "(D)"],
         answerIndex: 2,
         explanation: "With 'Neither...nor', verb agrees with nearest subject ('testers', plural) -> 'were aware' (C).",
+        optionBreakdown: [
+          { option: "(A)", fits: false, role: "Valid Subject Part", why: "'Neither the developer' opens the paired correlative cleanly.", whenToUse: "Flag (A) only if 'Neither' lacked a matching 'nor' later or misused determiners.", example: "'Neither of the developers' works without 'nor'." },
+          { option: "(B)", fits: false, role: "Valid Second Subject", why: "'Nor the testers' validly introduces the plural second noun.", whenToUse: "Flag (B) if wrongly written as 'OR the testers' after 'Neither'.", example: "Always pair `Neither -> Nor` and `Either -> Or`." },
+          { option: "(C)", fits: true, role: "Error Here (Correct Answer)", why: "'Was aware' clashes with nearest subject 'testers' (plural) -> must be 'were aware'.", whenToUse: "Use 'was aware' ONLY if ordered singular-last: 'Neither the testers nor the developer WAS aware.'", example: "Reverse order -> 'Neither the testers nor the developer WAS aware' becomes valid!" },
+          { option: "(D)", fits: false, role: "Valid Preposition", why: "'Aware of <thing>' is the exact correct preposition pairing.", whenToUse: "Flag (D) if written awkwardly as 'aware about/for the bug'.", example: "Aware OF the bug; confident IN your fix." },
+        ],
       },
       {
         id: "cgm2",
@@ -468,6 +486,12 @@ export const MOCK_PAPERS = [
         ],
         answerIndex: 1,
         explanation: "All three list items must be parallel nouns: 'inputs, constraints, and edge cases'.",
+        optionBreakdown: [
+          { option: "The prompt must state inputs, constraints, and checking edge cases.", fits: false, role: "Broken Noun-Gerund Mix", why: "Shifts from plural nouns (`inputs`, `constraints`) into a gerund phrase (`checking edge cases`).", whenToUse: "Use `-ing` (`checking`) ONLY if all list items use `-ing`: `specifying inputs, defining constraints, and checking edge cases`.", example: "Match `gerund + gerund + gerund` OR `noun + noun + noun`." },
+          { option: "The prompt must state inputs, constraints, and edge cases.", fits: true, role: "100% Parallel Nouns (Fits!)", why: "Keeps all three items cleanly in bare plural noun form (`inputs`, `constraints`, `edge cases`).", whenToUse: "Always align list shapes (`noun, noun, noun` or `to V, to V, to V`).", example: "Clear code checks syntax, logic, and edge cases." },
+          { option: "The prompt must state inputs, to constrain, and edge cases.", fits: false, role: "Infinitive Intrusion", why: "Injects infinitive verb `to constrain` inside a list of nouns!", whenToUse: "Use `to + verb` in lists only when all items share infinitive actions (`to read, to parse, and to output`).", example: "The script runs to clean, validate, and store rows." },
+          { option: "The prompt must stating inputs, constraints, and edge cases.", fits: false, role: "Modal Verb Tense Error", why: "Modal `must` ALWAYS takes base `V1` (`must state`), NEVER `-ing` (`must stating`)!", whenToUse: "Use `-ing` after `be` (`is stating`), never directly after `must/can/should/will`.", example: "You must validate edge cases." },
+        ],
       },
       {
         id: "cgm3",
@@ -476,6 +500,12 @@ export const MOCK_PAPERS = [
         options: ["Worsen", "Lessen / Alleviate", "Ignore", "Multiply"],
         answerIndex: 1,
         explanation: "Mitigate = make less severe = Alleviate.",
+        optionBreakdown: [
+          { option: "Worsen", fits: false, role: "Exact Opposite", why: "Means intensify harm (`aggravate/exacerbate`)—opposite of easing impact.", whenToUse: "Pick `Worsen` ONLY if asked for an ANTONYM of `mitigate`.", example: "Skipping unit tests worsens maintenance debt." },
+          { option: "Lessen / Alleviate", fits: true, role: "Exact Synonym (Fits!)", why: "Direct synonym: reduce damage, severity, or pain.", whenToUse: "Pair `mitigate` with risks/failures and `alleviate` with stress/pain.", example: "Circuit breakers mitigate cascading failures." },
+          { option: "Ignore", fits: false, role: "Inaction Trap", why: "Doing nothing ignores the bug rather than making its harm milder.", whenToUse: "Use when someone skips or tunes out warnings.", example: "Don't ignore corner-case constraints." },
+          { option: "Multiply", fits: false, role: "Escalation Opposite", why: "Multiplies problems (`2x -> 10x`) instead of calming them.", whenToUse: "Use for scaling traffic or compounding errors.", example: "Unbounded loops multiply CPU billing." },
+        ],
       },
       {
         id: "cgm4",
@@ -484,6 +514,12 @@ export const MOCK_PAPERS = [
         options: ["to", "with", "for", "by"],
         answerIndex: 1,
         explanation: "'Compatible' always pairs with 'with'.",
+        optionBreakdown: [
+          { option: "to", fits: false, role: "Preposition Trap", why: "`Compatible to` is ungrammatical (`similar to`, `dedicated to`, yet NEVER `compatible to`)!", whenToUse: "Use `to` with adjectives like `similar to`, `equal to`, `adjacent to`.", example: "Postgres syntax is quite similar to standard ANSI SQL." },
+          { option: "with", fits: true, role: "Fixed Collocation (Fits!)", why: "`Compatible WITH` is a fixed English adjective + preposition pair.", whenToUse: "Always pair `compatible`, `consistent`, and `patient` with `WITH`.", example: "Make sure API v2 stays backward-compatible with v1 clients." },
+          { option: "for", fits: false, role: "Purpose Trap", why: "`Suitable FOR` works, yet `compatible` specifically requires `WITH`.", whenToUse: "Use `for` after `suitable for`, `ready for`, `ideal for`.", example: "FastAPI is ideal for lightweight ML APIs." },
+          { option: "by", fits: false, role: "Agent/Method Trap", why: "Shows who performed an action (`powered by Docker`), not compatibility.", whenToUse: "Use `by` in passive voice or method phrases (`authenticated by JWT`).", example: "Protected by OAuth 2.0." },
+        ],
       },
       {
         id: "cgm5",
@@ -497,6 +533,12 @@ export const MOCK_PAPERS = [
         ],
         answerIndex: 0,
         explanation: "RAG grounds LLM answers in up-to-date retrieved documents.",
+        optionBreakdown: [
+          { option: "RAG fetches current snippets from a vector database at query time without expensive retraining", fits: true, role: "Architecture Match (Fits!)", why: "Updating vector chunks takes seconds at negligible cost vs GPU fine-tuning every week.", whenToUse: "Pick RAG when facts change often or need verifiable citations; pick Fine-Tuning/LoRA when teaching domain style/format.", example: "HR policy Q&A bots embed updated PDFs nightly into PGVector." },
+          { option: "RAG deletes all PDFs", fits: false, role: "Absurd Falsehood", why: "RAG relies on indexing and storing chunked PDF passages—deleting them destroys retrieval!", whenToUse: "Only expire stale embeddings when a document version is superseded (`upsert`).", example: "Keep document metadata (`version, updated_at`) to replace old chunks cleanly." },
+          { option: "RAG increases hallucination", fits: false, role: "Opposite Effect", why: "Grounding answers inside retrieved snippets sharply REDUCES fabricated facts.", whenToUse: "Hallucination spikes when relying purely on parametric model memory WITHOUT retrieved context.", example: "Always tell the prompt: 'Answer only from retrieved snippets; say Not Found otherwise'." },
+          { option: "RAG works without any LLM", fits: false, role: "Missing Generator", why: "The `G` in `RAG` literally stands for `Generation` via an LLM! Without an LLM you only have keyword/vector Search.", whenToUse: "Pure Vector Search suffices ONLY when showing raw search links rather than synthesized answers.", example: "Search bar = Retrieval; Chatbot summary = Retrieval + LLM Generation." },
+        ],
       },
       {
         id: "cgm6",
@@ -667,6 +709,12 @@ export const MOCK_PAPERS = [
         options: ["150 meters", "180 meters", "200 meters", "216 meters"],
         answerIndex: 1,
         explanation: "Speed = 54 × (5/18) = 15 m/s. Length = Speed × Time = 15 × 12 = 180 meters.",
+        optionBreakdown: [
+          { option: "150 meters", fits: false, role: "Wrong Speed Rounding", why: "Happens if treating 54 km/h as 12.5 m/s (`45 km/h` -> `12.5 * 12 = 150`).", whenToUse: "Answer would be `150 m` ONLY if speed were `45 km/h` for 12s.", example: "`45 * (5/18) * 12 = 150 m`." },
+          { option: "180 meters", fits: true, role: "Exact Match (Fits!)", why: "`54 * (5/18) = 15 m/s`; Distance = `15 m/s * 12s = 180 meters`.", whenToUse: "Always multiply `km/h` by `5/18` when time is in seconds (`m/s -> km/h` multiplies by `18/5`).", example: "72 km/h = 20 m/s; 90 km/h = 25 m/s." },
+          { option: "200 meters", fits: false, role: "Mental Estimation Trap", why: "Corresponds to `60 km/h` (16.67 m/s × 12s = 200 m), not `54 km/h`.", whenToUse: "Answer is `200 m` if speed = `60 km/h` for 12s (or train + 20m bridge).", example: "Check exact numerator factor (`54 / 18 = 3`) cleanly." },
+          { option: "216 meters", fits: false, role: "Flipped Conversion Trap (`18` factor)", why: "Happens if multiplying wrongly by `18` cleanly (`18 * 12 = 216`) or forgetting unit scaling.", whenToUse: "`216 m` comes from `64.8 km/h` for 12s (or `18 m/s × 12s`).", example: "Remember smaller unit (`m/s`) uses SMALLER numerator (`5/18`)." },
+        ],
       },
       {
         id: "tcs2",
@@ -675,6 +723,12 @@ export const MOCK_PAPERS = [
         options: ["1", "2", "3", "4"],
         answerIndex: 2,
         explanation: "Powers of 2 mod 5 cycle every 4: 2^1=2, 2^2=4, 2^3=8≡3, 2^4=16≡1. Since 31 = 4×7 + 3, 2^31 ≡ 2^3 = 8 ≡ 3 (mod 5).",
+        optionBreakdown: [
+          { option: "1", fits: false, role: "Wrong Cycle Step (`r = 0`)", why: "Remainder `1` matches exponents divisible by `4` (e.g. `2^28, 2^32`), whereas `31 mod 4 = 3`.", whenToUse: "Pick `1` when exponent is `4k` like `2^32 mod 5` or `2^100 mod 5`.", example: "`2^32 = (2^4)^8 ≡ 1^8 = 1 (mod 5)`." },
+          { option: "2", fits: false, role: "Wrong Cycle Step (`r = 1`)", why: "Remainder `2` matches exponents `4k + 1` (e.g. `2^29 mod 5`).", whenToUse: "Pick `2` when exponent leaves remainder `1` mod `4` (e.g. `2^29`).", example: "`2^29 ≡ 2^1 = 2 (mod 5)`." },
+          { option: "3", fits: true, role: "Exact Cycle Match (`r = 3`, Fits!)", why: "`31 = 4×7 + 3`, so `2^31 ≡ 2^3 = 8 ≡ 3 (mod 5)`.", whenToUse: "Always divide exponent by Euler totient / cycle length (`φ(5) = 4`).", example: "Or negative trick: `2^31 = 2 × (4)^15 ≡ 2 × (-1)^15 = -2 ≡ 3 (mod 5)`!" },
+          { option: "4", fits: false, role: "Wrong Cycle Step (`r = 2`)", why: "Remainder `4` corresponds to `4k + 2` (like `2^30 = 4`).", whenToUse: "Pick `4` for `2^30 mod 5` (`2^2 = 4`) since `30 mod 4 = 2`.", example: "`2^30 ≡ (-1)^15 = -1 ≡ 4 (mod 5)`." },
+        ],
       },
       {
         id: "tcs3",

@@ -14,6 +14,7 @@ import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js";
 import { DI_CURRICULUM } from "../data/mock_papers.js";
 import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js";
 import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 
 function sampleItems(arr, count) {
   return [...arr].sort(() => Math.random() - 0.5).slice(0, Math.min(count, arr.length));
@@ -304,9 +305,11 @@ export function renderDailyGauntletModule(root) {
             else if (oi === chosen) btn.classList.add("wrong");
           });
           if (chosen === item.answerIndex) score += 1;
+          else recordWrongAttemptToSRS(item, chosen, { source: `Daily Gauntlet • ${item.tag}`, kind: "mistake" });
           const fb = root.querySelector("#dg-fb");
           fb.style.display = "block";
-          fb.innerHTML = `<div class="callout ${chosen === item.answerIndex ? "good" : "warn"}"><strong>${chosen === item.answerIndex ? "✅ Correct!" : "❌ Answer:"}</strong> ${escapeHtml(item.explanation)}</div>`;
+          fb.innerHTML = renderOptionAutopsy(item, chosen, { source: `Daily Gauntlet • ${item.tag}` });
+          bindOptionAutopsyHandlers(fb, item, { chosenIndex: chosen, source: `Daily Gauntlet • ${item.tag}` });
         });
       });
     } else {

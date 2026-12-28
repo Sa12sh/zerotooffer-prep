@@ -7,9 +7,10 @@ import {
   ENGLISH_SPOKEN_TOOLKIT,
   ENGLISH_TRANSFORMATION_RULES,
   ENGLISH_TWELVE_TENSES,
-} from "../data/english_mastery.js?v=1798459178";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798459178";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798459178";
+} from "../data/english_mastery.js?v=1798471345";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798471345";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471345";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798471345";
 
 function speakEnglish(text) {
   const clean = String(text || "").replace(/`+/g, "");
@@ -495,9 +496,11 @@ export function renderEnglishMasteryModule(root) {
             else if (oi === chosen) b.classList.add("wrong");
           });
           if (chosen === q.answerIndex) score += 1;
+          else recordWrongAttemptToSRS(q, chosen, { source: "English Mastery Quiz", kind: "mistake" });
           const exp = container.querySelector("#enq-exp");
           exp.style.display = "block";
-          exp.innerHTML = `<div class="callout ${chosen === q.answerIndex ? "good" : "warn"}"><strong>${chosen === q.answerIndex ? "✅ Correct!" : "❌ Rule Explanation:"}</strong><div style="margin-top:4px; font-size:0.9rem;">${formatRichText(q.explanation)}</div></div>`;
+          exp.innerHTML = renderOptionAutopsy(q, chosen, { source: "English Mastery Quiz", speakText: q.question });
+          bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosen, source: "English Mastery Quiz" });
         });
       });
       container.querySelector("#enq-next").addEventListener("click", () => {

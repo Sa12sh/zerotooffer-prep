@@ -1,6 +1,7 @@
-import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798459178";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798459178";
-import { generateConceptSmart } from "./runtime_client.js?v=1798459178";
+import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798471345";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798471345";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471345";
+import { generateConceptSmart } from "./runtime_client.js?v=1798471345";
 
 const PAPER_CACHE = new Map();
 const BUILD_QUERY = (() => {
@@ -735,7 +736,11 @@ export function mountFullPapersVault(container, opts = {}) {
                 <strong>${evalQ.correct ? `✅ Correct! (+${q.marks} Mark${q.marks > 1 ? "s" : ""})` : evalQ.attempted ? `❌ Incorrect (${evalQ.marksDelta} Marks)` : "📘 Concept Reveal"}</strong>
                 <span class="badge green">Official Key: ${escapeHtml(formatOfficialKeyText(q))}</span>
               </div>
-              <div class="fp-exp-body" style="font-size:0.9rem; line-height:1.58;">${formatRichText(q.explanation || "")}</div>
+              ${
+                q.type === "MCQ" && Array.isArray(q.options) && q.options.length
+                  ? `<div id="fp-mcq-autopsy" style="margin-top:8px;">${renderOptionAutopsy(q, typeof resp === "number" ? resp : undefined, { uid: q.id, source: activePaper.title })}</div>`
+                  : `<div class="fp-exp-body" style="font-size:0.9rem; line-height:1.58;">${formatRichText(q.explanation || "")}</div>`
+              }
               <div class="row-wrap" style="margin-top:10px;">
                 <button type="button" class="btn-secondary btn-sm" id="fp-ai-explain">✨ Deep Concept Breakdown (Gemini)</button>
                 ${q.sourceUrl ? `<a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm" style="text-decoration:none;">Official Paper PDF ↗</a>` : ""}
@@ -814,11 +819,22 @@ export function mountFullPapersVault(container, opts = {}) {
 
     container.querySelectorAll(".fp-opt-btn").forEach((b) => {
       b.addEventListener("click", () => {
-        responses[q.id] = Number(b.dataset.oi);
-        if (activeMode === "practice") checkedSet.add(q.id);
+        const oi = Number(b.dataset.oi);
+        responses[q.id] = oi;
+        if (activeMode === "practice") {
+          checkedSet.add(q.id);
+          if (oi !== q.answerIndex) recordWrongAttemptToSRS(q, oi, { source: activePaper.title, kind: "mistake" });
+        }
         renderSimulator();
       });
     });
+
+    if (isChecked && q.type === "MCQ") {
+      bindOptionAutopsyHandlers(container.querySelector("#fp-mcq-autopsy"), q, {
+        chosenIndex: typeof resp === "number" ? resp : undefined,
+        source: activePaper.title,
+      });
+    }
     container.querySelectorAll(".fp-msq-cb").forEach((cb) => {
       cb.addEventListener("change", () => {
         const vals = Array.from(container.querySelectorAll(".fp-msq-cb:checked")).map((el) => Number(el.value));

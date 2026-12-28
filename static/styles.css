@@ -2459,3 +2459,215 @@ body.theme-light input[type="date"] {
     max-height: none;
   }
 }
+
+/* Psychology Option Autopsy ("Why It Fits / Why NOT / When TO Use") */
+.oa-shell {
+  border-radius: 14px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.42);
+}
+
+.oa-shell.oa-good {
+  border-color: rgba(16, 185, 129, 0.42);
+  background: rgba(16, 185, 129, 0.06);
+}
+
+.oa-shell.oa-warn {
+  border-color: rgba(245, 158, 11, 0.45);
+  background: rgba(245, 158, 11, 0.06);
+}
+
+body.theme-light .oa-shell {
+  background: #f8fafc;
+}
+
+.oa-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.oa-summary {
+  margin-top: 6px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.oa-options-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.oa-opt-card {
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  background: rgba(4, 7, 19, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+body.theme-light .oa-opt-card {
+  background: #ffffff;
+}
+
+.oa-opt-card.oa-opt-fit {
+  border-color: rgba(16, 185, 129, 0.52);
+  background: rgba(16, 185, 129, 0.09);
+}
+
+.oa-opt-card.oa-opt-chosen-wrong {
+  border-color: rgba(239, 68, 68, 0.58);
+  background: rgba(239, 68, 68, 0.09);
+}
+
+.oa-opt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.oa-letter {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  background: var(--accent-soft);
+  color: var(--accent-hover);
+}
+
+.oa-letter.fit {
+  background: rgba(16, 185, 129, 0.22);
+  color: var(--green);
+}
+
+.oa-letter.chosen-bad {
+  background: rgba(239, 68, 68, 0.22);
+  color: #f87171;
+}
+
+.oa-opt-why {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.oa-opt-when {
+  font-size: 0.82rem;
+  line-height: 1.48;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: rgba(99, 102, 241, 0.08);
+  border-left: 3px solid var(--accent);
+}
+
+.oa-opt-ex {
+  font-size: 0.8rem;
+  opacity: 0.88;
+}
+
+.oa-ai-footer {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+/* SM-2 Memory Studio */
+.mem-word-stage {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(6, 182, 212, 0.08));
+  border: 1px solid rgba(99, 102, 241, 0.28);
+}
+
+.mem-word-big {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 3vw, 2.25rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.mem-hook-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.mem-cloze-box {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.sm2-rating-bar {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  background: rgba(99, 102, 241, 0.08);
+}
+
+/* Comfort Modes: Zen Focus, Warm Eye-Care Dusk & Large Relaxed Typography */
+body.zen-mode .sidebar,
+body.zen-mode .flow-bar,
+body.zen-mode .ambient-aurora {
+  display: none !important;
+}
+
+body.zen-mode .app-shell {
+  grid-template-columns: 1fr !important;
+}
+
+body.zen-mode .content-viewport {
+  max-width: 980px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px 24px 64px;
+}
+
+body.theme-dusk:not(.theme-light) {
+  --bg: #141210;
+  --bg-soft: #1d1a16;
+  --bg-card: #211d18;
+  --text: #ede6d8;
+  --text-muted: #b5ab98;
+  --border: rgba(237, 230, 216, 0.13);
+}
+
+body.theme-dusk .ambient-aurora {
+  opacity: 0.14;
+}
+
+body.font-comfort-lg {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+body.font-comfort-xl {
+  font-size: 18.5px;
+  line-height: 1.72;
+}
+
+body.zen-mode #zen-toggle-btn {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-hover);
+}

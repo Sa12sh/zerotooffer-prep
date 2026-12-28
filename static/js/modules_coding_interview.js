@@ -1,6 +1,7 @@
 import { CODING_FOUNDATIONS, CODING_PROBLEMS, CORE_CS_CARDS, PSEUDOCODE_QUIZ } from "../data/coding_cs.js";
 import { HR_QUESTIONS } from "../data/verbal_gd_comm.js";
 import { APP_STATE, escapeHtml, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { runCodeSmart } from "./runtime_client.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
@@ -117,9 +118,11 @@ export function renderCodingModule(root) {
               else if (oi === chosen) b.classList.add("wrong");
             });
             if (chosen === q.answerIndex) score += 1;
+            else recordWrongAttemptToSRS(q, chosen, { source: "Pseudo-Code Tracing", kind: "mistake" });
             const exp = body.querySelector("#pc-exp");
             exp.style.display = "block";
-            exp.innerHTML = `<div class="callout ${chosen === q.answerIndex ? "good" : "warn"}"><strong>${chosen === q.answerIndex ? "✅ Spot On!" : "❌ Check the Dry-Run:"}</strong><div style="margin-top:4px;">${escapeHtml(q.explanation)}</div></div>`;
+            exp.innerHTML = renderOptionAutopsy(q, chosen, { source: "Pseudo-Code Tracing" });
+            bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosen, source: "Pseudo-Code Tracing" });
           });
         });
         body.querySelector("#pc-next").addEventListener("click", () => {

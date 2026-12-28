@@ -6,9 +6,10 @@ import {
   PRODESK_MACHINE_CODING,
   PRODESK_SYSTEM_DESIGN,
   PRODESK_TECH_QUIZ,
-} from "../data/prodesk_it.js?v=1798459178";
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798459178";
-import { runCodeSmart } from "./runtime_client.js?v=1798459178";
+} from "../data/prodesk_it.js?v=1798471345";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798471345";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471345";
+import { runCodeSmart } from "./runtime_client.js?v=1798471345";
 
 function mountProdeskQuiz(container) {
   let list = [...PRODESK_TECH_QUIZ].sort(() => Math.random() - 0.5);
@@ -66,9 +67,11 @@ function mountProdeskQuiz(container) {
           else if (oi === chosen) btn.classList.add("wrong");
         });
         if (chosen === q.answerIndex) score += 1;
+        else recordWrongAttemptToSRS(q, chosen, { source: "Prodesk Full-Stack Quiz", kind: "mistake" });
         const exp = container.querySelector("#pdq-exp");
         exp.style.display = "block";
-        exp.innerHTML = `<div class="callout ${chosen === q.answerIndex ? "good" : "warn"}"><strong>${chosen === q.answerIndex ? "✅ Correct!" : "❌ Key Takeaway:"}</strong><div style="margin-top:4px; font-size:0.9rem;">${escapeHtml(q.explanation)}</div></div>`;
+        exp.innerHTML = renderOptionAutopsy(q, chosen, { source: "Prodesk Full-Stack Quiz" });
+        bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosen, source: "Prodesk Full-Stack Quiz" });
       });
     });
 

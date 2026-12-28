@@ -3,19 +3,20 @@ import {
   CN_QUIZ,
   DBMS_QUIZ,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798459178";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798459178";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798459178";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_STAGE1_ENGLISH, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798459178";
-import { ENGLISH_MASTERY_QUIZ } from "../data/english_mastery.js?v=1798459178";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798459178";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798459178";
-import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js?v=1798459178";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798459178";
-import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798459178";
-import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798459178";
-import { mountFullPapersVault } from "./full_papers_engine.js?v=1798459178";
-import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js?v=1798459178";
+} from "../data/aiml_advmath_cs.js?v=1798471345";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798471345";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798471345";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_STAGE1_ENGLISH, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798471345";
+import { ENGLISH_MASTERY_QUIZ } from "../data/english_mastery.js?v=1798471345";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798471345";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798471345";
+import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js?v=1798471345";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798471345";
+import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798471345";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798471345";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798471345";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471345";
+import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js?v=1798471345";
 
 const MOCK_LADDER_ORDER = [
   { id: "tcs-nqt-pyq", stage: "Stage 1 • Warmup Foundation", goal: "Build baseline comfort with Quant, Reasoning & Verbal without panic." },
@@ -548,6 +549,7 @@ export function renderMockExamModule(root) {
         sectionMap[q.section].correct += 1;
       } else {
         wrong += 1;
+        recordWrongAttemptToSRS(q, chosen, { source: activePaper.company, kind: "mistake" });
       }
     });
 
@@ -1179,12 +1181,7 @@ export function renderMockExamModule(root) {
 
           ${
             examMode === "study" && chosen !== undefined
-              ? `
-            <div class="callout ${chosen === q.answerIndex ? "good" : "warn"}">
-              <strong>${chosen === q.answerIndex ? "✅ Correct!" : "❌ Incorrect"}</strong>
-              <div style="margin-top:4px; font-size:0.9rem;">${escapeHtml(q.explanation)}</div>
-            </div>
-          `
+              ? `<div id="ex-study-autopsy">${renderOptionAutopsy(q, chosen, { uid: `ex_${currentIdx}`, source: activePaper.company })}</div>`
               : ""
           }
 
@@ -1254,10 +1251,18 @@ export function renderMockExamModule(root) {
 
     root.querySelectorAll(".exam-opt").forEach((b) => {
       b.addEventListener("click", () => {
-        answers[currentIdx] = Number(b.dataset.oi);
+        const oi = Number(b.dataset.oi);
+        answers[currentIdx] = oi;
+        if (examMode === "study" && oi !== q.answerIndex) {
+          recordWrongAttemptToSRS(q, oi, { source: activePaper.company, kind: "mistake" });
+        }
         renderExamScreen();
       });
     });
+
+    if (examMode === "study" && chosen !== undefined) {
+      bindOptionAutopsyHandlers(root.querySelector("#ex-study-autopsy"), q, { chosenIndex: chosen, source: activePaper.company });
+    }
 
     root.querySelector("#prev-ex-btn").addEventListener("click", () => {
       if (currentIdx > 0) {
@@ -1414,8 +1419,8 @@ export function renderMockExamModule(root) {
                       &nbsp;|&nbsp;
                       <strong style="color:var(--green);">Correct:</strong> ${String.fromCharCode(65 + q.answerIndex)}. ${escapeHtml(q.options[q.answerIndex])}
                     </div>
-                    <div class="callout ${isRight ? "good" : "warn"}" style="margin:6px 0 0; font-size:0.88rem;">
-                      ${escapeHtml(q.explanation)}
+                    <div class="ex-res-autopsy" data-qi="${i}">
+                      ${renderOptionAutopsy(q, chosen, { uid: `res_${i}`, source: r.company })}
                     </div>
                   </div>
                 `;
@@ -1451,6 +1456,10 @@ export function renderMockExamModule(root) {
         reviewFilter = b.dataset.rf;
         renderResultScreen();
       });
+    });
+    root.querySelectorAll(".ex-res-autopsy").forEach((box) => {
+      const qi = Number(box.dataset.qi);
+      bindOptionAutopsyHandlers(box, qs[qi], { chosenIndex: answers[qi], source: r.company });
     });
   }
 

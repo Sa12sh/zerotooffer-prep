@@ -17,7 +17,10 @@ import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exa
 import { renderFullPapersModule } from "./full_papers_engine.js";
 import { renderCapgeminiModule } from "./modules_capgemini.js";
 import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js";
+import { renderMemoryStudioModule } from "./modules_memory_studio.js";
 import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js";
+import { getDueSrsStats } from "./option_autopsy_ui.js";
 import { renderAIAtlasModule } from "./modules_ai_atlas.js";
 import { renderProdeskModule } from "./modules_prodesk.js";
 import { renderGate25LpaModule } from "./modules_gate_25lpa.js";
@@ -207,6 +210,8 @@ export const APP_STATE = {
     dailyWinsCount: 0,
     paperScores: {},
     pinnedPaperNotes: [],
+    srsDeck: {},
+    customVocabCards: [],
   },
 };
 
@@ -250,6 +255,10 @@ const TAB_META = {
   daily: {
     title: "Daily Placement Exposure Gauntlet",
     subtitle: "Short daily multi-round sprints — repeat any round endlessly until it feels effortless",
+  },
+  memory: {
+    title: "Memory Lab (SM-2 Spaced Repetition & Study Psychology)",
+    subtitle: "Active Cloze ladder, Vivid Hooks, Confusion Pair Battles & Automatic Wrong-Answer Review Queue",
   },
   autosync: {
     title: "Autonomous Daily Bookkeeping & Web Tech Radar",
@@ -331,6 +340,7 @@ const TAB_FLOW_STAGE = {
   advmathcs: "step1",
   aiml: "step1",
   aiatlas: "step1",
+  memory: "step2",
   daily: "step2",
   autosync: "step2",
   cheats: "step2",
@@ -416,6 +426,7 @@ const DASHBOARD_MODULES = [
   { tab: "advmathcs", step: "step1", icon: VEC.db, title: "5. Adv Math, OS, CN & SQL", desc: "Eigenvalues/Bayes, OS Paging, Subnetting & Live SQLite sandbox.", badge: "Step 1 • Core CS", targets: ["product", "analyst", "gate_25lpa"] },
   { tab: "aiml", step: "step1", icon: VEC.nn, title: "6. AI/ML & Fill-in-Blanks", desc: "18 NumPy/Pandas/Sklearn/PyTorch blanks + live Python ML tests.", badge: "Step 1 • AI/ML", targets: ["product", "gate_25lpa"] },
   { tab: "aiatlas", step: "step1", icon: VEC.hex, title: "7. AI & GenAI Concepts Atlas", desc: "Interactive concepts (RAG, Agentic AI, LoRA, MCP) + What-If simulator.", badge: "Step 1 • GenAI", highlight: true, targets: ["product", "service", "gate_25lpa"] },
+  { tab: "memory", step: "step2", icon: VEC.bolt, title: "🧠 Memory Lab (SM-2 & Psych)", desc: "Spaced repetition queue, dual-coding word hooks, confusion pairs & study science.", badge: "Step 2 • Memory Engine", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "daily", step: "step2", icon: VEC.bolt, title: "Daily Exposure Gauntlet", desc: "Short 5–20m daily drills across all rounds — repeat endlessly.", badge: "Step 2 • Daily Habit", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "autosync", step: "step2", icon: VEC.radar, title: "Auto-Sync & Tech Radar", desc: "Gemini tracks inventory, searches web trends & adds fresh daily tests.", badge: "Step 2 • Auto-Update", highlight: true, targets: ["product", "gate_25lpa"] },
   { tab: "cheats", step: "step2", icon: VEC.doc, title: "Short Notes & Formula Vault", desc: "Detailed explanations, 2-min short notes & Quant/GATE/CS cheat sheets.", badge: "Step 2 • Study + Speed", highlight: true, targets: ["service", "product", "gate_25lpa"] },
@@ -530,12 +541,15 @@ function renderDashboard(root) {
   ];
 
   const cgCompletedCnt = (APP_STATE.progress.completedLessons || []).filter((id) => id.startsWith("cg-")).length;
+  const srsDue = getDueSrsStats(VOCAB_MASTERY_DECK.length);
   const smartReco =
-    cgCompletedCnt < 8
-      ? { label: `Continue Capgemini From Zero (${cgCompletedCnt}/8 Saved)`, tab: "capgemini" }
-      : gate10Count < 5
-        ? { label: `Practice 10-Yr GATE CS & DA (${gate10Count}/34 Solved)`, tab: "gate25" }
-        : { label: `Review Your ${lessonsCount} Saved Short Notes`, tab: "cheats" };
+    srsDue.dueTotal > 0
+      ? { label: `🧠 Clear ${srsDue.dueTotal} Due Spaced Review Card(s) (${srsDue.dueMistakesCount} Quiz Mistakes)`, tab: "memory" }
+      : cgCompletedCnt < 8
+        ? { label: `Continue Capgemini From Zero (${cgCompletedCnt}/8 Saved)`, tab: "capgemini" }
+        : gate10Count < 5
+          ? { label: `Practice 10-Yr GATE CS & DA (${gate10Count}/34 Solved)`, tab: "gate25" }
+          : { label: `Review Your ${lessonsCount} Saved Short Notes`, tab: "cheats" };
 
   const pct = Math.min(
     100,
@@ -602,7 +616,8 @@ function renderDashboard(root) {
           </div>
 
           <div class="row-wrap" style="margin-bottom:18px;">
-            <button type="button" class="btn-primary btn-shine quick-jump" data-jump="daily">${VEC.bolt} <span>Start Today's 15m Gauntlet →</span></button>
+            <button type="button" class="btn-primary btn-shine quick-jump" data-jump="memory">${VEC.bolt} <span>🧠 Memory Lab (${srsDue.dueTotal} Due Today)</span></button>
+            <button type="button" class="btn-secondary quick-jump" data-jump="daily">${VEC.bolt} <span>Daily 15m Gauntlet →</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="capgemini">${VEC.gem} <span>Capgemini 10-Yr Prep</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="cheats">${VEC.doc} <span>My Short Notes (${lessonsCount})</span></button>
           </div>
@@ -1123,6 +1138,22 @@ function getCommandPaletteItems() {
     sub: e.shortNotes[0] || "Basic to Advanced English Grammar & Speaking",
     tab: "english",
   }));
+  const memoryItems = [
+    ...VOCAB_MASTERY_DECK.map((v) => ({
+      kind: "Memory Vocab (SM-2)",
+      icon: VEC.bolt,
+      title: `${v.word} — ${v.root}`,
+      sub: `${v.meaning} | Hook: ${(v.vividHook || "").slice(0, 70)}`,
+      tab: "memory",
+    })),
+    ...CONFUSION_PAIR_DRILLS.map((c) => ({
+      kind: "Confusion Pair Battle",
+      icon: VEC.bolt,
+      title: c.pairTitle,
+      sub: c.ruleSummary,
+      tab: "memory",
+    })),
+  ];
   const paperVaultItems = FULL_PAPERS_CATALOG.map((p) => ({
     kind: `${p.company} (${p.year})`,
     icon: VEC.doc,
@@ -1130,7 +1161,7 @@ function getCommandPaletteItems() {
     sub: `${p.questionCount} Qs • ${p.subtitle}`,
     tab: "papers",
   }));
-  return [...modItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
+  return [...modItems, ...memoryItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
 
 function setupCommandPalette() {
@@ -1245,6 +1276,7 @@ function renderActiveTab() {
   else if (tab === "prodesk") renderProdeskModule(root);
   else if (tab === "gate25") renderGate25LpaModule(root);
   else if (tab === "daily") renderDailyGauntletModule(root);
+  else if (tab === "memory") renderMemoryStudioModule(root);
   else if (tab === "autosync") renderAutoSyncModule(root);
   else if (tab === "capgemini") renderCapgeminiModule(root);
   else if (tab === "aiatlas") renderAIAtlasModule(root);
@@ -1297,6 +1329,58 @@ async function init() {
     const isLight = document.body.classList.toggle("theme-light");
     document.body.classList.toggle("theme-dark", !isLight);
     localStorage.setItem("zerotooffer_theme", isLight ? "light" : "dark");
+  });
+
+  // Zen Study Mode, Warm Dusk Eye-Care Tint & Relaxed Reading Text Size
+  const zenBtn = document.getElementById("zen-toggle-btn");
+  const zenLabel = document.getElementById("zen-toggle-label");
+  const syncZen = () => {
+    const on = document.body.classList.contains("zen-mode");
+    if (zenLabel) zenLabel.textContent = on ? "✖ Exit Zen Mode" : "🧘 Zen Mode";
+  };
+  if (localStorage.getItem("zerotooffer_zen") === "on") {
+    document.body.classList.add("zen-mode");
+  }
+  syncZen();
+  zenBtn?.addEventListener("click", () => {
+    const on = document.body.classList.toggle("zen-mode");
+    localStorage.setItem("zerotooffer_zen", on ? "on" : "off");
+    syncZen();
+    showToast(on ? "Zen Focus Mode active (Alt+Z to exit)" : "Returned to full sidebar workspace", { skipWinCount: true });
+  });
+  window.addEventListener("keydown", (e) => {
+    if (e.altKey && (e.key === "z" || e.key === "Z")) {
+      e.preventDefault();
+      zenBtn?.click();
+    }
+  });
+
+  const duskBtn = document.getElementById("warm-dusk-btn");
+  if (localStorage.getItem("zerotooffer_dusk") === "on") {
+    document.body.classList.add("theme-dusk");
+  }
+  duskBtn?.addEventListener("click", () => {
+    const on = document.body.classList.toggle("theme-dusk");
+    localStorage.setItem("zerotooffer_dusk", on ? "on" : "off");
+    duskBtn.classList.toggle("active", on);
+    showToast(on ? "Warm Dusk eye-comfort tint enabled" : "Default cool contrast restored", { skipWinCount: true });
+  });
+
+  const fontBtn = document.getElementById("comfort-font-btn");
+  const fontModes = ["normal", "lg", "xl"];
+  const applyFontMode = (mode) => {
+    document.body.classList.remove("font-comfort-lg", "font-comfort-xl");
+    if (mode === "lg") document.body.classList.add("font-comfort-lg");
+    else if (mode === "xl") document.body.classList.add("font-comfort-xl");
+    if (fontBtn) fontBtn.textContent = mode === "xl" ? "A++" : mode === "lg" ? "A+" : "A±";
+  };
+  applyFontMode(localStorage.getItem("zerotooffer_font") || "normal");
+  fontBtn?.addEventListener("click", () => {
+    const cur = localStorage.getItem("zerotooffer_font") || "normal";
+    const next = fontModes[(fontModes.indexOf(cur) + 1) % fontModes.length];
+    localStorage.setItem("zerotooffer_font", next);
+    applyFontMode(next);
+    showToast(`Reading text scale: ${next === "normal" ? "Standard" : next === "lg" ? "Comfortable Large" : "Extra Relaxed"}`, { skipWinCount: true });
   });
 
   // Sound toggle (soft Web Audio chimes)

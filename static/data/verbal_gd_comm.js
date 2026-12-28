@@ -105,6 +105,12 @@ export const VERBAL_QUIZ = [
     options: ["(A)", "(B)", "(C)", "(D)"],
     answerIndex: 2,
     explanation: "With 'Neither...nor', the verb agrees with the nearest subject ('developers', plural). So (C) should be 'were informed'.",
+    optionBreakdown: [
+      { option: "(A)", fits: false, role: "Correct Segment", why: "'Neither the team lead' correctly sets up the singular first subject before 'nor'.", whenToUse: "Mark (A) wrong only if 'Neither' pairs with 'or' instead of 'nor', or if the article/subject form breaks.", example: "Error in (A): 'Neither of candidates...' -> needs 'Neither of the candidates'." },
+      { option: "(B)", fits: false, role: "Correct Segment", why: "'Nor the developers' properly supplies the matching correlative 'nor' and valid plural noun.", whenToUse: "Mark (B) wrong if someone wrongly wrote 'or the developers' after 'Neither'.", example: "Error in (B): 'Neither the lead OR the devs...' -> must be 'NOR'." },
+      { option: "(C)", fits: true, role: "Error Segment (Correct Answer)", why: "'Was informed' fails Proximity Rule: nearest subject after 'nor' is plural ('developers'), requiring 'were informed'.", whenToUse: "Singular 'was informed' WOULD be right ONLY if ordered as: 'Neither the developers nor the team lead was informed.'", example: "Flip subjects -> 'Neither the developers nor the lead WAS informed' becomes 100% grammatically valid!" },
+      { option: "(D)", fits: false, role: "Correct Segment", why: "'About the client change' uses the exact idiomatic preposition pairing ('informed about').", whenToUse: "Mark (D) wrong only if preposition breaks (e.g. 'informed for the change').", example: "Note: 'Informed OF/ABOUT a change' works; 'informed FOR' does not." },
+    ],
   },
   {
     id: "vq2",
@@ -113,6 +119,12 @@ export const VERBAL_QUIZ = [
     options: ["(A)", "(B)", "(C)", "(D)"],
     answerIndex: 2,
     explanation: "With 'along with', the verb agrees with the first subject ('The CEO', singular). So (C) should be 'is visiting'.",
+    optionBreakdown: [
+      { option: "(A)", fits: false, role: "Correct Segment", why: "'The CEO, along with' is completely grammatical as the singular head subject plus parenthetical additive phrase.", whenToUse: "Mark (A) wrong if 'The CEO' disagreed with a reflexive pronoun later.", example: "'The CEOs, along with...' would flip the verb to plural 'are'." },
+      { option: "(B)", fits: false, role: "Correct Segment", why: "'His senior directors,' properly closes the additive noun phrase with a matching comma.", whenToUse: "Mark (B) wrong if pronoun gender/number clashed badly or plural noun lacked '-s'.", example: "Additive modifiers (`along with`, `as well as`, `together with`) stay wrapped in commas." },
+      { option: "(C)", fits: true, role: "Error Segment (Correct Answer)", why: "Phrases like 'along with / as well as' NEVER create a plural compound verb—ignore 'directors' and match singular 'The CEO' -> 'is visiting'.", whenToUse: "'Are visiting' WOULD be right ONLY if joined with AND: 'The CEO AND his senior directors ARE visiting.'", example: "Replace `, along with` with `AND` -> plural `'are visiting'` immediately turns correct!" },
+      { option: "(D)", fits: false, role: "Correct Segment", why: "'Our campus tomorrow' cleanly supplies the direct object + future time marker (`is/are visiting` works for fixed near plans).", whenToUse: "Mark (D) wrong if an incompatible past adverb like 'yesterday' appeared.", example: "'...is visiting our campus yesterday' would break tense alignment." },
+    ],
   },
   {
     id: "vq3",
@@ -121,6 +133,12 @@ export const VERBAL_QUIZ = [
     options: ["(A)", "(B)", "(C)", "(D)"],
     answerIndex: 0,
     explanation: "When 'since' or 'for' indicates duration up to now, use Present Perfect Continuous ('has been working'), not 'is working'.",
+    optionBreakdown: [
+      { option: "(A)", fits: true, role: "Error Segment (Correct Answer)", why: "Present Continuous (`is working`) shows ONLY right-now action; adding duration (`since last Monday`) forces Present Perfect Continuous (`has been working`).", whenToUse: "'She IS working on this assignment' WOULD be right if there were NO `since/for` anchor (e.g. ending with `right now`).", example: "Drop `since` -> 'She is working on this assignment right now' is completely valid!" },
+      { option: "(B)", fits: false, role: "Correct Segment", why: "'On this assignment' is natural preposition usage with `work on <task>`.", whenToUse: "Mark (B) wrong if replaced with awkward phrasing like `work in this assignment`.", example: "Use `work IN` for companies/teams and `work ON` for projects/bugs." },
+      { option: "(C)", fits: false, role: "Correct Segment", why: "`Since last Monday` uses `since` accurately for an exact starting point on the calendar.", whenToUse: "Mark (C) wrong ONLY if followed by a duration like `since three days` (`for three days`!).", example: "Error in (C): `since 5 hours` ❌ -> `for 5 hours` ✅." },
+      { option: "(D)", fits: false, role: "Correct Segment", why: "'Without a break' is idiomatic adverbial phrasing.", whenToUse: "Never flag (D) unless it contradicts stative verbs or uses broken articles.", example: "She solved 4 mock sections without a break." },
+    ],
   },
   {
     id: "vq4",
@@ -129,6 +147,12 @@ export const VERBAL_QUIZ = [
     options: ["(A)", "(B)", "(C)", "(D)"],
     answerIndex: 1,
     explanation: "'One of the' must always be followed by a PLURAL noun: 'One of the best candidates' (B).",
+    optionBreakdown: [
+      { option: "(A)", fits: false, role: "Correct Segment", why: "'One of the' correctly initiates selection out of a plural group.", whenToUse: "Only flag (A) if `the` is missing before a countable superlative (`one of best...` ❌).", example: "Always write `one of THE best ...`, never `one of best ...`." },
+      { option: "(B)", fits: true, role: "Error Segment (Correct Answer)", why: "You pick ONE out of MANY, so the noun right after `one of the` MUST be plural -> `candidates`.", whenToUse: "Singular `'best candidate'` WOULD be valid without `'One of'` (e.g. `'The best candidate has been shortlisted'`).", example: "Also remember: `'One of the candidates who HAS'` ❌ -> `'One of the candidates who HAVE'` (relates to `candidates`!)." },
+      { option: "(C)", fits: false, role: "Correct Segment", why: "Notice the trap! Even though plural `candidates` precedes the verb, the subject head is `ONE`, so singular passive `has been shortlisted` IS 100% right!", whenToUse: "Flag (C) ONLY if the sentence wrote plural `have been shortlisted`.", example: "Wrong sentence test: `'One of my friends HAVE left'` ❌ -> `'HAS left'` ✅." },
+      { option: "(D)", fits: false, role: "Correct Segment", why: "'For the final HR round' pairs properly with `shortlisted for <stage>`.", whenToUse: "Flag (D) if written as `shortlisted to the final round` awkwardly.", example: "Shortlisted for Interview Round 2." },
+    ],
   },
   {
     id: "vq5",
@@ -137,6 +161,12 @@ export const VERBAL_QUIZ = [
     options: ["Emotional", "Practical", "Dreamy", "Stubborn"],
     answerIndex: 1,
     explanation: "Pragmatic means dealing with things sensibly and realistically in a practical way.",
+    optionBreakdown: [
+      { option: "Emotional", fits: false, role: "Antonym Flavor", why: "Means guided by feelings/mood rather than practical cost-benefit reality.", whenToUse: "Use when decisions come from strong feelings rather than detached calculation.", example: "His emotional attachment to old UI delayed the redesign." },
+      { option: "Practical", fits: true, role: "Exact Synonym (Fits!)", why: "Direct synonym of `pragmatic` (`pragma` = deed/action): realistic & focused on results.", whenToUse: "Use both `practical` and `pragmatic` for actionable solutions under real constraints.", example: "Reusing tested library modules is the pragmatic engineering decision." },
+      { option: "Dreamy", fits: false, role: "Opposite Meaning", why: "Equals `idealistic/unrealistic`, ignoring real constraints—antonym of `pragmatic`.", whenToUse: "Use for unrealistic daydreams detached from facts.", example: "Planning 10 projects in 2 days is dreamy rather than realistic." },
+      { option: "Stubborn", fits: false, role: "Rigid Opposite (`Dogmatic`)", why: "Stubborn (`dogmatic`) refuses to adapt to evidence; `pragmatic` adapts smoothly to whatever works.", whenToUse: "Use for people who refuse to adjust even after seeing failing metrics.", example: "A pragmatic engineer switches algorithms when benchmarks drop; a stubborn one refuses." },
+    ],
   },
   {
     id: "vq6",
@@ -145,6 +175,12 @@ export const VERBAL_QUIZ = [
     options: ["Wordy", "Concise", "Loud", "Elaborate"],
     answerIndex: 1,
     explanation: "Verbose means using too many words. Its opposite is Concise (brief and clear).",
+    optionBreakdown: [
+      { option: "Wordy", fits: false, role: "SYNONYM Trap!", why: "Classical antonym-question trap: `Wordy` matches `Verbose` instead of flipping to its opposite!", whenToUse: "Pick `Wordy` ONLY if the prompt asks for a SYNONYM of `Verbose`.", example: "Cut wordy preambles out of HR introductions." },
+      { option: "Concise", fits: true, role: "True Antonym (Fits!)", why: "Means brief, tight, and clear (synonymous with `succinct`)—direct opposite of using excessive words.", whenToUse: "Use `concise` when praise is for clean short communication.", example: "Write a concise 2-sentence project summary at the top of GitHub repos." },
+      { option: "Loud", fits: false, role: "Volume vs Length", why: "`Verbose` measures WORD COUNT (length), not decibel volume! Even quiet silent text can be verbose.", whenToUse: "Use `loud` for audio volume or flashy colors (`boisterous/vociferous`).", example: "Staying silent wasn't enough; his slide text remained far too verbose." },
+      { option: "Elaborate", fits: false, role: "Near-Synonym Trap!", why: "Means detailed and richly expanded (closer in size to verbose than opposite).", whenToUse: "Use positively/neutrally for detailed multi-part plans (`an elaborate security diagram`).", example: "Interviewer asked me to elaborate on my caching strategy." },
+    ],
   },
   {
     id: "vq7",
@@ -153,6 +189,12 @@ export const VERBAL_QUIZ = [
     options: ["Worsen", "Ignore", "Alleviate", "Complicate"],
     answerIndex: 2,
     explanation: "Mitigate means to make less severe or painful, which matches Alleviate.",
+    optionBreakdown: [
+      { option: "Worsen", fits: false, role: "ANTONYM Trap (`Aggravate`)!", why: "Exact opposite—to worsen a bad state (`aggravate/exacerbate`) contradicts softening damage.", whenToUse: "Pick `worsen` if asked for the ANTONYM of `mitigate`.", example: "Skipping input sanitization worsens XSS vulnerability." },
+      { option: "Ignore", fits: false, role: "Zero Action", why: "Means pretend a problem isn't there; `mitigate` actively reduces risk/pain.", whenToUse: "Use when someone fails to notice or address an alert.", example: "Ignoring compiler warnings today creates outage tickets tomorrow." },
+      { option: "Alleviate", fits: true, role: "Exact Synonym (Fits!)", why: "Both soften difficulty/severity (`mitigate risk` / `alleviate pain or stress`).", whenToUse: "Prefer `mitigate` for risk/damage/impact and `alleviate` for pain/burden/stress.", example: "Caching helped alleviate read spikes and mitigate timeout failures." },
+      { option: "Complicate", fits: false, role: "Make Harder", why: "Means add unnecessary layers—opposite of easing pain/risk.", whenToUse: "Use when extra flags confuse beginners.", example: "Premature sharding complicates schema migrations." },
+    ],
   },
   {
     id: "vq8",
@@ -161,6 +203,12 @@ export const VERBAL_QUIZ = [
     options: ["Brief", "Permanent", "Fragile", "Daily"],
     answerIndex: 1,
     explanation: "Ephemeral means short-lived / lasting for a day. Its antonym is Permanent.",
+    optionBreakdown: [
+      { option: "Brief", fits: false, role: "SYNONYM Trap!", why: "`Brief` means short in time—the SYNONYM of `ephemeral`, not its opposite!", whenToUse: "Pick `Brief` if asked for a synonym of `ephemeral` or `transient`.", example: "Keep standup blockers brief (< 30 seconds)." },
+      { option: "Permanent", fits: true, role: "True Antonym (Fits!)", why: "`Ephemeral` = vanishes quickly; `Permanent` (`enduring/perpetual`) = stays long-term.", whenToUse: "Use `permanent` vs `ephemeral` when contrasting durable DB storage vs temp containers/cache.", example: "Logs go to permanent S3 storage while worker pods stay ephemeral." },
+      { option: "Fragile", fits: false, role: "Strength vs Time", why: "Means easily breakable—different dimension from short lifespan (`solid metal sparkler fades ephemerally, glass cup is fragile yet lasts years`).", whenToUse: "Use for brittle objects/assumptions.", example: "Hardcoded offsets make CSS layouts fragile." },
+      { option: "Daily", fits: false, role: "Root Trick (`Hemer = Day`)!", why: "Because root `epi-hemera` means 'lasting ONLY ONE day', distractors often put `Daily`! Yet `daily` means repeating every day endlessly (unlike short-lived!).", whenToUse: "Use `daily` for recurring routine habits (`Daily Gauntlet`), not fleeting one-offs.", example: "Daily spaced revision builds permanent fluency." },
+    ],
   },
   {
     id: "vq9",
@@ -169,6 +217,12 @@ export const VERBAL_QUIZ = [
     options: ["apathetic", "resilient", "ambiguous", "redundant"],
     answerIndex: 1,
     explanation: "Resilient means able to bounce back quickly from setbacks.",
+    optionBreakdown: [
+      { option: "apathetic", fits: false, role: "Opposite Outcome", why: "Means indifferent/stopped trying—an apathetic student quits instead of winning an offer later.", whenToUse: "Use when zero motivation stops effort (`became apathetic after rejections`).", example: "Avoid becoming apathetic when off-campus replies take weeks." },
+      { option: "resilient", fits: true, role: "Context Match (Fits!)", why: "`Despite rejections... landed an offer` demands bouncing back with grit = `resilient`.", whenToUse: "Use for tough perseverance OR fault-tolerant software.", example: "Resilient candidates turn failed OAs into checklists for next week." },
+      { option: "ambiguous", fits: false, role: "Category Mismatch", why: "Describes unclear words/instructions, not a determined human recovering from rejections.", whenToUse: "Use for unclear requirements (`ambiguous prompt`).", example: "Ambiguous answers hurt HR clarity." },
+      { option: "redundant", fits: false, role: "Unnecessary Meaning", why: "Means unnecessarily repeated or laid off (`made redundant` in UK English!), never courageous persistence.", whenToUse: "Use for duplicate lines or failover servers.", example: "Eliminate redundant clauses in essays." },
+    ],
   },
   {
     id: "vq10",
@@ -182,6 +236,12 @@ export const VERBAL_QUIZ = [
     ],
     answerIndex: 3,
     explanation: "'Discussed about', 'revert back', and 'coped up with' are incorrect redundancies. 'Insisted on' is completely correct!",
+    optionBreakdown: [
+      { option: "We discussed about the coding round yesterday.", fits: false, role: "Transitive Verb + Extra `about`", why: "`Discuss` is transitive (`discuss X = talk about X`), so adding `about` duplicates meaning!", whenToUse: "Write `'We discussed the coding round yesterday'` OR `'We talked about the coding round'`.", example: "Rule applies to: `order food` (no `for`), `emphasize clarity` (no `on`), `comprise 4 stages` (no `of`)." },
+      { option: "Please revert back to my email soon.", fits: false, role: "Double Redundancy Error", why: "`Revert` means return (`re-vertere`), so `revert back` repeats `back` unnecessarily—and globally `reply to` is preferred.", whenToUse: "Write `'Please reply to my email soon'` (use `revert` only for Git/settings rollbacks!).", example: "Never write `return back` or `repeat again` either." },
+      { option: "She coped up with the pressure very well.", fits: false, role: "Ghost Particle `up` Error", why: "The standard phrasal verb is `cope WITH`—inserting `up` is a super-common spoken error marked wrong in placement Verbal!", whenToUse: "Write `'She coped with the pressure very well'` (Notice `'keep up with'` takes `up`, `'cope with'` does NOT!).", example: "Swap carefully: `keep up with trends` ✅ vs `cope with stress` ✅." },
+      { option: "He insisted on checking every test case.", fits: true, role: "100% Idiomatic (Fits!)", why: "`Insist ON + V-ing` is the exact fixed preposition + gerund grammar structure!", whenToUse: "Remember these `Verb + ON + V-ing` twins: `insist on checking`, `focus on solving`, `rely on testing`.", example: "She insisted on writing unit tests before merging." },
+    ],
   },
   {
     id: "vq11",
@@ -190,6 +250,12 @@ export const VERBAL_QUIZ = [
     options: ["Q-S-P-R", "P-Q-R-S", "S-Q-R-P", "Q-P-S-R"],
     answerIndex: 0,
     explanation: "Q introduces what OAs test -> S contrasts textbook reading -> P gives the consequence ('As a result...') -> R concludes with the solution ('bridges this exact gap').",
+    optionBreakdown: [
+      { option: "Q-S-P-R", fits: true, role: "Coherent Chain (Fits!)", why: "`Q` defines the test criteria -> `S` shows why textbook reading lacks timer skill -> `P` ('As a result') gives the failure outcome -> `R` ('this exact gap') delivers the fix!", whenToUse: "Spot Para-Jumble noun/pronoun links (`gap` created in `S/P` -> solved in `R`; `'As a result'` NEVER opens a paragraph!).", example: "Formula: Topic Intro (`Q`) -> Limitation (`S`) -> Effect (`P`) -> Solution (`R`)." },
+      { option: "P-Q-R-S", fits: false, role: "Connector Opens Invalidly", why: "`P` begins with `'As a result...'`, which MUST point to a prior cause—so `P` can NEVER be sentence 1!", whenToUse: "Words like `Therefore, Thus, Hence, However, As a result` almost always follow an earlier statement.", example: "Eliminate any Para-Jumble option starting with `As a result` in 2 seconds." },
+      { option: "S-Q-R-P", fits: false, role: "Broken Pronoun Reference", why: "Puts `R` ('bridges this exact gap') BEFORE `P` ('fail Round 1'), AND splits cause (`S`) away from its effect (`P`)!", whenToUse: "Always keep Cause (`S`) directly connected before its `As a result` (`P`).", example: "Cause -> Effect -> Solution beats jumping to Solution prematurely." },
+      { option: "Q-P-S-R", fits: false, role: "Jumps Over Missing Step", why: "Putting `P` right after `Q` fails to explain WHY knowing syntax still leads to failing under time pressure (`S` supplies that missing bridge!).", whenToUse: "`Q-P` only works if `S` didn't exist—adding `S` cleanly bridges speed (`Q`) -> fail (`P`).", example: "Read consecutive transitions aloud to catch skipped logic bridges." },
+    ],
   },
   {
     id: "vq12",
@@ -203,6 +269,12 @@ export const VERBAL_QUIZ = [
     ],
     answerIndex: 1,
     explanation: "The passage contrasts blind bulk applying with targeted + tailored applications, concluding the combination yields better callbacks.",
+    optionBreakdown: [
+      { option: "Automation tools never work for freshers.", fits: false, role: "Extreme-Word Trap (`never`)!", why: "Author literally states `PAIR targeted applications...` works! RC traps use extreme words (`always, never, everyone`) not backed by text.", whenToUse: "Reject extreme absolute claims unless the passage literally says zero exceptions exist.", example: "Watch for RC poison words: `never, only, all, impossible`." },
+      { option: "Applying blindly without resume quality hurts outcomes; pairing automation with tailored quality works.", fits: true, role: "Balanced Synthesis (Fits!)", why: "Captures BOTH clauses (`filter out generic resumes` + `pair targeted + tailored metrics = 3x calls`).", whenToUse: "In Main Idea RC questions, prefer options balancing all contrast signals (`yet`, `while`, `however`).", example: "Synthesize Clause A (`speed alone fails`) + Clause B (`tailored pairing wins`)." },
+      { option: "Recruiters reject everyone who uses LinkedIn.", fits: false, role: "Unsupported Outside Distortion", why: "Passage never even mentions LinkedIn or rejecting everyone.", whenToUse: "Never pick RC options introducing outside assumptions (`LinkedIn`) absent from the passage.", example: "Stay 100% loyal to explicit facts in the paragraph." },
+      { option: "Freshers do not need projects on their resume.", fits: false, role: "Direct Passage Contradiction", why: "The text says `tailored PROJECT metrics` yield `3x more interview calls`—literally proving projects matter!", whenToUse: "Always eliminate options reversing a literal phrase in the passage.", example: "Check back for keyword `metrics`: contradicts `do not need`." },
+    ],
   },
 ];
 

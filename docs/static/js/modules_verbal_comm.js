@@ -1,4 +1,4 @@
-import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798459178";
+import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798471345";
 import {
   GD_GUIDE,
   GRAMMAR_RULES,
@@ -6,9 +6,11 @@ import {
   VERBAL_QUIZ,
   VOCAB_FLASHCARDS,
   VOCAB_ROOTS,
-} from "../data/verbal_gd_comm.js?v=1798459178";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798459178";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798459178";
+} from "../data/verbal_gd_comm.js?v=1798471345";
+import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798471345";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798471345";
+import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471345";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798471345";
 
 function mountSimpleQuiz(container, questions, key, title) {
   let idx = 0;
@@ -66,14 +68,11 @@ function mountSimpleQuiz(container, questions, key, title) {
           else if (oi === chosen) b.classList.add("wrong");
         });
         if (chosen === q.answerIndex) score += 1;
+        else recordWrongAttemptToSRS(q, chosen, { source: title, kind: "mistake" });
         const exp = container.querySelector("#v-exp");
         exp.style.display = "block";
-        exp.innerHTML = `
-          <div class="callout ${chosen === q.answerIndex ? "good" : "warn"}">
-            <strong>${chosen === q.answerIndex ? "✅ Correct!" : "❌ Incorrect"}</strong>
-            <div style="font-size:0.9rem; margin-top:4px;">${escapeHtml(q.explanation)}</div>
-          </div>
-        `;
+        exp.innerHTML = renderOptionAutopsy(q, chosen, { source: title, speakText: q.question });
+        bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosen, source: title });
       });
     });
 
@@ -373,8 +372,14 @@ export function renderVerbalModule(root) {
       const known = new Set(APP_STATE.progress.knownVocab || []);
       const review = new Set(APP_STATE.progress.reviewVocab || []);
       const isKnown = known.has(card.id);
+      const richCard = VOCAB_MASTERY_DECK.find((v) => v.id === card.id) || card;
 
       body.innerHTML = `
+        <div class="callout" style="margin-bottom:14px; display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span><strong>💡 Upgrade:</strong> Want spaced repetition + cloze sentences + "Why NOT &amp; When To Use" for every word? Try the new <strong>Memory Lab (SM-2)</strong>!</span>
+          <button type="button" class="btn-primary btn-sm" id="fc-open-memory">🧠 Open SM-2 Memory Lab →</button>
+        </div>
+
         <div class="row-wrap" style="justify-content:space-between; margin-bottom:14px;">
           <div class="row-wrap">
             <button class="btn-sm ${filterMode === "all" ? "btn-primary" : "btn-secondary"}" id="fc-all">All (${VOCAB_FLASHCARDS.length})</button>
@@ -385,8 +390,11 @@ export function renderVerbalModule(root) {
 
         <div class="flashcard" id="flashcard-el">
           <div class="row-wrap" style="justify-content:space-between;">
-            <span class="badge">${escapeHtml(card.pos)} • Root: ${escapeHtml(card.root)}</span>
-            <span class="badge ${isKnown ? "green" : "amber"}">${isKnown ? "Mastered" : review.has(card.id) ? "In Review" : flipped ? "Click card to hide" : "Click card to reveal"}</span>
+            <span class="badge">${escapeHtml(card.pos)} • Root: ${escapeHtml(card.root)}${richCard.tone ? ` • ${escapeHtml(richCard.tone)}` : ""}</span>
+            <div class="row-wrap" style="gap:6px;">
+              <button type="button" class="btn-secondary btn-sm" id="fc-speak-btn">🔊 Hear</button>
+              <span class="badge ${isKnown ? "green" : "amber"}">${isKnown ? "Mastered" : review.has(card.id) ? "In Review" : flipped ? "Click card to hide" : "Click card to reveal"}</span>
+            </div>
           </div>
           <div class="flashcard-word">${escapeHtml(card.word)}</div>
           ${
@@ -397,9 +405,10 @@ export function renderVerbalModule(root) {
               <span class="badge green">Synonyms: ${escapeHtml(card.syn)}</span>
               <span class="badge red">Antonyms: ${escapeHtml(card.ant)}</span>
             </div>
-            <div class="callout" style="margin-top:12px;"><strong>Placement Sentence:</strong> "${escapeHtml(card.example)}"</div>
+            ${richCard.vividHook ? `<div class="callout good" style="margin-top:10px; font-size:0.86rem;"><strong>🎨 Vivid Hook:</strong> ${formatRichText(richCard.vividHook)}</div>` : ""}
+            <div class="callout" style="margin-top:10px;"><strong>Placement Sentence:</strong> "${escapeHtml(card.example)}"</div>
           `
-              : `<p class="muted" style="margin:6px 0 0;">Try guessing the meaning from the root above, then click anywhere on this card to flip!</p>`
+              : `<p class="muted" style="margin:6px 0 0;">Predict the meaning using the root above for 4 seconds, then click anywhere on this card to flip!</p>`
           }
         </div>
 
@@ -410,11 +419,17 @@ export function renderVerbalModule(root) {
             <button class="btn-secondary" id="fc-next">Next →</button>
           </div>
           <div class="row-wrap">
-            <button class="btn-danger btn-sm" id="fc-hard">Need Review</button>
-            <button class="btn-success btn-sm" id="fc-know">✓ I Know This</button>
+            <button class="btn-danger btn-sm" id="fc-hard">🔁 Review Today (Again)</button>
+            <button class="btn-success btn-sm" id="fc-know">✓ Good (+1–4d SM-2)</button>
           </div>
         </div>
       `;
+
+      body.querySelector("#fc-open-memory")?.addEventListener("click", () => switchTab("memory"));
+      body.querySelector("#fc-speak-btn")?.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        speakSentence(`${card.word}. ${card.meaning}`);
+      });
 
       body.querySelector("#fc-all").addEventListener("click", () => {
         filterMode = "all";
@@ -447,25 +462,37 @@ export function renderVerbalModule(root) {
         draw();
       });
       body.querySelector("#fc-know").addEventListener("click", () => {
-        known.add(card.id);
-        review.delete(card.id);
-        APP_STATE.progress.knownVocab = Array.from(known);
-        APP_STATE.progress.reviewVocab = Array.from(review);
-        saveProgress();
+        applySm2Rating(card.id, 3, {
+          kind: "vocab",
+          title: card.word,
+          subtitle: card.root,
+          explanation: card.meaning,
+          vividHook: richCard.vividHook || "",
+          prompt: richCard.clozeQuestion || card.meaning,
+          options: richCard.options || [],
+          answerIndex: richCard.answerIndex ?? 0,
+          optionBreakdown: richCard.optionBreakdown || null,
+        });
         cardIdx = (cardIdx + 1) % deck.length;
         flipped = false;
-        showToast(`Marked "${card.word}" mastered!`);
+        showToast(`Marked "${card.word}" mastered (SM-2 scheduled)!`);
         draw();
       });
       body.querySelector("#fc-hard").addEventListener("click", () => {
-        review.add(card.id);
-        known.delete(card.id);
-        APP_STATE.progress.knownVocab = Array.from(known);
-        APP_STATE.progress.reviewVocab = Array.from(review);
-        saveProgress();
+        applySm2Rating(card.id, 1, {
+          kind: "vocab",
+          title: card.word,
+          subtitle: card.root,
+          explanation: card.meaning,
+          vividHook: richCard.vividHook || "",
+          prompt: richCard.clozeQuestion || card.meaning,
+          options: richCard.options || [],
+          answerIndex: richCard.answerIndex ?? 0,
+          optionBreakdown: richCard.optionBreakdown || null,
+        });
         cardIdx = (cardIdx + 1) % deck.length;
         flipped = false;
-        showToast(`Saved "${card.word}" for extra review.`);
+        showToast(`Saved "${card.word}" into Today's Due SM-2 Queue.`);
         draw();
       });
     } else if (subtab === "roots") {

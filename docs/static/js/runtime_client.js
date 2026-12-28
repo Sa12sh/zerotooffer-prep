@@ -594,6 +594,90 @@ export async function generateConceptSmart({ topic, mode = "concept" }) {
   }
 }
 
+export async function explainOptionsSmart(q) {
+  if (!q || !Array.isArray(q.options) || !q.options.length) {
+    return { ok: false, error: "Only multiple-choice questions support per-option autopsies." };
+  }
+  const cacheKey = q.id || `${(q.question || "").slice(0, 60)}_${q.options.length}`;
+  if (typeof sessionStorage !== "undefined") {
+    try {
+      const cached = sessionStorage.getItem(`zto_oa_${cacheKey}`);
+      if (cached) return { ok: true, breakdown: JSON.parse(cached), cached: true };
+    } catch {
+      // ignore storage errors
+    }
+  }
+  const optList = q.options.map((o, i) => `${String.fromCharCode(65 + i)}. ${o}`).join("\n");
+  const rightOpt = q.options[q.answerIndex] || "";
+  const prompt = `Explain why EACH of the ${q.options.length} options in this placement/GATE question fits or fails, AND state a concrete scenario + example showing WHEN each other option SHOULD be used instead!
+Question: ${q.question}
+Options:
+${optList}
+Correct Option: ${String.fromCharCode(65 + Number(q.answerIndex || 0))}. ${rightOpt}
+Reference Solution: ${q.explanation || ""}
+Return JSON with optionBreakdown array in exact option order A..D, where each item has: option, fits (boolean matching correct option), role (short 2-3 word label), why (1 concise sentence explaining why it fits or fails here), whenToUse (1 practical rule showing WHEN this option WOULD be the right answer), example (short concrete example).`;
+
+  if (getSessionGeminiKey()) {
+    try {
+      const schema = {
+        type: "object",
+        properties: {
+          optionBreakdown: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                option: { type: "string" },
+                fits: { type: "boolean" },
+                role: { type: "string" },
+                why: { type: "string" },
+                whenToUse: { type: "string" },
+                example: { type: "string" },
+              },
+              required: ["option", "fits", "role", "why", "whenToUse", "example"],
+            },
+          },
+        },
+        required: ["optionBreakdown"],
+      };
+      const parsed = await callGeminiDirectBrowser(prompt, schema);
+      const list = Array.isArray(parsed?.optionBreakdown) ? parsed.optionBreakdown : [];
+      if (list.length === q.options.length) {
+        if (typeof sessionStorage !== "undefined") {
+          try {
+            sessionStorage.setItem(`zto_oa_${cacheKey}`, JSON.stringify(list));
+          } catch {
+            // ignore quota
+          }
+        }
+        return { ok: true, breakdown: list };
+      }
+    } catch (err) {
+      return { ok: false, error: err.message };
+    }
+  }
+  if (BACKEND_STATE.online) {
+    try {
+      const res = await fetch("./api/gemini/generate-concept", {
+        method: "POST",
+        headers: getGeminiHeaders(),
+        body: JSON.stringify({
+          topic: `Compare all ${q.options.length} choices for: ${String(q.question || "").slice(0, 140)} (Correct: ${rightOpt}; Distractors: ${q.options.filter((_, idx) => idx !== q.answerIndex).join(" / ")})`,
+          mode: "concept",
+        }),
+      });
+      const data = await res.json();
+      if (data?.ok && data.concept) {
+        return { ok: true, conceptFallback: data.concept };
+      }
+      return { ok: false, error: data?.error || "Paste a Gemini API key in PYQs & Mocks → Gemini Session Key to generate custom per-option breakdowns." };
+    } catch (err) {
+      return { ok: false, error: err.message };
+    }
+  }
+  return { ok: false, error: "Paste your free Gemini API key in PYQs & Mocks → Gemini Session Key to unlock custom per-option autopsies on all 6,318 archive questions." };
+}
+
 export async function autoSyncStatusSmart(progress) {
   if (BACKEND_STATE.online) {
     const res = await fetch("./api/auto-sync/status", { headers: getGeminiHeaders() });

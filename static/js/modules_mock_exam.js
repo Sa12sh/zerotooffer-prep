@@ -15,6 +15,7 @@ import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js";
 import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js";
 import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js";
 import { mountFullPapersVault } from "./full_papers_engine.js";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js";
 
 const MOCK_LADDER_ORDER = [
@@ -548,6 +549,7 @@ export function renderMockExamModule(root) {
         sectionMap[q.section].correct += 1;
       } else {
         wrong += 1;
+        recordWrongAttemptToSRS(q, chosen, { source: activePaper.company, kind: "mistake" });
       }
     });
 
@@ -1179,12 +1181,7 @@ export function renderMockExamModule(root) {
 
           ${
             examMode === "study" && chosen !== undefined
-              ? `
-            <div class="callout ${chosen === q.answerIndex ? "good" : "warn"}">
-              <strong>${chosen === q.answerIndex ? "✅ Correct!" : "❌ Incorrect"}</strong>
-              <div style="margin-top:4px; font-size:0.9rem;">${escapeHtml(q.explanation)}</div>
-            </div>
-          `
+              ? `<div id="ex-study-autopsy">${renderOptionAutopsy(q, chosen, { uid: `ex_${currentIdx}`, source: activePaper.company })}</div>`
               : ""
           }
 
@@ -1254,10 +1251,18 @@ export function renderMockExamModule(root) {
 
     root.querySelectorAll(".exam-opt").forEach((b) => {
       b.addEventListener("click", () => {
-        answers[currentIdx] = Number(b.dataset.oi);
+        const oi = Number(b.dataset.oi);
+        answers[currentIdx] = oi;
+        if (examMode === "study" && oi !== q.answerIndex) {
+          recordWrongAttemptToSRS(q, oi, { source: activePaper.company, kind: "mistake" });
+        }
         renderExamScreen();
       });
     });
+
+    if (examMode === "study" && chosen !== undefined) {
+      bindOptionAutopsyHandlers(root.querySelector("#ex-study-autopsy"), q, { chosenIndex: chosen, source: activePaper.company });
+    }
 
     root.querySelector("#prev-ex-btn").addEventListener("click", () => {
       if (currentIdx > 0) {
@@ -1414,8 +1419,8 @@ export function renderMockExamModule(root) {
                       &nbsp;|&nbsp;
                       <strong style="color:var(--green);">Correct:</strong> ${String.fromCharCode(65 + q.answerIndex)}. ${escapeHtml(q.options[q.answerIndex])}
                     </div>
-                    <div class="callout ${isRight ? "good" : "warn"}" style="margin:6px 0 0; font-size:0.88rem;">
-                      ${escapeHtml(q.explanation)}
+                    <div class="ex-res-autopsy" data-qi="${i}">
+                      ${renderOptionAutopsy(q, chosen, { uid: `res_${i}`, source: r.company })}
                     </div>
                   </div>
                 `;
@@ -1451,6 +1456,10 @@ export function renderMockExamModule(root) {
         reviewFilter = b.dataset.rf;
         renderResultScreen();
       });
+    });
+    root.querySelectorAll(".ex-res-autopsy").forEach((box) => {
+      const qi = Number(box.dataset.qi);
+      bindOptionAutopsyHandlers(box, qs[qi], { chosenIndex: answers[qi], source: r.company });
     });
   }
 

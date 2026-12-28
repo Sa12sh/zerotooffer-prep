@@ -10,6 +10,7 @@ import {
 import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js";
 import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js";
 import { mountFullPapersVault } from "./full_papers_engine.js";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { generateConceptSmart } from "./runtime_client.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
@@ -69,9 +70,11 @@ function mountGateQuiz(container) {
           else if (oi === chosen) btn.classList.add("wrong");
         });
         if (chosen === q.answerIndex) score += 1;
+        else recordWrongAttemptToSRS(q, chosen, { source: "GATE CSE/DA & 25+ LPA Quiz", kind: "mistake" });
         const exp = container.querySelector("#gt-exp");
         exp.style.display = "block";
-        exp.innerHTML = `<div class="callout ${chosen === q.answerIndex ? "good" : "warn"}"><strong>${chosen === q.answerIndex ? "✅ Correct!" : "❌ Key Concept:"}</strong><div style="margin-top:4px; font-size:0.9rem;">${formatRichText(q.explanation)}</div></div>`;
+        exp.innerHTML = renderOptionAutopsy(q, chosen, { source: "GATE CSE/DA & 25+ LPA Quiz" });
+        bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosen, source: "GATE CSE/DA & 25+ LPA Quiz" });
       });
     });
 

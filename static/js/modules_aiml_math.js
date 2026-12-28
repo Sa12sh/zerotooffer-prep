@@ -13,6 +13,7 @@ import {
   SQL_SANDBOX_PROBLEMS,
 } from "../data/aiml_advmath_cs.js";
 import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { runCodeSmart, runSqlSmart } from "./runtime_client.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
@@ -72,9 +73,11 @@ function mountRepeatableSubjectQuiz(container, questions, title) {
           else if (oi === chosen) b.classList.add("wrong");
         });
         if (chosen === q.answerIndex) score += 1;
+        else recordWrongAttemptToSRS(q, chosen, { source: title, kind: "mistake" });
         const exp = container.querySelector("#subj-exp");
         exp.style.display = "block";
-        exp.innerHTML = `<div class="callout ${chosen === q.answerIndex ? "good" : "warn"}"><strong>${chosen === q.answerIndex ? "✅ Correct!" : "❌ Explanation:"}</strong><div style="margin-top:4px; font-size:0.9rem;">${escapeHtml(q.explanation)}</div></div>`;
+        exp.innerHTML = renderOptionAutopsy(q, chosen, { source: title });
+        bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosen, source: title });
       });
     });
 
