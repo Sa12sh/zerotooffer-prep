@@ -194,6 +194,7 @@ export const APP_STATE = {
     mlBlanksSolved: [],
     sqlSolved: [],
     gate10Solved: [],
+    learnEnglishSolved: [],
     gamesBest: {},
     customMocks: [],
     customConcepts: [],
@@ -291,8 +292,8 @@ const TAB_META = {
     subtitle: "Series, Blood Relations trees, Syllogisms Venn circles, Seating & Brainteasers",
   },
   verbal: {
-    title: "Vocabulary, Grammar & Verbal Ability",
-    subtitle: "Root-word memory hacks, spaced-repetition flashcards & Round-1 error spotting",
+    title: "Vocabulary, Learn English With Examples & Verbal Ability",
+    subtitle: "Zero-background English rules, video-style fill-in-the-blanks with 4 near-option examples, 12 roots & 30 flashcards",
   },
   english: {
     title: "English Mastery (Absolute Zero to Pro Fluency)",
@@ -409,7 +410,7 @@ const VEC = {
 const DASHBOARD_MODULES = [
   { tab: "aptitude", step: "step1", icon: VEC.calc, title: "1. Quantitative Aptitude", desc: "Fraction shortcuts, LCM Chocolate Method & timed Round-1 sprints.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
   { tab: "reasoning", step: "step1", icon: VEC.logic, title: "2. Logical Reasoning", desc: "Visual family trees, syllogisms, series & seating logic.", badge: "Step 1 • Base", targets: ["service"] },
-  { tab: "verbal", step: "step1", icon: VEC.book, title: "3. Vocab & Verbal", desc: "12 roots → 100+ words, 30 flashcards & grammar traps.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
+  { tab: "verbal", step: "step1", icon: VEC.book, title: "3. Vocab & Learn English With Examples", desc: "Zero-start rules, 24 fill-in-the-blank near-option examples, 12 roots & 30 flashcards.", badge: "Step 1 • Learn From Zero", highlight: true, targets: ["service", "analyst", "gate_25lpa"] },
   { tab: "english", step: "step1", icon: VEC.book, title: "3B. English (Zero → Pro)", desc: "Parts of speech, 12 tenses, voice, conditionals, idioms & spoken audio.", badge: "Step 1 • Zero to C1", highlight: true, targets: ["service", "analyst", "product", "gate_25lpa"] },
   { tab: "coding", step: "step1", icon: VEC.code, title: "4. Coding From Zero + Lab", desc: "Variables/loops from zero + live Python/JS/C++ runner.", badge: "Step 1 • Base", targets: ["service", "product", "gate_25lpa"] },
   { tab: "advmathcs", step: "step1", icon: VEC.db, title: "5. Adv Math, OS, CN & SQL", desc: "Eigenvalues/Bayes, OS Paging, Subnetting & Live SQLite sandbox.", badge: "Step 1 • Core CS", targets: ["product", "analyst", "gate_25lpa"] },

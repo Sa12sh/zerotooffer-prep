@@ -1,27 +1,27 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798406061";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798406061";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798406061";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798406061";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798406061";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798406061";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798406061";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798406061";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798406061";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798406061";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798406061";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798406061";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798406061";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798406061";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798406061";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798406061";
-import { renderFullPapersModule } from "./full_papers_engine.js?v=1798406061";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798406061";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798406061";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798406061";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798406061";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798406061";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798406061";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798406061";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798453622";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798453622";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798453622";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798453622";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798453622";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798453622";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798453622";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798453622";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798453622";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798453622";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798453622";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798453622";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798453622";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798453622";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798453622";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798453622";
+import { renderFullPapersModule } from "./full_papers_engine.js?v=1798453622";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798453622";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798453622";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798453622";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798453622";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798453622";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798453622";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798453622";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -29,7 +29,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798406061";
+} from "./runtime_client.js?v=1798453622";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
@@ -194,6 +194,7 @@ export const APP_STATE = {
     mlBlanksSolved: [],
     sqlSolved: [],
     gate10Solved: [],
+    learnEnglishSolved: [],
     gamesBest: {},
     customMocks: [],
     customConcepts: [],
@@ -291,8 +292,8 @@ const TAB_META = {
     subtitle: "Series, Blood Relations trees, Syllogisms Venn circles, Seating & Brainteasers",
   },
   verbal: {
-    title: "Vocabulary, Grammar & Verbal Ability",
-    subtitle: "Root-word memory hacks, spaced-repetition flashcards & Round-1 error spotting",
+    title: "Vocabulary, Learn English With Examples & Verbal Ability",
+    subtitle: "Zero-background English rules, video-style fill-in-the-blanks with 4 near-option examples, 12 roots & 30 flashcards",
   },
   english: {
     title: "English Mastery (Absolute Zero to Pro Fluency)",
@@ -409,7 +410,7 @@ const VEC = {
 const DASHBOARD_MODULES = [
   { tab: "aptitude", step: "step1", icon: VEC.calc, title: "1. Quantitative Aptitude", desc: "Fraction shortcuts, LCM Chocolate Method & timed Round-1 sprints.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
   { tab: "reasoning", step: "step1", icon: VEC.logic, title: "2. Logical Reasoning", desc: "Visual family trees, syllogisms, series & seating logic.", badge: "Step 1 • Base", targets: ["service"] },
-  { tab: "verbal", step: "step1", icon: VEC.book, title: "3. Vocab & Verbal", desc: "12 roots → 100+ words, 30 flashcards & grammar traps.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
+  { tab: "verbal", step: "step1", icon: VEC.book, title: "3. Vocab & Learn English With Examples", desc: "Zero-start rules, 24 fill-in-the-blank near-option examples, 12 roots & 30 flashcards.", badge: "Step 1 • Learn From Zero", highlight: true, targets: ["service", "analyst", "gate_25lpa"] },
   { tab: "english", step: "step1", icon: VEC.book, title: "3B. English (Zero → Pro)", desc: "Parts of speech, 12 tenses, voice, conditionals, idioms & spoken audio.", badge: "Step 1 • Zero to C1", highlight: true, targets: ["service", "analyst", "product", "gate_25lpa"] },
   { tab: "coding", step: "step1", icon: VEC.code, title: "4. Coding From Zero + Lab", desc: "Variables/loops from zero + live Python/JS/C++ runner.", badge: "Step 1 • Base", targets: ["service", "product", "gate_25lpa"] },
   { tab: "advmathcs", step: "step1", icon: VEC.db, title: "5. Adv Math, OS, CN & SQL", desc: "Eigenvalues/Bayes, OS Paging, Subnetting & Live SQLite sandbox.", badge: "Step 1 • Core CS", targets: ["product", "analyst", "gate_25lpa"] },

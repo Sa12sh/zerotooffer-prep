@@ -1,6 +1,6 @@
-import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798406061";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798406061";
-import { askTutorSmart } from "./runtime_client.js?v=1798406061";
+import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798453622";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798453622";
+import { generateConceptSmart } from "./runtime_client.js?v=1798453622";
 
 const PAPER_CACHE = new Map();
 const BUILD_QUERY = (() => {
@@ -863,11 +863,16 @@ export function mountFullPapersVault(container, opts = {}) {
     container.querySelector("#fp-ai-explain")?.addEventListener("click", async () => {
       const box = container.querySelector("#fp-ai-box");
       if (!box) return;
-      box.innerHTML = `<span class="muted">Generating step-by-step concept intuition...</span>`;
+      box.innerHTML = `<span class="muted">Generating step-by-step concept intuition via Gemini...</span>`;
       try {
-        const prompt = `Explain clearly from scratch for a fresher how to solve this exam question step-by-step and state the core underlying formula/concept:\n\nQuestion: ${q.question}\nOptions: ${(q.options || []).join(" | ")}\nOfficial Key: ${formatOfficialKeyText(q)}\nExisting Solution Hint: ${q.explanation || ""}`;
-        const reply = await askTutorSmart({ question: prompt, context: `${activePaper.title} (${q.topic})` });
-        box.innerHTML = `<div class="callout good" style="margin:0; font-size:0.86rem;"><strong>Gemini Tutor Breakdown:</strong><div style="margin-top:4px;">${formatRichText(reply)}</div></div>`;
+        const res = await generateConceptSmart({
+          topic: `${q.topic || activePaper.title}: ${String(q.question || "").slice(0, 140)} (Key: ${formatOfficialKeyText(q)})`,
+          mode: "concept",
+        });
+        if (!res?.ok || !res.concept) throw new Error(res?.error || "Gemini response unavailable");
+        const c = res.concept;
+        const steps = (c.workflow || []).map((s, i) => `${i + 1}. ${s}`).join("\n");
+        box.innerHTML = `<div class="callout good" style="margin:0; font-size:0.86rem;"><strong>✨ ${escapeHtml(c.title || "Concept Breakdown")}:</strong><div style="margin-top:4px;">${formatRichText(c.whatItDoes || "")}</div>${steps ? `<div style="margin-top:6px;">${formatRichText(steps)}</div>` : ""}${c.vsAndTraps ? `<div style="margin-top:6px;"><strong>Exam Trap:</strong> ${formatRichText(c.vsAndTraps)}</div>` : ""}</div>`;
         renderLatexInto(box);
       } catch (err) {
         box.innerHTML = `<div class="callout warn" style="margin:0; font-size:0.82rem;">Paste a Gemini API key under PYQs & Mock Exams → Gemini Generator to enable live AI breakdowns (${escapeHtml(err.message)}).</div>`;

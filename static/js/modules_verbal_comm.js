@@ -1,3 +1,4 @@
+import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js";
 import {
   GD_GUIDE,
   GRAMMAR_RULES,
@@ -6,7 +7,7 @@ import {
   VOCAB_FLASHCARDS,
   VOCAB_ROOTS,
 } from "../data/verbal_gd_comm.js";
-import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast } from "./app.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 function mountSimpleQuiz(container, questions, key, title) {
@@ -85,8 +86,249 @@ function mountSimpleQuiz(container, questions, key, title) {
   render();
 }
 
+function speakSentence(text) {
+  if (!("speechSynthesis" in window)) {
+    showToast("Browser speech synthesis unavailable here.", { skipWinCount: true });
+    return;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text || "").replace(/_______/g, "blank"));
+    u.rate = 0.92;
+    u.lang = "en-US";
+    window.speechSynthesis.speak(u);
+  } catch {
+    // Graceful no-op if speech API blocks
+  }
+}
+
+function mountLearnEnglishWithExamples(container) {
+  let viewMode = "blanks"; // "blanks" | "rules"
+  let catFilter = "All";
+  let studyOpenAll = false;
+  const solvedSet = new Set(APP_STATE.progress.learnEnglishSolved || []);
+  const pickedMap = {};
+  const openIds = new Set();
+
+  function paint() {
+    const cats = ["All", ...new Set(FILL_BLANK_EXAMPLE_LAB.map((q) => q.category))];
+    const list = FILL_BLANK_EXAMPLE_LAB.filter((q) => catFilter === "All" || q.category === catFilter);
+
+    container.innerHTML = `
+      <div class="hero-banner" style="margin-bottom:16px;">
+        <div class="row-wrap" style="justify-content:space-between; gap:10px;">
+          <div>
+            <span class="badge green">LEARN FROM ABSOLUTE ZERO • ${solvedSet.size}/${FILL_BLANK_EXAMPLE_LAB.length} BLANKS MASTERED • ${ZERO_TO_PRO_ENGLISH_RULES.length} FOUNDATIONAL RULES</span>
+            <h2 style="margin:8px 0 4px;">Learn English With Examples (Fill-in-the-Blanks + Near-Option Breakdown)</h2>
+            <p class="muted" style="margin:0; max-width:850px;">
+              Built assuming <strong>zero prior grammar knowledge</strong>: see how every sentence hides a <strong>WHO / WHEN / WHERE / HOW</strong> clue, test yourself on 4 very close trap options, and read an example sentence showing <strong>why each option fits or fails</strong>.
+            </p>
+          </div>
+          <div class="row-wrap">
+            <button type="button" class="btn-sm ${viewMode === "blanks" ? "btn-primary" : "btn-secondary"}" id="le-view-blanks">🧪 Near-Option Fill Blanks (${FILL_BLANK_EXAMPLE_LAB.length})</button>
+            <button type="button" class="btn-sm ${viewMode === "rules" ? "btn-primary" : "btn-secondary"}" id="le-view-rules">📖 All ${ZERO_TO_PRO_ENGLISH_RULES.length} Zero-Start Rules</button>
+          </div>
+        </div>
+      </div>
+
+      ${
+        viewMode === "rules"
+          ? `
+        <div class="stack-md">
+          ${ZERO_TO_PRO_ENGLISH_RULES.map(
+            (r) => `
+            <div class="card stack-sm" style="border-color: rgba(99,102,241,0.35);">
+              <div class="row-wrap" style="justify-content:space-between;">
+                <span class="badge">${escapeHtml(r.level)}</span>
+                <span class="badge green">${escapeHtml(r.clueTag)}</span>
+              </div>
+              <h3 style="margin:2px 0;">${escapeHtml(r.title)}</h3>
+              <p style="margin:0; font-size:0.94rem; line-height:1.6;">${escapeHtml(r.plainRule)}</p>
+              <div class="callout" style="margin:0; font-family:var(--font-mono); font-size:0.83rem;"><strong>Pattern:</strong> ${escapeHtml(r.formula)}</div>
+              <div class="grid-2">
+                <div class="callout bad" style="margin:0;"><strong>❌ Common Beginner Mistake:</strong> ${escapeHtml(r.wrongExample)}</div>
+                <div class="callout good" style="margin:0;">
+                  <strong>✅ Correct With Reason:</strong> ${escapeHtml(r.rightExample)}
+                  <div style="margin-top:6px;"><button type="button" class="btn-secondary btn-sm le-speak" data-txt="${escapeHtml(r.rightExample)}">🔊 Listen Sentence</button></div>
+                </div>
+              </div>
+              <div class="muted" style="font-size:0.85rem;"><strong>💡 Exam Shortcut:</strong> ${escapeHtml(r.tip)}</div>
+            </div>
+          `
+          ).join("")}
+        </div>
+      `
+          : `
+        <div class="card" style="margin-bottom:16px;">
+          <div class="row-wrap" style="justify-content:space-between; gap:10px;">
+            <div class="row-wrap">
+              ${cats.map((c) => `<button type="button" class="btn-sm ${catFilter === c ? "btn-primary" : "btn-secondary"} le-cat-btn" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("")}
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn-sm ${!studyOpenAll ? "btn-primary" : "btn-secondary"}" id="le-mode-test">🧪 Quiz Mode</button>
+              <button type="button" class="btn-sm ${studyOpenAll ? "btn-primary" : "btn-secondary"}" id="le-mode-study">📖 Show All ${list.length * 4} Option Examples</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stack-md">
+          ${list
+            .map((q, idx) => {
+              const picked = pickedMap[q.id];
+              const isOpen = studyOpenAll || openIds.has(q.id);
+              const isSolved = solvedSet.has(q.id);
+              const filledText = q.sentence.replace("_______", `[ ${q.options[q.answerIndex]} ]`);
+              const displaySentence = isOpen || picked !== undefined
+                ? escapeHtml(q.sentence).replace("_______", `<span style="padding:2px 8px; border-radius:6px; background:rgba(16,185,129,0.2); border:1px solid var(--green); color:var(--green); font-weight:700;">${escapeHtml(q.options[q.answerIndex])}</span>`)
+                : escapeHtml(q.sentence).replace("_______", `<span style="padding:2px 14px; border-bottom:2px dashed var(--cyan); color:var(--cyan); font-weight:700;">_______</span>`);
+
+              return `
+              <div class="card stack-sm" style="${isSolved ? "border-color: rgba(16,185,129,0.45);" : ""}">
+                <div class="row-wrap" style="justify-content:space-between;">
+                  <div class="row-wrap">
+                    <span class="badge">${escapeHtml(q.category)}</span>
+                    <span class="badge amber">${escapeHtml(q.clueBadge)}</span>
+                  </div>
+                  <div class="row-wrap">
+                    ${isSolved ? `<span class="badge green">✓ Mastered</span>` : `<span class="muted" style="font-size:0.8rem;">Lab #${idx + 1}</span>`}
+                    <button type="button" class="btn-secondary btn-sm le-speak" data-txt="${escapeHtml(filledText)}" title="Hear completed sentence">🔊 Listen</button>
+                  </div>
+                </div>
+
+                <div style="font-size:1.05rem; line-height:1.62; font-weight:500; padding:10px 12px; border-radius:10px; background:var(--bg-soft); border:1px solid var(--border);">
+                  ${displaySentence}
+                </div>
+
+                <div class="grid-2" style="gap:8px;">
+                  ${q.options
+                    .map((opt, oi) => {
+                      let cls = "quiz-option le-opt";
+                      if (picked !== undefined) {
+                        if (oi === q.answerIndex) cls += " correct";
+                        else if (oi === picked) cls += " wrong";
+                      }
+                      return `<button type="button" class="${cls}" data-qid="${q.id}" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`;
+                    })
+                    .join("")}
+                </div>
+
+                <div class="row-wrap" style="justify-content:space-between;">
+                  <button type="button" class="btn-secondary btn-sm le-toggle-btn" data-qid="${q.id}">
+                    ${isOpen ? "▲ Hide 4-Option Breakdown" : "📖 Explain All 4 Near Options + Rule (Why / Where / When / How)"}
+                  </button>
+                  <button type="button" class="btn-secondary btn-sm le-pin-btn" data-qid="${q.id}">📌 Save Rule to Short Notes</button>
+                </div>
+
+                ${
+                  isOpen
+                    ? `
+                  <div class="stack-sm" style="margin-top:6px; padding-top:10px; border-top:1px solid var(--border);">
+                    <div class="callout good" style="margin:0;">
+                      <strong>🎯 Rule (${escapeHtml(q.ruleTitle)}):</strong>
+                      <div style="margin-top:4px; font-size:0.9rem;">${escapeHtml(q.ruleExplain)}</div>
+                    </div>
+                    <div class="grid-2" style="gap:10px;">
+                      ${q.optionBreakdown
+                        .map(
+                          (ob, oi) => `
+                        <div class="callout ${ob.fits ? "good" : ""}" style="margin:0; border-color:${ob.fits ? "var(--green)" : "var(--border)"};">
+                          <div class="row-wrap" style="justify-content:space-between; margin-bottom:4px;">
+                            <strong>${String.fromCharCode(65 + oi)}. "${escapeHtml(ob.option)}"</strong>
+                            <span class="badge ${ob.fits ? "green" : "amber"}" style="font-size:0.68rem;">${escapeHtml(ob.role)}</span>
+                          </div>
+                          <div style="font-size:0.84rem; margin-bottom:6px; line-height:1.45;">${escapeHtml(ob.why)}</div>
+                          <div style="font-size:0.82rem; padding:6px 8px; border-radius:7px; background:rgba(255,255,255,0.04);">
+                            <strong>Example Sentence:</strong> "${escapeHtml(ob.example)}"
+                            <button type="button" class="btn-secondary btn-sm le-speak" data-txt="${escapeHtml(ob.example)}" style="padding:1px 6px; font-size:0.7rem; margin-left:4px;">🔊</button>
+                          </div>
+                        </div>
+                      `
+                        )
+                        .join("")}
+                    </div>
+                  </div>
+                `
+                    : ""
+                }
+              </div>
+            `;
+            })
+            .join("")}
+        </div>
+      `
+      }
+    `;
+
+    container.querySelector("#le-view-blanks")?.addEventListener("click", () => { viewMode = "blanks"; paint(); });
+    container.querySelector("#le-view-rules")?.addEventListener("click", () => { viewMode = "rules"; paint(); });
+    container.querySelector("#le-mode-test")?.addEventListener("click", () => { studyOpenAll = false; paint(); });
+    container.querySelector("#le-mode-study")?.addEventListener("click", () => { studyOpenAll = true; paint(); });
+    container.querySelectorAll(".le-cat-btn").forEach((b) => {
+      b.addEventListener("click", () => { catFilter = b.dataset.cat; paint(); });
+    });
+    container.querySelectorAll(".le-speak").forEach((b) => {
+      b.addEventListener("click", () => speakSentence(b.dataset.txt));
+    });
+    container.querySelectorAll(".le-toggle-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        if (openIds.has(b.dataset.qid)) openIds.delete(b.dataset.qid);
+        else openIds.add(b.dataset.qid);
+        paint();
+      });
+    });
+    container.querySelectorAll(".le-opt").forEach((b) => {
+      b.addEventListener("click", () => {
+        const qid = b.dataset.qid;
+        const chosen = Number(b.dataset.oi);
+        const q = FILL_BLANK_EXAMPLE_LAB.find((x) => x.id === qid);
+        if (!q) return;
+        pickedMap[qid] = chosen;
+        openIds.add(qid);
+        if (chosen === q.answerIndex) {
+          const isNew = !solvedSet.has(qid);
+          solvedSet.add(qid);
+          APP_STATE.progress.learnEnglishSolved = Array.from(solvedSet);
+          saveProgress();
+          if (isNew) {
+            const r = b.getBoundingClientRect();
+            burstCelebration(r.left + r.width / 2, Math.max(80, r.top));
+            showToast(`Exact fit: "${q.options[chosen]}"! Every option example unlocked.`);
+          }
+        }
+        paint();
+      });
+    });
+    container.querySelectorAll(".le-pin-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        const q = FILL_BLANK_EXAMPLE_LAB.find((x) => x.id === b.dataset.qid);
+        if (!q) return;
+        APP_STATE.progress.pinnedPaperNotes = APP_STATE.progress.pinnedPaperNotes || [];
+        if (APP_STATE.progress.pinnedPaperNotes.some((x) => x.id === q.id)) {
+          showToast("Already saved in Short Notes! 📌", { skipWinCount: true });
+          return;
+        }
+        APP_STATE.progress.pinnedPaperNotes.unshift({
+          id: q.id,
+          topic: `English Rule: ${q.ruleTitle}`,
+          badge: "Learn English",
+          shortNotes: [
+            `Clue: ${q.clueBadge}`,
+            q.ruleExplain,
+            ...q.optionBreakdown.map((o) => `${o.fits ? "✅" : "❌"} "${o.option}": ${o.example}`),
+          ],
+          pinnedAt: new Date().toISOString().slice(0, 10),
+        });
+        saveProgress();
+        showToast("English rule & all 4 examples pinned to Short Notes! 📌");
+      });
+    });
+  }
+
+  paint();
+}
+
 export function renderVerbalModule(root) {
-  let subtab = "flashcards";
+  let subtab = "learn";
   let cardIdx = 0;
   let flipped = false;
   let filterMode = "all";
@@ -104,6 +346,7 @@ export function renderVerbalModule(root) {
   function draw() {
     root.innerHTML = `
       <div class="subtabs">
+        <button class="subtab ${subtab === "learn" ? "active" : ""}" data-st="learn">✨ Learn English with Example (${FILL_BLANK_EXAMPLE_LAB.length})</button>
         <button class="subtab ${subtab === "flashcards" ? "active" : ""}" data-st="flashcards">30 High-ROI Flashcards</button>
         <button class="subtab ${subtab === "roots" ? "active" : ""}" data-st="roots">12 Word Roots (Unlock 100+ Words)</button>
         <button class="subtab ${subtab === "grammar" ? "active" : ""}" data-st="grammar">8 Grammar Rules From Zero</button>
@@ -121,7 +364,9 @@ export function renderVerbalModule(root) {
 
     const body = root.querySelector("#verbal-body");
 
-    if (subtab === "flashcards") {
+    if (subtab === "learn") {
+      mountLearnEnglishWithExamples(body);
+    } else if (subtab === "flashcards") {
       const deck = getFilteredCards();
       if (cardIdx >= deck.length) cardIdx = 0;
       const card = deck[cardIdx];
