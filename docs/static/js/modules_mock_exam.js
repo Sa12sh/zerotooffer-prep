@@ -3,21 +3,21 @@ import {
   CN_QUIZ,
   DBMS_QUIZ,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798484060";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798484060";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798484060";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_STAGE1_ENGLISH, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798484060";
-import { ENGLISH_MASTERY_QUIZ } from "../data/english_mastery.js?v=1798484060";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798484060";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798484060";
-import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js?v=1798484060";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798484060";
-import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798484060";
-import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798484060";
-import { mountFullPapersVault } from "./full_papers_engine.js?v=1798484060";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484060";
-import { bindPrereqHandlers, renderQuestionPrereqBar, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798484060";
-import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js?v=1798484060";
+} from "../data/aiml_advmath_cs.js?v=1798484120";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798484120";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798484120";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_STAGE1_ENGLISH, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798484120";
+import { ENGLISH_MASTERY_QUIZ } from "../data/english_mastery.js?v=1798484120";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798484120";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798484120";
+import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js?v=1798484120";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798484120";
+import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798484120";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798484120";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798484120";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484120";
+import { bindPrereqHandlers, renderQuestionPrereqBar, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798484120";
+import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js?v=1798484120";
 
 const MOCK_LADDER_ORDER = [
   { id: "tcs-nqt-pyq", stage: "Stage 1 • Warmup Foundation", goal: "Build baseline comfort with Quant, Reasoning & Verbal without panic." },
