@@ -1,4 +1,4 @@
-import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798471436";
+import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798484060";
 import {
   GD_GUIDE,
   GRAMMAR_RULES,
@@ -6,11 +6,12 @@ import {
   VERBAL_QUIZ,
   VOCAB_FLASHCARDS,
   VOCAB_ROOTS,
-} from "../data/verbal_gd_comm.js?v=1798471436";
-import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798471436";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798471436";
-import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471436";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798471436";
+} from "../data/verbal_gd_comm.js?v=1798484060";
+import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798484060";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798484060";
+import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484060";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798484060";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798484060";
 
 function mountSimpleQuiz(container, questions, key, title) {
   let idx = 0;
@@ -45,6 +46,7 @@ function mountSimpleQuiz(container, questions, key, title) {
           <span class="muted" style="font-size:0.86rem;">Question ${idx + 1} / ${questions.length} • Score: ${score}</span>
         </div>
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, title, `vq_${idx}`)}
         <div style="margin-top:12px;">
           ${q.options
             .map((opt, oi) => `<button class="quiz-option" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -57,6 +59,7 @@ function mountSimpleQuiz(container, questions, key, title) {
       </div>
     `;
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".quiz-option").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (locked) return;

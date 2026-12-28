@@ -1,6 +1,7 @@
 import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js";
 import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { generateConceptSmart } from "./runtime_client.js";
 
 const PAPER_CACHE = new Map();
@@ -644,6 +645,7 @@ export function mountFullPapersVault(container, opts = {}) {
           }
 
           ${q.hint ? `<details style="font-size:0.85rem;"><summary style="cursor:pointer; color:var(--cyan);">💡 Show Concept Hint</summary><div class="callout" style="margin-top:6px;">${formatRichText(q.hint)}</div></details>` : ""}
+          ${activeMode === "practice" ? renderQuestionPrereqBar(q, activePaper.title, `fp_${q.id}`) : ""}
 
           <div id="fp-answer-controls">
             ${
@@ -817,6 +819,9 @@ export function mountFullPapersVault(container, opts = {}) {
     container.querySelector("#fp-show-img")?.addEventListener("click", () => { revealCropSet.add(q.id); renderSimulator(); });
     container.querySelector("#fp-hide-img")?.addEventListener("click", () => { revealCropSet.delete(q.id); renderSimulator(); });
 
+    if (activeMode === "practice") {
+      bindPrereqHandlers(container, null);
+    }
     container.querySelectorAll(".fp-opt-btn").forEach((b) => {
       b.addEventListener("click", () => {
         const oi = Number(b.dataset.oi);

@@ -7,19 +7,20 @@ import {
   CAPGEMINI_STAGE1_ENGLISH,
   CAPGEMINI_TECH_NOTES,
   CAPGEMINI_TECH_QUIZ,
-} from "../data/capgemini_exceller.js?v=1798471436";
+} from "../data/capgemini_exceller.js?v=1798484060";
 import {
   CAPGEMINI_10YR_PYQS,
   CAPGEMINI_10YR_TIMELINE,
   CAPGEMINI_CODING_PYQS,
   CAPGEMINI_CONCEPTS_FROM_ZERO,
   CAPGEMINI_WET_ESSAYS,
-} from "../data/capgemini_10yr_academy.js?v=1798471436";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798471436";
-import { mountFullPapersVault } from "./full_papers_engine.js?v=1798471436";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471436";
-import { runCodeSmart } from "./runtime_client.js?v=1798471436";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798471436";
+} from "../data/capgemini_10yr_academy.js?v=1798484060";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798484060";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798484060";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484060";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798484060";
+import { runCodeSmart } from "./runtime_client.js?v=1798484060";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798484060";
 
 function mountRepeatableQuiz(container, questions, title) {
   let order = [...questions].sort(() => Math.random() - 0.5);
@@ -55,6 +56,7 @@ function mountRepeatableQuiz(container, questions, title) {
           <span class="muted">Question ${idx + 1} / ${order.length} • Score: ${score}</span>
         </div>
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, title, `cg_${idx}`)}
         <div style="margin-top:12px;">
           ${q.options
             .map((opt, oi) => `<button class="quiz-option" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -67,6 +69,7 @@ function mountRepeatableQuiz(container, questions, title) {
       </div>
     `;
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".quiz-option").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (locked) return;

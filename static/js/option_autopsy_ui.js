@@ -1,4 +1,5 @@
 import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { explainOptionsSmart } from "./runtime_client.js";
 
 export function todayIsoDate() {
@@ -285,6 +286,12 @@ export function renderOptionAutopsy(q, chosenIndex, opts = {}) {
       }
 
       ${
+        hasOptions
+          ? renderQuestionPrereqBar(q, opts.source || q.topic || q.section || "", `autopsy_${qUid}`)
+          : ""
+      }
+
+      ${
         hasOptions && !structured
           ? `
         <div class="oa-ai-footer">
@@ -300,6 +307,7 @@ export function renderOptionAutopsy(q, chosenIndex, opts = {}) {
 
 export function bindOptionAutopsyHandlers(container, questionMapOrSingle, opts = {}) {
   if (!container) return;
+  bindPrereqHandlers(container, opts.onPrereqChange || null);
   const resolveQ = (uid) => {
     if (!questionMapOrSingle) return null;
     if (typeof questionMapOrSingle === "function") return questionMapOrSingle(uid);

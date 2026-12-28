@@ -18,6 +18,7 @@ import {
 import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js";
 import { mountFullPapersVault } from "./full_papers_engine.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { runCodeSmart } from "./runtime_client.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
@@ -55,6 +56,7 @@ function mountRepeatableQuiz(container, questions, title) {
           <span class="muted">Question ${idx + 1} / ${order.length} • Score: ${score}</span>
         </div>
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, title, `cg_${idx}`)}
         <div style="margin-top:12px;">
           ${q.options
             .map((opt, oi) => `<button class="quiz-option" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -67,6 +69,7 @@ function mountRepeatableQuiz(container, questions, title) {
       </div>
     `;
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".quiz-option").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (locked) return;

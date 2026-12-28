@@ -6,10 +6,11 @@ import {
   PRODESK_MACHINE_CODING,
   PRODESK_SYSTEM_DESIGN,
   PRODESK_TECH_QUIZ,
-} from "../data/prodesk_it.js?v=1798471436";
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798471436";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471436";
-import { runCodeSmart } from "./runtime_client.js?v=1798471436";
+} from "../data/prodesk_it.js?v=1798484060";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798484060";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484060";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798484060";
+import { runCodeSmart } from "./runtime_client.js?v=1798484060";
 
 function mountProdeskQuiz(container) {
   let list = [...PRODESK_TECH_QUIZ].sort(() => Math.random() - 0.5);
@@ -44,6 +45,7 @@ function mountProdeskQuiz(container) {
           <span class="muted">Question ${idx + 1} / ${list.length} • Score: ${score}</span>
         </div>
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, "Prodesk IT Full Stack", `pdq_${idx}`)}
         <div style="margin-top:12px;">
           ${q.options
             .map((opt, oi) => `<button class="quiz-option pdq-opt" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -56,6 +58,7 @@ function mountProdeskQuiz(container) {
       </div>
     `;
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".pdq-opt").forEach((b) => {
       b.addEventListener("click", () => {
         if (locked) return;

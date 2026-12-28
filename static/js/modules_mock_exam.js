@@ -16,6 +16,7 @@ import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/
 import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js";
 import { mountFullPapersVault } from "./full_papers_engine.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
+import { bindPrereqHandlers, renderQuestionPrereqBar, renderTopicPrereqGateHTML } from "./prerequisite_engine.js";
 import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js";
 
 const MOCK_LADDER_ORDER = [
@@ -356,6 +357,7 @@ export function renderCheatVaultModule(root) {
                 </button>
               </div>
               <h3 style="margin:2px 0;">${escapeHtml(g.topic)}</h3>
+              ${renderTopicPrereqGateHTML(g, `cv_${g.id}`, { domain: g.domain, enforceGate: false }).html}
               ${
                 shortOnly
                   ? ""
@@ -382,6 +384,7 @@ export function renderCheatVaultModule(root) {
     `
       : `<div class="card">${completedOnly ? "No completed concepts match this filter yet — mark any topic completed above!" : `No detailed study guides match "${escapeHtml(searchText)}".`}</div>`;
 
+    bindPrereqHandlers(studyBox, paint);
     studyBox.querySelectorAll(".cv-rev-btn").forEach((b) => {
       b.addEventListener("click", () => {
         const wasDone = isLessonDone(b.dataset.id);
@@ -1159,6 +1162,7 @@ export function renderMockExamModule(root) {
           </div>
 
           <pre class="code-block" style="font-family:var(--font-sans); font-size:0.98rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+          ${examMode === "study" ? renderQuestionPrereqBar(q, activePaper.company, `mx_${currentIdx}`) : ""}
 
           <div>
             ${q.options
@@ -1249,6 +1253,9 @@ export function renderMockExamModule(root) {
       });
     });
 
+    if (examMode === "study") {
+      bindPrereqHandlers(root, null);
+    }
     root.querySelectorAll(".exam-opt").forEach((b) => {
       b.addEventListener("click", () => {
         const oi = Number(b.dataset.oi);

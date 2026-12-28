@@ -15,6 +15,7 @@ import { DI_CURRICULUM } from "../data/mock_papers.js";
 import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js";
 import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 
 function sampleItems(arr, count) {
   return [...arr].sort(() => Math.random() - 0.5).slice(0, Math.min(count, arr.length));
@@ -281,12 +282,14 @@ export function renderDailyGauntletModule(root) {
         }
 
         <div id="dg-fb" style="display:none;"></div>
+        ${renderQuestionPrereqBar(item, `Daily Gauntlet ${item.tag || ""}`, `dg_${idx}`)}
         <div class="row-wrap" style="justify-content:flex-end;">
           <button class="btn-primary" id="dg-next">${idx + 1 === items.length ? "Finish Round" : "Next →"}</button>
         </div>
       </div>
     `;
 
+    bindPrereqHandlers(root, null);
     root.querySelector("#dg-quit").addEventListener("click", paintLobby);
     root.querySelector("#dg-next").addEventListener("click", () => {
       idx += 1;

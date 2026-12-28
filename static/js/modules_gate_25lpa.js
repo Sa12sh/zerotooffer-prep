@@ -11,6 +11,7 @@ import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../d
 import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js";
 import { mountFullPapersVault } from "./full_papers_engine.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { generateConceptSmart } from "./runtime_client.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
@@ -47,6 +48,7 @@ function mountGateQuiz(container) {
           <span class="muted">Question ${idx + 1} / ${list.length} • Score: ${score}</span>
         </div>
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, "GATE CSE/DA", `gt_${idx}`)}
         <div style="margin-top:12px;">
           ${q.options
             .map((opt, oi) => `<button type="button" class="quiz-option gt-opt" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -59,6 +61,7 @@ function mountGateQuiz(container) {
       </div>
     `;
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".gt-opt").forEach((b) => {
       b.addEventListener("click", () => {
         if (locked) return;

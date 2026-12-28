@@ -1,7 +1,8 @@
-import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798471436";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798471436";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471436";
-import { generateConceptSmart } from "./runtime_client.js?v=1798471436";
+import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798484060";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798484060";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484060";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798484060";
+import { generateConceptSmart } from "./runtime_client.js?v=1798484060";
 
 const PAPER_CACHE = new Map();
 const BUILD_QUERY = (() => {
@@ -644,6 +645,7 @@ export function mountFullPapersVault(container, opts = {}) {
           }
 
           ${q.hint ? `<details style="font-size:0.85rem;"><summary style="cursor:pointer; color:var(--cyan);">💡 Show Concept Hint</summary><div class="callout" style="margin-top:6px;">${formatRichText(q.hint)}</div></details>` : ""}
+          ${activeMode === "practice" ? renderQuestionPrereqBar(q, activePaper.title, `fp_${q.id}`) : ""}
 
           <div id="fp-answer-controls">
             ${
@@ -817,6 +819,9 @@ export function mountFullPapersVault(container, opts = {}) {
     container.querySelector("#fp-show-img")?.addEventListener("click", () => { revealCropSet.add(q.id); renderSimulator(); });
     container.querySelector("#fp-hide-img")?.addEventListener("click", () => { revealCropSet.delete(q.id); renderSimulator(); });
 
+    if (activeMode === "practice") {
+      bindPrereqHandlers(container, null);
+    }
     container.querySelectorAll(".fp-opt-btn").forEach((b) => {
       b.addEventListener("click", () => {
         const oi = Number(b.dataset.oi);

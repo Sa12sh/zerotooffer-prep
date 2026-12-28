@@ -17,10 +17,14 @@ import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exa
 import { renderFullPapersModule } from "./full_papers_engine.js";
 import { renderCapgeminiModule } from "./modules_capgemini.js";
 import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js";
+import { renderLearnStudioModule } from "./modules_learn_studio.js";
 import { renderMemoryStudioModule } from "./modules_memory_studio.js";
 import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js";
+import { PREREQ_NODES } from "../data/prerequisite_graph.js";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js";
 import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js";
 import { getDueSrsStats } from "./option_autopsy_ui.js";
+import { getPrereqGraphStats } from "./prerequisite_engine.js";
 import { renderAIAtlasModule } from "./modules_ai_atlas.js";
 import { renderProdeskModule } from "./modules_prodesk.js";
 import { renderGate25LpaModule } from "./modules_gate_25lpa.js";
@@ -212,6 +216,10 @@ export const APP_STATE = {
     pinnedPaperNotes: [],
     srsDeck: {},
     customVocabCards: [],
+    masteredPrereqs: {},
+    skippedGates: [],
+    universalDone: [],
+    customUniversalTopics: [],
   },
 };
 
@@ -251,6 +259,10 @@ const TAB_META = {
   gate25: {
     title: "10-Year GATE CSE & DS+AI Papers + 25+ LPA Hub",
     subtitle: "2017–2026 solved GATE CS & GATE DA papers (MCQ/MSQ/NAT + short notes), syllabi, 25+ LPA roadmap & curated web resources",
+  },
+  learnstudio: {
+    title: "Learn Anything & Student Psychology Studio",
+    subtitle: "Interactive Prerequisite Knowledge Graph, 4-Stage Deep Topics, Worked->Faded Examples & Cognitive Experiments",
   },
   daily: {
     title: "Daily Placement Exposure Gauntlet",
@@ -332,6 +344,7 @@ const TAB_META = {
 
 const TAB_FLOW_STAGE = {
   dashboard: "home",
+  learnstudio: "step1",
   aptitude: "step1",
   reasoning: "step1",
   verbal: "step1",
@@ -418,6 +431,7 @@ const VEC = {
 };
 
 const DASHBOARD_MODULES = [
+  { tab: "learnstudio", step: "step1", icon: VEC.book, title: "🎓 Learn Studio (Psych & Prereqs)", desc: "Deep 4-stage interactive lessons, Prerequisite Knowledge Graph, Worked->Faded examples & Gemini any-topic builder.", badge: "Step 1 • Psychology Core", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "aptitude", step: "step1", icon: VEC.calc, title: "1. Quantitative Aptitude", desc: "Fraction shortcuts, LCM Chocolate Method & timed Round-1 sprints.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
   { tab: "reasoning", step: "step1", icon: VEC.logic, title: "2. Logical Reasoning", desc: "Visual family trees, syllogisms, series & seating logic.", badge: "Step 1 • Base", targets: ["service"] },
   { tab: "verbal", step: "step1", icon: VEC.book, title: "3. Vocab & Learn English With Examples", desc: "Zero-start rules, 24 fill-in-the-blank near-option examples, 12 roots & 30 flashcards.", badge: "Step 1 • Learn From Zero", highlight: true, targets: ["service", "analyst", "gate_25lpa"] },
@@ -542,14 +556,17 @@ function renderDashboard(root) {
 
   const cgCompletedCnt = (APP_STATE.progress.completedLessons || []).filter((id) => id.startsWith("cg-")).length;
   const srsDue = getDueSrsStats(VOCAB_MASTERY_DECK.length);
+  const prqStats = getPrereqGraphStats();
   const smartReco =
     srsDue.dueTotal > 0
       ? { label: `🧠 Clear ${srsDue.dueTotal} Due Spaced Review Card(s) (${srsDue.dueMistakesCount} Quiz Mistakes)`, tab: "memory" }
-      : cgCompletedCnt < 8
-        ? { label: `Continue Capgemini From Zero (${cgCompletedCnt}/8 Saved)`, tab: "capgemini" }
-        : gate10Count < 5
-          ? { label: `Practice 10-Yr GATE CS & DA (${gate10Count}/34 Solved)`, tab: "gate25" }
-          : { label: `Review Your ${lessonsCount} Saved Short Notes`, tab: "cheats" };
+      : prqStats.mastered < 6
+        ? { label: `🗺️ Certify Prerequisite Foundations (${prqStats.mastered}/${prqStats.total} Ready)`, tab: "learnstudio" }
+        : cgCompletedCnt < 8
+          ? { label: `Continue Capgemini From Zero (${cgCompletedCnt}/8 Saved)`, tab: "capgemini" }
+          : gate10Count < 5
+            ? { label: `Practice 10-Yr GATE CS & DA (${gate10Count}/34 Solved)`, tab: "gate25" }
+            : { label: `Review Your ${lessonsCount} Saved Short Notes`, tab: "cheats" };
 
   const pct = Math.min(
     100,
@@ -616,10 +633,10 @@ function renderDashboard(root) {
           </div>
 
           <div class="row-wrap" style="margin-bottom:18px;">
-            <button type="button" class="btn-primary btn-shine quick-jump" data-jump="memory">${VEC.bolt} <span>🧠 Memory Lab (${srsDue.dueTotal} Due Today)</span></button>
+            <button type="button" class="btn-primary btn-shine quick-jump" data-jump="learnstudio">${VEC.book} <span>🎓 Learn Studio (${prqStats.mastered}/${prqStats.total} Roots)</span></button>
+            <button type="button" class="btn-secondary quick-jump" data-jump="memory">${VEC.bolt} <span>🧠 Memory Lab (${srsDue.dueTotal} Due)</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="daily">${VEC.bolt} <span>Daily 15m Gauntlet →</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="capgemini">${VEC.gem} <span>Capgemini 10-Yr Prep</span></button>
-            <button type="button" class="btn-secondary quick-jump" data-jump="cheats">${VEC.doc} <span>My Short Notes (${lessonsCount})</span></button>
           </div>
 
           <div class="hero-mini-metrics">
@@ -1154,6 +1171,22 @@ function getCommandPaletteItems() {
       tab: "memory",
     })),
   ];
+  const universalItems = [
+    ...UNIVERSAL_DEEP_TOPICS.map((t) => ({
+      kind: `Learn Studio • ${t.badge}`,
+      icon: VEC.book,
+      title: t.title,
+      sub: t.advanceOrganizer?.everydayAnalogy || t.difficulty,
+      tab: "learnstudio",
+    })),
+    ...PREREQ_NODES.map((n) => ({
+      kind: "Prerequisite Root",
+      icon: VEC.logic,
+      title: n.title,
+      sub: n.whyItMatters,
+      tab: "learnstudio",
+    })),
+  ];
   const paperVaultItems = FULL_PAPERS_CATALOG.map((p) => ({
     kind: `${p.company} (${p.year})`,
     icon: VEC.doc,
@@ -1161,7 +1194,7 @@ function getCommandPaletteItems() {
     sub: `${p.questionCount} Qs • ${p.subtitle}`,
     tab: "papers",
   }));
-  return [...modItems, ...memoryItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
+  return [...modItems, ...universalItems, ...memoryItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
 
 function setupCommandPalette() {
@@ -1273,6 +1306,7 @@ function renderActiveTab() {
   const root = document.getElementById("content-viewport");
   const tab = APP_STATE.activeTab;
   if (tab === "dashboard") renderDashboard(root);
+  else if (tab === "learnstudio") renderLearnStudioModule(root);
   else if (tab === "prodesk") renderProdeskModule(root);
   else if (tab === "gate25") renderGate25LpaModule(root);
   else if (tab === "daily") renderDailyGauntletModule(root);

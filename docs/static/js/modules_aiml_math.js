@@ -11,11 +11,12 @@ import {
   OS_NOTES,
   OS_QUIZ,
   SQL_SANDBOX_PROBLEMS,
-} from "../data/aiml_advmath_cs.js?v=1798471436";
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798471436";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471436";
-import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798471436";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798471436";
+} from "../data/aiml_advmath_cs.js?v=1798484060";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798484060";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484060";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798484060";
+import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798484060";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798484060";
 
 function mountRepeatableSubjectQuiz(container, questions, title) {
   let list = [...questions].sort(() => Math.random() - 0.5);
@@ -50,6 +51,7 @@ function mountRepeatableSubjectQuiz(container, questions, title) {
           <span class="muted">Question ${idx + 1} / ${list.length} • Score: ${score}</span>
         </div>
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, title, `aim_${idx}`)}
         <div style="margin-top:12px;">
           ${q.options
             .map((opt, oi) => `<button class="quiz-option" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -62,6 +64,7 @@ function mountRepeatableSubjectQuiz(container, questions, title) {
       </div>
     `;
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".quiz-option").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (locked) return;

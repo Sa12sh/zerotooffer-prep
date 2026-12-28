@@ -806,3 +806,124 @@ export async function submitContentRequestSmart(progress, { area, topic, notes }
   const updated = [entry, ...(progress.contentRequests || [])].slice(0, 50);
   return { ok: true, entry, requests: updated };
 }
+
+export async function generateUniversalTopicSmart(topicName) {
+  const cleanTopic = String(topicName || "").trim();
+  if (!cleanTopic) return { ok: false, error: "Please enter any topic name to generate a deep psychology-structured lesson." };
+
+  const schema = {
+    type: "object",
+    properties: {
+      domain: { type: "string" },
+      badge: { type: "string" },
+      title: { type: "string" },
+      difficulty: { type: "string" },
+      prereqIds: { type: "array", items: { type: "string" } },
+      advanceOrganizer: {
+        type: "object",
+        properties: {
+          everydayAnalogy: { type: "string" },
+          mentalModelBridge: { type: "string" },
+          bigPictureMap: { type: "array", items: { type: "string" } },
+        },
+        required: ["everydayAnalogy", "mentalModelBridge", "bigPictureMap"],
+      },
+      deepSteps: {
+        type: "array",
+        items: {
+          type: "object",
+          properties: {
+            stepTitle: { type: "string" },
+            coreIdea: { type: "string" },
+            detailParagraph: { type: "string" },
+            watchOutTrap: { type: "string" },
+            quickCheckPrompt: { type: "string" },
+          },
+          required: ["stepTitle", "coreIdea", "detailParagraph", "watchOutTrap", "quickCheckPrompt"],
+        },
+      },
+      workedExample: {
+        type: "object",
+        properties: {
+          problem: { type: "string" },
+          steps: { type: "array", items: { type: "string" } },
+          finalTakeaway: { type: "string" },
+        },
+        required: ["problem", "steps", "finalTakeaway"],
+      },
+      fadedExample: {
+        type: "object",
+        properties: {
+          problem: { type: "string" },
+          givenSteps: { type: "array", items: { type: "string" } },
+          promptForMissingStep: { type: "string" },
+          options: { type: "array", items: { type: "string" } },
+          answerIndex: { type: "integer" },
+          explanation: { type: "string" },
+        },
+        required: ["problem", "givenSteps", "promptForMissingStep", "options", "answerIndex", "explanation"],
+      },
+      masteryQuiz: {
+        type: "object",
+        properties: {
+          question: { type: "string" },
+          options: { type: "array", items: { type: "string" } },
+          answerIndex: { type: "integer" },
+          explanation: { type: "string" },
+          optionBreakdown: {
+            type: "array",
+            items: {
+              type: "object",
+              properties: {
+                option: { type: "string" },
+                fits: { type: "boolean" },
+                role: { type: "string" },
+                why: { type: "string" },
+                whenToUse: { type: "string" },
+                example: { type: "string" },
+              },
+              required: ["option", "fits", "role", "why", "whenToUse", "example"],
+            },
+          },
+        },
+        required: ["question", "options", "answerIndex", "explanation", "optionBreakdown"],
+      },
+      feynmanPrompt: { type: "string" },
+      feynmanSample: { type: "string" },
+    },
+    required: ["domain", "badge", "title", "difficulty", "prereqIds", "advanceOrganizer", "deepSteps", "workedExample", "fadedExample", "masteryQuiz", "feynmanPrompt", "feynmanSample"],
+  };
+
+  const prompt = `Design an ultra-clear, comprehensive interactive learning module from scratch for the topic: "${cleanTopic}".
+Follow cognitive learning psychology strictly:
+1. Pick 1-2 relevant prereqIds from [psy-working-memory, psy-advance-org, math-fractions, math-ratios, math-counting, math-probability, math-linalg, math-calculus, logic-sets-venn, eng-pos, eng-tenses, eng-agreement, code-state-loop, code-complexity, code-recursion, code-hashing-ds, cs-coa-toc, cs-os-mem, cs-dbms-sql, cs-cn-http, ai-ml-basics, ai-vectors-llm, ai-rag-agents].
+2. Build Ausubel advanceOrganizer (relatable everyday analogy + bridge + 3 short bigPictureMap labels).
+3. Write 4 rich deepSteps (clear intuition, zero assumed jargon, exact mechanics, common trap).
+4. Write 1 complete workedExample (concrete numbers/code + steps + takeaway).
+5. Write 1 fadedExample (first steps given + 4-option active final step completion, answerIndex 0..3).
+6. Write 1 masteryQuiz with 4 options and COMPLETE optionBreakdown of length 4 explaining why each fits/fails AND when each option SHOULD be used + example!
+7. Write feynmanPrompt + simple 1-sentence feynmanSample.`;
+
+  if (getSessionGeminiKey()) {
+    try {
+      const parsed = await callGeminiDirectBrowser(prompt, schema);
+      return {
+        ok: true,
+        topic: {
+          id: `ut_gem_${Date.now()}`,
+          prereqs: parsed.prereqIds || [],
+          leadsTo: [],
+          isCustomGemini: true,
+          ...parsed,
+        },
+      };
+    } catch (err) {
+      return { ok: false, error: err.message };
+    }
+  }
+
+  return {
+    ok: false,
+    error: "Paste your free Gemini API key in PYQs & Mocks -> Gemini Session Key to generate custom 4-stage interactive lessons for ANY topic in seconds!",
+  };
+}

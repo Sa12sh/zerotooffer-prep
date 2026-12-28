@@ -2,6 +2,7 @@ import { CODING_FOUNDATIONS, CODING_PROBLEMS, CORE_CS_CARDS, PSEUDOCODE_QUIZ } f
 import { HR_QUESTIONS } from "../data/verbal_gd_comm.js";
 import { APP_STATE, escapeHtml, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { runCodeSmart } from "./runtime_client.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
@@ -96,6 +97,7 @@ export function renderCodingModule(root) {
               <span class="muted">Trace ${qIdx + 1} / ${PSEUDOCODE_QUIZ.length} • Score: ${score}</span>
             </div>
             <pre class="code-block">${escapeHtml(q.question)}</pre>
+            ${renderQuestionPrereqBar(q, "Pseudo-Code Tracing", `pc_${qIdx}`)}
             <div style="margin-top:12px;">
               ${q.options
                 .map((opt, oi) => `<button class="quiz-option" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -107,6 +109,7 @@ export function renderCodingModule(root) {
             </div>
           </div>
         `;
+        bindPrereqHandlers(body, null);
         body.querySelectorAll(".quiz-option").forEach((btn) => {
           btn.addEventListener("click", () => {
             if (locked) return;

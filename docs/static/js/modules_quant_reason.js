@@ -4,11 +4,12 @@ import {
   APTITUDE_QUIZ,
   REASONING_LESSONS,
   REASONING_QUIZ,
-} from "../data/aptitude_reasoning.js?v=1798471436";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798471436";
-import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798471436";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471436";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798471436";
+} from "../data/aptitude_reasoning.js?v=1798484060";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798484060";
+import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798484060";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484060";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798484060";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798484060";
 
 function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0) {
   let idx = 0;
@@ -63,6 +64,7 @@ function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0)
         </div>
 
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.98rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, title, `qr_${idx}`)}
 
         <div id="options-box" style="margin-top:12px;">
           ${q.options
@@ -125,6 +127,7 @@ function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0)
       bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosenIdx, source: title });
     }
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".quiz-option").forEach((btn) => {
       btn.addEventListener("click", () => revealAnswer(Number(btn.dataset.oi)));
     });

@@ -6,13 +6,14 @@ import {
   GATE_EXAM_RULES,
   GATE_NAT_MSQ_DRILLS,
   TWENTY_FIVE_LPA_BLUEPRINT,
-} from "../data/gate_25lpa.js?v=1798471436";
-import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js?v=1798471436";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798471436";
-import { mountFullPapersVault } from "./full_papers_engine.js?v=1798471436";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471436";
-import { generateConceptSmart } from "./runtime_client.js?v=1798471436";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798471436";
+} from "../data/gate_25lpa.js?v=1798484060";
+import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js?v=1798484060";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798484060";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798484060";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484060";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798484060";
+import { generateConceptSmart } from "./runtime_client.js?v=1798484060";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798484060";
 
 function mountGateQuiz(container) {
   let list = [...GATE_25LPA_QUIZ].sort(() => Math.random() - 0.5);
@@ -47,6 +48,7 @@ function mountGateQuiz(container) {
           <span class="muted">Question ${idx + 1} / ${list.length} • Score: ${score}</span>
         </div>
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, "GATE CSE/DA", `gt_${idx}`)}
         <div style="margin-top:12px;">
           ${q.options
             .map((opt, oi) => `<button type="button" class="quiz-option gt-opt" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -59,6 +61,7 @@ function mountGateQuiz(container) {
       </div>
     `;
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".gt-opt").forEach((b) => {
       b.addEventListener("click", () => {
         if (locked) return;

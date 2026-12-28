@@ -1,8 +1,9 @@
-import { COMPLETE_SHORT_NOTES_CATALOG, MODULE_STUDY_GUIDES } from "../data/study_notes_bank.js?v=1798471436";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798471436";
+import { COMPLETE_SHORT_NOTES_CATALOG, MODULE_STUDY_GUIDES } from "../data/study_notes_bank.js?v=1798484060";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798484060";
+import { bindPrereqHandlers, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798484060";
 
 /**
- * Reusable interactive Detailed Guide <-> 2-Min Short Notes study renderer.
+ * Reusable interactive Detailed Guide <-> 2-Min Short Notes study renderer with Prerequisite Mastery Gates.
  * Injects cleanly into Quant, Reasoning, Verbal, Coding, AdvMath/CS, AI/ML, GATE & Capgemini views.
  */
 export function mountStudyGuideDeck(container, domainKey, options = {}) {
@@ -25,9 +26,9 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
       <div class="study-deck-shell">
         <div class="row-wrap" style="justify-content:space-between; margin-bottom:12px;">
           <div>
-            <span class="badge green">DEEP-DIVE EXPLANATIONS + AUTO SHORT NOTES SYNC (${revisedCount}/${guides.length} DONE)</span>
+            <span class="badge green">DEEP-DIVE EXPLANATIONS + PREREQUISITE GATES + AUTO SHORT NOTES (${revisedCount}/${guides.length} DONE)</span>
             <h3 style="margin:6px 0 2px;">${escapeHtml(options.heading || "Detailed Concepts & Quick Short Notes")}</h3>
-            <p class="muted" style="margin:0; font-size:0.84rem;">Every concept you mark completed automatically pins its 2-minute Short Notes to your Short Notes page for rapid pre-exam review.</p>
+            <p class="muted" style="margin:0; font-size:0.84rem;">Verify foundational prerequisites (or click Skip Ahead) for stronger long-term retention, then mark completed to auto-pin Short Notes.</p>
           </div>
           <div class="row-wrap">
             <button type="button" class="btn-sm ${!compactMode ? "btn-primary" : "btn-secondary"}" id="sd-full-btn">📖 Detailed Study View</button>
@@ -39,6 +40,10 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
           ${guides
             .map((g) => {
               const done = isLessonDone(g.id);
+              const prq = renderTopicPrereqGateHTML(g, `sg_${g.id}`, {
+                domain: domainKey,
+                enforceGate: !done && !compactMode,
+              });
               return `
                 <div class="card study-guide-card stack-sm" style="${done ? "border-color: rgba(52, 211, 153, 0.5);" : ""}">
                   <div class="row-wrap" style="justify-content:space-between;">
@@ -49,8 +54,10 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
                   </div>
                   <h3 style="margin:2px 0;">${escapeHtml(g.topic)}</h3>
 
+                  ${prq.html}
+
                   ${
-                    compactMode
+                    compactMode || !prq.unlocked
                       ? ""
                       : `
                     <div class="study-deep-box">
@@ -81,6 +88,8 @@ export function mountStudyGuideDeck(container, domainKey, options = {}) {
         </div>
       </div>
     `;
+
+    bindPrereqHandlers(container, render);
 
     container.querySelector("#sd-full-btn")?.addEventListener("click", () => {
       compactMode = false;

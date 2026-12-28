@@ -1,6 +1,8 @@
-import { AI_ARCHITECTURE_QUIZ, AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798471436";
-import { APP_STATE, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798471436";
-import { generateConceptSmart } from "./runtime_client.js?v=1798471436";
+import { AI_ARCHITECTURE_QUIZ, AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798484060";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798484060";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484060";
+import { bindPrereqHandlers, renderQuestionPrereqBar, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798484060";
+import { generateConceptSmart } from "./runtime_client.js?v=1798484060";
 
 const WHAT_IF_KNOBS = [
   {
@@ -143,6 +145,7 @@ function mountArchitectureQuiz(container) {
           <span class="muted">Scenario ${idx + 1} / ${list.length} • Score: ${score}</span>
         </div>
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, "AI/ML Architecture", `aaq_${idx}`)}
         <div style="margin-top:12px;">
           ${q.options
             .map((opt, oi) => `<button class="quiz-option aaq-opt" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -155,6 +158,7 @@ function mountArchitectureQuiz(container) {
       </div>
     `;
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".aaq-opt").forEach((b) => {
       b.addEventListener("click", () => {
         if (locked) return;
@@ -166,9 +170,11 @@ function mountArchitectureQuiz(container) {
           else if (oi === chosen) btn.classList.add("wrong");
         });
         if (chosen === q.answerIndex) score += 1;
+        else recordWrongAttemptToSRS(q, chosen, { source: "AI/ML Architecture Quiz", kind: "mistake" });
         const exp = container.querySelector("#aaq-exp");
         exp.style.display = "block";
-        exp.innerHTML = `<div class="callout ${chosen === q.answerIndex ? "good" : "warn"}"><strong>${chosen === q.answerIndex ? "✅ Right Engineering Call!" : "❌ Better Design:"}</strong><div style="margin-top:4px; font-size:0.9rem;">${escapeHtml(q.explanation)}</div></div>`;
+        exp.innerHTML = renderOptionAutopsy(q, chosen, { source: "AI/ML Architecture Quiz" });
+        bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosen, source: "AI/ML Architecture Quiz" });
       });
     });
 
@@ -289,6 +295,7 @@ export function renderAIAtlasModule(root) {
               <strong>1. What It Actually Does (From Zero):</strong>
               <div style="margin-top:4px;">${formatRichText(activeConcept.whatItDoes)}</div>
             </div>
+            ${renderTopicPrereqGateHTML(activeConcept, `atlas_${activeConcept.id}`, { domain: "ai", enforceGate: false }).html}
 
             <div>
               <strong>2. Visual Step-by-Step Pipeline:</strong>
@@ -345,6 +352,7 @@ export function renderAIAtlasModule(root) {
         </div>
       `;
 
+      bindPrereqHandlers(body, draw);
       body.querySelectorAll(".atlas-next-tab").forEach((b) => {
         b.addEventListener("click", () => {
           subtab = b.dataset.st;

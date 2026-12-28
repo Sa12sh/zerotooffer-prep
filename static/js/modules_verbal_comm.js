@@ -10,6 +10,7 @@ import {
 import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js";
 import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js";
 import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 function mountSimpleQuiz(container, questions, key, title) {
@@ -45,6 +46,7 @@ function mountSimpleQuiz(container, questions, key, title) {
           <span class="muted" style="font-size:0.86rem;">Question ${idx + 1} / ${questions.length} • Score: ${score}</span>
         </div>
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
+        ${renderQuestionPrereqBar(q, title, `vq_${idx}`)}
         <div style="margin-top:12px;">
           ${q.options
             .map((opt, oi) => `<button class="quiz-option" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -57,6 +59,7 @@ function mountSimpleQuiz(container, questions, key, title) {
       </div>
     `;
 
+    bindPrereqHandlers(container, null);
     container.querySelectorAll(".quiz-option").forEach((btn) => {
       btn.addEventListener("click", () => {
         if (locked) return;

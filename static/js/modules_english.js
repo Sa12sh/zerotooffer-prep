@@ -10,6 +10,7 @@ import {
 } from "../data/english_mastery.js";
 import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
 
 function speakEnglish(text) {
@@ -464,6 +465,7 @@ export function renderEnglishMasteryModule(root) {
             <button type="button" class="btn-secondary btn-sm" id="enq-hear">🔊 Read Aloud</button>
           </div>
           <div class="code-block" style="font-family:var(--font-sans); font-size:0.97rem; white-space:pre-wrap; background:var(--bg-soft); line-height:1.58;">${formatRichText(q.question)}</div>
+          ${renderQuestionPrereqBar(q, "English Mastery", `enq_${idx}`)}
           <div style="margin-top:12px;">
             ${q.options
               .map(
@@ -484,6 +486,7 @@ export function renderEnglishMasteryModule(root) {
           draw();
         });
       });
+      bindPrereqHandlers(container, null);
       container.querySelector("#enq-hear")?.addEventListener("click", () => speakEnglish(q.question));
       container.querySelectorAll(".enq-opt").forEach((btn) => {
         btn.addEventListener("click", () => {
