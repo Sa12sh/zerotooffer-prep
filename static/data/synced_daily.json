@@ -1,11 +1,11 @@
 {
-  "lastSyncDate": "2026-12-27",
-  "lastSyncAt": "2026-12-27 10:34",
-  "lastStatus": "full_gemini_sync",
+  "lastSyncDate": "2026-12-28",
+  "lastSyncAt": "2026-12-28 10:27",
+  "lastStatus": "web_synced_gemini_fallback",
   "autoSyncEnabled": true,
   "inventorySnapshot": {
-    "scannedAt": "2026-12-27 10:34",
-    "dataModulesCount": 14,
+    "scannedAt": "2026-12-28 10:28",
+    "dataModulesCount": 16,
     "builtinConceptCount": 14,
     "customConceptCount": 7,
     "builtinMockCount": 12,
@@ -30,11 +30,11 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "Model Context Protocol (MCP) Servers & Transport Architectures",
       "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
       "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "Model Context Protocol (MCP) Servers & Transport Architectures",
       "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
       "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops"
     ],
@@ -53,11 +53,11 @@
       "Tier-1 Product OA (Amazon / Flipkart / Atlassian 25+ LPA)"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
       "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems",
       "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
       "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance"
     ],
@@ -85,30 +85,51 @@
   "radarFeed": [
     {
       "title": "future-agi/future-agi",
-      "source": "GitHub (6757★)",
+      "source": "GitHub (7158★)",
       "url": "https://github.com/future-agi/future-agi",
       "takeaway": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
-      "date": "2026-12-27"
+      "date": "2026-12-28"
+    },
+    {
+      "title": "promptfoo/promptfoo",
+      "source": "GitHub (28942★)",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "takeaway": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "mlflow/mlflow",
+      "source": "GitHub (30688★)",
+      "url": "https://github.com/mlflow/mlflow",
+      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "langwatch/langwatch",
+      "source": "GitHub (5110★)",
+      "url": "https://github.com/langwatch/langwatch",
+      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
+      "date": "2026-12-28"
     },
     {
       "title": "langfuse/langfuse",
-      "source": "GitHub (39097★)",
+      "source": "GitHub (39137★)",
       "url": "https://github.com/langfuse/langfuse",
-      "takeaway": "Langfuse provides open-source AI engineering platforms built on OpenTelemetry to seamlessly trace, evaluate, and monitor every AI call and multi-agent interaction in production.",
-      "date": "2026-12-27"
+      "takeaway": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
+      "takeaway": "Built with GitHub Copilot Fusion. The third ghost reads your TODOs.   TL;DR: I built A Gitmas Carol...",
+      "date": "2026-12-28"
     },
     {
       "title": "comet-ml/opik",
       "source": "GitHub (23729★)",
       "url": "https://github.com/comet-ml/opik",
       "takeaway": "Opik offers comprehensive debugging, automated evaluations, and observability dashboards specifically tailored for complex RAG systems and autonomous agentic workflows.",
-      "date": "2026-12-27"
-    },
-    {
-      "title": "langwatch/langwatch",
-      "source": "GitHub (5108★)",
-      "url": "https://github.com/langwatch/langwatch",
-      "takeaway": "LangWatch empowers platform engineering teams with open-source tools to route, test, trace, and govern every coding assistant and enterprise AI agent safely.",
       "date": "2026-12-27"
     },
     {
@@ -154,13 +175,6 @@
       "date": "2026-12-26"
     },
     {
-      "title": "mlflow/mlflow",
-      "source": "GitHub (30271★)",
-      "url": "https://github.com/mlflow/mlflow",
-      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
-      "date": "2026-12-25"
-    },
-    {
       "title": "microsoft/waza",
       "source": "GitHub (1564★)",
       "url": "https://github.com/microsoft/waza",
@@ -175,13 +189,6 @@
       "date": "2026-12-25"
     },
     {
-      "title": "promptfoo/promptfoo",
-      "source": "GitHub (28867★)",
-      "url": "https://github.com/promptfoo/promptfoo",
-      "takeaway": "Automated red teaming and vulnerability scanning via declarative configs are now mandatory prerequisites for shipping production LLM and RAG apps.",
-      "date": "2026-12-26"
-    },
-    {
       "title": "evalstate/fast-agent",
       "source": "GitHub (4015★)",
       "url": "https://github.com/evalstate/fast-agent",
@@ -190,6 +197,17 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-28",
+      "timestamp": "2026-12-28 10:27",
+      "status": "web_synced_gemini_fallback",
+      "webSignalsCount": 10,
+      "addedConcepts": [],
+      "addedMocks": [],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Fetched 10 live web links cleanly; Gemini synthesis note: InternalServerError: Error code: 503 - {'error': {'message': 'gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.', 'code': 'ser"
+    },
     {
       "date": "2026-12-27",
       "timestamp": "2026-12-27 10:34",

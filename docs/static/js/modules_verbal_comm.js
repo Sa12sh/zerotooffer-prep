@@ -1,4 +1,4 @@
-import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798453622";
+import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798453689";
 import {
   GD_GUIDE,
   GRAMMAR_RULES,
@@ -6,9 +6,9 @@ import {
   VERBAL_QUIZ,
   VOCAB_FLASHCARDS,
   VOCAB_ROOTS,
-} from "../data/verbal_gd_comm.js?v=1798453622";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798453622";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798453622";
+} from "../data/verbal_gd_comm.js?v=1798453689";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798453689";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798453689";
 
 function mountSimpleQuiz(container, questions, key, title) {
   let idx = 0;
