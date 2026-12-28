@@ -1,15 +1,15 @@
 {
   "lastSyncDate": "2026-12-28",
-  "lastSyncAt": "2026-12-28 11:59",
-  "lastStatus": "web_synced_gemini_fallback",
+  "lastSyncAt": "2026-12-28 15:23",
+  "lastStatus": "full_gemini_sync",
   "autoSyncEnabled": true,
   "inventorySnapshot": {
-    "scannedAt": "2026-12-28 11:59",
-    "dataModulesCount": 16,
+    "scannedAt": "2026-12-28 15:23",
+    "dataModulesCount": 17,
     "builtinConceptCount": 14,
-    "customConceptCount": 7,
+    "customConceptCount": 8,
     "builtinMockCount": 12,
-    "customMockCount": 7,
+    "customMockCount": 8,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,6 +30,7 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
+      "Speculative Decoding",
       "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
@@ -53,6 +54,7 @@
       "Tier-1 Product OA (Amazon / Flipkart / Atlassian 25+ LPA)"
     ],
     "customMockTitles": [
+      "Daily Tech & GATE Radar (2026-12-28) — Speculative Decoding, KV Cache & Infrastructure Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
@@ -83,6 +85,41 @@
     "pendingRequests": []
   },
   "radarFeed": [
+    {
+      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
+      "takeaway": "Highlights how advanced coding assistants leverage deep contextual parsing of codebase TODOs and commit histories to function as proactive technical debt remediation agents rather than simple code completions.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+      "takeaway": "Demonstrates the critical need for deterministic guardrails, dry-run simulations, and human-in-the-loop (HITL) approval gates before letting autonomous infrastructure agents execute destructive cloud API calls.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
+      "takeaway": "Three years of trust in a working relationship between an imperfect human and AI.   Just the...",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "The Third Cup: My Build Passed, My First Video Didn't",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc",
+      "takeaway": "Sometimes the fastest way to make your work look finished is also the fastest way to make people...",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Why AI Makes Solo Devs Faster but Teams Slower",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+      "takeaway": "Examines the synchronization overhead and alignment friction introduced when individuals generate high volumes of AI code without synchronized architectural governance and shared semantic context.",
+      "date": "2026-12-28"
+    },
     {
       "title": "future-agi/future-agi",
       "source": "GitHub (7179★)",
@@ -116,13 +153,6 @@
       "source": "GitHub (28942★)",
       "url": "https://github.com/promptfoo/promptfoo",
       "takeaway": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.",
-      "date": "2026-12-28"
-    },
-    {
-      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
-      "source": "Dev.to AI",
-      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
-      "takeaway": "Built with GitHub Copilot Fusion. The third ghost reads your TODOs.   TL;DR: I built A Gitmas Carol...",
       "date": "2026-12-28"
     },
     {
@@ -197,6 +227,21 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-28",
+      "timestamp": "2026-12-28 15:23",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 5,
+      "addedConcepts": [
+        "Speculative Decoding"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-28) — Speculative Decoding, KV Cache & Infrastructure Observability (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 5 live web sources."
+    },
     {
       "date": "2026-12-28",
       "timestamp": "2026-12-28 11:59",
@@ -322,6 +367,38 @@
     }
   ],
   "autoConcepts": [
+    {
+      "id": "auto_c_1798471435765",
+      "category": "LLM Inference Acceleration",
+      "title": "Speculative Decoding",
+      "tagline": "Accelerate large language model generation speed using a smaller, lightning-fast draft model validated in parallel by the large target model.",
+      "whatItDoes": "Speculative Decoding is an algorithmic optimization technique designed to overcome the memory-bandwidth bottleneck during autoregressive token generation. Instead of waiting for the massive target model (e.g., 70B parameters) to generate tokens sequentially one by one, a small draft model (e.g., 1B parameters) quickly generates a sequence of $K$ candidate tokens. The massive target model then evaluates all $K$ candidate tokens in a single parallel forward pass, accepting a valid prefix based on probabilistic rejection sampling.",
+      "workflow": [
+        "Draft Generation: A lightweight draft model autoregressively generates a short sequence of K speculative tokens.",
+        "Parallel Verification: The large target model processes the prompt plus the K draft tokens in a single batched forward pass to compute exact probability distributions.",
+        "Acceptance Sampling: Using modified multinomial sampling, the algorithm compares draft and target probabilities to accept a validated sub-sequence of tokens.",
+        "Bonus Token: The target model samples one additional token from the adjusted residual probability distribution to extend the sequence.",
+        "State Rollback & Continuation: If a draft token is rejected, generation rolls back to the last accepted token, ensuring zero degradation in output quality compared to standard autoregressive sampling."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Increasing draft sequence length K",
+          "effect": "Higher potential speedup if the draft model matches the target model's distribution accurately, but risks higher compute wastage if early tokens are rejected."
+        },
+        {
+          "change": "Using a domain-specialized draft model",
+          "effect": "Significantly increases the acceptance rate for domain-specific tasks (e.g., Python coding or medical text), yielding near-linear speed multipliers."
+        }
+      ],
+      "useCases": [
+        "Low-latency real-time conversational AI and voice agents where response time must remain under 200ms.",
+        "High-throughput enterprise batch API inference to cut GPU cluster operational costs by up to 2.5x.",
+        "Interactive IDE coding assistants rendering code autocompletions instantaneously."
+      ],
+      "vsAndTraps": "Unlike model quantization (which reduces weight precision to save memory and speeds up execution at a slight perplexity cost), speculative decoding is mathematically lossless, yielding exact output distributions identical to standard decoding. The primary trap is deploying a draft model whose vocabulary or tokenizer diverges from the target model, leading to constant token mismatches and severe latency overheads.",
+      "generatedAt": "2026-12-28 15:23",
+      "isAutoSynced": true
+    },
     {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
@@ -549,6 +626,84 @@
     }
   ],
   "autoMocks": [
+    {
+      "id": "auto-mock-1798471435765",
+      "company": "Daily Tech & GATE Radar (2026-12-28) — Speculative Decoding, KV Cache & Infrastructure Observability",
+      "badge": "Auto-Synced 2026-12-28",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "A high-bar technical quiz covering LLM inference acceleration, speculative decoding mechanics, distributed caching, and agentic trace observability.",
+      "questions": [
+        {
+          "id": "autoq_1798471435765_0",
+          "section": "LLM Inference & Optimization",
+          "question": "Which of the following best describes the primary advantage of Speculative Decoding during autoregressive LLM text generation?",
+          "options": [
+            "It permanently compresses model weights from FP16 to INT4 without any perplexity degradation.",
+            "It accelerates generation throughput by evaluating multiple draft tokens in a single parallel forward pass of the target model without altering output distributions.",
+            "It replaces the attention mechanism with linear recurrence to reduce memory complexity from O(N^2) to O(N).",
+            "It eliminates the need for KV caching by recomputing attention weights dynamically on the fly."
+          ],
+          "answerIndex": 1,
+          "explanation": "Speculative decoding uses a smaller draft model to generate K tokens which are verified in a single parallel pass by the target model. It is mathematically lossless because rejected tokens are discarded and replaced with correct samples from the target model distribution."
+        },
+        {
+          "id": "autoq_1798471435765_1",
+          "section": "Systems & Memory Architecture",
+          "question": "In transformer-based LLM inference, what is the primary bottleneck that limits token generation speed (tokens per second per user)?",
+          "options": [
+            "Arithmetic compute capacity (FLOP/s) of tensor cores",
+            "GPU memory bandwidth required to load model weights and KV cache from High Bandwidth Memory (HBM) to SRAM",
+            "CPU-to-GPU PCI-e bus transfer latency during tokenization",
+            "Network latency during distributed multi-node AllReduce gradient synchronization"
+          ],
+          "answerIndex": 1,
+          "explanation": "During autoregressive decoding, the Key-Value (KV) cache grows linearly with sequence length and batch size, consuming substantial GPU HBM and causing memory bandwidth bottlenecks. Techniques like PagedAttention and quantization mitigate this."
+        },
+        {
+          "id": "autoq_1798471435765_2",
+          "section": "Agentic Infrastructure & Security",
+          "question": "When granting an autonomous AI agent permissions to perform cloud resource cleanup in an AWS account, what architectural pattern is critical to prevent accidental production deletion?",
+          "options": [
+            "Increasing the temperature parameter to 0.9 to encourage creative alternative solutions",
+            "Requiring human-in-the-loop (HITL) approval gates and automated dry-run validation checks before executing state-changing API calls",
+            "Switching from JSON output formatting to Markdown code blocks",
+            "Using smaller embedding models for prompt retrieval"
+          ],
+          "answerIndex": 1,
+          "explanation": "Autonomous infrastructure agents with elevated cloud permissions (e.g., AWS IAM delete rights) must be governed by deterministic guardrails, dry-run simulation wrappers, and automated CloudTrail diff verification before executing destructive operations."
+        },
+        {
+          "id": "autoq_1798471435765_3",
+          "section": "Distributed Systems & Consistency",
+          "question": "In a distributed caching architecture using Consistent Hashing, what is the purpose of introducing 'virtual nodes' (vnodes)?",
+          "options": [
+            "To encrypt cache keys using asymmetric cryptography before network transmission",
+            "To evenly distribute the load and prevent data hotspots across physical nodes with varying capacities",
+            "To simulate GPU hardware acceleration inside CPU-only Kubernetes pods",
+            "To eliminate the need for replication factors in multi-region deployments"
+          ],
+          "answerIndex": 1,
+          "explanation": "Consistent hashing with virtual nodes ensures that when a node is added or removed, only a minimal fraction of keys (K/N) need to be remapped, preventing cache stampedes and hot-spotting in distributed key-value stores."
+        },
+        {
+          "id": "autoq_1798471435765_4",
+          "section": "Observability & Tracing",
+          "question": "What is the primary role of OpenTelemetry span attributes in LLM and Agentic system observability?",
+          "options": [
+            "To compress model parameter sizes into sparse vector embeddings",
+            "To record granular metadata such as prompt tokens, completion tokens, tool arguments, latency, and cost per execution step",
+            "To automatically fine-tune weights using Direct Preference Optimization (DPO)",
+            "To enforce rate-limiting quotas on incoming API gateway requests"
+          ],
+          "answerIndex": 1,
+          "explanation": "Trace-native CI/CD pipelines inject semantic instrumentation (e.g., OpenTelemetry spans) into agent execution loops to catch regression drifts, hallucination spikes, and unexpected tool-calling loops before code reaches production."
+        }
+      ],
+      "generatedAt": "2026-12-28 15:23",
+      "isAutoSynced": true
+    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",

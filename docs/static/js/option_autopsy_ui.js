@@ -1,5 +1,5 @@
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798471345";
-import { explainOptionsSmart } from "./runtime_client.js?v=1798471345";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798471436";
+import { explainOptionsSmart } from "./runtime_client.js?v=1798471436";
 
 export function todayIsoDate() {
   return new Date().toISOString().slice(0, 10);

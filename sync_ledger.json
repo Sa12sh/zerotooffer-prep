@@ -1,15 +1,15 @@
 {
   "autoSyncEnabled": true,
   "lastSyncDate": "2026-12-28",
-  "lastSyncAt": "2026-12-28 11:59",
-  "lastStatus": "web_synced_gemini_fallback",
+  "lastSyncAt": "2026-12-28 15:23",
+  "lastStatus": "full_gemini_sync",
   "inventorySnapshot": {
-    "scannedAt": "2026-12-28 11:59",
-    "dataModulesCount": 16,
+    "scannedAt": "2026-12-28 15:23",
+    "dataModulesCount": 17,
     "builtinConceptCount": 14,
-    "customConceptCount": 7,
+    "customConceptCount": 8,
     "builtinMockCount": 12,
-    "customMockCount": 7,
+    "customMockCount": 8,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,6 +30,7 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
+      "Speculative Decoding",
       "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
@@ -53,6 +54,7 @@
       "Tier-1 Product OA (Amazon / Flipkart / Atlassian 25+ LPA)"
     ],
     "customMockTitles": [
+      "Daily Tech & GATE Radar (2026-12-28) — Speculative Decoding, KV Cache & Infrastructure Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
@@ -83,6 +85,41 @@
     "pendingRequests": []
   },
   "radarFeed": [
+    {
+      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
+      "takeaway": "Highlights how advanced coding assistants leverage deep contextual parsing of codebase TODOs and commit histories to function as proactive technical debt remediation agents rather than simple code completions.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "I gave an AI agent delete rights in my AWS account. It went for prod 6 times.",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/sarvar_04/i-gave-an-ai-agent-delete-rights-in-my-aws-account-it-went-for-prod-6-times-15d0",
+      "takeaway": "Demonstrates the critical need for deterministic guardrails, dry-run simulations, and human-in-the-loop (HITL) approval gates before letting autonomous infrastructure agents execute destructive cloud API calls.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Three Years of Trust in an Imperfect Human–AI Working Relationship",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/thethirdcup/three-years-of-trust-in-an-imperfect-human-ai-working-relationship-4o0m",
+      "takeaway": "Three years of trust in a working relationship between an imperfect human and AI.   Just the...",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "The Third Cup: My Build Passed, My First Video Didn't",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/thethirdcup/the-third-cup-my-build-passed-my-first-video-didnt-4fhc",
+      "takeaway": "Sometimes the fastest way to make your work look finished is also the fastest way to make people...",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "Why AI Makes Solo Devs Faster but Teams Slower",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
+      "takeaway": "Examines the synchronization overhead and alignment friction introduced when individuals generate high volumes of AI code without synchronized architectural governance and shared semantic context.",
+      "date": "2026-12-28"
+    },
     {
       "title": "future-agi/future-agi",
       "source": "GitHub (7179★)",
@@ -116,13 +153,6 @@
       "source": "GitHub (28942★)",
       "url": "https://github.com/promptfoo/promptfoo",
       "takeaway": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.",
-      "date": "2026-12-28"
-    },
-    {
-      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
-      "source": "Dev.to AI",
-      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
-      "takeaway": "Built with GitHub Copilot Fusion. The third ghost reads your TODOs.   TL;DR: I built A Gitmas Carol...",
       "date": "2026-12-28"
     },
     {
@@ -197,6 +227,21 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-28",
+      "timestamp": "2026-12-28 15:23",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 5,
+      "addedConcepts": [
+        "Speculative Decoding"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-28) — Speculative Decoding, KV Cache & Infrastructure Observability (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 5 live web sources."
+    },
     {
       "date": "2026-12-28",
       "timestamp": "2026-12-28 11:59",

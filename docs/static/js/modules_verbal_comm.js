@@ -1,4 +1,4 @@
-import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798471345";
+import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798471436";
 import {
   GD_GUIDE,
   GRAMMAR_RULES,
@@ -6,11 +6,11 @@ import {
   VERBAL_QUIZ,
   VOCAB_FLASHCARDS,
   VOCAB_ROOTS,
-} from "../data/verbal_gd_comm.js?v=1798471345";
-import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798471345";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798471345";
-import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471345";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798471345";
+} from "../data/verbal_gd_comm.js?v=1798471436";
+import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798471436";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798471436";
+import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798471436";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798471436";
 
 function mountSimpleQuiz(container, questions, key, title) {
   let idx = 0;
