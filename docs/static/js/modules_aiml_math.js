@@ -11,10 +11,10 @@ import {
   OS_NOTES,
   OS_QUIZ,
   SQL_SANDBOX_PROBLEMS,
-} from "../data/aiml_advmath_cs.js?v=1798453689";
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798453689";
-import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798453689";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798453689";
+} from "../data/aiml_advmath_cs.js?v=1798459178";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798459178";
+import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798459178";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798459178";
 
 function mountRepeatableSubjectQuiz(container, questions, title) {
   let list = [...questions].sort(() => Math.random() - 0.5);

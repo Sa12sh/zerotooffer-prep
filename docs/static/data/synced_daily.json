@@ -1,10 +1,10 @@
 {
   "lastSyncDate": "2026-12-28",
-  "lastSyncAt": "2026-12-28 10:27",
+  "lastSyncAt": "2026-12-28 11:59",
   "lastStatus": "web_synced_gemini_fallback",
   "autoSyncEnabled": true,
   "inventorySnapshot": {
-    "scannedAt": "2026-12-28 10:28",
+    "scannedAt": "2026-12-28 11:59",
     "dataModulesCount": 16,
     "builtinConceptCount": 14,
     "customConceptCount": 7,
@@ -85,9 +85,30 @@
   "radarFeed": [
     {
       "title": "future-agi/future-agi",
-      "source": "GitHub (7158★)",
+      "source": "GitHub (7179★)",
       "url": "https://github.com/future-agi/future-agi",
       "takeaway": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "langfuse/langfuse",
+      "source": "GitHub (39138★)",
+      "url": "https://github.com/langfuse/langfuse",
+      "takeaway": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "comet-ml/opik",
+      "source": "GitHub (23738★)",
+      "url": "https://github.com/comet-ml/opik",
+      "takeaway": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.",
+      "date": "2026-12-28"
+    },
+    {
+      "title": "mlflow/mlflow",
+      "source": "GitHub (30699★)",
+      "url": "https://github.com/mlflow/mlflow",
+      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
       "date": "2026-12-28"
     },
     {
@@ -98,10 +119,10 @@
       "date": "2026-12-28"
     },
     {
-      "title": "mlflow/mlflow",
-      "source": "GitHub (30688★)",
-      "url": "https://github.com/mlflow/mlflow",
-      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
+      "takeaway": "Built with GitHub Copilot Fusion. The third ghost reads your TODOs.   TL;DR: I built A Gitmas Carol...",
       "date": "2026-12-28"
     },
     {
@@ -110,27 +131,6 @@
       "url": "https://github.com/langwatch/langwatch",
       "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
       "date": "2026-12-28"
-    },
-    {
-      "title": "langfuse/langfuse",
-      "source": "GitHub (39137★)",
-      "url": "https://github.com/langfuse/langfuse",
-      "takeaway": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
-      "date": "2026-12-28"
-    },
-    {
-      "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
-      "source": "Dev.to AI",
-      "url": "https://dev.to/necoz/a-gitmas-carol-a-holiday-gift-for-devs-with-three-ghosts-4am2",
-      "takeaway": "Built with GitHub Copilot Fusion. The third ghost reads your TODOs.   TL;DR: I built A Gitmas Carol...",
-      "date": "2026-12-28"
-    },
-    {
-      "title": "comet-ml/opik",
-      "source": "GitHub (23729★)",
-      "url": "https://github.com/comet-ml/opik",
-      "takeaway": "Opik offers comprehensive debugging, automated evaluations, and observability dashboards specifically tailored for complex RAG systems and autonomous agentic workflows.",
-      "date": "2026-12-27"
     },
     {
       "title": "P90-RushB/AgentArk",
@@ -197,6 +197,17 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-28",
+      "timestamp": "2026-12-28 11:59",
+      "status": "web_synced_gemini_fallback",
+      "webSignalsCount": 10,
+      "addedConcepts": [],
+      "addedMocks": [],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Fetched 10 live web links cleanly; Gemini synthesis note: InternalServerError: Error code: 503 - {'error': {'message': 'gemini-3.5-flash-lite is currently experiencing high demand, spikes in demand are usually temporary. Please try again later.', 'code': 'ser"
+    },
     {
       "date": "2026-12-28",
       "timestamp": "2026-12-28 10:27",
