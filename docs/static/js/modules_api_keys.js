@@ -1,4 +1,4 @@
-import { escapeHtml, showToast, switchTab } from "./app.js?v=1798543412";
+import { escapeHtml, showToast, switchTab } from "./app.js?v=1798548895";
 import {
   clearAllGeminiKeys,
   getBackupGeminiKey,
@@ -7,7 +7,7 @@ import {
   sanitizeApiKey,
   setGeminiKeyConfig,
   testGeminiKeyLive,
-} from "./runtime_client.js?v=1798543412";
+} from "./runtime_client.js?v=1798548895";
 
 const AI_FEATURES = [
   {
@@ -17,16 +17,16 @@ const AI_FEATURES = [
     badge: "PYQs & Mocks",
   },
   {
-    tab: "learnstudio",
-    title: "Learn Any Topic Studio",
-    desc: "Build full 4-stage interactive lessons (Analogy -> Worked -> Faded -> Quiz).",
-    badge: "Learn Studio",
+    tab: "aptitude",
+    title: "Guided 4-Step Subject Lessons",
+    desc: "Prereq check → Big Picture → Worked/Faded Example → Quick Check built into each subject.",
+    badge: "Quant & Core Subjects",
   },
   {
-    tab: "memory",
-    title: "Option Autopsy (Why NOT)",
-    desc: "Generate custom 4-option breakdowns & counter-examples on any archive Q.",
-    badge: "Memory Lab",
+    tab: "daily",
+    title: "Option Autopsy & Active Review",
+    desc: "Custom 4-option breakdowns & automatic missed-question spacing inside Daily Practice.",
+    badge: "Daily Practice & Review",
   },
   {
     tab: "aiatlas",

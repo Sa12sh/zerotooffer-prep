@@ -1,4 +1,4 @@
-import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798543412";
+import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798548895";
 import {
   GD_GUIDE,
   GRAMMAR_RULES,
@@ -6,12 +6,13 @@ import {
   VERBAL_QUIZ,
   VOCAB_FLASHCARDS,
   VOCAB_ROOTS,
-} from "../data/verbal_gd_comm.js?v=1798543412";
-import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798543412";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798543412";
-import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798543412";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798543412";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798543412";
+} from "../data/verbal_gd_comm.js?v=1798548895";
+import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798548895";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798548895";
+import { mountDueReviewQueue, mountEmbeddedGuidedLessons } from "./applied_learning.js?v=1798548895";
+import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798548895";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798548895";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798548895";
 
 function mountSimpleQuiz(container, questions, key, title) {
   let idx = 0;
@@ -349,6 +350,8 @@ export function renderVerbalModule(root) {
     root.innerHTML = `
       <div class="subtabs">
         <button class="subtab ${subtab === "learn" ? "active" : ""}" data-st="learn">✨ Learn English with Example (${FILL_BLANK_EXAMPLE_LAB.length})</button>
+        <button class="subtab ${subtab === "srs" ? "active" : ""}" data-st="srs">🔁 Review &amp; Confusable Pairs</button>
+        <button class="subtab ${subtab === "guided" ? "active" : ""}" data-st="guided">4-Step Tense Lesson</button>
         <button class="subtab ${subtab === "flashcards" ? "active" : ""}" data-st="flashcards">30 High-ROI Flashcards</button>
         <button class="subtab ${subtab === "roots" ? "active" : ""}" data-st="roots">12 Word Roots (Unlock 100+ Words)</button>
         <button class="subtab ${subtab === "grammar" ? "active" : ""}" data-st="grammar">8 Grammar Rules From Zero</button>
@@ -368,6 +371,10 @@ export function renderVerbalModule(root) {
 
     if (subtab === "learn") {
       mountLearnEnglishWithExamples(body);
+    } else if (subtab === "srs") {
+      mountDueReviewQueue(body, { defaultFilter: "vocab", heading: "Vocab & Confusable Word Spaced Review" });
+    } else if (subtab === "guided") {
+      mountEmbeddedGuidedLessons(body, ["english"], "English Tenses 4-Step Guided Lesson");
     } else if (subtab === "flashcards") {
       const deck = getFilteredCards();
       if (cardIdx >= deck.length) cardIdx = 0;

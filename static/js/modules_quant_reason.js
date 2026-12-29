@@ -7,6 +7,7 @@ import {
 } from "../data/aptitude_reasoning.js";
 import { DI_CURRICULUM } from "../data/mock_papers.js";
 import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js";
+import { bindConfidenceBar, formatPriorityMissBanner, mountEmbeddedGuidedLessons, renderConfidenceBarHtml } from "./applied_learning.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
@@ -65,6 +66,7 @@ function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0)
 
         <pre class="code-block" style="font-family:var(--font-sans); font-size:0.98rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(q.question)}</pre>
         ${renderQuestionPrereqBar(q, title, `qr_${idx}`)}
+        ${renderConfidenceBarHtml(`qr_${idx}`)}
 
         <div id="options-box" style="margin-top:12px;">
           ${q.options
@@ -110,6 +112,7 @@ function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0)
       if (answered) return;
       answered = true;
       stopTimer();
+      const conf = getConf();
       const buttons = container.querySelectorAll(".quiz-option");
       buttons.forEach((btn, oi) => {
         btn.disabled = true;
@@ -119,15 +122,16 @@ function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0)
       if (chosenIdx === q.answerIndex) {
         score += 1;
       } else if (chosenIdx >= 0) {
-        recordWrongAttemptToSRS(q, chosenIdx, { source: title, kind: "mistake" });
+        recordWrongAttemptToSRS(q, chosenIdx, { source: title, kind: "mistake", confidence: conf });
       }
       const exp = container.querySelector("#explain-box");
       exp.style.display = "block";
-      exp.innerHTML = renderOptionAutopsy(q, chosenIdx, { source: title });
+      exp.innerHTML = `${chosenIdx >= 0 && chosenIdx !== q.answerIndex ? formatPriorityMissBanner(conf) : ""}${renderOptionAutopsy(q, chosenIdx, { source: title })}`;
       bindOptionAutopsyHandlers(exp, q, { chosenIndex: chosenIdx, source: title });
     }
 
     bindPrereqHandlers(container, null);
+    const getConf = bindConfidenceBar(container, `qr_${idx}`);
     container.querySelectorAll(".quiz-option").forEach((btn) => {
       btn.addEventListener("click", () => revealAnswer(Number(btn.dataset.oi)));
     });
@@ -154,6 +158,7 @@ export function renderAptitudeModule(root) {
       <div class="subtabs">
         <button class="subtab ${subtab === "zero" ? "active" : ""}" data-st="zero">Step 0: Zero-Fear Math Tricks</button>
         <button class="subtab ${subtab === "lessons" ? "active" : ""}" data-st="lessons">8 From-Scratch Lessons</button>
+        <button class="subtab ${subtab === "guided" ? "active" : ""}" data-st="guided">4-Step Guided (Pct &amp; Bayes)</button>
         <button class="subtab ${subtab === "di" ? "active" : ""}" data-st="di">Data Interpretation (DI)</button>
         <button class="subtab ${subtab === "practice" ? "active" : ""}" data-st="practice">Practice Bank (24 Qs)</button>
         <button class="subtab ${subtab === "sprint" ? "active" : ""}" data-st="sprint">Timed 60s Round-1 Sprint</button>
@@ -259,6 +264,8 @@ export function renderAptitudeModule(root) {
       mountStudyGuideDeck(body.querySelector("#apt-study-slot"), "aptitude", {
         heading: "Quantitative Aptitude Deep-Dives & 2-Minute Short Notes",
       });
+    } else if (subtab === "guided") {
+      mountEmbeddedGuidedLessons(body, ["math"], "Percentages & Bayes Step-by-Step Guided Lessons");
     } else if (subtab === "di") {
       body.innerHTML = `
         <div class="stack-md">
@@ -348,6 +355,8 @@ export function renderReasoningModule(root) {
       mountStudyGuideDeck(body.querySelector("#rea-study-slot"), "reasoning", {
         heading: "Reasoning Patterns, Clocks & Data Sufficiency Short Notes",
       });
+    } else if (subtab === "guided") {
+      mountEmbeddedGuidedLessons(body, ["math"], "Percentages & Bayes Step-by-Step Guided Lessons");
     } else if (subtab === "di") {
       body.innerHTML = `
         <div class="stack-md">

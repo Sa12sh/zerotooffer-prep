@@ -204,6 +204,7 @@ export function renderCheatVaultModule(root) {
           <p class="muted" style="margin:0;">Every concept you mark completed across Capgemini or any module auto-pins at the top for fast before-exam revision.</p>
         </div>
         <div class="row-wrap">
+          <button type="button" class="btn-sm ${recallMask ? "btn-primary" : "btn-secondary"}" id="cv-global-recall" title="Hide bullets & formulas until you click to check your memory">${recallMask ? "👁 Reveal All Notes" : "🧠 Active Recall Mode"}</button>
           <button type="button" class="btn-sm ${!shortOnly && !completedOnly ? "btn-primary" : "btn-secondary"}" id="cv-full-btn">📖 Detailed + Short Notes</button>
           <button type="button" class="btn-sm ${shortOnly ? "btn-primary" : "btn-secondary"}" id="cv-short-btn">⚡ 2-Min Short Notes Only</button>
           <button type="button" class="btn-sm ${completedOnly ? "btn-primary" : "btn-secondary"}" id="cv-pinned-only-btn">📌 My Completed Only</button>
@@ -294,6 +295,15 @@ export function renderCheatVaultModule(root) {
       recallMask = !recallMask;
       paint();
     });
+    const globalRecallBtn = root.querySelector("#cv-global-recall");
+    if (globalRecallBtn) {
+      globalRecallBtn.className = `btn-sm ${recallMask ? "btn-primary" : "btn-secondary"}`;
+      globalRecallBtn.textContent = recallMask ? "👁 Reveal All Notes" : "🧠 Active Recall Mode";
+      globalRecallBtn.onclick = () => {
+        recallMask = !recallMask;
+        paint();
+      };
+    }
     notebookBox.querySelectorAll(".recall-item-card").forEach((cardEl) => {
       cardEl.addEventListener("click", () => {
         if (recallMask) cardEl.classList.toggle("peeked");
@@ -339,6 +349,7 @@ export function renderCheatVaultModule(root) {
       return hay.includes(q);
     });
 
+    studyBox.className = `stack-md ${recallMask ? "recall-mask" : ""}`;
     studyBox.innerHTML = filteredNotes.length
       ? `
       <div class="${shortOnly ? "grid-2" : "stack-md"}">
@@ -346,7 +357,7 @@ export function renderCheatVaultModule(root) {
           .map((g) => {
             const done = isLessonDone(g.id);
             return `
-            <div class="card study-guide-card stack-sm" style="${done ? "border-color: rgba(52, 211, 153, 0.5);" : ""}">
+            <div class="card study-guide-card recall-item-card stack-sm" style="${done ? "border-color: rgba(52, 211, 153, 0.5);" : ""}">
               <div class="row-wrap" style="justify-content:space-between;">
                 <div class="row-wrap">
                   <span class="badge">${escapeHtml(DOMAIN_LABELS[g.domain] || g.domain)}</span>
@@ -369,13 +380,13 @@ export function renderCheatVaultModule(root) {
                 </div>
               `
               }
-              <div class="short-notes-box">
+              <div class="short-notes-box recall-target">
                 <div class="study-eyebrow indigo">⚡ 2-Minute Short Notes</div>
                 <ul style="margin:0; padding-left:18px; font-size:0.87rem;">
                   ${(g.shortNotes || []).map((s) => `<li style="margin-bottom:5px;">${formatRichText(s)}</li>`).join("")}
                 </ul>
               </div>
-              ${g.trap ? `<div class="callout warn" style="margin:0; font-size:0.85rem;">${formatRichText(g.trap)}</div>` : ""}
+              ${g.trap ? `<div class="callout warn recall-target" style="margin:0; font-size:0.85rem;">${formatRichText(g.trap)}</div>` : ""}
             </div>
           `;
           })
@@ -394,6 +405,12 @@ export function renderCheatVaultModule(root) {
       });
     });
 
+    studyBox.querySelectorAll(".recall-item-card").forEach((cardEl) => {
+      cardEl.addEventListener("click", () => {
+        if (recallMask) cardEl.classList.toggle("peeked");
+      });
+    });
+    box.className = `stack-md ${recallMask ? "recall-mask" : ""}`;
     box.innerHTML =
       !completedOnly && (domainFilter === "All" || q)
         ? EXAM_CHEAT_VAULT.map((cat) => {

@@ -4,18 +4,19 @@ import {
   DBMS_QUIZ,
   ML_FILL_BLANKS,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798543412";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798543412";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798543412";
-import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798543412";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798543412";
-import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798543412";
-import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798543412";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798543412";
-import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798543412";
-import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798543412";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798543412";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798543412";
+} from "../data/aiml_advmath_cs.js?v=1798548895";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798548895";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798548895";
+import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798548895";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798548895";
+import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798548895";
+import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798548895";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798548895";
+import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798548895";
+import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798548895";
+import { bindConfidenceBar, formatPriorityMissBanner, mountDueReviewQueue, mountFoundationQuickCard, renderConfidenceBarHtml } from "./applied_learning.js?v=1798548895";
+import { bindOptionAutopsyHandlers, getDueSrsStats, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798548895";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798548895";
 
 function sampleItems(arr, count) {
   return [...arr].sort(() => Math.random() - 0.5).slice(0, Math.min(count, arr.length));
@@ -108,6 +109,8 @@ export function renderDailyGauntletModule(root) {
   };
 
   let activeRound = null;
+  let lobbyTab = APP_STATE._dailySubtab || "drills"; // "drills" | "review" | "foundations"
+  APP_STATE._dailySubtab = null;
   let items = [];
   let idx = 0;
   let score = 0;
@@ -154,15 +157,16 @@ export function renderDailyGauntletModule(root) {
     stopClock();
     const doneToday = new Set(APP_STATE.progress.dailyRoundsToday || []);
     const pct = Math.round((doneToday.size / DAILY_ROUNDS.length) * 100);
+    const srsStats = getDueSrsStats(30);
 
     root.innerHTML = `
       <div class="hero-banner">
         <div class="row-wrap" style="justify-content:space-between;">
           <div>
-            <span class="badge green">DAILY EXPOSURE • REPEAT UNTIL COMFORTABLE</span>
-            <h2 style="margin-top:8px;">Daily Placement Test Exposure Gauntlet</h2>
+            <span class="badge green">DAILY PRACTICE &amp; SPACED REVIEW • INTERLEAVED ACROSS ALL ROUNDS</span>
+            <h2 style="margin-top:8px;">Daily Placement Practice &amp; Active Review</h2>
             <p class="muted" style="margin:0; max-width:780px;">
-              Exam panic disappears when the test screen feels boringly familiar! Run these short 4–6 minute exposure bursts every day and click <strong>Repeat Round</strong> as many times as needed with newly shuffled questions.
+              Exam panic disappears when the test screen feels boringly familiar! Run mixed 4–6 minute sprints daily, review missed questions on schedule, and lock in foundations step by step.
             </p>
           </div>
           <div style="min-width:210px;">
@@ -173,6 +177,41 @@ export function renderDailyGauntletModule(root) {
         </div>
       </div>
 
+      <div class="subtabs" style="margin-bottom:16px;">
+        <button type="button" class="subtab ${lobbyTab === "drills" ? "active" : ""} dg-ltab" data-lt="drills">⚡ Mixed Daily Rounds (${doneToday.size}/${DAILY_ROUNDS.length})</button>
+        <button type="button" class="subtab ${lobbyTab === "review" ? "active" : ""} dg-ltab" data-lt="review">🔁 Due Review &amp; Mistakes (${srsStats.dueTotal})</button>
+        <button type="button" class="subtab ${lobbyTab === "foundations" ? "active" : ""} dg-ltab" data-lt="foundations">🧭 Foundation Check</button>
+      </div>
+
+      <div id="dg-lobby-body"></div>
+    `;
+
+    root.querySelectorAll(".dg-ltab").forEach((b) => {
+      b.addEventListener("click", () => {
+        lobbyTab = b.dataset.lt;
+        paintLobby();
+      });
+    });
+
+    const body = root.querySelector("#dg-lobby-body");
+    if (lobbyTab === "review") {
+      mountDueReviewQueue(body, { heading: "Today's Spaced Review & Missed Questions" });
+      return;
+    }
+    if (lobbyTab === "foundations") {
+      mountFoundationQuickCard(body);
+      return;
+    }
+
+    body.innerHTML = `
+      ${
+        srsStats.dueTotal > 0
+          ? `<div class="callout warn" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+              <div><strong>🔁 ${srsStats.dueTotal} item(s) due for quick recall today</strong> (${srsStats.dueMistakesCount} past quiz mistakes). Clearing missed questions first prevents repeat exam traps.</div>
+              <button type="button" class="btn-primary btn-sm" id="dg-jump-review">Start Review Queue →</button>
+            </div>`
+          : ""
+      }
       <div class="card" style="margin-bottom:18px; border-color:rgba(99,102,241,0.5); background:linear-gradient(145deg, var(--bg-card), var(--bg-soft));">
         <div class="row-wrap" style="justify-content:space-between;">
           <div>
@@ -202,8 +241,12 @@ export function renderDailyGauntletModule(root) {
       </div>
     `;
 
-    root.querySelector("#start-full-gauntlet").addEventListener("click", () => startRound(ALL_ROUND_GAUNTLET));
-    root.querySelectorAll(".start-dr-btn").forEach((b) => {
+    body.querySelector("#dg-jump-review")?.addEventListener("click", () => {
+      lobbyTab = "review";
+      paintLobby();
+    });
+    body.querySelector("#start-full-gauntlet").addEventListener("click", () => startRound(ALL_ROUND_GAUNTLET));
+    body.querySelectorAll(".start-dr-btn").forEach((b) => {
       b.addEventListener("click", () => {
         const def = DAILY_ROUNDS.find((x) => x.id === b.dataset.id);
         if (def) startRound(def);
@@ -268,6 +311,7 @@ export function renderDailyGauntletModule(root) {
           item.kind === "mcq"
             ? `
           <pre class="code-block" style="font-family:var(--font-sans); font-size:0.96rem; white-space:pre-wrap; background:var(--bg-soft);">${escapeHtml(item.question)}</pre>
+          ${renderConfidenceBarHtml(`dg_${idx}`)}
           <div>
             ${item.options
               .map((opt, oi) => `<button class="quiz-option dg-opt" data-oi="${oi}"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`)
@@ -290,6 +334,7 @@ export function renderDailyGauntletModule(root) {
     `;
 
     bindPrereqHandlers(root, null);
+    const getConf = bindConfidenceBar(root, `dg_${idx}`);
     root.querySelector("#dg-quit").addEventListener("click", paintLobby);
     root.querySelector("#dg-next").addEventListener("click", () => {
       idx += 1;
@@ -302,16 +347,17 @@ export function renderDailyGauntletModule(root) {
           if (locked) return;
           locked = true;
           const chosen = Number(b.dataset.oi);
+          const conf = getConf();
           root.querySelectorAll(".dg-opt").forEach((btn, oi) => {
             btn.disabled = true;
             if (oi === item.answerIndex) btn.classList.add("correct");
             else if (oi === chosen) btn.classList.add("wrong");
           });
           if (chosen === item.answerIndex) score += 1;
-          else recordWrongAttemptToSRS(item, chosen, { source: `Daily Gauntlet • ${item.tag}`, kind: "mistake" });
+          else recordWrongAttemptToSRS(item, chosen, { source: `Daily Gauntlet • ${item.tag}`, kind: "mistake", confidence: conf });
           const fb = root.querySelector("#dg-fb");
           fb.style.display = "block";
-          fb.innerHTML = renderOptionAutopsy(item, chosen, { source: `Daily Gauntlet • ${item.tag}` });
+          fb.innerHTML = `${chosen !== item.answerIndex ? formatPriorityMissBanner(conf) : ""}${renderOptionAutopsy(item, chosen, { source: `Daily Gauntlet • ${item.tag}` })}`;
           bindOptionAutopsyHandlers(fb, item, { chosenIndex: chosen, source: `Daily Gauntlet • ${item.tag}` });
         });
       });

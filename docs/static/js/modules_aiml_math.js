@@ -11,12 +11,13 @@ import {
   OS_NOTES,
   OS_QUIZ,
   SQL_SANDBOX_PROBLEMS,
-} from "../data/aiml_advmath_cs.js?v=1798543412";
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798543412";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798543412";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798543412";
-import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798543412";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798543412";
+} from "../data/aiml_advmath_cs.js?v=1798548895";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798548895";
+import { mountEmbeddedGuidedLessons } from "./applied_learning.js?v=1798548895";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798548895";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798548895";
+import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798548895";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798548895";
 
 function mountRepeatableSubjectQuiz(container, questions, title) {
   let list = [...questions].sort(() => Math.random() - 0.5);
@@ -103,6 +104,7 @@ export function renderAIMLModule(root) {
     root.innerHTML = `
       <div class="subtabs">
         <button class="subtab ${subtab === "zero" ? "active" : ""}" data-st="zero">AI/ML From Zero</button>
+        <button class="subtab ${subtab === "guided" ? "active" : ""}" data-st="guided">4-Step Guided (Transformers &amp; RAG)</button>
         <button class="subtab ${subtab === "blanks" ? "active" : ""}" data-st="blanks">Missing-Line Fill-in-Blanks (${solvedBlanks.size}/${ML_FILL_BLANKS.length})</button>
         <button class="subtab ${subtab === "live" ? "active" : ""}" data-st="live">Live Python ML Sandbox (NumPy/Pandas/Sklearn)</button>
       </div>
@@ -137,6 +139,8 @@ export function renderAIMLModule(root) {
       mountStudyGuideDeck(body.querySelector("#aiml-study-slot"), "aiml", {
         heading: "ML, Deep Learning & Transformers Detailed Guides + 2-Min Short Notes",
       });
+    } else if (subtab === "guided") {
+      mountEmbeddedGuidedLessons(body, ["ai"], "Transformers & RAG 4-Step Guided Lessons");
     } else if (subtab === "blanks") {
       const cats = ["All", ...new Set(ML_FILL_BLANKS.map((m) => m.category))];
       const items = ML_FILL_BLANKS.filter((m) => catFilter === "All" || m.category === catFilter);
@@ -296,6 +300,7 @@ export function renderAdvMathCSModule(root) {
     root.innerHTML = `
       <div class="subtabs">
         <button class="subtab ${subtab === "advmath" ? "active" : ""}" data-st="advmath">Advanced Math (12 Qs)</button>
+        <button class="subtab ${subtab === "guided" ? "active" : ""}" data-st="guided">4-Step Guided (OS, DBMS, CN)</button>
         <button class="subtab ${subtab === "os" ? "active" : ""}" data-st="os">Operating Systems (OS)</button>
         <button class="subtab ${subtab === "cn" ? "active" : ""}" data-st="cn">Computer Networks (CN)</button>
         <button class="subtab ${subtab === "dbms" ? "active" : ""}" data-st="dbms">DBMS &amp; Live SQL Lab</button>
@@ -334,6 +339,8 @@ export function renderAdvMathCSModule(root) {
         heading: "Linear Algebra, Eigenvalues, Calculus & Probability Short Notes",
       });
       mountRepeatableSubjectQuiz(body.querySelector("#am-quiz-slot"), ADVANCED_MATH_QUIZ, "Advanced Engineering & ML Math");
+    } else if (subtab === "guided") {
+      mountEmbeddedGuidedLessons(body, ["cs"], "OS Paging, DBMS B+ Trees & TCP Guided Lessons");
     } else if (subtab === "os") {
       body.innerHTML = `
         <div id="os-study-slot" style="margin-bottom:18px;"></div>

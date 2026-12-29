@@ -7,11 +7,11 @@ import {
   ENGLISH_SPOKEN_TOOLKIT,
   ENGLISH_TRANSFORMATION_RULES,
   ENGLISH_TWELVE_TENSES,
-} from "../data/english_mastery.js?v=1798543412";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798543412";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798543412";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798543412";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798543412";
+} from "../data/english_mastery.js?v=1798548895";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798548895";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798548895";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798548895";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798548895";
 
 function speakEnglish(text) {
   const clean = String(text || "").replace(/`+/g, "");

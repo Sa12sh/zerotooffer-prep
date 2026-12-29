@@ -17,14 +17,13 @@ import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exa
 import { renderFullPapersModule } from "./full_papers_engine.js";
 import { renderCapgeminiModule } from "./modules_capgemini.js";
 import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js";
-import { renderLearnStudioModule } from "./modules_learn_studio.js";
-import { renderMemoryStudioModule } from "./modules_memory_studio.js";
 import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js";
 import { PREREQ_NODES } from "../data/prerequisite_graph.js";
 import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js";
 import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js";
 import { getDueSrsStats } from "./option_autopsy_ui.js";
 import { getPrereqGraphStats } from "./prerequisite_engine.js";
+import { mountFoundationQuickCard } from "./applied_learning.js";
 import { renderAIAtlasModule } from "./modules_ai_atlas.js";
 import { renderProdeskModule } from "./modules_prodesk.js";
 import { renderGate25LpaModule } from "./modules_gate_25lpa.js";
@@ -261,17 +260,9 @@ const TAB_META = {
     title: "10-Year GATE CSE & DS+AI Papers + 25+ LPA Hub",
     subtitle: "2017–2026 solved GATE CS & GATE DA papers (MCQ/MSQ/NAT + short notes), syllabi, 25+ LPA roadmap & curated web resources",
   },
-  learnstudio: {
-    title: "Learn Anything & Student Psychology Studio",
-    subtitle: "Interactive Prerequisite Knowledge Graph, 4-Stage Deep Topics, Worked->Faded Examples & Cognitive Experiments",
-  },
   daily: {
-    title: "Daily Placement Exposure Gauntlet",
-    subtitle: "Short daily multi-round sprints — repeat any round endlessly until it feels effortless",
-  },
-  memory: {
-    title: "Memory Lab (SM-2 Spaced Repetition & Study Psychology)",
-    subtitle: "Active Cloze ladder, Vivid Hooks, Confusion Pair Battles & Automatic Wrong-Answer Review Queue",
+    title: "Daily Practice, Due Review & Foundations",
+    subtitle: "Clear today's missed questions & vocab reviews first, check prerequisites, then run mixed exposure rounds",
   },
   autosync: {
     title: "Autonomous Daily Bookkeeping & Web Tech Radar",
@@ -437,17 +428,15 @@ const VEC = {
 };
 
 const DASHBOARD_MODULES = [
-  { tab: "learnstudio", step: "step1", icon: VEC.book, title: "🎓 Learn Studio (Psych & Prereqs)", desc: "Deep 4-stage interactive lessons, Prerequisite Knowledge Graph, Worked->Faded examples & Gemini any-topic builder.", badge: "Step 1 • Psychology Core", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
-  { tab: "aptitude", step: "step1", icon: VEC.calc, title: "1. Quantitative Aptitude", desc: "Fraction shortcuts, LCM Chocolate Method & timed Round-1 sprints.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
+  { tab: "aptitude", step: "step1", icon: VEC.calc, title: "1. Quantitative Aptitude", desc: "Fraction shortcuts, 4-step guided lessons & timed Round-1 sprints.", badge: "Step 1 • Base", targets: ["service", "analyst"] },
   { tab: "reasoning", step: "step1", icon: VEC.logic, title: "2. Logical Reasoning", desc: "Visual family trees, syllogisms, series & seating logic.", badge: "Step 1 • Base", targets: ["service"] },
-  { tab: "verbal", step: "step1", icon: VEC.book, title: "3. Vocab & Learn English With Examples", desc: "Zero-start rules, 24 fill-in-the-blank near-option examples, 12 roots & 30 flashcards.", badge: "Step 1 • Learn From Zero", highlight: true, targets: ["service", "analyst", "gate_25lpa"] },
+  { tab: "verbal", step: "step1", icon: VEC.book, title: "3. Vocab, Review & Grammar", desc: "24 near-option examples, SM-2 vocab cards, confusable pairs & 12 roots.", badge: "Step 1 • Learn From Zero", highlight: true, targets: ["service", "analyst", "gate_25lpa"] },
   { tab: "english", step: "step1", icon: VEC.book, title: "3B. English (Zero → Pro)", desc: "Parts of speech, 12 tenses, voice, conditionals, idioms & spoken audio.", badge: "Step 1 • Zero to C1", highlight: true, targets: ["service", "analyst", "product", "gate_25lpa"] },
-  { tab: "coding", step: "step1", icon: VEC.code, title: "4. Coding From Zero + Lab", desc: "Variables/loops from zero + live Python/JS/C++ runner.", badge: "Step 1 • Base", targets: ["service", "product", "gate_25lpa"] },
+  { tab: "coding", step: "step1", icon: VEC.code, title: "4. Coding From Zero + Lab", desc: "Variables/loops from zero, Big-O/DP 4-step guides & Python/JS/C++ runner.", badge: "Step 1 • Base", targets: ["service", "product", "gate_25lpa"] },
   { tab: "advmathcs", step: "step1", icon: VEC.db, title: "5. Adv Math, OS, CN & SQL", desc: "Eigenvalues/Bayes, OS Paging, Subnetting & Live SQLite sandbox.", badge: "Step 1 • Core CS", targets: ["product", "analyst", "gate_25lpa"] },
-  { tab: "aiml", step: "step1", icon: VEC.nn, title: "6. AI/ML & Fill-in-Blanks", desc: "18 NumPy/Pandas/Sklearn/PyTorch blanks + live Python ML tests.", badge: "Step 1 • AI/ML", targets: ["product", "gate_25lpa"] },
+  { tab: "aiml", step: "step1", icon: VEC.nn, title: "6. AI/ML & Fill-in-Blanks", desc: "Transformers/RAG 4-step guides + 18 Python/PyTorch code blanks.", badge: "Step 1 • AI/ML", targets: ["product", "gate_25lpa"] },
   { tab: "aiatlas", step: "step1", icon: VEC.hex, title: "7. AI & GenAI Concepts Atlas", desc: "Interactive concepts (RAG, Agentic AI, LoRA, MCP) + What-If simulator.", badge: "Step 1 • GenAI", highlight: true, targets: ["product", "service", "gate_25lpa"] },
-  { tab: "memory", step: "step2", icon: VEC.bolt, title: "🧠 Memory Lab (SM-2 & Psych)", desc: "Spaced repetition queue, dual-coding word hooks, confusion pairs & study science.", badge: "Step 2 • Memory Engine", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
-  { tab: "daily", step: "step2", icon: VEC.bolt, title: "Daily Exposure Gauntlet", desc: "Short 5–20m daily drills across all rounds — repeat endlessly.", badge: "Step 2 • Daily Habit", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
+  { tab: "daily", step: "step2", icon: VEC.bolt, title: "Daily Practice & Due Review", desc: "Spaced missed-question recovery + 5 interleaved mixed rounds every day.", badge: "Step 2 • Daily Habit", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "autosync", step: "step2", icon: VEC.radar, title: "Auto-Sync & Tech Radar", desc: "Gemini tracks inventory, searches web trends & adds fresh daily tests.", badge: "Step 2 • Auto-Update", highlight: true, targets: ["product", "gate_25lpa"] },
   { tab: "apikeys", step: "step2", icon: VEC.bolt, title: "🔑 API Keys & AI Setup", desc: "Single place to paste, save, live-test & manage your Gemini API key.", badge: "Setup • AI Keys", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "cheats", step: "step2", icon: VEC.doc, title: "Short Notes & Formula Vault", desc: "Detailed explanations, 2-min short notes & Quant/GATE/CS cheat sheets.", badge: "Step 2 • Study + Speed", highlight: true, targets: ["service", "product", "gate_25lpa"] },
@@ -566,14 +555,12 @@ function renderDashboard(root) {
   const prqStats = getPrereqGraphStats();
   const smartReco =
     srsDue.dueTotal > 0
-      ? { label: `🧠 Clear ${srsDue.dueTotal} Due Spaced Review Card(s) (${srsDue.dueMistakesCount} Quiz Mistakes)`, tab: "memory" }
-      : prqStats.mastered < 6
-        ? { label: `🗺️ Certify Prerequisite Foundations (${prqStats.mastered}/${prqStats.total} Ready)`, tab: "learnstudio" }
-        : cgCompletedCnt < 8
-          ? { label: `Continue Capgemini From Zero (${cgCompletedCnt}/8 Saved)`, tab: "capgemini" }
-          : gate10Count < 5
-            ? { label: `Practice 10-Yr GATE CS & DA (${gate10Count}/34 Solved)`, tab: "gate25" }
-            : { label: `Review Your ${lessonsCount} Saved Short Notes`, tab: "cheats" };
+      ? { label: `🔁 Clear ${srsDue.dueTotal} Due Review Card(s) (${srsDue.dueMistakesCount} Missed Qs)`, tab: "daily", dailySub: "review" }
+      : cgCompletedCnt < 8
+        ? { label: `Continue Capgemini From Zero (${cgCompletedCnt}/8 Saved)`, tab: "capgemini" }
+        : gate10Count < 5
+          ? { label: `Practice 10-Yr GATE CS & DA (${gate10Count}/34 Solved)`, tab: "gate25" }
+          : { label: `Review Your ${lessonsCount} Saved Short Notes`, tab: "cheats" };
 
   const pct = Math.min(
     100,
@@ -640,9 +627,9 @@ function renderDashboard(root) {
           </div>
 
           <div class="row-wrap" style="margin-bottom:18px;">
-            <button type="button" class="btn-primary btn-shine quick-jump" data-jump="learnstudio">${VEC.book} <span>🎓 Learn Studio (${prqStats.mastered}/${prqStats.total} Roots)</span></button>
-            <button type="button" class="btn-secondary quick-jump" data-jump="memory">${VEC.bolt} <span>🧠 Memory Lab (${srsDue.dueTotal} Due)</span></button>
-            <button type="button" class="btn-secondary quick-jump" data-jump="daily">${VEC.bolt} <span>Daily 15m Gauntlet →</span></button>
+            <button type="button" class="btn-primary btn-shine" id="dash-start-review-btn">${VEC.bolt} <span>🔁 Today's Review Queue (${srsDue.dueTotal} Due)</span></button>
+            <button type="button" class="btn-secondary quick-jump" data-jump="daily">${VEC.bolt} <span>Daily Practice Rounds</span></button>
+            <button type="button" class="btn-secondary quick-jump" data-jump="aptitude">${VEC.calc} <span>1. Quantitative Aptitude</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="capgemini">${VEC.gem} <span>Capgemini 10-Yr Prep</span></button>
           </div>
 
@@ -730,11 +717,13 @@ function renderDashboard(root) {
         <span class="badge">🚀 RECOMMENDED NEXT CLICK</span>
         <div style="font-weight:700; font-size:0.93rem;">${escapeHtml(smartReco.label)}</div>
         <div class="row-wrap">
-          <button type="button" class="btn-primary btn-sm quick-jump" data-jump="${smartReco.tab}">Launch Now →</button>
+          <button type="button" class="btn-primary btn-sm" id="dash-reco-btn">Launch Now →</button>
           <button type="button" class="btn-secondary btn-sm quick-jump" data-jump="cheats">📌 Pin Sheet (${lessonsCount})</button>
         </div>
       </div>
     </div>
+
+    <div id="dash-foundation-slot" style="margin-bottom:18px;"></div>
 
     <div class="marquee-shell" aria-label="Platform Live Capabilities Ticker">
       <div class="marquee-track">
@@ -928,6 +917,16 @@ function renderDashboard(root) {
   `;
 
   root.querySelector("#hero-cmdk-btn")?.addEventListener("click", openCommandPalette);
+  root.querySelector("#dash-start-review-btn")?.addEventListener("click", () => {
+    APP_STATE._dailySubtab = "review";
+    switchTab("daily");
+  });
+  root.querySelector("#dash-reco-btn")?.addEventListener("click", () => {
+    if (smartReco.dailySub) APP_STATE._dailySubtab = smartReco.dailySub;
+    switchTab(smartReco.tab);
+  });
+  const dashPrqSlot = root.querySelector("#dash-foundation-slot");
+  if (dashPrqSlot) mountFoundationQuickCard(dashPrqSlot);
 
   root.querySelector("#coach-exam-name")?.addEventListener("change", (e) => {
     APP_STATE.progress.examName = e.target.value;
@@ -1164,36 +1163,30 @@ function getCommandPaletteItems() {
   }));
   const memoryItems = [
     ...VOCAB_MASTERY_DECK.map((v) => ({
-      kind: "Memory Vocab (SM-2)",
+      kind: "Vocab Review (SM-2)",
       icon: VEC.bolt,
       title: `${v.word} — ${v.root}`,
       sub: `${v.meaning} | Hook: ${(v.vividHook || "").slice(0, 70)}`,
-      tab: "memory",
+      tab: "verbal",
     })),
     ...CONFUSION_PAIR_DRILLS.map((c) => ({
-      kind: "Confusion Pair Battle",
+      kind: "Confusable Words",
       icon: VEC.bolt,
       title: c.pairTitle,
       sub: c.ruleSummary,
-      tab: "memory",
+      tab: "verbal",
     })),
   ];
-  const universalItems = [
-    ...UNIVERSAL_DEEP_TOPICS.map((t) => ({
-      kind: `Learn Studio • ${t.badge}`,
+  const domainTabMap = { math: "aptitude", coding: "coding", cs: "advmathcs", ai: "aiml", english: "verbal" };
+  const universalItems = UNIVERSAL_DEEP_TOPICS
+    .filter((t) => t.domain !== "psychology")
+    .map((t) => ({
+      kind: `Guided Lesson • ${t.badge}`,
       icon: VEC.book,
       title: t.title,
       sub: t.advanceOrganizer?.everydayAnalogy || t.difficulty,
-      tab: "learnstudio",
-    })),
-    ...PREREQ_NODES.map((n) => ({
-      kind: "Prerequisite Root",
-      icon: VEC.logic,
-      title: n.title,
-      sub: n.whyItMatters,
-      tab: "learnstudio",
-    })),
-  ];
+      tab: domainTabMap[t.domain] || "aptitude",
+    }));
   const paperVaultItems = FULL_PAPERS_CATALOG.map((p) => ({
     kind: `${p.company} (${p.year})`,
     icon: VEC.doc,
@@ -1313,11 +1306,18 @@ function renderActiveTab() {
   const root = document.getElementById("content-viewport");
   const tab = APP_STATE.activeTab;
   if (tab === "dashboard") renderDashboard(root);
-  else if (tab === "learnstudio") renderLearnStudioModule(root);
+  else if (tab === "learnstudio") {
+    APP_STATE.activeTab = "dashboard";
+    renderDashboard(root);
+  }
   else if (tab === "prodesk") renderProdeskModule(root);
   else if (tab === "gate25") renderGate25LpaModule(root);
   else if (tab === "daily") renderDailyGauntletModule(root);
-  else if (tab === "memory") renderMemoryStudioModule(root);
+  else if (tab === "memory") {
+    APP_STATE._dailySubtab = "review";
+    APP_STATE.activeTab = "daily";
+    renderDailyGauntletModule(root);
+  }
   else if (tab === "autosync") renderAutoSyncModule(root);
   else if (tab === "apikeys") renderApiKeysModule(root);
   else if (tab === "capgemini") renderCapgeminiModule(root);

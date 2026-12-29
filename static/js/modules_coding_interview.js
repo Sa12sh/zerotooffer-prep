@@ -1,6 +1,7 @@
 import { CODING_FOUNDATIONS, CODING_PROBLEMS, CORE_CS_CARDS, PSEUDOCODE_QUIZ } from "../data/coding_cs.js";
 import { HR_QUESTIONS } from "../data/verbal_gd_comm.js";
 import { APP_STATE, escapeHtml, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js";
+import { mountEmbeddedGuidedLessons } from "./applied_learning.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { runCodeSmart } from "./runtime_client.js";
@@ -17,6 +18,7 @@ export function renderCodingModule(root) {
     root.innerHTML = `
       <div class="subtabs">
         <button class="subtab ${subtab === "foundations" ? "active" : ""}" data-st="foundations">Step 0–6: Coding From Zero</button>
+        <button class="subtab ${subtab === "guided" ? "active" : ""}" data-st="guided">4-Step Guided (Big-O &amp; DP)</button>
         <button class="subtab ${subtab === "pseudo" ? "active" : ""}" data-st="pseudo">Pseudo-Code &amp; Automata Fix (${PSEUDOCODE_QUIZ.length} Qs)</button>
         <button class="subtab ${subtab === "lab" ? "active" : ""}" data-st="lab">Live Code Sandbox (${CODING_PROBLEMS.length} Problems)</button>
         <button class="subtab ${subtab === "cs" ? "active" : ""}" data-st="cs">Core CS &amp; SQL Crash Sheet</button>
@@ -68,6 +70,8 @@ export function renderCodingModule(root) {
           draw();
         });
       });
+    } else if (subtab === "guided") {
+      mountEmbeddedGuidedLessons(body, ["coding"], "Big-O Complexity & Dynamic Programming Guided Lessons");
     } else if (subtab === "pseudo") {
       let qIdx = 0;
       let score = 0;
