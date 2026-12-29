@@ -1,7 +1,7 @@
-import { PREREQ_NODE_MAP, PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798549536";
-import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798549536";
-import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798549536";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798549536";
+import { PREREQ_NODE_MAP, PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798552472";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798552472";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798552472";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798552472";
 import {
   applySm2Rating,
   bindOptionAutopsyHandlers,
@@ -10,14 +10,14 @@ import {
   recordWrongAttemptToSRS,
   renderOptionAutopsy,
   todayIsoDate,
-} from "./option_autopsy_ui.js?v=1798549536";
+} from "./option_autopsy_ui.js?v=1798552472";
 import {
   bindPrereqHandlers,
   ensurePrereqState,
   isPrereqMastered,
   markPrereqMastered,
   renderTopicPrereqGateHTML,
-} from "./prerequisite_engine.js?v=1798549536";
+} from "./prerequisite_engine.js?v=1798552472";
 
 function speakClean(text) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
@@ -144,7 +144,7 @@ export function mountDueReviewQueue(container, opts = {}) {
         <div class="card stack-sm">
           <span class="badge green">ALL CAUGHT UP TODAY</span>
           <h3 style="margin:4px 0 0;">Zero ${mode === "mistakes" ? "Past Quiz Mistakes" : "Due Cards"} Left Right Now!</h3>
-          <p class="muted" style="margin:0; font-size:0.86rem;">Whenever you miss a question anywhere across Aptitude, Reasoning, Verbal, Capgemini, GATE, or the 102-paper Vault, it automatically lands right here for spaced recall.</p>
+          <p class="muted" style="margin:0; font-size:0.86rem;">Whenever you miss a question anywhere across Aptitude, Reasoning, Verbal, Capgemini, GATE, or the 105-paper Vault, it automatically lands right here for spaced recall.</p>
           <div class="row-wrap">
             <button type="button" class="btn-primary btn-sm" id="ar-go-vocab">Practice More Vocab Cards</button>
             <button type="button" class="btn-secondary btn-sm" id="ar-go-pairs">Drill Confusable Word Pairs →</button>

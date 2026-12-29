@@ -19,6 +19,7 @@ import {
   CAPGEMINI_10YR_GITHUB_LINKS,
   CAPGEMINI_COMM_PATTERN,
   CAPGEMINI_COMM_SETS,
+  CAPGEMINI_PDF_DIRECT_LINKS,
 } from "../data/capgemini_comm_6section.js";
 import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js";
 import { mountFullPapersVault } from "./full_papers_engine.js";
@@ -579,7 +580,8 @@ function speakClip(text, rate = 0.95) {
 
 function mountCapgeminiComm6SectionSimulator(container, onOpen10YrVault) {
   let setIdx = 0;
-  let activeSec = "verbal"; // verbal | sar | rc | listening | writing | spoken
+  let activeSec = APP_STATE._cgCommSec || "verbal"; // verbal | sar | rc | listening | writing | spoken
+  delete APP_STATE._cgCommSec;
   let examRunning = false;
   let remainingSec = CAPGEMINI_COMM_PATTERN.totalMinutes * 60;
   let examTid = null;
@@ -1286,7 +1288,7 @@ function mountCapgemini10YrVault(container) {
       <div class="hero-banner" style="margin-bottom:16px;">
         <div class="row-wrap" style="justify-content:space-between;">
           <div>
-            <span class="badge green">10-YEAR ARCHIVE (2016–2026) • ${solvedSet.size}/${CAPGEMINI_10YR_PYQS.length} TRACED + 23 VAULT PAPERS</span>
+            <span class="badge green">10-YEAR ARCHIVE (2016–2026) • ${solvedSet.size}/${CAPGEMINI_10YR_PYQS.length} TRACED + 26 VAULT PAPERS</span>
             <h2 style="margin-top:8px;">Past 10 Years Capgemini Papers, GitHub Archives &amp; All-Round PYQs (2016–2026)</h2>
             <p class="muted" style="margin:0; max-width:820px;">Spanning CoCubes (2016–2019), Online Pseudocode &amp; Games (2020–2022), and Exceller 6-Section Communication + AI + Coding (2023–2026). <em>Transparency note: Capgemini uses private test portals (CoCubes/Superset/Mettl) and does not publish official answer keys; items combine verified candidate-reported PYQs and public GitHub placement archives below.</em></p>
           </div>
@@ -1320,6 +1322,22 @@ function mountCapgemini10YrVault(container) {
           `
           ).join("")}
         </div>
+        <details style="margin-top:12px;" open>
+          <summary style="cursor:pointer; font-weight:700; font-size:0.88rem;">📄 Direct Individual GitHub PDFs &amp; Interview Round Files (${CAPGEMINI_PDF_DIRECT_LINKS.length} Direct Links — View or Download)</summary>
+          <div class="grid-2" style="gap:8px; margin-top:10px;">
+            ${CAPGEMINI_PDF_DIRECT_LINKS.map(
+              (pdf) => `
+              <a href="${escapeHtml(pdf.url)}" target="_blank" rel="noopener noreferrer" style="display:block; text-decoration:none; color:inherit; padding:10px; border-radius:9px; border:1px solid var(--border); background:var(--bg-soft);">
+                <div class="row-wrap" style="justify-content:space-between; gap:6px;">
+                  <strong style="font-size:0.84rem; color:var(--accent-hover);">📄 ${escapeHtml(pdf.name)}</strong>
+                  <span class="badge" style="font-size:0.7rem;">${escapeHtml(pdf.era)}</span>
+                </div>
+                <div class="muted" style="font-size:0.78rem; margin-top:3px;">${escapeHtml(pdf.detail)}</div>
+              </a>
+            `
+            ).join("")}
+          </div>
+        </details>
       </div>
 
       <div id="cg-full-papers-slot" style="margin-bottom:18px;"></div>
@@ -1514,7 +1532,7 @@ function mountCapgemini10YrVault(container) {
       mountFullPapersVault(cgVaultSlot, {
         tracks: ["capgemini"],
         defaultTrack: "capgemini",
-        heading: "Complete Capgemini 10-Year Vault (2016–2026 • 23 Papers • 6-Section Comm + CoCubes + Exceller + Tech)",
+        heading: "Complete Capgemini 10-Year Vault (2016–2026 • 26 Papers • 6-Sec Comm Sets A/B/C + GitHub PDFs + Interview Rounds)",
       });
     }
   }
@@ -1523,7 +1541,8 @@ function mountCapgemini10YrVault(container) {
 }
 
 export function renderCapgeminiModule(root) {
-  let subtab = "start";
+  let subtab = APP_STATE._cgSubtab || "start";
+  delete APP_STATE._cgSubtab;
   let dbgIdx = 0;
   let dbgLang = "python";
   let aicIdx = 0;
@@ -1531,10 +1550,10 @@ export function renderCapgeminiModule(root) {
   function draw() {
     root.innerHTML = `
       <div class="subtabs">
-        <button class="subtab ${subtab === "start" ? "active" : ""}" data-st="start">🔥 0. Learn Concepts (From Zero)</button>
-        <button class="subtab ${subtab === "pyq10" ? "active" : ""}" data-st="pyq10">📜 10-Yr PYQs (${CAPGEMINI_10YR_PYQS.length}) + Coding</button>
+        <button class="subtab ${subtab === "start" ? "active" : ""}" data-st="start">🔥 0. Blueprint + Concepts</button>
+        <button class="subtab ${subtab === "s1" ? "active" : ""}" data-st="s1">1. English Comm (6-Sec • 3×28Q)</button>
+        <button class="subtab ${subtab === "pyq10" ? "active" : ""}" data-st="pyq10">📜 10-Yr Papers (26) + GitHub PDFs</button>
         <button class="subtab ${subtab === "journey" ? "active" : ""}" data-st="journey">5-Stage Framework</button>
-        <button class="subtab ${subtab === "s1" ? "active" : ""}" data-st="s1">1. English Comm (6-Sec • 28Q)</button>
         <button class="subtab ${subtab === "s2ai" ? "active" : ""}" data-st="s2ai">2A. AI Literacy (20 Qs)</button>
         <button class="subtab ${subtab === "s2tech" ? "active" : ""}" data-st="s2tech">2B. Tech &amp; PYQs</button>
         <button class="subtab ${subtab === "s3" ? "active" : ""}" data-st="s3">3. Debugging Lab</button>
@@ -1556,6 +1575,37 @@ export function renderCapgeminiModule(root) {
     if (subtab === "start") {
       const doneCount = CAPGEMINI_CONCEPTS_FROM_ZERO.filter((c) => isLessonDone(c.id)).length;
       body.innerHTML = `
+        <div class="card stack-md" style="margin-bottom:18px; border-color: rgba(16,185,129,0.52); background: linear-gradient(145deg, var(--bg-card), var(--bg-soft));">
+          <div class="row-wrap" style="justify-content:space-between; align-items:flex-start;">
+            <div>
+              <span class="badge green">ROUND 1 EXACT PATTERN • 3 COMPLETE 28-Q SETS (84 Qs) • CLICK ANY CATEGORY BELOW</span>
+              <h2 style="margin:8px 0 4px;">1. Communication Assessment — Exam Pattern (6 Sections · 28 Qs · 60 Mins)</h2>
+              <p class="muted" style="margin:0; font-size:0.86rem; max-width:860px;">${escapeHtml(CAPGEMINI_COMM_PATTERN.authenticityNote)}</p>
+            </div>
+            <div class="row-wrap">
+              <button type="button" class="btn-primary" id="cg-hero-comm-go">💬 Open 6-Section Comm Simulator →</button>
+              <button type="button" class="btn-secondary" id="cg-jump-pyq10">📜 26 Past Papers &amp; GitHub PDFs →</button>
+            </div>
+          </div>
+
+          <div class="grid-3" style="gap:10px;">
+            ${CAPGEMINI_COMM_PATTERN.sections
+              .map(
+                (sec) => `
+              <button type="button" class="action-card cg-start-sec-jump" data-sec="${sec.key}" style="text-align:left; padding:12px;">
+                <div class="row-wrap" style="justify-content:space-between; width:100%;">
+                  <span class="badge amber">Section ${sec.sno}</span>
+                  <span class="badge green">${sec.count} Questions</span>
+                </div>
+                <strong style="display:block; margin-top:6px; font-size:0.9rem;">${escapeHtml(sec.title)}</strong>
+                <span class="muted" style="font-size:0.78rem; margin-top:4px; display:block;">Practice Sets A, B &amp; C (explained option-by-option) →</span>
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+
         <div class="hero-banner" style="margin-bottom:18px;">
           <div class="row-wrap" style="justify-content:space-between;">
             <div>
@@ -1566,7 +1616,6 @@ export function renderCapgeminiModule(root) {
               </p>
             </div>
             <div class="row-wrap">
-              <button type="button" class="btn-primary" id="cg-jump-pyq10">📜 Practice 10-Yr PYQs →</button>
               <button type="button" class="btn-secondary" id="cg-jump-cheats">📌 Open My Short Notes →</button>
             </div>
           </div>
@@ -1579,6 +1628,17 @@ export function renderCapgeminiModule(root) {
         <div id="cg-zero-concepts-slot"></div>
       `;
 
+      body.querySelector("#cg-hero-comm-go")?.addEventListener("click", () => {
+        subtab = "s1";
+        draw();
+      });
+      body.querySelectorAll(".cg-start-sec-jump").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          APP_STATE._cgCommSec = btn.dataset.sec;
+          subtab = "s1";
+          draw();
+        });
+      });
       body.querySelector("#cg-jump-pyq10")?.addEventListener("click", () => {
         subtab = "pyq10";
         draw();

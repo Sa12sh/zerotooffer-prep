@@ -1,0 +1,712 @@
+{
+  "id": "CG-GITHUB-PDF-ARCHIVE",
+  "title": "Capgemini 2016–2020 GitHub Classic PDFs Archive (35 Verified PYQs)",
+  "subtitle": "Direct Extracted Quant, Reasoning & Puzzles from rajeevranjancom GitHub PDFs (Aptitude-Test, cg-pp, cap-gemini-pp)",
+  "year": "2016-2020",
+  "company": "Capgemini",
+  "durationMinutes": 45,
+  "negativeMarking": false,
+  "sourceNote": "Every question extracted & arithmetically verified from the public GitHub repository rajeevranjancom/Placement_paper/tree/master/Capgemini.",
+  "questions": [
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q1",
+      "num": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Speed Conversion",
+      "question": "[Source PDF: Aptitude-Test.pdf] Express a speed of 36 km/hr in meters per second (m/s).",
+      "options": [
+        "10 m/s",
+        "12 m/s",
+        "14 m/s",
+        "17 m/s"
+      ],
+      "answerIndex": 0,
+      "explanation": "Multiply km/hr by 5/18: 36 × (5/18) = 10 m/s.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q2",
+      "num": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Speed Conversion",
+      "question": "[Source PDF: Aptitude-Test.pdf] Express a speed of 25 m/s in km/hr.",
+      "options": [
+        "75 km/hr",
+        "80 km/hr",
+        "90 km/hr",
+        "99 km/hr"
+      ],
+      "answerIndex": 2,
+      "explanation": "Multiply m/s by 18/5: 25 × (18/5) = 90 km/hr.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q3",
+      "num": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Time & Work",
+      "question": "[Source PDF: Aptitude-Test.pdf] A can finish a task in 4 days and B in 5 days. With C's assistance they complete it together in 2 days. In how many days can C alone do it?",
+      "options": [
+        "10 days",
+        "20 days",
+        "15 days",
+        "8 days"
+      ],
+      "answerIndex": 1,
+      "explanation": "1/C = 1/2 - (1/4 + 1/5) = 1/2 - 9/20 = 1/20 -> C alone takes 20 days.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q4",
+      "num": 4,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Work Efficiencies",
+      "question": "[Source PDF: Aptitude-Test.pdf] 5 men and 12 boys finish a piece of work in 4 days, whereas 7 men and 6 boys do it in 5 days. What is the ratio between the efficiencies of one man and one boy?",
+      "options": [
+        "1 : 2",
+        "2 : 1",
+        "2 : 3",
+        "6 : 5"
+      ],
+      "answerIndex": 3,
+      "explanation": "4(5M + 12B) = 5(7M + 6B) => 20M + 48B = 35M + 30B => 15M = 18B => M : B = 6 : 5.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q5",
+      "num": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Time & Work",
+      "question": "[Source PDF: Aptitude-Test.pdf] A and B together finish a work in 16 days, while A alone can complete it in 24 days. In how many days will B alone complete the work?",
+      "options": [
+        "36 days",
+        "42 days",
+        "48 days",
+        "56 days"
+      ],
+      "answerIndex": 2,
+      "explanation": "1/B = 1/16 - 1/24 = (3 - 2)/48 = 1/48 -> 48 days.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q6",
+      "num": 6,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Man-Days Scaling",
+      "question": "[Source PDF: Aptitude-Test.pdf] Some persons can complete a piece of work in 12 days. Twice as many persons will complete half of that work in how many days?",
+      "options": [
+        "3 days",
+        "4 days",
+        "6 days",
+        "12 days"
+      ],
+      "answerIndex": 0,
+      "explanation": "Double workforce halves time for full work (6 days); half work halves it again -> 3 days.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q7",
+      "num": 7,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Ratio & Mixtures",
+      "question": "[Source PDF: Aptitude-Test.pdf] Two equal-capacity glasses are respectively 1/4 full and 1/5 full of milk. They are topped up completely with water and emptied into one tumbler. What is the ratio of milk to water in the tumbler?",
+      "options": [
+        "3 : 8",
+        "9 : 31",
+        "8 : 21",
+        "10 : 27"
+      ],
+      "answerIndex": 1,
+      "explanation": "Total milk = 1/4 + 1/5 = 9/20. Total mixture = 2 glasses = 40/20. Water = 31/20. Milk : Water = 9 : 31.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q8",
+      "num": 8,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Partnership",
+      "question": "[Source PDF: Aptitude-Test.pdf] A and B start a business investing Rs. 25,000 and Rs. 30,000 respectively. After 4 months C joins with Rs. 35,000. What is C's share in an annual profit of Rs. 47,000?",
+      "options": [
+        "Rs. 18,000",
+        "Rs. 15,000",
+        "Rs. 14,000",
+        "Rs. 17,000"
+      ],
+      "answerIndex": 2,
+      "explanation": "Profit ratio = (25×12) : (30×12) : (35×8) = 300 : 360 : 280 = 15 : 18 : 14 (sum 47). C's share = 14/47 × 47,000 = Rs. 14,000.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q9",
+      "num": 9,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Simple Interest",
+      "question": "[Source PDF: Aptitude-Test.pdf] In how many years does a principal of Rs. 5,000 yield a simple interest of Rs. 16,500 at 15% per annum?",
+      "options": [
+        "20 years",
+        "22 years",
+        "24 years",
+        "25 years"
+      ],
+      "answerIndex": 1,
+      "explanation": "T = SI / (P × R) = 16,500 / (5,000 × 0.15) = 16,500 / 750 = 22 years.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q10",
+      "num": 10,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Percentage Change",
+      "question": "[Source PDF: Aptitude-Test.pdf] If the radius of a circle is increased by 1%, by what percentage does its area increase?",
+      "options": [
+        "1.01%",
+        "2.00%",
+        "2.01%",
+        "3.01%"
+      ],
+      "answerIndex": 2,
+      "explanation": "Successive change formula on A = pi*r^2: 1 + 1 + (1×1)/100 = 2.01%.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q11",
+      "num": 11,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Averages",
+      "question": "[Source PDF: cg-pp.pdf] The average weekly salary of 3 workers is Rs. 95. If one earns Rs. 115 and the second earns Rs. 65, what is the salary of the 3rd worker?",
+      "options": [
+        "Rs. 95",
+        "Rs. 105",
+        "Rs. 110",
+        "Rs. 115"
+      ],
+      "answerIndex": 1,
+      "explanation": "Total = 3 × 95 = 285. Third = 285 - (115 + 65) = Rs. 105.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q12",
+      "num": 12,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Mensuration & Rental",
+      "question": "[Source PDF: cg-pp.pdf] A 16-storeyed building has 12,000 sq. feet on each floor. Company A rents 7 floors and Company B rents 4 floors. How many sq. feet remain unrented?",
+      "options": [
+        "48,000 sq. ft",
+        "60,000 sq. ft",
+        "72,000 sq. ft",
+        "84,000 sq. ft"
+      ],
+      "answerIndex": 1,
+      "explanation": "Unrented floors = 16 - 7 - 4 = 5 floors -> 5 × 12,000 = 60,000 sq. ft.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q13",
+      "num": 13,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Fractions",
+      "question": "[Source PDF: cg-pp.pdf] During a 48-hour week, a programmer spends 1/4 of her time preparing flowcharts, 3/8 coding, and the rest debugging. How many hours did she spend debugging?",
+      "options": [
+        "12 hours",
+        "16 hours",
+        "18 hours",
+        "24 hours"
+      ],
+      "answerIndex": 2,
+      "explanation": "Debugging fraction = 1 - 1/4 - 3/8 = 3/8 -> (3/8) × 48 = 18 hours.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q14",
+      "num": 14,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Partnership Fraction",
+      "question": "[Source PDF: cg-pp.pdf] A man owns 2/3 of a market research firm and sells 3/4 of his share for Rs. 75,000. What is the total valuation of the business?",
+      "options": [
+        "Rs. 1,00,000",
+        "Rs. 1,25,000",
+        "Rs. 1,50,000",
+        "Rs. 2,00,000"
+      ],
+      "answerIndex": 2,
+      "explanation": "Fraction sold = (2/3) × (3/4) = 1/2 of the entire business = Rs. 75,000 -> Full value = Rs. 1,50,000.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q15",
+      "num": 15,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Rate & Unit Cost",
+      "question": "[Source PDF: cg-pp.pdf] A computer printer produced 1,76,400 lines in a 7-hour shift. How many lines did it print per minute?",
+      "options": [
+        "360",
+        "400",
+        "420",
+        "450"
+      ],
+      "answerIndex": 2,
+      "explanation": "7 hours = 420 minutes. Rate = 1,76,400 / 420 = 420 lines/min.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q16",
+      "num": 16,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Word Problem Equations",
+      "question": "[Source PDF: cg-pp.pdf] From its total income, a sales firm spent Rs. 20,000 on advertising, half the remainder on commissions, and still had Rs. 6,000 left. What was its total income?",
+      "options": [
+        "Rs. 28,000",
+        "Rs. 32,000",
+        "Rs. 36,000",
+        "Rs. 44,000"
+      ],
+      "answerIndex": 1,
+      "explanation": "Half remainder = 6,000 => full remainder = 12,000 => total income = 20,000 + 12,000 = Rs. 32,000.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q17",
+      "num": 17,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Linear Word Problem",
+      "question": "[Source PDF: cg-pp.pdf] On Monday a banker processed a batch of cheques, on Tuesday 3 times as many, and on Wednesday 4,000 cheques. Over the 3 days she processed 16,000 cheques total. How many did she process on Tuesday?",
+      "options": [
+        "3,000",
+        "6,000",
+        "9,000",
+        "12,000"
+      ],
+      "answerIndex": 2,
+      "explanation": "x + 3x + 4,000 = 16,000 -> 4x = 12,000 -> x = 3,000 -> Tuesday = 3x = 9,000.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q18",
+      "num": 18,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • System of Costs",
+      "question": "[Source PDF: cg-pp.pdf] 4 dozen proof machine ribbons and 5 dozen accounting ribbons cost Rs. 160 together. If 1 dozen accounting ribbons cost Rs. 20, find the price of 1 dozen proof ribbons.",
+      "options": [
+        "Rs. 12",
+        "Rs. 15",
+        "Rs. 18",
+        "Rs. 25"
+      ],
+      "answerIndex": 1,
+      "explanation": "4P + 5(20) = 160 -> 4P = 60 -> P = Rs. 15 per dozen.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q19",
+      "num": 19,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Proportional Bound",
+      "question": "[Source PDF: cg-pp.pdf] The average length of three magnetic tapes is 6,800 feet, and none of them is shorter than 6,400 feet. What is the greatest possible length of one tape?",
+      "options": [
+        "7,200 ft",
+        "7,400 ft",
+        "7,600 ft",
+        "8,000 ft"
+      ],
+      "answerIndex": 2,
+      "explanation": "Sum = 3 × 6,800 = 20,400 ft. Minimize other two at 6,400 ft each -> Max = 20,400 - 12,800 = 7,600 ft.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q20",
+      "num": 20,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Lease vs Buy",
+      "question": "[Source PDF: cg-pp.pdf] A firm rented a machine for Rs. 700/month. Five years later it noted that buying the machine plus paying Rs. 100/month maintenance would have saved Rs. 2,000. What was the purchase price?",
+      "options": [
+        "Rs. 30,000",
+        "Rs. 34,000",
+        "Rs. 36,000",
+        "Rs. 40,000"
+      ],
+      "answerIndex": 1,
+      "explanation": "5 years rent = 60 × 700 = Rs. 42,000. Purchase + 60×100 maintenance = 42,000 - 2,000 = 40,000 -> Purchase = Rs. 34,000.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q21",
+      "num": 21,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Concurrent Rates",
+      "question": "[Source PDF: cg-pp.pdf] Two computers each print 48,000 utility bills: Computer A prints 9,600/hr and Computer B prints 7,800/hr. When Computer A finishes, how many bills remain for Computer B?",
+      "options": [
+        "7,800",
+        "9,000",
+        "9,600",
+        "10,200"
+      ],
+      "answerIndex": 1,
+      "explanation": "A finishes in 48,000 / 9,600 = 5 hrs. B prints 5 × 7,800 = 39,000 bills. Remaining = 48,000 - 39,000 = 9,000.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q22",
+      "num": 22,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Train & Platform",
+      "question": "[Source PDF: cg-pp.pdf] A train moving at 54 km/hr crosses a station platform in 36 seconds and a standing man in 20 seconds. What is the length of the platform?",
+      "options": [
+        "180 m",
+        "240 m",
+        "300 m",
+        "540 m"
+      ],
+      "answerIndex": 1,
+      "explanation": "Speed = 54 × 5/18 = 15 m/s. Platform length = Speed × extra crossing time = 15 × (36 - 20) = 240 m.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q23",
+      "num": 23,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Sampling Defect Rate",
+      "question": "[Source PDF: cg-pp.pdf] A bank receives 16,000 returned cheques. Inspecting the first 800 shows 100 have errors (the rest are immediately processable). At this rate, how many cheques out of 16,000 are immediately processable?",
+      "options": [
+        "12,000",
+        "13,500",
+        "14,000",
+        "14,400"
+      ],
+      "answerIndex": 2,
+      "explanation": "Processable ratio = 700 / 800 = 7/8 -> (7/8) × 16,000 = 14,000 cheques.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q24",
+      "num": 24,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Monthly Budget Savings",
+      "question": "[Source PDF: cg-pp.pdf] Heavy-duty tape drops from Rs. 30 to Rs. 28 and regular from Rs. 24 to Rs. 23 per reel. A centre normally spends Rs. 1,440/month, with 3/4 going to heavy-duty reels. What is its monthly savings?",
+      "options": [
+        "Rs. 72",
+        "Rs. 87",
+        "Rs. 92",
+        "Rs. 105"
+      ],
+      "answerIndex": 1,
+      "explanation": "Heavy spend Rs. 1,080 -> 36 reels × Rs. 2 saved = Rs. 72. Regular spend Rs. 360 -> 15 reels × Rs. 1 saved = Rs. 15. Total = Rs. 87.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q25",
+      "num": 25,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Proportional Scaling",
+      "question": "[Source PDF: cg-pp.pdf] A machine measures 48\" × 30\" × 52\". If enlarged proportionally until the sum of its three dimensions reaches 156\", what is the increase in its shortest side?",
+      "options": [
+        "4\"",
+        "6\"",
+        "8\"",
+        "12\""
+      ],
+      "answerIndex": 1,
+      "explanation": "Original sum = 48+30+52 = 130\". Scale factor = 156/130 = 1.2. New shortest side = 30 × 1.2 = 36\". Increase = 6\".\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q26",
+      "num": 26,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Weighted Percentages",
+      "question": "[Source PDF: cg-pp.pdf] In a company, 35% of employees are men. If 20% of men and 40% of women attend the annual picnic, what percentage of all employees attend?",
+      "options": [
+        "28%",
+        "30%",
+        "33%",
+        "35%"
+      ],
+      "answerIndex": 2,
+      "explanation": "0.35 × 20% + 0.65 × 40% = 7% + 26% = 33%.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q27",
+      "num": 27,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Breakeven Volume",
+      "question": "[Source PDF: cg-pp.pdf] Printing costs Rs. 0.70/copy, selling price is Rs. 0.50/copy, and ad income is Rs. 15,000. How many copies can be sold to still realize a net profit of Rs. 8,000?",
+      "options": [
+        "25,000",
+        "30,000",
+        "35,000",
+        "40,000"
+      ],
+      "answerIndex": 2,
+      "explanation": "Net loss per copy = Rs. 0.20. Allowed copy deficit = 15,000 - 8,000 = 7,000 -> 7,000 / 0.20 = 35,000 copies.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q28",
+      "num": 28,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Reversed Digits Age",
+      "question": "[Source PDF: cg-pp.pdf] Reversing the two digits of my present age gives my son's present age. One year ago my age was twice his age then. Find my present age.",
+      "options": [
+        "53",
+        "63",
+        "73",
+        "84"
+      ],
+      "answerIndex": 2,
+      "explanation": "Father = 73, Son = 37 -> 1 year ago 72 = 2 × 36.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q29",
+      "num": 29,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Puzzle • Balance Weighing",
+      "question": "[Source PDF: cg-pp.pdf] Among 6,561 identical-looking balls, 1 is slightly heavier. What is the minimum number of weighings on a standard two-pan balance scale guaranteed to identify the heavy ball?",
+      "options": [
+        "6",
+        "7",
+        "8",
+        "9"
+      ],
+      "answerIndex": 2,
+      "explanation": "Each two-pan weighing narrows candidates by factor 3 (left vs right vs off-scale). Since 3^8 = 6,561, minimum weighings = 8.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q30",
+      "num": 30,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Mixture Alligation",
+      "question": "[Source PDF: cg-pp.pdf] Can A contains 25% water (rest milk) and Can B contains 50% water. How many litres from each are needed to make 12 litres where water : milk = 3 : 5?",
+      "options": [
+        "4L A, 8L B",
+        "6L A, 6L B",
+        "8L A, 4L B",
+        "3L A, 9L B"
+      ],
+      "answerIndex": 1,
+      "explanation": "Target water share = 3/(3+5) = 37.5%, which is the exact midpoint of 25% and 50% -> mix equal halves: 6L from each.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q31",
+      "num": 31,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Weighted Mixture",
+      "question": "[Source PDF: cg-pp.pdf] Teas worth Rs. 126/kg and Rs. 135/kg are mixed with a third variety in the ratio 1 : 1 : 2. If the mixture is worth Rs. 153/kg, find the price/kg of the third variety.",
+      "options": [
+        "Rs. 169.50",
+        "Rs. 175.50",
+        "Rs. 180.00",
+        "Rs. 182.50"
+      ],
+      "answerIndex": 1,
+      "explanation": "(126 + 135 + 2x) / 4 = 153 -> 261 + 2x = 612 -> 2x = 351 -> x = Rs. 175.50.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q32",
+      "num": 32,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Deserting Garrison",
+      "question": "[Source PDF: cap-gemini-pp.pdf] A garrison had provisions for N days. After 10 days, 1/5 of the men desert and the remaining food now lasts N full days for the remaining men. Find N.",
+      "options": [
+        "25 days",
+        "35 days",
+        "50 days",
+        "60 days"
+      ],
+      "answerIndex": 2,
+      "explanation": "Remaining food is (N - 10) days for M men, equaling N days for (4/5)M men -> N - 10 = (4/5)N -> N/5 = 10 -> N = 50 days.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cap-gemini-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cap-gemini-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q33",
+      "num": 33,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Reasoning • Conference Order",
+      "question": "[Source PDF: cg-pp.pdf] Four ship captains (L, M, N, O) and three first mates (A, D, G) speak at a conference. Each first mate speaks immediately after their own captain; M is first captain, N speaks after M. Which speaker order violates these rules?",
+      "options": [
+        "M, A, N, G, O, L, D",
+        "M, N, A, L, D, O, G",
+        "M, N, A, O, D, L, G",
+        "M, N, G, D, O, L, A"
+      ],
+      "answerIndex": 3,
+      "explanation": "In 'M, N, G, D, O, L, A', first mate D speaks immediately after G (another first mate) instead of immediately after a captain.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q34",
+      "num": 34,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Reasoning • Syllogism (Dogs/Cats)",
+      "question": "[Source PDF: cg-pp.pdf] Statements: 1) No door is dog. 2) All dogs are cats.\nConclusions: I. No door is cat.  II. Some cats are dogs.",
+      "options": [
+        "Only I follows",
+        "Only II follows",
+        "Both I and II follow",
+        "Neither follows"
+      ],
+      "answerIndex": 1,
+      "explanation": "'All dogs are cats' guarantees 'Some cats are dogs' (II). 'No door is cat' does NOT follow because doors may intersect non-dog cats.\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+      "images": []
+    },
+    {
+      "id": "CG-GITHUB-PDF-ARCHIVE-Q35",
+      "num": 35,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Quantitative & Logical Reasoning (GitHub PDFs)",
+      "topic": "Quant • Coordinate Robot",
+      "question": "[Source PDF: cap-gemini-pp.pdf] A robot moves using GOTO(x,y) and WALKY(p) (adding p to y-coordinate). After running GOTO(x,y), WALKY(2), WALKY(4), it stops at (5, 6). What were x and y?",
+      "options": [
+        "(2, 4)",
+        "(5, 0)",
+        "(3, 2)",
+        "(0, 0)"
+      ],
+      "answerIndex": 1,
+      "explanation": "x stays unchanged at 5; y + 2 + 4 = 6 gives y = 0 -> (5, 0).\n\nDirect Source PDF: https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cap-gemini-pp.pdf",
+      "sourceUrl": "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cap-gemini-pp.pdf",
+      "images": []
+    }
+  ]
+}

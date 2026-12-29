@@ -293,7 +293,7 @@ const TAB_META = {
     subtitle: "Authentic TCS NQT, Infosys, Accenture, Wipro/Cognizant/Capgemini & AMCAT/CoCubes PYQ papers",
   },
   papers: {
-    title: "Complete 10-Year Full Question Paper Vault (102 Papers · 6,544 Qs)",
+    title: "Complete 10-Year Full Question Paper Vault (105 Papers · 6,637 Qs)",
     subtitle: "Official GATE CSE (2016–2026), GATE DA (2024–2026), 10-Yr Capgemini (2016–2026 + 6-Sec Comm), 11 TCS NQT & Multi-Company Papers",
   },
   cheats: {
@@ -444,7 +444,7 @@ const DASHBOARD_MODULES = [
   { tab: "prodesk", step: "step3", icon: VEC.rocket, title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design & Machine Coding.", badge: "Step 3 • War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
   { tab: "capgemini", step: "step3", icon: VEC.gem, title: "Capgemini 10-Yr Academy", desc: "2017–2026 PYQs, Zero-to-Hero lessons auto-synced to Short Notes & 5 Games.", badge: "Step 3 • War Room", highlight: true, targets: ["service"] },
   { tab: "mocks", step: "step3", icon: VEC.trophy, title: "Previous Papers & Mocks", desc: "Timed GATE/25LPA, Prodesk, Capgemini, TCS, Infosys & AMCAT mocks.", badge: "Step 3 • Simulation", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
-  { tab: "papers", step: "step3", icon: VEC.book, title: "Full PYQ Vault (102 Papers)", desc: "6,544 solved questions: 17 GATE CSE + 10 GATE DA + 23 Capgemini (2016–2026) + 11 TCS NQT + AMCAT.", badge: "Step 3 • 6,544 Real Qs", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
+  { tab: "papers", step: "step3", icon: VEC.book, title: "Full PYQ Vault (105 Papers)", desc: "6,637 solved questions: 17 GATE CSE + 10 GATE DA + 26 Capgemini (2016–2026) + 11 TCS NQT + AMCAT.", badge: "Step 3 • 6,637 Real Qs", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "gd", step: "step4", icon: VEC.chat, title: "Group Discussion (GD)", desc: "SPELT structure, polite entry scripts & mic practice timer.", badge: "Step 4 • Speaking", targets: ["analyst", "service"] },
   { tab: "presentation", step: "step4", icon: VEC.mic, title: "Presentation & JAM Lab", desc: "60-second project pitch builder & Extempore speaking timer.", badge: "Step 4 • Speaking", targets: ["analyst"] },
   { tab: "interview", step: "step4", icon: VEC.users, title: "HR, CS & ATS Resume", desc: "14 HR scripts, CS analogies & interactive XYZ resume rewriter.", badge: "Step 4 • Interview", targets: ["service", "product", "analyst", "gate_25lpa"] },
@@ -628,6 +628,7 @@ function renderDashboard(root) {
 
           <div class="row-wrap" style="margin-bottom:18px;">
             <button type="button" class="btn-primary btn-shine" id="dash-start-review-btn">${VEC.bolt} <span>🔁 Today's Review Queue (${srsDue.dueTotal} Due)</span></button>
+            <button type="button" class="btn-secondary" id="dash-jump-cg-comm">${VEC.gem} <span>💬 Capgemini 6-Sec Comm (28Q)</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="daily">${VEC.bolt} <span>Daily Practice Rounds</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="aptitude">${VEC.calc} <span>1. Quantitative Aptitude</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="capgemini">${VEC.gem} <span>Capgemini 10-Yr Prep</span></button>
@@ -737,7 +738,7 @@ function renderDashboard(root) {
             <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>17 GATE CSE + 3 GATE DA Full Papers (2016–2026)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="cheats"><span class="m-dot indigo"></span>Detailed Guides &amp; 2-Min Short Notes</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="autosync"><span class="m-dot green"></span>Daily 9:00 AM IST Autonomous Gemini Sync</button>
-            <button type="button" class="marquee-chip quick-jump" data-jump="papers"><span class="m-dot cyan"></span>102 Full Papers • 6,544 Verified PYQs (GATE + 10-Yr Capgemini + TCS + AMCAT)</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="papers"><span class="m-dot cyan"></span>105 Full Papers • 6,637 Verified PYQs (GATE + 10-Yr Capgemini + TCS + AMCAT)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${12 + (APP_STATE.progress.customMocks || []).length} Company Mocks + 65-Q GATE Marathon</button>
           </div>
         `
@@ -920,6 +921,10 @@ function renderDashboard(root) {
   root.querySelector("#dash-start-review-btn")?.addEventListener("click", () => {
     APP_STATE._dailySubtab = "review";
     switchTab("daily");
+  });
+  root.querySelector("#dash-jump-cg-comm")?.addEventListener("click", () => {
+    APP_STATE._cgSubtab = "s1";
+    switchTab("capgemini");
   });
   root.querySelector("#dash-reco-btn")?.addEventListener("click", () => {
     if (smartReco.dailySub) APP_STATE._dailySubtab = smartReco.dailySub;
@@ -1194,7 +1199,16 @@ function getCommandPaletteItems() {
     sub: `${p.questionCount} Qs • ${p.subtitle}`,
     tab: "papers",
   }));
-  return [...modItems, ...universalItems, ...memoryItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
+  const cg6Items = [
+    { kind: "Capgemini Round 1 (10 Qs)", icon: VEC.gem, title: "1. Verbal Ability / Grammar / Sentence Correction (Capgemini 28Q)", sub: "Subject-verb agreement, modifiers, subjunctive, redundancy — Sets A/B/C", tab: "capgemini", cgSubtab: "s1", cgCommSec: "verbal" },
+    { kind: "Capgemini Round 1 (6 Qs)", icon: VEC.gem, title: "2. Situational Awareness and Response (SAR) (Capgemini 28Q)", sub: "Workplace ethics, Friday hotfix pressure, client comms — Sets A/B/C", tab: "capgemini", cgSubtab: "s1", cgCommSec: "sar" },
+    { kind: "Capgemini Round 1 (4 Qs)", icon: VEC.gem, title: "3. Reading Comprehension (Capgemini 28Q)", sub: "Enterprise passages with main idea, detail, inference & vocab — Sets A/B/C", tab: "capgemini", cgSubtab: "s1", cgCommSec: "rc" },
+    { kind: "Capgemini Round 1 (4 Qs)", icon: VEC.gem, title: "4. Listening Comprehension (Audio + 2-Play Capgemini 28Q)", sub: "Interactive audio player with transcript reveal & note-taking — Sets A/B/C", tab: "capgemini", cgSubtab: "s1", cgCommSec: "listening" },
+    { kind: "Capgemini Round 1 (2 Tasks)", icon: VEC.gem, title: "5. Business Communication / Email Writing (Capgemini 28Q)", sub: "Live corporate email grader checking subject, salutation, SLA & tone", tab: "capgemini", cgSubtab: "s1", cgCommSec: "writing" },
+    { kind: "Capgemini Round 1 (2 Prompts)", icon: VEC.gem, title: "6. Spoken Communication (100+ Word Mic Counter • Capgemini)", sub: "45s prep timer, mic recorder & 100-word speech counter", tab: "capgemini", cgSubtab: "s1", cgCommSec: "spoken" },
+    { kind: "Capgemini GitHub PDFs", icon: VEC.doc, title: "Capgemini 10-Yr Past Papers & Direct GitHub PDFs (2016–2026)", sub: "Aptitude-Test.pdf, cg-pp.pdf, cap-gemini-pp.pdf, capgemini-1..5.md & 26 Vault Papers", tab: "capgemini", cgSubtab: "pyq10" },
+  ];
+  return [...modItems, ...cg6Items, ...universalItems, ...memoryItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
 
 function setupCommandPalette() {
@@ -1241,6 +1255,8 @@ function setupCommandPalette() {
         const picked = currentMatches[Number(btn.dataset.ci)];
         if (picked) {
           closeModal();
+          if (picked.cgSubtab) APP_STATE._cgSubtab = picked.cgSubtab;
+          if (picked.cgCommSec) APP_STATE._cgCommSec = picked.cgCommSec;
           switchTab(picked.tab);
         }
       });
@@ -1284,6 +1300,8 @@ function setupCommandPalette() {
       e.preventDefault();
       const picked = currentMatches[activeIdx];
       closeModal();
+      if (picked.cgSubtab) APP_STATE._cgSubtab = picked.cgSubtab;
+      if (picked.cgCommSec) APP_STATE._cgCommSec = picked.cgCommSec;
       switchTab(picked.tab);
     }
   });

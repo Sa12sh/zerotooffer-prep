@@ -342,6 +342,14 @@ export function mountFullPapersVault(container, opts = {}) {
           </div>
           <input type="text" id="fp-search" style="max-width:300px;" value="${escapeHtml(searchFilter)}" placeholder="Filter paper, year, company, topic..." />
         </div>
+        ${
+          allowedTracks.length > 1 && activeTrack === "all"
+            ? `<div class="row-wrap" style="margin-top:10px; gap:8px;">
+                <button type="button" class="btn-primary btn-sm" id="fp-quick-cg-comm">💎 Filter Capgemini 6-Sec Comm (Sets A/B/C) &amp; 2016–2026 PDFs (26 Papers)</button>
+                <button type="button" class="btn-secondary btn-sm" id="fp-quick-gate-cs">🎯 Filter GATE CSE 10-Yr (17 Papers)</button>
+              </div>`
+            : ""
+        }
       </div>
 
       ${
@@ -408,6 +416,16 @@ export function mountFullPapersVault(container, opts = {}) {
     });
     container.querySelectorAll(".fp-start-btn").forEach((b) => {
       b.addEventListener("click", () => launchPaper(b.dataset.pid, b.dataset.mode));
+    });
+    container.querySelector("#fp-quick-cg-comm")?.addEventListener("click", () => {
+      activeTrack = "capgemini";
+      yearFilter = "all";
+      renderLobby();
+    });
+    container.querySelector("#fp-quick-gate-cs")?.addEventListener("click", () => {
+      activeTrack = "gate_cse";
+      yearFilter = "all";
+      renderLobby();
     });
   }
 
@@ -911,6 +929,6 @@ export function mountFullPapersVault(container, opts = {}) {
 
 export function renderFullPapersModule(root) {
   mountFullPapersVault(root, {
-    heading: "Complete 10-Year PYQ Papers & Multi-Company Archive (102 Papers • 6,544 Questions)",
+    heading: "Complete 10-Year PYQ Papers & Multi-Company Archive (105 Papers • 6,637 Questions)",
   });
 }

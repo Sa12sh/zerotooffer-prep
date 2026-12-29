@@ -656,7 +656,7 @@ export function renderMockExamModule(root) {
 
     if (lobbyTab === "vault") {
       mountFullPapersVault(body, {
-        heading: "Complete 10-Year PYQ Papers & Multi-Company Question Vault (102 Papers • 6,544 Questions)",
+        heading: "Complete 10-Year PYQ Papers & Multi-Company Question Vault (105 Papers • 6,637 Questions)",
       });
       return;
     }
@@ -675,7 +675,7 @@ export function renderMockExamModule(root) {
             <div class="row-wrap">
               <button type="button" class="btn-primary start-mock-btn" data-pid="${recommendedPaper.id}" data-mode="exam">👉 Start Stage ${recommendedPaper.ladderStep} Timed</button>
               <button type="button" class="btn-secondary start-mock-btn" data-pid="${recommendedPaper.id}" data-mode="study">Study Mode First</button>
-              <button type="button" class="btn-secondary" id="open-full-96-vault-btn">📚 Full 102-Paper Vault (6,544 Qs) →</button>
+              <button type="button" class="btn-secondary" id="open-full-96-vault-btn">📚 Full 105-Paper Vault (6,637 Qs) →</button>
             </div>
           </div>
 

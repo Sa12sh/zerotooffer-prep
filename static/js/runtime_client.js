@@ -1008,7 +1008,7 @@ Return JSON with optionBreakdown array in exact option order A..D, where each it
       return { ok: false, error: err.message };
     }
   }
-  return { ok: false, error: "Open 'API Keys & AI Setup' in the sidebar to paste & test your free Gemini API key and unlock custom per-option autopsies on all 6,544 archive questions." };
+  return { ok: false, error: "Open 'API Keys & AI Setup' in the sidebar to paste & test your free Gemini API key and unlock custom per-option autopsies on all 6,637 archive questions." };
 }
 
 export async function autoSyncStatusSmart(progress) {

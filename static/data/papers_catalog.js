@@ -710,6 +710,54 @@ export const FULL_PAPERS_CATALOG = [
     ]
   },
   {
+    "id": "CG-COMM-28Q-SET3",
+    "track": "capgemini",
+    "title": "Capgemini Communication Assessment (Set C • 2025-26 Client & Live Mock)",
+    "subtitle": "6 Sections · 28 Fresh Questions · 60 Minutes (10 Verbal + 6 SAR + 4 RC + 4 Listening + 2 Writing + 2 Spoken)",
+    "year": "2025-2026",
+    "company": "Capgemini",
+    "questionCount": 28,
+    "durationMinutes": 60,
+    "negativeMarking": false,
+    "tags": [
+      "6-Section Comm",
+      "28 Qs • 60m",
+      "SAR & Spoken"
+    ]
+  },
+  {
+    "id": "CG-GITHUB-PDF-ARCHIVE",
+    "track": "capgemini",
+    "title": "Capgemini GitHub PDFs Archive: Classic Quant, LR & Puzzles (35 Qs)",
+    "subtitle": "Extracted & Verified from rajeevranjancom GitHub PDFs (Aptitude-Test, cg-pp, cap-gemini-pp)",
+    "year": "2016-2020",
+    "company": "Capgemini",
+    "questionCount": 35,
+    "durationMinutes": 45,
+    "negativeMarking": false,
+    "tags": [
+      "GitHub PDFs",
+      "2016–2020",
+      "Quant & Logic"
+    ]
+  },
+  {
+    "id": "CG-INTERVIEW-TECH-HR",
+    "track": "capgemini",
+    "title": "Capgemini Rounds 2–5: Coding, Technical Deep-Dive, Manager & HR (30 PYQs)",
+    "subtitle": "DSA Coding Classics + C/OOPs/DBMS/SQL/OS + Hiring Manager & HR Logs (2022–2026)",
+    "year": "2023-2026",
+    "company": "Capgemini",
+    "questionCount": 30,
+    "durationMinutes": 45,
+    "negativeMarking": false,
+    "tags": [
+      "Rounds 2–5",
+      "Tech + Coding + HR",
+      "GitHub Logs"
+    ]
+  },
+  {
     "id": "CG-COMM-STAGE1-112",
     "track": "capgemini",
     "title": "Capgemini Stage 1: English Communication Complete Bank (112 Qs)",

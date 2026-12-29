@@ -144,7 +144,7 @@ export function mountDueReviewQueue(container, opts = {}) {
         <div class="card stack-sm">
           <span class="badge green">ALL CAUGHT UP TODAY</span>
           <h3 style="margin:4px 0 0;">Zero ${mode === "mistakes" ? "Past Quiz Mistakes" : "Due Cards"} Left Right Now!</h3>
-          <p class="muted" style="margin:0; font-size:0.86rem;">Whenever you miss a question anywhere across Aptitude, Reasoning, Verbal, Capgemini, GATE, or the 102-paper Vault, it automatically lands right here for spaced recall.</p>
+          <p class="muted" style="margin:0; font-size:0.86rem;">Whenever you miss a question anywhere across Aptitude, Reasoning, Verbal, Capgemini, GATE, or the 105-paper Vault, it automatically lands right here for spaced recall.</p>
           <div class="row-wrap">
             <button type="button" class="btn-primary btn-sm" id="ar-go-vocab">Practice More Vocab Cards</button>
             <button type="button" class="btn-secondary btn-sm" id="ar-go-pairs">Drill Confusable Word Pairs →</button>

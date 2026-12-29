@@ -1176,6 +1176,659 @@ Software Engineer`,
       },
     ],
   },
+  {
+    id: "CG-COMM-28Q-SET3",
+    label: "Set C • 2025–2026 Client & Live Mock",
+    subtitle: "6 Sections · 28 Fresh Questions · 60 Minutes • Complete Verbal, SAR, RC, Listening, Email Writing & Spoken",
+    year: "2025-2026",
+    verbal: [
+      {
+        id: "cgc-v1",
+        topic: "Error Spotting • Dangling Modifier",
+        question: "Identify the sentence that corrects the dangling modifier without changing meaning:\n\"Having audited the staging telemetry logs, the memory leak was isolated before release.\"",
+        options: [
+          "Having audited the staging telemetry logs, the memory leak was isolated before release.",
+          "Having audited the staging telemetry logs, the SRE team isolated the memory leak before release.",
+          "After auditing the staging telemetry logs, the memory leak had been isolated prior to release.",
+          "The memory leak, having audited the staging telemetry logs, was isolated before release.",
+        ],
+        answerIndex: 1,
+        explanation: "The introductory participial phrase 'Having audited the staging telemetry logs' MUST be immediately followed by the human agent who performed the auditing ('the SRE team'), not 'the memory leak'.",
+        optionBreakdown: [
+          { why: "Original dangling modifier implies the memory leak itself audited the telemetry logs.", whenToUse: "Never place a passive nonhuman object right after an active 'Having done X' modifier.", example: "Bad: Walking into the room, the whiteboard caught my eye." },
+          { why: "Places 'the SRE team' (the true doer of 'having audited') right after the comma in crisp active voice.", whenToUse: "Always put the agent performing the opening participle action as the main clause subject.", example: "Having verified the checksum, the engineer deployed the artifact." },
+          { why: "Still leaves 'the memory leak' as the implied subject of 'auditing'.", whenToUse: "Wrong whenever an inanimate noun sits immediately after 'After + -ing'.", example: "Use passive 'After being audited' or name the person." },
+          { why: "Makes the sentence absurd by asserting the memory leak performed the audit.", whenToUse: "Never attach 'having audited' directly to an artifact or bug.", example: "Incorrect subject-participle pairing." },
+        ],
+      },
+      {
+        id: "cgc-v2",
+        topic: "Sentence Correction • Comparative Idiom",
+        question: "Choose the most accurate replacement for the underlined phrase:\n\"Our automated regression suite executes faster than any testing tool used by the legacy vendor.\"",
+        options: [
+          "faster than any testing tool",
+          "more faster than any other testing tool",
+          "faster than any other testing tool",
+          "so fast as any testing tool",
+        ],
+        answerIndex: 2,
+        explanation: "When comparing one item against other members within the same category ('testing tools'), include 'other' ('any other testing tool') so the suite isn't illogically compared against itself.",
+        optionBreakdown: [
+          { why: "If the automated regression suite IS a testing tool, omitting 'other' implies it executes faster than itself.", whenToUse: "Omit 'other' only when comparing items across completely disjoint categories (e.g., faster than any manual spreadsheet).", example: "Python is simpler than any assembly language." },
+          { why: "Double comparative ('more faster') is strictly ungrammatical in standard English.", whenToUse: "Use '-er' for short adjectives ('faster') OR 'more' for multi-syllable adjectives ('more reliable'), never both.", example: "This query runs faster, not more faster." },
+          { why: "Correctly uses comparative 'faster' plus 'any other' to exclude the suite itself from the comparison group.", whenToUse: "Use 'any other + singular noun' whenever an item is compared to peers in the same class.", example: "This node is cleaner than any other node in the cluster." },
+          { why: "Incorrectly replaces 'than' comparison with 'so ... as' without a negative verb ('not so fast as').", whenToUse: "Reserve 'so/as ... as' for equality comparisons, never unnegated inequalities.", example: "The legacy script is not as fast as the new worker." },
+        ],
+      },
+      {
+        id: "cgc-v3",
+        topic: "Grammar • Inversion & Correlatives",
+        question: "Complete the sentence idiomatically:\n\"Scarcely had the migration script completed _______ the monitoring dashboard turned green.\"",
+        options: [
+          "than",
+          "when",
+          "then",
+          "until",
+        ],
+        answerIndex: 1,
+        explanation: "Fixed correlative rule: 'Scarcely / Hardly ... when', whereas 'No sooner ... than'.",
+        optionBreakdown: [
+          { why: "'than' pairs ONLY with 'No sooner' (comparative '-er' -> 'than').", whenToUse: "Use 'No sooner had X happened than Y occurred.'", example: "No sooner had we merged than CI started." },
+          { why: "Exact correlative partner for 'Scarcely had ...' and 'Hardly had ...' indicating immediate sequence.", whenToUse: "Pair 'Scarcely had [past participle]' or 'Hardly had [past participle]' with 'when'.", example: "Hardly had the alert fired when on-call acknowledged it." },
+          { why: "'then' is a time adverb, not a correlative conjunction after 'Scarcely'.", whenToUse: "Use 'then' between sequential clauses like 'First build, then deploy.'", example: "Wait for green checks, then merge." },
+          { why: "'until' implies waiting through a continuous gap, conflicting with 'Scarcely had' immediacy.", whenToUse: "Use 'until' after negative continuity verbs ('didn't stabilize until').", example: "We waited until tests finished." },
+        ],
+      },
+      {
+        id: "cgc-v4",
+        topic: "Vocabulary • Precise Context Fit",
+        question: "Select the word that best fits the sentence:\n\"Because every database query is logged immutably, auditors can verify financial ledger entries without _______ ambiguity.\"",
+        options: [
+          "residual",
+          "redundant",
+          "reticent",
+          "reclusive",
+        ],
+        answerIndex: 0,
+        explanation: "'Residual ambiguity' means lingering or remaining doubt left over after verification controls have run.",
+        optionBreakdown: [
+          { why: "Means remaining or left over after mitigation — standard risk and engineering collocation with 'ambiguity' or 'risk'.", whenToUse: "Use for tiny leftover error, risk, or ambiguity after controls apply.", example: "TLS 1.3 eliminates residual downgrade exposure." },
+          { why: "Means unnecessary repetition or backup duplication, which weakens 'ambiguity' here.", whenToUse: "Use for repeated wording or spare failover hardware.", example: "Remove redundant parameters from the API spec." },
+          { why: "Refers to people who are reluctant to speak openly, never abstract ambiguity.", whenToUse: "Describe a shy speaker, not telemetry ambiguity.", example: "A reticent interviewee needs gentle follow-up cues." },
+          { why: "Describes someone seeking solitude away from society.", whenToUse: "Applies only to isolated people/lifestyles.", example: "A reclusive researcher working offline." },
+        ],
+      },
+      {
+        id: "cgc-v5",
+        topic: "Grammar • Gerund Possessive Case",
+        question: "Choose the formally preferred corporate sentence:",
+        options: [
+          "The client appreciated him sharing the benchmark report early.",
+          "The client appreciated his sharing the benchmark report early.",
+          "The client appreciated he sharing the benchmark report early.",
+          "The client appreciated him to share the benchmark report early.",
+        ],
+        answerIndex: 1,
+        explanation: "In formal business grammar exams (CoCubes / Superset), a gerund ('sharing') acting as the object of 'appreciated' takes a possessive determiner ('his', 'my', 'their'), NOT 'him'.",
+        optionBreakdown: [
+          { why: "Colloquial object pronoun 'him' treats 'sharing' like a participle modifying the person rather than appreciating the act of sharing.", whenToUse: "Avoid in formal placement grammar tests when the action itself is appreciated.", example: "Informal speech vs formal written exam standard." },
+          { why: "Uses possessive pronoun 'his' before the gerund 'sharing', making the action ('his sharing') the clean grammatical object.", whenToUse: "Pair 'my / his / her / our / their' with '-ing' gerunds in formal writing.", example: "We value your completing the audit ahead of schedule." },
+          { why: "Nominative 'he' cannot stand immediately before a gerund object.", whenToUse: "Subject pronoun 'he' belongs only as subject of a finite verb.", example: "He shared the report early." },
+          { why: "'appreciate' does not take the pattern 'someone to share'.", whenToUse: "Use infinitive phrases with verbs like 'asked him to share', never 'appreciated'.", example: "We asked him to share the benchmark." },
+        ],
+      },
+      {
+        id: "cgc-v6",
+        topic: "Conciseness • Removing Redundancy",
+        question: "Which sentence removes redundancy cleanly while retaining full business meaning?",
+        options: [
+          "Please repeat back again the exact same deployment checklist to every new intern.",
+          "In the final outcome at the end, the committee reached a consensus of opinion.",
+          "Please share the verified deployment checklist with every incoming intern.",
+          "Both teams collaborated together in unison on the mutual joint proposal.",
+        ],
+        answerIndex: 2,
+        explanation: "'Repeat back again', 'exact same', 'final outcome at the end', 'consensus of opinion', and 'collaborated together in unison' are classic tautologies tested in corporate communication rounds.",
+        optionBreakdown: [
+          { why: "Redundant stack: 'repeat' already includes 'again', and 'exact same' is wordy.", whenToUse: "Never write 'repeat again' or 'revert back'.", example: "Please repeat the checklist step." },
+          { why: "Double redundancy: outcomes are final and 'consensus' already means shared opinion.", whenToUse: "Write 'Ultimately, the committee reached consensus.'", example: "They reached consensus after testing." },
+          { why: "Zero bloat: active verb ('share'), clear noun phrase ('verified deployment checklist'), crisp audience.", whenToUse: "Always pick the concise, active option free of pleonasms.", example: "Share the updated runbook with the team." },
+          { why: "Four-way redundancy ('collaborated' + 'together' + 'unison' + 'mutual joint').", whenToUse: "'Collaborated on the joint proposal' already covers all meaning cleanly.", example: "Engineering and QA collaborated cleanly." },
+        ],
+      },
+      {
+        id: "cgc-v7",
+        topic: "Prepositions & Fixed Phrases",
+        question: "Select the grammatically sound sentence:",
+        options: [
+          "Our cloud deployment strictly complies to all GDPR encryption standards.",
+          "Our cloud deployment strictly complies with all GDPR encryption standards.",
+          "Our cloud deployment strictly complies for all GDPR encryption standards.",
+          "Our cloud deployment strictly complies over all GDPR encryption standards.",
+        ],
+        answerIndex: 1,
+        explanation: "The verb 'comply' ALWAYS takes the preposition 'with' ('comply with rules/standards'), never 'to'. (Notice the noun 'compliance' also pairs with 'with', whereas 'adhere' pairs with 'to'.)",
+        optionBreakdown: [
+          { why: "Common Indian-English distractor: confuses 'adhere to' with 'comply to'.", whenToUse: "Use 'to' after 'adhere' or 'conform', NEVER after 'comply'.", example: "Adhere to policy / conform to schema." },
+          { why: "Standard idiomatic pair: 'comply with' standards, laws, or requests.", whenToUse: "Use 'with' whenever the verb is 'comply' or noun is 'compliance'.", example: "All nodes comply with zero-trust rules." },
+          { why: "'comply for' is unidiomatic in technical and legal prose.", whenToUse: "Do not follow 'comply' with 'for'.", example: "Invalid collocation." },
+          { why: "'comply over' conveys no standard relationship.", whenToUse: "Avoid pairing 'comply' with spatial prepositions.", example: "Invalid collocation." },
+        ],
+      },
+      {
+        id: "cgc-v8",
+        topic: "Voice & Agreement • Collective Nouns",
+        question: "Choose the sentence where pronoun and verb agree cleanly in formal American/global business English:\n\"The security committee _______ finalized _______ quarterly password policy.\"",
+        options: [
+          "have / their",
+          "has / its",
+          "has / their",
+          "are / its",
+        ],
+        answerIndex: 1,
+        explanation: "When a collective noun ('the security committee') acts as a single unified body issuing one policy, use singular verb ('has') + singular pronoun ('its').",
+        optionBreakdown: [
+          { why: "Plural 'have / their' implies individual committee members acted separately, conflicting with issuing ONE unified quarterly policy.", whenToUse: "Use plural only if members explicitly disagree or act individually (usually rewritten as 'committee members have').", example: "The committee members have submitted their separate reviews." },
+          { why: "Clean singular collective agreement: 'has' + 'its' matches unified action cleanly.", whenToUse: "Default choice on placement grammar tests for 'team / jury / committee / board' acting as one entity.", example: "The engineering board has published its roadmap." },
+          { why: "Mismatches singular verb ('has') with plural pronoun ('their') inside the same clause.", whenToUse: "Never mix singular verb + plural possessive for the exact same subject.", example: "Bad: The company has released their earnings." },
+          { why: "Plural verb 'are' clashes with 'finalized' past participle without passive sense and pairs incoherently with singular 'its'.", whenToUse: "Do not mix plural auxiliary with singular pronoun.", example: "Invalid agreement." },
+        ],
+      },
+      {
+        id: "cgc-v9",
+        topic: "Sentence Ordering • Para-Jumble Logic",
+        question: "Arrange the 4 sentences into a coherent technical update:\nP: Consequently, customer checkouts failed intermittently during peak traffic.\nQ: Before Friday's sale, our team scaled checkout replicas from two to six pods.\nR: However, the shared Redis session store still sat behind a single uncached endpoint.\nS: Adding read-through replicas later resolved the timeout completely.",
+        options: [
+          "Q - R - P - S",
+          "P - Q - R - S",
+          "Q - P - R - S",
+          "R - Q - P - S",
+        ],
+        answerIndex: 0,
+        explanation: "Q introduces the initial scaling action -> R introduces the hidden bottleneck ('However, Redis still sat behind a single endpoint') -> P explains the consequence ('Consequently, checkouts failed') -> S concludes with the fix ('resolved the timeout').",
+        optionBreakdown: [
+          { why: "Follows exact chronological cause-bottleneck-impact-resolution arc (Action Q -> Contrast R -> Effect P -> Resolution S).", whenToUse: "Look for contrast connectors ('However') after baseline setup and causal links ('Consequently') after the flaw.", example: "Action -> Hidden flaw -> Symptom -> Fix." },
+          { why: "Starts abruptly with 'Consequently' before any cause is introduced.", whenToUse: "Never open a paragraph with 'Consequently' or 'Therefore'.", example: "Illogical opening." },
+          { why: "Jumps from scaling pods (Q) directly to failures (P) without naming the bottleneck (R) that explains 'Consequently'.", whenToUse: "Check that 'However' explains WHY scaling didn't suffice before 'Consequently' states failure.", example: "Missing middle link." },
+          { why: "Opens with 'However' — a contrast word requiring a prior statement to contrast against.", whenToUse: "Hold contrast markers ('However / Yet') until a baseline action exists.", example: "Cannot start with 'However'." },
+        ],
+      },
+      {
+        id: "cgc-v10",
+        topic: "Subjunctive Mood • Formal Policy",
+        question: "Choose the sentence that correctly applies the mandative subjunctive mood:",
+        options: [
+          "The compliance lead insisted that every production change is peer-reviewed prior to merge.",
+          "The compliance lead insisted that every production change be peer-reviewed prior to merge.",
+          "The compliance lead insisted that every production change was being peer-reviewed prior to merge.",
+          "The compliance lead insisted that every production change to be peer-reviewed prior to merge.",
+        ],
+        answerIndex: 1,
+        explanation: "Verbs/adjectives of command or recommendation ('insist that', 'recommend that', 'essential that') trigger the base subjunctive verb ('be', not 'is' or 'was').",
+        optionBreakdown: [
+          { why: "'is' uses indicative mood instead of formal subjunctive 'be' after 'insisted that'.", whenToUse: "Standard US/corporate tests prefer base subjunctive after 'insist/require/mandate that'.", example: "Policy requires that keys be rotated." },
+          { why: "Uses exact base-form passive subjunctive ('be peer-reviewed') after 'insisted that ...'.", whenToUse: "After 'insist/suggest/recommend/crucial + that + subject', always use bare infinitive ('be', 'submit', 'verify').", example: "The lead requested that the developer stay on call." },
+          { why: "Past progressive violates mandative policy framing and breaks subjunctive rule.", whenToUse: "Reserve 'was being' for past continuous factual reporting without 'insist'.", example: "The patch was being tested." },
+          { why: "Ungrammatical blend adding 'to' before 'be' inside a 'that' finite clause.", whenToUse: "Never put 'that [subject] to be' — either use 'that [subject] be' or 'for [subject] to be'.", example: "Bad: insisted that he to be present." },
+        ],
+      },
+    ],
+    sar: [
+      {
+        id: "cgc-sar1",
+        topic: "SAR • Friday Production Hotfix Pressure",
+        question: "At 6:15 PM Friday, a client manager urges you to push an untested one-line configuration hotfix directly into production without waiting for the 20-minute automated regression suite. What is your best response?",
+        options: [
+          "Push the change silently so the manager sees fast responsiveness before the weekend.",
+          "Acknowledge the urgency, explain that a 20-minute automated sanity suite prevents a wider weekend outage, trigger the pipeline immediately, and commit to sharing status right after checks pass.",
+          "Refuse bluntly over Slack and state policy forbids Friday deployments altogether.",
+          "Deploy it only if a peer verbally agrees in DM without logging a ticket.",
+        ],
+        answerIndex: 1,
+        explanation: "Optimal SAR behavior combines customer empathy/speed ('trigger pipeline right now') with non-negotiable engineering safety governance and clear ETA commitment.",
+        optionBreakdown: [
+          { why: "Bypassing automated checks risks severe production breakage and breaks audit compliance.", whenToUse: "Never skip validation checks silently under schedule pressure.", example: "A 1-line typo once crashed payment webhooks." },
+          { why: "Respects client urgency while keeping objective guardrails intact and committing to a concrete 20-minute timeline.", whenToUse: "Always pair safety guardrails with immediate constructive action and clear communication.", example: "Triggering CI now; will update you at 6:35 PM." },
+          { why: "Blunt refusal without offering a fast path forward comes across as unhelpful and defensive.", whenToUse: "Always pair 'no/wait' with 'here is the fastest safe path'.", example: "Offer exact timeline rather than flat refusal." },
+          { why: "Verbal DM shortcuts still lack regression verification and violate audit traceability.", whenToUse: "Never trade automated test coverage for informal peer DMs.", example: "Always run documented pipeline gates." },
+        ],
+      },
+      {
+        id: "cgc-sar2",
+        topic: "SAR • Credit Sharing & Standup Integrity",
+        question: "During a client demo, a teammate presents an optimization script you largely debugged overnight as 'something I built over the weekend' without mentioning your contribution. How do you react?",
+        options: [
+          "Interrupt mid-demo to demand credit in front of the client.",
+          "Stay professional during the client call, add concise technical value if asked, and speak privately with your teammate afterward—sharing commit history calmly with your lead only if a pattern persists.",
+          "Say nothing to anyone, stop sharing notes with the team, and complain in an informal chat.",
+          "Email the client right after the call listing everything your teammate got wrong.",
+        ],
+        answerIndex: 1,
+        explanation: "Clients expect a unified delivery team on calls; handling interpersonal credit privately first shows maturity while preserving factual audit trails if needed later.",
+        optionBreakdown: [
+          { why: "Publicly arguing in front of a client embarrasses the company and distracts from project value.", whenToUse: "Never air internal credit disputes live on client demos.", example: "Protect client trust first; resolve internally second." },
+          { why: "Demonstrates poise under pressure, protects client experience, and addresses the coworker directly and constructively before escalating.", whenToUse: "Always address peer credit misunderstandings 1-on-1 first unless systemic behavior harms reviews.", example: "Private 5-minute sync clarifies ownership calmly." },
+          { why: "Passive retaliation damages future sprints while letting misattribution become habit.", whenToUse: "Avoid silent resentment or gossip.", example: "Communicate directly rather than withdrawing." },
+          { why: "Sending client emails attacking a teammate breaks professional ethics and team credibility.", whenToUse: "Never drag clients into internal peer conflicts.", example: "Escalate internally through lead if unresolved." },
+        ],
+      },
+      {
+        id: "cgc-sar3",
+        topic: "SAR • Onboarding Struggling New Hire",
+        question: "You notice a newly joined fresher on your Capgemini module has been stuck on a local Docker environment error for nearly two days without asking for help during standup. What should you do?",
+        options: [
+          "Wait until they ask explicitly so they learn independent debugging.",
+          "Point out in public standup that their ticket hasn't moved in two days.",
+          "Reach out privately for a friendly 15-minute pair-debugging session, fix the blocker together, and share a brief setup FAQ note so future joiners avoid it.",
+          "Reassign their ticket to yourself without informing them.",
+        ],
+        answerIndex: 2,
+        explanation: "High-scoring CAP/Exceller SAR choices prioritize psychological safety, proactive mentorship, and systemic documentation (fixing both today's blocker and tomorrow's onboarding).",
+        optionBreakdown: [
+          { why: "Letting a fresher stay silently blocked for 48+ hours hurts both sprint velocity and morale.", whenToUse: "Let teammates try briefly (1–2h), not burn two full sprint days silently.", example: "Proactive check-ins save whole sprint days." },
+          { why: "Publicly calling out a struggling fresher damages trust and makes them even less likely to speak up.", whenToUse: "Praise in public, coach privately.", example: "Avoid public shaming in standups." },
+          { why: "Combines empathy, rapid unblocking (15-min pairing), and team-wide reuse (FAQ doc).", whenToUse: "Pick answers that unblock people privately AND document fixes for the whole team.", example: "Updated README onboarding tips for next batch." },
+          { why: "Stealing tickets without dialogue strips learning opportunity and confuses ownership.", whenToUse: "Reassign only with lead alignment and teammate discussion.", example: "Mentor first, rebalance workload transparently." },
+        ],
+      },
+      {
+        id: "cgc-sar4",
+        topic: "SAR • Ambiguous Requirement Before Dev Freeze",
+        question: "Two hours before development sprint freeze, you notice an API payload rule in the user story contradicts an earlier compliance email from the client's security lead. What is your best step?",
+        options: [
+          "Code what seems easier and wait for QA to raise a defect next week.",
+          "Send a concise written message tagging both the Product Owner and Tech Lead showing the exact conflict, propose the compliant default option, and ask for sign-off before freeze.",
+          "Pause all work on the sprint completely until next week's grooming session.",
+          "Ask another junior developer what they think and silently implement their guess.",
+        ],
+        answerIndex: 1,
+        explanation: "Surfacing written ambiguity early with a concrete compliant recommendation protects audit security and keeps sprint velocity moving.",
+        optionBreakdown: [
+          { why: "Deliberately shipping known security contradictions wastes QA time and creates audit risk.", whenToUse: "Never defer known spec/compliance clashes into QA.", example: "Catch contradictions before coding freezes." },
+          { why: "Takes ownership: surfaces evidence, loops in decision-makers (PO + Lead), and presents a solution rather than just an open problem.", whenToUse: "Bring decision-makers a comparison + recommended compliant choice cleanly.", example: "Option A vs Compliance Note; recommending Option B." },
+          { why: "Stopping everything without proactive escalation stalls unrelated sprint tasks unnecessarily.", whenToUse: "Keep parallel tasks moving while awaiting fast sign-off.", example: "Work unblocked subtasks while escalating decision." },
+          { why: "Junior guesses cannot override documented client security rules.", whenToUse: "Always confirm compliance rules with PO/security lead.", example: "Never rely on unverified rumor for spec." },
+        ],
+      },
+      {
+        id: "cgc-sar5",
+        topic: "SAR • Informal Scope Creep Request",
+        question: "After sprint planning is locked, a client stakeholder drops an informal Teams message asking you to 'quickly add a custom CSV analytics export button by Wednesday — no need to bother your Scrum Master.' How should you handle it?",
+        options: [
+          "Build it quietly over two evenings to build personal rapport with the client.",
+          "Reply politely that you would be glad to help, explain that all scope changes go through the Scrum Master/PM for capacity estimation and QA scheduling, and loop them in transparently.",
+          "Ignore the Teams message completely until the next retro.",
+          "Tell the stakeholder the team refuses ad-hoc requests.",
+        ],
+        answerIndex: 1,
+        explanation: "Undocumented 'off-book' scope hurts sprint predictability, skips QA coverage, and sets unsustainable precedent. Transparent process redirection + warm tone is ideal.",
+        optionBreakdown: [
+          { why: "Hidden extra work steals time from committed sprint goals and ships untested UI without QA cycles.", whenToUse: "Avoid unlogged side commitments that undermine delivery predictability.", example: "Even small exports require regression checks." },
+          { why: "Maintains client warmth while honoring agile governance, capacity planning, and QA scheduling.", whenToUse: "Say yes constructively through official triage/PM channels.", example: "Happy to prioritize once logged in Jira!" },
+          { why: "Ghosting stakeholders breeds frustration and poor client satisfaction scores.", whenToUse: "Always reply promptly and transparently.", example: "Respond within a few hours." },
+          { why: "Sounding rigid without explaining capacity/QA benefit strains client relationships.", whenToUse: "Frame process around quality and reliable timelines.", example: "Explain how tracking protects QA readiness." },
+        ],
+      },
+      {
+        id: "cgc-sar6",
+        topic: "SAR • Repeated Post-Demo Build Flakiness",
+        question: "Your module works on every developer's laptop, yet two consecutive weekly demos failed because staging environment secrets were misaligned. What action prevents a third recurrence?",
+        options: [
+          "Blame the infrastructure team during the next weekly status call.",
+          "Take pre-demo screenshots on your laptop as a backup slide only.",
+          "Write an automated pre-demo staging health check script and checklist verifying environment variables 24 hours before every client call.",
+          "Ask developers to hardcode fallback demo keys inside application code temporarily.",
+        ],
+        answerIndex: 2,
+        explanation: "Proactive systemic automation (24h pre-flight verification + config parity checks) prevents repeat demo failures instead of finger-pointing or insecure hacks.",
+        optionBreakdown: [
+          { why: "Blaming another team after two identical failures fixes zero root causes.", whenToUse: "Focus on engineering safeguards rather than blame.", example: "Own shared release reliability." },
+          { why: "Screenshots only mask broken staging deployments without fixing environment drift.", whenToUse: "Screenshots are a fallback visual aid, never a fix for broken staging.", example: "Fix the staging health check." },
+          { why: "Eliminates human forgetfulness systematically through repeatable CI/pre-flight validation.", whenToUse: "Pick answers that turn recurring incidents into automated preventive checks.", example: "24h automated smoke pipeline before demo." },
+          { why: "Hardcoding credentials in source code violates basic security hygiene.", whenToUse: "NEVER commit or hardcode secrets in repo code.", example: "Use env validation without committing keys." },
+        ],
+      },
+    ],
+    rc: [
+      {
+        id: "cgc-rc1",
+        topic: "Reading Comprehension • Main Idea",
+        passage:
+          "Over the past three years, enterprise software consultancies have adopted AI coding assistants across starter scaffolding, unit-test boilerplate, and legacy code explanation. Early productivity studies showed developers completed isolated tasks noticeably faster; however, longer-term maintenance audits revealed a subtler risk. When junior engineers accepted multi-file suggestions without tracing edge-case inputs or security permissions, subtle defects shifted downstream into late integration testing, where fixing them cost roughly four times more effort than catching them during initial design. Consequently, leading engineering organizations now treat AI tools as high-speed drafting partners paired with mandatory human invariant checks, automated static security scans, and strict reviewer accountability.",
+        question: "Which statement best captures the central idea of the passage?",
+        options: [
+          "AI coding assistants slow down initial software scaffolding and should be banned from enterprise teams.",
+          "AI coding assistants accelerate early drafting but require structured human review and automated security checks to prevent costly downstream defects.",
+          "Junior engineers are no longer needed for integration testing once AI tools generate unit-test boilerplate.",
+          "Static security scans alone guarantee defect-free legacy software migrations.",
+        ],
+        answerIndex: 1,
+        explanation: "The passage balances fast early drafting against downstream integration defects, concluding that human invariant checks + static security scans make AI assistants effective.",
+        optionBreakdown: [
+          { why: "Directly contradicts the text ('completed isolated tasks noticeably faster' and treated as 'drafting partners').", whenToUse: "Avoid extreme 'should be banned' options unsupported by evidence.", example: "Look for balanced nuance." },
+          { why: "Synthesizes both halves accurately: speed gains + late-stage defect risk + structured governance.", whenToUse: "Choose the main idea that covers BOTH the premise and the 'Consequently...' conclusion.", example: "Balanced thesis captures the full arc." },
+          { why: "Misrepresents the passage — unreviewed boilerplate actually increased integration testing burden.", whenToUse: "Verify causality direction in detail questions.", example: "Re-read 'subtle defects shifted downstream'." },
+          { why: "Overstates static scans ('alone guarantee'), whereas the text requires pairing with human invariant checks.", whenToUse: "Watch out for absolute words like 'alone' or 'always'.", example: "Multiple safeguards work together." },
+        ],
+      },
+      {
+        id: "cgc-rc2",
+        topic: "Reading Comprehension • Specific Detail",
+        passage:
+          "Over the past three years, enterprise software consultancies have adopted AI coding assistants across starter scaffolding, unit-test boilerplate, and legacy code explanation. Early productivity studies showed developers completed isolated tasks noticeably faster; however, longer-term maintenance audits revealed a subtler risk. When junior engineers accepted multi-file suggestions without tracing edge-case inputs or security permissions, subtle defects shifted downstream into late integration testing, where fixing them cost roughly four times more effort than catching them during initial design. Consequently, leading engineering organizations now treat AI tools as high-speed drafting partners paired with mandatory human invariant checks, automated static security scans, and strict reviewer accountability.",
+        question: "According to the maintenance audits described in the passage, why did overall fixing effort rise when multi-file suggestions were accepted uncritically?",
+        options: [
+          "License fees for enterprise AI assistants quadrupled during the audit year.",
+          "Defects migrated into late integration testing, where remediation took roughly four times the effort of early design detection.",
+          "AI assistants refused to explain legacy code structures accurately.",
+          "Senior reviewers were removed from pull request approvals.",
+        ],
+        answerIndex: 1,
+        explanation: "Line 4 explicitly states: 'subtle defects shifted downstream into late integration testing, where fixing them cost roughly four times more effort than catching them during initial design.'",
+        optionBreakdown: [
+          { why: "Outsider detail: license fees are never mentioned anywhere in the passage.", whenToUse: "Reject choices introducing financial topics absent from the text.", example: "Stick strictly to text evidence." },
+          { why: "Direct paraphrase of the 'subtle defects shifted downstream... cost roughly four times more effort' sentence.", whenToUse: "Match 'why effort rose' directly to stated mechanism in the text.", example: "Late integration catches cost 4x design fixes." },
+          { why: "Contradicts text which lists 'legacy code explanation' as a standard AI adoption area without saying it refused.", whenToUse: "Check polarity vs actual claims.", example: "Legacies were an adoption use case." },
+          { why: "Author mentions strict reviewer accountability rather than removing senior reviewers.", whenToUse: "Avoid fabricating policies not written.", example: "Review accountability increased." },
+        ],
+      },
+      {
+        id: "cgc-rc3",
+        topic: "Reading Comprehension • Contextual Vocabulary",
+        passage:
+          "Over the past three years, enterprise software consultancies have adopted AI coding assistants across starter scaffolding, unit-test boilerplate, and legacy code explanation. Early productivity studies showed developers completed isolated tasks noticeably faster; however, longer-term maintenance audits revealed a subtler risk. When junior engineers accepted multi-file suggestions without tracing edge-case inputs or security permissions, subtle defects shifted downstream into late integration testing, where fixing them cost roughly four times more effort than catching them during initial design. Consequently, leading engineering organizations now treat AI tools as high-speed drafting partners paired with mandatory human invariant checks, automated static security scans, and strict reviewer accountability.",
+        question: "In this passage, what is the closest meaning of 'subtler' in the phrase 'revealed a subtler risk'?",
+        options: [
+          "Complete and catastrophic",
+          "Immediate and financially trivial",
+          "Less obvious on first glance yet consequential over time",
+          "Strictly Hardware-level",
+        ],
+        answerIndex: 2,
+        explanation: "'Subtler risk' contrasts against obvious immediate speed wins: it was less visible during fast isolated coding, yet emerged meaningfully during long-term maintenance audits.",
+        optionBreakdown: [
+          { why: "Opposite of 'subtle', which denotes understated/hard-to-spot rather than loud catastrophe.", whenToUse: "Distinguish 'subtle' from 'catastrophic'.", example: "A subtle edge case vs crash." },
+          { why: "Fails both halves — audits uncovered 4x cost downstream, not trivial impact.", whenToUse: "Check surrounding context clues ('4x cost').", example: "Downstream cost proves significance." },
+          { why: "Accurately defines 'subtle' in an engineering-audit contrast ('early studies fast; however, longer-term audits revealed...').", whenToUse: "Read contrast transitions ('however') carefully to infer meaning.", example: "Less obvious initially, significant over time." },
+          { why: "Passage deals strictly with software scaffolding, testing, and security permissions.", whenToUse: "Verify domain fit.", example: "Software logic, not hardware." },
+        ],
+      },
+      {
+        id: "cgc-rc4",
+        topic: "Reading Comprehension • Author's Recommendation",
+        passage:
+          "Over the past three years, enterprise software consultancies have adopted AI coding assistants across starter scaffolding, unit-test boilerplate, and legacy code explanation. Early productivity studies showed developers completed isolated tasks noticeably faster; however, longer-term maintenance audits revealed a subtler risk. When junior engineers accepted multi-file suggestions without tracing edge-case inputs or security permissions, subtle defects shifted downstream into late integration testing, where fixing them cost roughly four times more effort than catching them during initial design. Consequently, leading engineering organizations now treat AI tools as high-speed drafting partners paired with mandatory human invariant checks, automated static security scans, and strict reviewer accountability.",
+        question: "How do leading engineering organizations currently position AI assistants in their workflow?",
+        options: [
+          "As autonomous deployment approvers bypassing security scans",
+          "As drafting partners backed by human invariant verification, static scans, and accountable code reviewers",
+          "Only for rewriting documentation after product launch",
+          "Strictly for isolated single-file scripts with no unit tests",
+        ],
+        answerIndex: 1,
+        explanation: "Final sentence: 'treat AI tools as high-speed drafting partners paired with mandatory human invariant checks, automated static security scans, and strict reviewer accountability.'",
+        optionBreakdown: [
+          { why: "Opposes the passage's insistence on human checks and automated static scans.", whenToUse: "Reject choices claiming AI replaces security governance.", example: "Human accountability stays central." },
+          { why: "Exact match to the concluding sentence listing drafting partner + 3 safeguards.", whenToUse: "Look for final summary/consequence statements when asked about current best practice.", example: "'Consequently, leading organizations...'." },
+          { why: "Ignores scaffolding, unit-test boilerplate, and legacy explanation mentioned upfront.", whenToUse: "Do not overly narrow the listed use cases.", example: "Code drafting is primary." },
+          { why: "Directly contradicts 'unit-test boilerplate' and multi-file scaffolding.", whenToUse: "Check factual fidelity to sentence 1.", example: "Unit-test generation is explicitly cited." },
+        ],
+      },
+    ],
+    listening: [
+      {
+        id: "cgc-ls1",
+        title: "Release Freeze & Rollback Plan Call",
+        speaker: "Ananya (Release Manager)",
+        audioScript:
+          "Good afternoon team. Tomorrow's payment microservice cutover begins at 11:30 PM IST, not 10:00 PM as listed in last Friday's slide deck. During the 45-minute maintenance window, checkout traffic will route to our read-only backup queue. If error rates stay above 1.2 percent for three consecutive minutes after traffic switches back, on-call engineers must trigger the automated Helm rollback script right away rather than debugging live in the cluster. Please sign off your configuration PRs before 5:00 PM today.",
+        question: "When must engineers trigger the automated Helm rollback script during cutover?",
+        options: [
+          "Immediately at 10:00 PM if QA finishes late",
+          "If error rates stay above 1.2 percent for three consecutive minutes after traffic switches back",
+          "Only after manually debugging production pods for 45 minutes",
+          "Every Friday at 5:00 PM regardless of error rates",
+        ],
+        answerIndex: 1,
+        explanation: "Audio specifically warns: trigger rollback if error rates remain > 1.2% for 3 consecutive minutes instead of live cluster debugging.",
+        optionBreakdown: [
+          { why: "10:00 PM was last Friday's outdated time; new start is 11:30 PM.", whenToUse: "Listen closely for corrections ('not X as listed earlier').", example: "Always trust the updated schedule." },
+          { why: "Matches exact numeric threshold ('above 1.2 percent for three consecutive minutes').", whenToUse: "Jot down percentages and durations immediately on first listen.", example: "1.2% for 3 consecutive mins -> rollback." },
+          { why: "Speaker explicitly says NOT to debug live in the cluster.", whenToUse: "Catch negative constraints ('rather than...').", example: "Automated rollback > live SSH." },
+          { why: "5:00 PM today is the PR sign-off deadline, not a rollback trigger.", whenToUse: "Separate prerequisite deadlines from runtime thresholds.", example: "Keep event times tagged." },
+        ],
+      },
+      {
+        id: "cgc-ls2",
+        title: "Cloud FinOps Weekly Alert",
+        speaker: "Karthik (Cloud Architect)",
+        audioScript:
+          "Quick heads-up from our monthly FinOps review: development cluster costs jumped 28 percent in November, almost entirely because 14 GPU test instances stayed running across four consecutive weekends after nightly load jobs failed to call their shutdown webhook. Starting Monday, our tagging policy automatically stops untagged non-production VMs at 8:00 PM daily unless tagged with 'keep-alive-approved' by a Tech Lead.",
+        question: "What caused the 28 percent jump in November development cluster spend?",
+        options: [
+          "Production customer traffic doubled unexpectedly",
+          "Fourteen GPU test instances stayed active over four weekends due to failed shutdown webhooks",
+          "Engineers intentionally tagged every VM with 'keep-alive-approved'",
+          "Database backups were replicated across twelve regions",
+        ],
+        answerIndex: 1,
+        explanation: "Audio pinpoints 14 GPU test instances remaining idle/active over 4 weekends because nightly load jobs didn't call the shutdown webhook.",
+        optionBreakdown: [
+          { why: "Production traffic isn't mentioned — spike occurred inside development clusters.", whenToUse: "Distinguish dev environments from production traffic.", example: "FinOps issue was dev GPU instances." },
+          { why: "Exact count (14 GPUs), duration (4 weekends), and root cause (shutdown webhook failure).", whenToUse: "Capture numbers + technical cause in Listening clips.", example: "14 GPU nodes x 4 weekends." },
+          { why: "'keep-alive-approved' is the NEW future exemption policy starting Monday.", whenToUse: "Separate past cause from upcoming prevention rule.", example: "Chronology anchor." },
+          { why: "Multi-region backups are never discussed in the audio clip.", whenToUse: "Reject unmentioned distractor topics.", example: "Stick to clip facts." },
+        ],
+      },
+      {
+        id: "cgc-ls3",
+        title: "QA Accessibility Defect Handoff",
+        speaker: "Meera (QA Lead)",
+        audioScript:
+          "Hi frontend crew, three accessibility blockers appeared on the loan calculator build during keyboard navigation testing. First, pressing Tab traps focus inside the EMI slider tooltip; second, all validation error banners lack live ARIA announcements for screen readers; and third, contrast on disabled Submit buttons passes visually, so no color change is needed there—only focus trapping and ARIA alerts block release. Let's patch both before 2:00 PM verification.",
+        question: "Which two issues actually block the loan calculator build from passing accessibility review?",
+        options: [
+          "Disabled button contrast and missing tooltip animations",
+          "Tab focus trapping in the EMI slider tooltip and missing ARIA announcements on validation errors",
+          "Slow API latency and mobile font sizing",
+          "Tab focus trapping and disabled Submit button color contrast",
+        ],
+        answerIndex: 1,
+        explanation: "Speaker explicitly clears disabled button contrast ('passes visually, so no color change is needed there') and identifies only Tab focus trap + missing ARIA live announcements as blockers.",
+        optionBreakdown: [
+          { why: "Audio explicitly rules out disabled button contrast as NOT needing changes.", whenToUse: "Listen carefully for 'passes / no change needed' exceptions.", example: "Watch for mid-sentence exclusions." },
+          { why: "Exact pair stated: (1) focus trap inside EMI slider tooltip + (2) validation error banners lacking live ARIA announcements.", whenToUse: "Track numbered lists ('First..., second..., third passes').", example: "Both blockers named clearly." },
+          { why: "API latency and fonts are never mentioned.", whenToUse: "Filter out invented items.", example: "Focused on keyboard & screen-reader bugs." },
+          { why: "Falsely includes disabled Submit button contrast which passed visually.", whenToUse: "Exclude items cleared by the speaker.", example: "Double-check #3's clearance." },
+        ],
+      },
+      {
+        id: "cgc-ls4",
+        title: "Security Phishing Drill Debrief",
+        speaker: "Rohan (Security Operations)",
+        audioScript:
+          "Thanks everyone for completing Q4's phishing simulation. Out of 240 new campus hires, 82 percent correctly reported the simulated vendor invoice email within 20 minutes using the Outlook Report button. Only 11 people clicked the sample link, and zero entered staging credentials—down sharply from 39 link clicks during last quarter's onboarding cohort. Everyone will receive a short two-minute micro-module by Thursday to keep sharp.",
+        question: "How many new campus hires clicked the simulated phishing link in Q4's drill?",
+        options: [
+          "39 hires",
+          "240 hires",
+          "11 hires",
+          "82 hires",
+        ],
+        answerIndex: 2,
+        explanation: "Audio distinguishes clearly: 240 total hires, 82% reported it properly, 39 clicked LAST quarter, and only 11 clicked during Q4's simulation.",
+        optionBreakdown: [
+          { why: "39 was LAST quarter's link-click count, included as a historical baseline distractor.", whenToUse: "Separate 'last quarter' vs 'this quarter (Q4)' figures.", example: "Current Q4 = 11; previous = 39." },
+          { why: "240 is the total number of new hires in the cohort.", whenToUse: "Distinguish denominator total from subset count.", example: "11 out of 240 clicked." },
+          { why: "Exact count stated: 'Only 11 people clicked the sample link, and zero entered staging credentials.'", whenToUse: "Track every metric label carefully while listening once.", example: "11 clicked, 0 submitted credentials." },
+          { why: "82 was a PERCENTAGE who reported properly, not a count of link clickers.", whenToUse: "Never confuse percentages (%) with headcounts.", example: "82% reported != 82 clicked." },
+        ],
+      },
+    ],
+    writing: [
+      {
+        id: "cgc-wr1",
+        title: "Email 1 • Escalating Missing Third-Party API Sandbox Credentials",
+        minWords: 75,
+        maxWords: 150,
+        prompt:
+          "Write a formal email to your Delivery Manager (Ms. Nair) stating that testing for the Payment Gateway module is blocked because the third-party vendor has not issued UAT sandbox keys after two follow-ups. Specify the impact (two-day delay on integration QA if not received by tomorrow 12:00 PM) and propose running mock-server unit tests in parallel while escalating with the vendor.",
+        requiredElements: [
+          { label: "Subject Line", pattern: "subject:" },
+          { label: "Polite Salutation (Dear Ms. Nair)", pattern: "(dear|hi)\\s+(ms\\.|mrs\\.|nair|manager)" },
+          { label: "Exact Blocker (UAT Sandbox Keys / Payment Gateway)", pattern: "(sandbox|uat|key|gateway|credential)" },
+          { label: "Clear Impact & Deadline (12:00 PM / delay)", pattern: "(impact|delay|tomorrow|12:?00|qa|integration)" },
+          { label: "Proactive Mitigation (Mock / Parallel Unit Tests)", pattern: "(mock|parallel|unit|mitigat|workaround)" },
+          { label: "Professional Sign-off", pattern: "(regards|sincerely|thanks)" },
+        ],
+        modelEmail: `Subject: Escalation & Mitigation Plan: Pending UAT Sandbox Keys for Payment Module
+
+Dear Ms. Nair,
+
+I am writing to inform you that end-to-end integration testing for our Payment Gateway module is currently blocked pending UAT sandbox API keys from the third-party vendor, despite two reminder emails sent on Monday and Wednesday.
+
+If we do not receive active credentials by tomorrow at 12:00 PM, our integration QA sign-off risks a two-day schedule delay. To protect sprint momentum in parallel, our team has begun validating payload schemas and webhook error handling against a local mock server so only live connectivity verification remains once keys arrive.
+
+Could you please escalate this request with the vendor account lead today so we stay on track for Friday's release gate?
+
+Best regards,
+Riya Sharma
+Software Engineer Trainee`,
+      },
+      {
+        id: "cgc-wr2",
+        title: "Email 2 • Post-Incident Root Cause & Preventive Plan Summary",
+        minWords: 80,
+        maxWords: 155,
+        prompt:
+          "Write a crisp client-ready summary email informing stakeholders that a 15-minute API timeout earlier today was caused by an expired OAuth token configuration in staging, confirm full service restoration at 10:45 AM with zero data loss, and outline automated renewal alerts to prevent recurrence.",
+        requiredElements: [
+          { label: "Subject Line", pattern: "subject:" },
+          { label: "Polite Greeting", pattern: "(dear|hello)\\s+[a-z]+" },
+          { label: "Root Cause (OAuth / Token / Config)", pattern: "(oauth|token|expir|config|timeout)" },
+          { label: "Restoration & Zero Data Loss", pattern: "(restor|10:45|zero\\s+data\\s+loss|resolv)" },
+          { label: "Preventive Safeguard (Automated Alert / Monitoring)", pattern: "(automat|alert|prevent|monitor|renewal)" },
+          { label: "Formal Closing", pattern: "(regards|sincerely|thank you)" },
+        ],
+        modelEmail: `Subject: Resolution Summary: Temporary API Timeout Resolved with Zero Data Loss
+
+Dear Client Operations Team,
+
+I am writing to confirm that the brief 15-minute API timeout experienced earlier today was completely resolved and full service stability was restored by 10:45 AM IST with zero data loss or dropped transactions.
+
+Our engineering triage traced the root cause to an expired OAuth service token inside our secondary staging configuration following overnight certificate rotation. Once renewed, queue backlogs cleared within three minutes.
+
+To eliminate similar disruptions permanently, we are adding automated 14-day certificate and token expiry alerts directly into our deployment health pipeline by end of day. Thank you for your patience, and please let us know if any verification logs would be helpful.
+
+Sincerely,
+Aarav Verma
+Application Support Team`,
+      },
+    ],
+    spoken: [
+      {
+        id: "cgc-sp1",
+        title: "Spoken Prompt 1 • Explaining a Technical Bug to a Non-Technical Client",
+        prepSeconds: 45,
+        speakSeconds: 90,
+        minWords: 100,
+        prompt:
+          "Imagine a non-technical business client asks why an order summary report timed out during month-end closing. Explain the technical cause (unindexed database join / cache miss) in clear everyday language without confusing jargon.",
+        tipChecklist: [
+          "Empathy Opening (20 words): Validate why reliable month-end reporting matters to them.",
+          "Everyday Analogy (45 words): Compare an unindexed table scan to flipping page-by-page without a book index.",
+          "Concrete Action & Result (30 words): Adding the index cut lookup time from 40 seconds to under 1 second.",
+          "Preventive Reassurance (20 words): Explain load testing before next month-end.",
+        ],
+        modelScript:
+          "First, I completely understand how critical reliable month-end financial summaries are for your operations team. To explain what happened simply: when your report requested thousands of invoices together yesterday, our software had to inspect every single folder one by one because a master directory index was missing. Imagine searching a thousand-page catalog without an alphabetical index at the back; during busy month-end hours, that slow lookup temporarily exceeded the browser waiting limit. Last evening, our team added the missing index directory and tested the exact peak invoice volume in staging. As a result, the same month-end summary now loads in under one second rather than timing out, and we added automated speed alerts ahead of future billing cycles.",
+      },
+      {
+        id: "cgc-sp2",
+        title: "Spoken Prompt 2 • Managing Competing High-Priority Deadlines",
+        prepSeconds: 45,
+        speakSeconds: 90,
+        minWords: 100,
+        prompt:
+          "Describe a time you had two urgent deadlines colliding in the same week — such as a project submission and a coding assessment or sprint bug fix. How did you prioritize and deliver both on time?",
+        tipChecklist: [
+          "Specific Conflict (25 words): State both competing deadlines clearly.",
+          "Triage Method (45 words): Explain breaking tasks into critical-path milestones vs nice-to-haves.",
+          "Communication & Execution (30 words): Mention proactive stakeholder updates and focused time-blocking.",
+          "Measured Outcome (20 words): Both delivered cleanly without last-minute panic.",
+        ],
+        modelScript:
+          "Last semester, two urgent deadlines collided in the same week: our four-member capstone backend integration freeze on Thursday afternoon and a mandatory technical coding evaluation on Friday morning. Instead of pulling erratic late nights switching randomly between both, I spent twenty minutes Monday mapping dependencies on paper. I separated non-negotiable API contract tasks that blocked my teammates from optional UI animations, and scheduled focused morning blocks for capstone integration while reserving crisp evening hours for coding practice. I also updated our team lead early about Thursday's afternoon handoff window so nobody was surprised. Because critical API endpoints merged on Wednesday evening with passing integration tests, I approached Friday's assessment well rested and cleared both milestones ahead of schedule.",
+      },
+    ],
+  },
+];
+
+export const CAPGEMINI_PDF_DIRECT_LINKS = [
+  {
+    name: "Aptitude-Test.pdf — Speed, Time, Work, Ratios & Partnerships PYQs",
+    file: "Aptitude-Test.pdf",
+    repo: "rajeevranjancom / Placement_paper",
+    era: "2016–2019 CoCubes PDF",
+    detail: "Direct GitHub PDF covering classic kmph/mps, Time & Work, Pipe/Tank, and Simple Interest PYQs (key questions verified & embedded in Vault).",
+    url: "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Aptitude-Test.pdf",
+  },
+  {
+    name: "cg-pp.pdf — Capgemini Sample Paper (25 Quant + 30 Reasoning Qs)",
+    file: "cg-pp.pdf",
+    repo: "rajeevranjancom / Placement_paper",
+    era: "2016–2019 Classic PDF",
+    detail: "14-page full sample PDF featuring printer speed, shares, train-platform, 6561 balls balance puzzle, ship captains order & syllogisms.",
+    url: "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cg-pp.pdf",
+  },
+  {
+    name: "cap-gemini-pp.pdf — Written Paper + Logical Seating + GD/TR/HR Flow",
+    file: "cap-gemini-pp.pdf",
+    repo: "rajeevranjancom / Placement_paper",
+    era: "Legacy + Core Fundamentals",
+    detail: "8-page PDF with 6-office smoking/adjacency arrangement, Robot WALKX/WALKY, Pepsi Cup table, Cryptarithmetic & Technical/HR transcript.",
+    url: "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/cap-gemini-pp.pdf",
+  },
+  {
+    name: "capgemini-placement-paper.pdf — 20-Page Quant & Analytical LR Compendium",
+    file: "capgemini-placement-paper.pdf",
+    repo: "rajeevranjancom / Placement_paper",
+    era: "2016–2019 Archive PDF",
+    detail: "20-page collection of profit/loss, algebra systems, data sufficiency, coins distribution & inference drills.",
+    url: "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/capgemini-placement-paper.pdf",
+  },
+  {
+    name: "capgemini-pp2.pdf — 50-Q Pattern Breakdown + Real TR/HR Interview Q&A",
+    file: "capgemini-pp2.pdf",
+    repo: "rajeevranjancom / Placement_paper",
+    era: "Technical & HR Transcript",
+    detail: "Includes section-cutoff strategy plus actual TR DBMS normalization/Fibonacci & HR panel questions.",
+    url: "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/capgemini-pp2.pdf",
+  },
+  {
+    name: "Reasoning-1.pdf — Logical & Analytical Reasoning Bank PDF",
+    file: "Reasoning-1.pdf",
+    repo: "rajeevranjancom / Placement_paper",
+    era: "Logical Reasoning PDF",
+    detail: "Direct GitHub Reasoning PDF covering deductions, arrangements, and visual/analytical reasoning drills.",
+    url: "https://github.com/rajeevranjancom/Placement_paper/blob/master/Capgemini/Reasoning-1.pdf",
+  },
+  {
+    name: "capgemini-1.md .. capgemini-5.md — 2023–2025 All-Round Technical & HR Logs",
+    file: "capgemini-1..5.md",
+    repo: "sumitsingh4411 / interview-rounds",
+    era: "2023–2025 Offer Logs",
+    detail: "5 structured candidate drives (Junior Backend, Fullstack, Intern, Frontend, Mid) covering OA, DSA, Tech Deep-Dive, Hiring Manager & HR.",
+    url: "https://github.com/sumitsingh4411/interview-rounds/blob/main/content/interviews/capgemini-1.md",
+  },
+  {
+    name: "Coding Questions 1–5 — Capgemini Most Repeated String/Array Coding Problems",
+    file: "Coding question 1..5",
+    repo: "NiharikaSharma18 / prepinsta-capgemini-coding-questions",
+    era: "2022–2026 Coding Round",
+    detail: "Direct coding implementations for Capgemini's high-frequency String/Array coding round.",
+    url: "https://github.com/NiharikaSharma18/prepinsta-capgemini-coding-questions",
+  },
 ];
 
 export const CAPGEMINI_10YR_GITHUB_LINKS = [
