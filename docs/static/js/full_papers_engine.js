@@ -1,8 +1,8 @@
-import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798552472";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798552472";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798552472";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798552472";
-import { generateConceptSmart } from "./runtime_client.js?v=1798552472";
+import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798552776";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798552776";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798552776";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798552776";
+import { generateConceptSmart } from "./runtime_client.js?v=1798552776";
 
 const PAPER_CACHE = new Map();
 const BUILD_QUERY = (() => {
