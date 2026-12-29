@@ -1,4 +1,4 @@
-import { PREREQ_NODE_MAP } from "../data/prerequisite_graph.js";
+import { PREREQ_NODE_MAP, PREREQ_NODES } from "../data/prerequisite_graph.js";
 import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js";
 import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js";
 import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js";
@@ -14,8 +14,7 @@ import {
 import {
   bindPrereqHandlers,
   ensurePrereqState,
-  evaluateGateStatus,
-  getPrereqGraphStats,
+  isPrereqMastered,
   markPrereqMastered,
   renderTopicPrereqGateHTML,
 } from "./prerequisite_engine.js";
@@ -377,9 +376,8 @@ export function mountEmbeddedGuidedLessons(container, domains = [], heading = "S
     const topic = allTopics.find((t) => t.id === selectedId) || allTopics[0];
     const gate = renderTopicPrereqGateHTML(topic, `emb_${topic.id}`, {
       domain: topic.domain,
-      enforceGate: true,
+      enforceGate: false,
     });
-    const stInfo = evaluateGateStatus(topic.prereqs || [], `emb_${topic.id}`);
 
     container.innerHTML = `
       <div class="stack-md">
@@ -406,19 +404,13 @@ export function mountEmbeddedGuidedLessons(container, domains = [], heading = "S
             <h3 style="margin:6px 0 0;">${escapeHtml(topic.title)}</h3>
           </div>
           ${gate.html}
-          ${
-            !stInfo.unlocked
-              ? `<div class="muted" style="font-size:0.85rem;">Complete the quick prerequisite check above (or click Skip Ahead) to open the lesson steps.</div>`
-              : `
-            <div class="subtabs">
-              <button type="button" class="subtab ${stage === 1 ? "active" : ""} el-st" data-st="1">1. Big Picture</button>
-              <button type="button" class="subtab ${stage === 2 ? "active" : ""} el-st" data-st="2">2. Step-by-Step</button>
-              <button type="button" class="subtab ${stage === 3 ? "active" : ""} el-st" data-st="3">3. Worked → Fill Step</button>
-              <button type="button" class="subtab ${stage === 4 ? "active" : ""} el-st" data-st="4">4. Check &amp; Explain</button>
-            </div>
-            ${renderLessonStage(topic)}
-          `
-          }
+          <div class="subtabs">
+            <button type="button" class="subtab ${stage === 1 ? "active" : ""} el-st" data-st="1">1. Big Picture</button>
+            <button type="button" class="subtab ${stage === 2 ? "active" : ""} el-st" data-st="2">2. Step-by-Step</button>
+            <button type="button" class="subtab ${stage === 3 ? "active" : ""} el-st" data-st="3">3. Worked → Fill Step</button>
+            <button type="button" class="subtab ${stage === 4 ? "active" : ""} el-st" data-st="4">4. Check &amp; Explain</button>
+          </div>
+          ${renderLessonStage(topic)}
         </div>
       </div>
     `;
@@ -592,10 +584,15 @@ export function mountFoundationQuickCard(container) {
   let picked = null;
 
   function render() {
-    const stats = getPrereqGraphStats();
-    const node = stats.nextRecommended;
+    ensurePrereqState();
+    const subjectNodes = PREREQ_NODES.filter((n) => n.domain !== "psychology");
+    const masteredCount = subjectNodes.filter((n) => isPrereqMastered(n.id)).length;
+    const node =
+      subjectNodes.find((n) => !isPrereqMastered(n.id) && (n.requires || []).every((pid) => pid.startsWith("psy-") || isPrereqMastered(pid))) ||
+      subjectNodes.find((n) => !isPrereqMastered(n.id)) ||
+      null;
     if (!node) {
-      container.innerHTML = `<div class="callout good" style="margin:0;"><strong>✅ All ${stats.total} Core Foundations Verified!</strong> Ready for full timed mock marathons.</div>`;
+      container.innerHTML = `<div class="callout good" style="margin:0;"><strong>✅ All ${subjectNodes.length} Subject Foundations Verified!</strong> Ready for full timed mock marathons.</div>`;
       return;
     }
     const gq = node.gateCheck;
@@ -603,7 +600,7 @@ export function mountFoundationQuickCard(container) {
       <div class="card stack-sm" style="border-color:rgba(245,158,11,0.35);">
         <div class="row-wrap" style="justify-content:space-between;">
           <div>
-            <span class="badge amber">NEXT FOUNDATION • ${stats.mastered} / ${stats.total} READY</span>
+            <span class="badge amber">NEXT FOUNDATION • ${masteredCount} / ${subjectNodes.length} READY</span>
             <h4 style="margin:5px 0 2px;">${escapeHtml(node.title)}</h4>
             <div class="muted" style="font-size:0.81rem;">${escapeHtml(node.estimatedTime)} check before harder questions unlock smoothly</div>
           </div>

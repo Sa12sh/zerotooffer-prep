@@ -3,8 +3,8 @@ import {
   PREREQ_NODE_MAP,
   resolveQuestionPrerequisites,
   resolveTopicPrerequisites,
-} from "../data/prerequisite_graph.js?v=1798548926";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798548926";
+} from "../data/prerequisite_graph.js?v=1798549504";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798549504";
 
 export function ensurePrereqState() {
   if (!APP_STATE.progress.masteredPrereqs || typeof APP_STATE.progress.masteredPrereqs !== "object") {
@@ -165,7 +165,7 @@ export function renderTopicPrereqGateHTML(topicObj, itemKey, opts = {}) {
           <div style="flex:1; min-width:220px;">
             <span class="badge amber">🔒 PREREQUISITE READINESS GATE (${gate.masteredIds.length}/${gate.ids.length} READY)</span>
             <p style="margin:6px 0 4px; font-size:0.86rem;">
-              Educational psychology shows studying without foundational roots increases forgetting 3×. Start with a 60s check on <strong>${escapeHtml(primaryMissing.title)}</strong>:
+              Start with a 60s check on <strong>${escapeHtml(primaryMissing.title)}</strong> so every formula &amp; shortcut clicks faster:
             </p>
             <div class="muted" style="font-size:0.8rem;">${formatRichText(primaryMissing.advanceOrganizer)}</div>
           </div>

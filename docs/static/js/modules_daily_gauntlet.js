@@ -4,19 +4,19 @@ import {
   DBMS_QUIZ,
   ML_FILL_BLANKS,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798548926";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798548926";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798548926";
-import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798548926";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798548926";
-import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798548926";
-import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798548926";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798548926";
-import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798548926";
-import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798548926";
-import { bindConfidenceBar, formatPriorityMissBanner, mountDueReviewQueue, mountFoundationQuickCard, renderConfidenceBarHtml } from "./applied_learning.js?v=1798548926";
-import { bindOptionAutopsyHandlers, getDueSrsStats, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798548926";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798548926";
+} from "../data/aiml_advmath_cs.js?v=1798549504";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798549504";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798549504";
+import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798549504";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798549504";
+import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798549504";
+import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798549504";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798549504";
+import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798549504";
+import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798549504";
+import { bindConfidenceBar, formatPriorityMissBanner, mountDueReviewQueue, mountFoundationQuickCard, renderConfidenceBarHtml } from "./applied_learning.js?v=1798549504";
+import { bindOptionAutopsyHandlers, getDueSrsStats, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798549504";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798549504";
 
 function sampleItems(arr, count) {
   return [...arr].sort(() => Math.random() - 0.5).slice(0, Math.min(count, arr.length));
