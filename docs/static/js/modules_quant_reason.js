@@ -4,12 +4,12 @@ import {
   APTITUDE_QUIZ,
   REASONING_LESSONS,
   REASONING_QUIZ,
-} from "../data/aptitude_reasoning.js?v=1798530229";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798530229";
-import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798530229";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798530229";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798530229";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798530229";
+} from "../data/aptitude_reasoning.js?v=1798543412";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798543412";
+import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798543412";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798543412";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798543412";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798543412";
 
 function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0) {
   let idx = 0;
