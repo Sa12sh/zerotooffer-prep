@@ -3,8 +3,8 @@ import {
   PREREQ_NODE_MAP,
   resolveQuestionPrerequisites,
   resolveTopicPrerequisites,
-} from "../data/prerequisite_graph.js?v=1798524256";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798524256";
+} from "../data/prerequisite_graph.js?v=1798529461";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798529461";
 
 export function ensurePrereqState() {
   if (!APP_STATE.progress.masteredPrereqs || typeof APP_STATE.progress.masteredPrereqs !== "object") {

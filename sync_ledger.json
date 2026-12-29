@@ -1,15 +1,15 @@
 {
   "autoSyncEnabled": true,
-  "lastSyncDate": "2026-12-28",
-  "lastSyncAt": "2026-12-28 15:23",
+  "lastSyncDate": "2026-12-29",
+  "lastSyncAt": "2026-12-29 07:30",
   "lastStatus": "full_gemini_sync",
   "inventorySnapshot": {
-    "scannedAt": "2026-12-28 15:23",
-    "dataModulesCount": 17,
+    "scannedAt": "2026-12-29 07:31",
+    "dataModulesCount": 20,
     "builtinConceptCount": 14,
-    "customConceptCount": 8,
+    "customConceptCount": 9,
     "builtinMockCount": 12,
-    "customMockCount": 8,
+    "customMockCount": 9,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,11 +30,12 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "Speculative Decoding",
+      "KV Cache Quantization & Optimization",
       "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
       "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "Speculative Decoding",
       "Model Context Protocol (MCP) Servers & Transport Architectures",
       "Trace-Native CI/CD & Production-to-Regression Feedback Loops",
       "Autonomous Agent CI/CD Pipelines & Interview-Gated Evolution Loops"
@@ -54,11 +55,12 @@
       "Tier-1 Product OA (Amazon / Flipkart / Atlassian 25+ LPA)"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-28) — Speculative Decoding, KV Cache & Infrastructure Observability",
+      "Daily Tech & GATE Radar (2026-12-29) — KV Cache Optimization, Agent CI/CD & LLM Guardrails",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
       "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "Daily Tech & GATE Radar (2026-12-28) — Speculative Decoding, KV Cache & Infrastructure Observability",
       "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems",
       "Daily Tech & GATE Radar (2026-12-26) — Trace-Native CI/CD & Agentic Observability",
       "Daily Tech & GATE Radar (2026-12-25) — Agent CI/CD & LLM Governance"
@@ -85,6 +87,48 @@
     "pendingRequests": []
   },
   "radarFeed": [
+    {
+      "title": "future-agi/future-agi",
+      "source": "GitHub (7459★)",
+      "url": "https://github.com/future-agi/future-agi",
+      "takeaway": "Unified open-source platforms combining tracing, evaluations, simulations, and guardrails under Apache 2.0 represent the modern standard for production-grade agentic system architectures.",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Jwuthri/Tracely-ai",
+      "source": "GitHub (1117★)",
+      "url": "https://github.com/Jwuthri/Tracely-ai",
+      "takeaway": "Trace-native CI/CD transforms intermittent agent production failures into hermetic regression test suites, preventing silent regressions from hitting downstream users.",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "mlflow/mlflow",
+      "source": "GitHub (30811★)",
+      "url": "https://github.com/mlflow/mlflow",
+      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "Wendystar0628/AI-All-Round-Bench",
+      "source": "GitHub (790★)",
+      "url": "https://github.com/Wendystar0628/AI-All-Round-Bench",
+      "takeaway": "Comprehensive benchmark suites evaluating coding agents on formal proof, performance engineering, and system design provide the empirical rigor required for enterprise deployment decisions.",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "langwatch/langwatch",
+      "source": "GitHub (5113★)",
+      "url": "https://github.com/langwatch/langwatch",
+      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
+      "date": "2026-12-29"
+    },
+    {
+      "title": "How Much AI Does a Toaster Actually Need?",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/sylwia-lask/how-much-ai-does-a-toaster-actually-need-4h5m",
+      "takeaway": "In Poland, Christmas is a pretty big deal, and naturally, that means buying presents for everyone....",
+      "date": "2026-12-29"
+    },
     {
       "title": "A Gitmas Carol: A Holiday Gift for Devs, with Three Ghosts",
       "source": "Dev.to AI",
@@ -121,13 +165,6 @@
       "date": "2026-12-28"
     },
     {
-      "title": "future-agi/future-agi",
-      "source": "GitHub (7179★)",
-      "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Open-source, end-to-end platform for evaluating, observing, and improving LLM and AI agent applications. Tracing · Evals · Simulations · Datasets · Gateway · Guardrails. Self-hostable. Apache 2.0.",
-      "date": "2026-12-28"
-    },
-    {
       "title": "langfuse/langfuse",
       "source": "GitHub (39138★)",
       "url": "https://github.com/langfuse/langfuse",
@@ -142,24 +179,10 @@
       "date": "2026-12-28"
     },
     {
-      "title": "mlflow/mlflow",
-      "source": "GitHub (30699★)",
-      "url": "https://github.com/mlflow/mlflow",
-      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
-      "date": "2026-12-28"
-    },
-    {
       "title": "promptfoo/promptfoo",
       "source": "GitHub (28942★)",
       "url": "https://github.com/promptfoo/promptfoo",
       "takeaway": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.",
-      "date": "2026-12-28"
-    },
-    {
-      "title": "langwatch/langwatch",
-      "source": "GitHub (5110★)",
-      "url": "https://github.com/langwatch/langwatch",
-      "takeaway": "Open-Source Agent Observability & Evals for AI Platform teams. Trace, test, route and govern every agent & coding assistant in the company.",
       "date": "2026-12-28"
     },
     {
@@ -175,13 +198,6 @@
       "url": "https://dev.to/varshithvhegde/12000-reactions-to-deleting-it-what-went-wrong-with-anthropics-new-language-54h",
       "takeaway": "59,151 files. 13,271,239 lines. All deleted, zero added.  That is pull request #27 on Anthropic's...",
       "date": "2026-12-27"
-    },
-    {
-      "title": "Jwuthri/Tracely-ai",
-      "source": "GitHub (1116★)",
-      "url": "https://github.com/Jwuthri/Tracely-ai",
-      "takeaway": "Trace-native CI/CD bridges the gap between production agent failures and regression testing by converting live anomalies into zero-cost hermetic test cases.",
-      "date": "2026-12-26"
     },
     {
       "title": "wangmiaozero/pi-harness",
@@ -227,6 +243,21 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-29",
+      "timestamp": "2026-12-29 07:30",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "KV Cache Quantization & Optimization"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-29) — KV Cache Optimization, Agent CI/CD & LLM Guardrails (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
     {
       "date": "2026-12-28",
       "timestamp": "2026-12-28 15:23",

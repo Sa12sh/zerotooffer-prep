@@ -1,8 +1,8 @@
-import { AI_ARCHITECTURE_QUIZ, AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798524256";
-import { APP_STATE, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798524256";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798524256";
-import { bindPrereqHandlers, renderQuestionPrereqBar, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798524256";
-import { generateConceptSmart } from "./runtime_client.js?v=1798524256";
+import { AI_ARCHITECTURE_QUIZ, AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798529461";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798529461";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798529461";
+import { bindPrereqHandlers, renderQuestionPrereqBar, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798529461";
+import { generateConceptSmart } from "./runtime_client.js?v=1798529461";
 
 const WHAT_IF_KNOBS = [
   {
