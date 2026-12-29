@@ -1,0 +1,1262 @@
+{
+  "id": "CG-2026-EXCELLER-FULL",
+  "title": "Capgemini Exceller Latest Complete Mock (2026)",
+  "subtitle": "50 Qs • All 6 Comm Sections + Hard Pseudocode + AI Literacy/RAG + Core CS + Coding & Games",
+  "year": "2026",
+  "company": "Capgemini",
+  "durationMinutes": 80,
+  "negativeMarking": false,
+  "sourceNote": "Multi-round Capgemini Exceller paper assembled from non-overlapping slices of our verified Communication, Pseudocode, AI Literacy, Core Tech, and GitHub Placement-PYQ archives.",
+  "questions": [
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q1",
+      "num": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Verbal)",
+      "topic": "Grammar • Tenses & Time Sequence",
+      "question": "Complete the sentence accurately:\n\"By the time the stakeholders join Friday's demo, the frontend team _______ all responsive layout fixes.\"",
+      "options": [
+        "completes",
+        "will have completed",
+        "had completed",
+        "has completed"
+      ],
+      "answerIndex": 1,
+      "explanation": "'By the time + Present Simple (future reference)' pairs with Future Perfect ('will have completed') to mark a deadline finished prior to a future moment.",
+      "optionBreakdown": [
+        {
+          "why": "Simple present indicates habitual action, failing to capture completion BEFORE a future deadline.",
+          "whenToUse": "Use simple present for daily routines or timeless schedules.",
+          "example": "The QA team runs smoke tests every morning."
+        },
+        {
+          "why": "Future Perfect expresses that an action will already be finished BEFORE another scheduled future event ('Friday's demo').",
+          "whenToUse": "Pair 'By tomorrow / By the time + simple present' with 'will have + V3'.",
+          "example": "By Monday, we will have migrated 80% of tables."
+        },
+        {
+          "why": "Past Perfect belongs only before another PAST event ('joined'), not future ('join Friday's demo').",
+          "whenToUse": "Use 'had + V3' when the second verb is past ('joined').",
+          "example": "By the time they joined, we had fixed the bug."
+        },
+        {
+          "why": "Present Perfect relates an action completed already to NOW, rather than projecting completion before a future event.",
+          "whenToUse": "Use 'has completed' when reporting status right now.",
+          "example": "The team has completed three tickets today."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q2",
+      "num": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Verbal)",
+      "topic": "Vocabulary in Context • Business English",
+      "question": "Select the word that fits best in formal corporate communication:\n\"To avoid misunderstandings during the client handover, please keep your API documentation _______ and free of jargon.\"",
+      "options": [
+        "ambiguous",
+        "lucid",
+        "verbose",
+        "obsolete"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Lucid' means clear, easy to understand, and transparent — the exact opposite of jargon-heavy or confusing.",
+      "optionBreakdown": [
+        {
+          "why": "'ambiguous' means unclear or having multiple vague interpretations — the opposite of avoiding misunderstandings.",
+          "whenToUse": "Use 'ambiguous' to warn against vague specifications.",
+          "example": "The requirement was ambiguous about timeout limits."
+        },
+        {
+          "why": "'lucid' means expressed clearly and plainly, ideal for client-facing technical documentation.",
+          "whenToUse": "Use 'lucid' / 'concise' to describe clear explanations or docs.",
+          "example": "Her architecture walkthrough was remarkably lucid."
+        },
+        {
+          "why": "'verbose' means overly wordy and bloated, which harms readability during a handover.",
+          "whenToUse": "Use 'verbose' when asking someone to trim unnecessary words or logs.",
+          "example": "Turn off verbose logging in production."
+        },
+        {
+          "why": "'obsolete' means outdated and no longer useful, which contradicts writing current handover docs.",
+          "whenToUse": "Use 'obsolete' or 'deprecated' for retired libraries or APIs.",
+          "example": "This XML endpoint is now obsolete."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q3",
+      "num": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Verbal)",
+      "topic": "Error Spotting • Pronoun Case & Redundancy",
+      "question": "Find the part containing a grammatical error:\n\"The architectural blueprint / discussed between / you and I / needs security sign-off.\"",
+      "options": [
+        "The architectural blueprint",
+        "discussed between",
+        "you and I",
+        "needs security sign-off."
+      ],
+      "answerIndex": 2,
+      "explanation": "After prepositions like 'between', objective pronouns ('me', 'him', 'us') are required — 'between you and me', never 'between you and I'.",
+      "optionBreakdown": [
+        {
+          "why": "Singular noun phrase ('blueprint') cleanly serves as main subject for singular verb 'needs'.",
+          "whenToUse": "Pluralize verb to 'need' only if subject becomes 'blueprints'.",
+          "example": "The updated guidelines need sign-off."
+        },
+        {
+          "why": "Reduced relative clause ('that was discussed between') is concise and grammatical.",
+          "whenToUse": "Valid whenever a passive participle modifies the preceding noun.",
+          "example": "The SLA agreed between vendors applies immediately."
+        },
+        {
+          "why": "CONTAINS THE ERROR: 'Between' is a preposition taking the object case; replace 'you and I' with 'you and me'.",
+          "whenToUse": "Use 'you and I' ONLY in subject position before a verb (e.g., 'You and I should pair-program').",
+          "example": "Please keep this architecture note between you and me."
+        },
+        {
+          "why": "Singular verb 'needs' agrees properly with 'The architectural blueprint'.",
+          "whenToUse": "Requires 'need' only with a plural head noun.",
+          "example": "Both modules need sign-off."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q4",
+      "num": 4,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Verbal)",
+      "topic": "Sentence Correction • Comparative & Faulty Comparison",
+      "question": "Choose the sentence that makes a logical, grammatically complete comparison:",
+      "options": [
+        "The latency of Service A is significantly lower than Service B.",
+        "The latency of Service A is significantly lower than that of Service B.",
+        "The latency of Service A is significantly lesser than Service B's.",
+        "Service A has latency much low than Service B."
+      ],
+      "answerIndex": 1,
+      "explanation": "Compare apples to apples: compare 'latency of Service A' with 'that (the latency) of Service B', not 'latency' directly against a whole service.",
+      "optionBreakdown": [
+        {
+          "why": "Faulty comparison: compares 'latency' (a metric) directly to 'Service B' (a microservice).",
+          "whenToUse": "Fix by adding 'that of' (singular) or 'those of' (plural).",
+          "example": "Compare 'Service A is faster than Service B' OR 'Speed of A exceeds that of B'."
+        },
+        {
+          "why": "'that of Service B' cleanly substitutes for 'the latency of Service B', making both sides parallel metrics.",
+          "whenToUse": "Use 'that of' for singular uncountable nouns ('latency, speed, cost') and 'those of' for plurals ('results, salaries').",
+          "example": "Cloud costs here are lower than those of on-prem clusters."
+        },
+        {
+          "why": "'lesser' means 'minor in status/importance' rather than numerical comparison; 'lower' matches metrics like latency.",
+          "whenToUse": "Use 'lesser' only as an attributive adjective ('the lesser evil').",
+          "example": "Choose the lesser of two risks."
+        },
+        {
+          "why": "Missing comparative '-er' suffix ('much lower than'), plus 'has latency' sounds awkward.",
+          "whenToUse": "Always pair 'than' with a true comparative ('lower / higher / faster').",
+          "example": "Service A shows much lower latency than Service B."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q5",
+      "num": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Verbal)",
+      "topic": "Grammar • Reported Speech & Subjunctive Requests",
+      "question": "Select the best formal sentence:",
+      "options": [
+        "The client insisted that the team delivers the hotfix before midnight.",
+        "The client insisted that the team deliver the hotfix before midnight.",
+        "The client insisted the team for delivering the hotfix before midnight.",
+        "The client insisted on that the team would deliver the hotfix."
+      ],
+      "answerIndex": 1,
+      "explanation": "Mandative subjunctive after verbs of urgency/requirement ('insist, recommend, demand, suggest + that') takes the bare base infinitive ('deliver', not 'delivers').",
+      "optionBreakdown": [
+        {
+          "why": "Indicative 'delivers' weakens the mandatory subjunctive requirement expected in formal corporate English.",
+          "whenToUse": "Use 'insist that + noun + present tense' only when stating a disputed factual claim ('He insists that the code works').",
+          "example": "Logs show she insists that the patch works."
+        },
+        {
+          "why": "Correct mandative subjunctive: 'insisted that [singular collective: the team] [bare verb: deliver]'.",
+          "whenToUse": "Apply bare base verb after 'recommend / demand / require / suggest / insist that'.",
+          "example": "Compliance requires that every API log be encrypted."
+        },
+        {
+          "why": "'insisted someone for doing' is unidiomatic; 'insist' takes 'that + clause' or 'on + gerund'.",
+          "whenToUse": "Use 'insisted on the team delivering' if avoiding 'that'.",
+          "example": "The lead insisted on reviewing every test case."
+        },
+        {
+          "why": "Double connector 'on that' is ungrammatical in standard English.",
+          "whenToUse": "Drop 'on' before a 'that'-clause ('insisted that...').",
+          "example": "They insisted that we submit a RCA."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q6",
+      "num": 6,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Situational Awareness)",
+      "topic": "Situational Awareness • Cross-Team Integration Disagreement",
+      "question": "Your frontend team needs paginated user results, while the backend team insists on returning all 50,000 rows in one API call, saying 'filtering in browser is easier.' Discussion in chat is getting heated. Best step?",
+      "options": [
+        "Keep arguing in the public channel until someone backs down.",
+        "Suggest a brief 15-minute joint call with both Tech Leads comparing concrete payload size/latency numbers against SLA targets.",
+        "Build the frontend silently expecting pagination anyway so their build fails in QA.",
+        "Escalate directly to the VP complaining the backend team is lazy."
+      ],
+      "answerIndex": 1,
+      "explanation": "Replacing heated text debates with data-driven short syncs (payload MB, latency SLA, mobile memory) resolves architectural friction professionally.",
+      "optionBreakdown": [
+        {
+          "why": "Long text arguments over technical trade-offs escalate misunderstandings quickly.",
+          "whenToUse": "Move tense chat debates to a structured quick voice/video call.",
+          "example": "Text lacks nuance during technical disagreements."
+        },
+        {
+          "why": "De-escalates emotion, brings objective latency/payload metrics into focus, and reaches joint sign-off cleanly.",
+          "whenToUse": "Best way to settle API contract disputes constructively.",
+          "example": "'Let us do a quick 15m sync with payload size benchmarks (50k rows ~14MB vs 20KB paginated) to pick the best option.'"
+        },
+        {
+          "why": "Intentional API mismatch sabotages integration sprints.",
+          "whenToUse": "Agree API schemas explicitly first.",
+          "example": "Lock OpenAPI spec jointly."
+        },
+        {
+          "why": "Calling colleagues lazy to executives destroys credibility.",
+          "whenToUse": "Exhaust lead-level alignment first using facts.",
+          "example": "Present pros/cons neutrally."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q7",
+      "num": 7,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Situational Awareness)",
+      "topic": "Situational Awareness • Meeting Punctuality & Pre-Read",
+      "question": "You realize 20 minutes before a Sprint Planning meeting that you haven't finished estimating the story points for your two assigned backend tickets. What is the most responsible action?",
+      "options": [
+        "Skip the meeting entirely and invent an excuse afterward.",
+        "Spend the remaining 20 minutes reviewing acceptance criteria and drafting preliminary estimates + open questions so you contribute constructively.",
+        "Stay silent throughout the meeting and pick random story numbers when called.",
+        "Ask the Scrum Master to cancel the entire team's planning session."
+      ],
+      "answerIndex": 1,
+      "explanation": "Focused last-minute preparation turns a partial gap into a useful contribution with explicit uncertainty flags.",
+      "optionBreakdown": [
+        {
+          "why": "Missing planning creates cascading sprint ambiguity and unreliable attendance.",
+          "whenToUse": "Always attend and communicate status honestly.",
+          "example": "Show up prepared to the best realistic degree."
+        },
+        {
+          "why": "Uses available 20 minutes constructively and transparently notes remaining assumptions during planning.",
+          "whenToUse": "Best attitude under tight prep windows.",
+          "example": "'Tentatively a 5 pending external auth endpoint confirmation.'"
+        },
+        {
+          "why": "Random estimates distort velocity and cause mid-sprint spillover.",
+          "whenToUse": "Never guess commitment numbers blindly.",
+          "example": "Flag unknowns clearly."
+        },
+        {
+          "why": "Self-centered to disrupt an entire squad's ceremony over two unestimated tickets.",
+          "whenToUse": "Handle your gap quickly rather than stalling everyone.",
+          "example": "Finish estimates async if needed."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q8",
+      "num": 8,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Situational Awareness)",
+      "topic": "Situational Awareness • Handling Ambiguous Negative Feedback",
+      "question": "During a mid-internship check-in, your mentor says: 'Your code works well, though your written updates could be crisper.' What is the best follow-up?",
+      "options": [
+        "Say 'Okay' and change nothing because your code already compiles.",
+        "Thank them for the actionable feedback, ask for a good internal example template, and adopt a crisp 3-bullet status format immediately.",
+        "Explain why long paragraphs are actually better than short updates.",
+        "Ask HR for a different mentor who focuses only on coding."
+      ],
+      "answerIndex": 1,
+      "explanation": "Treating communication feedback seriously—asking for an example bar and implementing it immediately—accelerates growth from junior to trusted consultant.",
+      "optionBreakdown": [
+        {
+          "why": "Ignoring soft-skill coaching limits consulting career progression.",
+          "whenToUse": "Written clarity counts equally alongside clean code.",
+          "example": "Great consultants communicate succinctly."
+        },
+        {
+          "why": "Demonstrates openness, seeks concrete expectations, and applies improvement immediately.",
+          "whenToUse": "Best response to every appraisal or mentor coaching tip.",
+          "example": "'Appreciate that! Could you share one Slack status update you consider gold standard so I can match that structure?'"
+        },
+        {
+          "why": "Arguing against mentor standards misses the real business goal (busy leads skim quickly).",
+          "whenToUse": "Optimize writing for the reader's time.",
+          "example": "Put BLUF (Bottom Line Up Front)."
+        },
+        {
+          "why": "Overreacting to helpful career feedback signals low coachability.",
+          "whenToUse": "Welcome actionable mentorship early.",
+          "example": "Iterate on format next sprint."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q9",
+      "num": 9,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Reading)",
+      "topic": "Reading Comprehension • Vocabulary in Context",
+      "question": "Read the workplace passage carefully:\n\"Global IT consultancies are moving away from monolithic five-year ERP upgrades toward composable cloud architectures. Rather than replacing core billing or supply-chain engines overnight, delivery teams wrap legacy databases in lightweight REST and event-driven APIs. This 'strangler fig' migration lets enterprises release customer-facing features every two weeks while keeping mission-critical ledgers stable. However, surveys of 400 enterprise CTOs show that technical architecture alone rarely causes delays; instead, inconsistent data governance across regional offices accounts for 62% of integration overruns.\"\n\nQuestion: As used in the opening sentence, what does the word 'monolithic' most nearly mean?",
+      "options": [
+        "Modular and independently deployable",
+        "Single, rigid, all-in-one and slow to change",
+        "Built exclusively using open-source code",
+        "Automated through conversational AI agents"
+      ],
+      "answerIndex": 1,
+      "explanation": "Contrasted with 'composable' and 'every two weeks', 'monolithic' refers to huge, tightly coupled all-in-one systems requiring multi-year overhauls.",
+      "optionBreakdown": [
+        {
+          "why": "That defines 'composable' (the contrast), not 'monolithic'.",
+          "whenToUse": "Use 'moving away from X toward Y' contrast clues to determine antonyms.",
+          "example": "From monolithic -> toward composable."
+        },
+        {
+          "why": "Accurately captures 'monolithic': massive single-block structure taking five years to upgrade.",
+          "whenToUse": "Decode unfamiliar words using surrounding adjectives ('five-year upgrades', 'replacing overnight').",
+          "example": "Monolith = single giant block."
+        },
+        {
+          "why": "Unrelated licensing term never implied by system architecture contrast.",
+          "whenToUse": "Keep definition aligned with structural context.",
+          "example": "Focus on structural size/flexibility."
+        },
+        {
+          "why": "Unmentioned buzzword outside the passage.",
+          "whenToUse": "Ignore flashy distractor terms absent from the text.",
+          "example": "Verify word roots: mono = one, lith = stone."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q10",
+      "num": 10,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Reading)",
+      "topic": "Reading Comprehension • Author Inference",
+      "question": "Read the workplace passage carefully:\n\"Global IT consultancies are moving away from monolithic five-year ERP upgrades toward composable cloud architectures. Rather than replacing core billing or supply-chain engines overnight, delivery teams wrap legacy databases in lightweight REST and event-driven APIs. This 'strangler fig' migration lets enterprises release customer-facing features every two weeks while keeping mission-critical ledgers stable. However, surveys of 400 enterprise CTOs show that technical architecture alone rarely causes delays; instead, inconsistent data governance across regional offices accounts for 62% of integration overruns.\"\n\nQuestion: Which recommendation would the author most strongly agree with for an enterprise starting an ERP modernization?",
+      "options": [
+        "Delete all legacy databases on Day 1 before writing API contracts",
+        "Establish unified cross-regional data standards alongside incremental API wrapping",
+        "Skip bi-weekly customer releases until the fifth year of migration",
+        "Ignore governance policies so developers can deploy faster"
+      ],
+      "answerIndex": 1,
+      "explanation": "Combines the passage's two core themes: incremental 'strangler fig' API wrapping + solving the #1 bottleneck (regional data governance).",
+      "optionBreakdown": [
+        {
+          "why": "Directly contradicts gradual wrapping and ledger stability.",
+          "whenToUse": "Discard recommendations violating core text logic.",
+          "example": "Text warns against replacing engines overnight."
+        },
+        {
+          "why": "Synthesizes the architectural strategy (incremental APIs) + organizational bottleneck (unified data governance).",
+          "whenToUse": "Look for main-idea + warning synthesis in 'Which recommendation would the author agree with?' questions.",
+          "example": "Fix the 62% bottleneck while keeping gradual delivery."
+        },
+        {
+          "why": "Contradicts the explicit goal of delivering features every two weeks.",
+          "whenToUse": "Author prefers fast incremental value.",
+          "example": "Two-week releases are a stated advantage."
+        },
+        {
+          "why": "Directly worsens the exact 62% overrun cause highlighted in the survey.",
+          "whenToUse": "Never advise ignoring a stated root problem.",
+          "example": "Governance enables integration speed."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q11",
+      "num": 11,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Reading)",
+      "topic": "Reading Comprehension • Logical Consequence",
+      "question": "Read the workplace passage carefully:\n\"Software maintenance accounts for nearly 70% of total application lifecycle expenditure, yet freshman curricula devote almost all project time to greenfield coding. Greenfield projects start with blank files and zero legacy users, whereas enterprise consulting routinely inherits decade-old billing modules lacking unit tests. Consequently, top engineering teams assess candidates not only on writing fresh algorithms quickly, but also on debugging unfamiliar codebases cleanly, authoring clear regression tests, and documenting safe incremental refactors.\"\n\nQuestion: Why do hiring assessments evaluate debugging alongside fresh coding challenges according to the text?",
+      "options": [
+        "Because companies want to punish candidates who use modern languages",
+        "Because real consulting work heavily involves modifying unfamiliar, untested legacy systems safely",
+        "Because regression tests replace the need to understand codebases",
+        "Because greenfield algorithms never require debugging"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Consequently' links inheriting untested legacy modules directly to evaluating debugging, regression testing, and safe incremental refactoring.",
+      "optionBreakdown": [
+        {
+          "why": "Absurd motive unsupported by objective text.",
+          "whenToUse": "Reject hostile/extreme tone distractors.",
+          "example": "Technical passages stay pragmatic."
+        },
+        {
+          "why": "Direct cause-and-effect chain signaled by 'Consequently'.",
+          "whenToUse": "Trace cause words ('Consequently / Therefore / Thus') back to sentence 2.",
+          "example": "Legacy maintenance -> debugging skills needed."
+        },
+        {
+          "why": "Tests complement understanding; authors don't say tests replace understanding.",
+          "whenToUse": "Watch 'replace' exaggerations.",
+          "example": "Wait for explicit substitution evidence."
+        },
+        {
+          "why": "Unmentioned and technically false.",
+          "whenToUse": "Avoid extreme 'never' options.",
+          "example": "All code benefits from debugging."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q12",
+      "num": 12,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Listening Audio Script)",
+      "topic": "Listening • Clip 3 • Client Interview Logistics",
+      "question": "[Listening Comprehension Script — Clip 3 • Client Interview Logistics | Speaker: Client Workshop Scheduler (Elena)]\n(In live exam mode inside Capgemini 6-Section Simulator, play audio with transcript hidden first!)\n\n\"Hi team, Elena here confirming Thursday's discovery workshop with our Frankfurt logistics client. We originally booked Conference Room B, however three client directors are joining remotely via Teams instead of flying in. Therefore, we've switched the session to fully virtual mode starting at 1:30 PM IST—which is 10:00 AM Central European Time—and cancelled the catering order.\"\n\nQuestion: Why was Conference Room B catering cancelled for Thursday's workshop?",
+      "options": [
+        "The Frankfurt client cancelled the entire project",
+        "The workshop switched to a fully virtual Teams session after three directors joined remotely",
+        "Elena double-booked the wrong month",
+        "The session was moved to 10:00 AM IST"
+      ],
+      "answerIndex": 1,
+      "explanation": "Because client directors joined remotely, the meeting converted from physical Room B to a virtual Teams workshop at 1:30 PM IST (10 AM CET).",
+      "optionBreakdown": [
+        {
+          "why": "The workshop is still happening Thursday — only its format changed to virtual.",
+          "whenToUse": "Notice what was cancelled: 'catering order / Room B', not the workshop.",
+          "example": "Event continues virtually."
+        },
+        {
+          "why": "Matches exact cause-effect stated across sentences 2 and 3.",
+          "whenToUse": "Spot timezone pairs too: 1:30 PM IST = 10:00 AM CET!",
+          "example": "Virtual Teams session -> no room catering needed."
+        },
+        {
+          "why": "Zero booking mistake mentioned.",
+          "whenToUse": "Don't hallucinate errors not mentioned.",
+          "example": "Reason was travel change."
+        },
+        {
+          "why": "Timezone trap: 10:00 AM is Central European Time (Frankfurt), which equals 1:30 PM IST!",
+          "whenToUse": "Always pair time with timezone abbreviation.",
+          "example": "1:30 PM IST = 10 AM CET."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q13",
+      "num": 13,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Listening Audio Script)",
+      "topic": "Listening • Clip 4 • Microservice Split Discussion",
+      "question": "[Listening Comprehension Script — Clip 4 • Microservice Split Discussion | Speaker: Architecture Review Lead (Karthik)]\n(In live exam mode inside Capgemini 6-Section Simulator, play audio with transcript hidden first!)\n\n\"Before splitting our Order Service into five microservices, let's check team topology. We currently have only six backend developers maintaining both Billing and Orders. Splitting into five separate repos right now would multiply CI pipelines, deployments, and cross-service debugging latency. Instead, let's keep a clean modular monolith this quarter and extract only Notification Workers first because email spikes shouldn't slow down checkout.\"\n\nQuestion: Why does Karthik advise against splitting into five microservices this quarter?",
+      "options": [
+        "Because microservices never work in enterprise cloud",
+        "Because with only six backend developers, five repos would overload CI, deployments, and debugging",
+        "Because Notification Workers depend on manual emails",
+        "Because five repos eliminate checkout latency automatically"
+      ],
+      "answerIndex": 1,
+      "explanation": "Karthik cites small team size (6 devs) causing deployment/CI/debugging overhead, proposing extracting only Notification Workers first.",
+      "optionBreakdown": [
+        {
+          "why": "He selectively supports extracting Notification Workers — not rejecting microservices forever.",
+          "whenToUse": "Avoid extreme 'never' options when speakers propose phased choices.",
+          "example": "Modular monolith now -> selective split later."
+        },
+        {
+          "why": "Directly reflects his team-size and operational complexity argument.",
+          "whenToUse": "Write '6 devs vs 5 repos -> too much CI/debug overhead'.",
+          "example": "Pragmatic Conway's Law insight."
+        },
+        {
+          "why": "Notification Workers are the ONE piece he DOES want to split to isolate email traffic!",
+          "whenToUse": "Distinguish what stays together vs what gets extracted.",
+          "example": "Extract Notification Workers -> protect checkout."
+        },
+        {
+          "why": "Opposite: five repos would INCREASE cross-service debugging latency.",
+          "whenToUse": "Verify causality direction carefully.",
+          "example": "More services -> harder debugging."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q14",
+      "num": 14,
+      "type": "CONCEPT_QA",
+      "marks": 5,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Business Writing)",
+      "topic": "Business Writing • Task 2 • Planned Leave Request & Clean Task Handover",
+      "question": "Task 2 • Planned Leave Request & Clean Task Handover\n\nPrompt (65–150 words):\nDraft an email to your Manager (Ms. Sneha Rao) requesting 2 days of planned leave next Thursday and Friday to attend a family ceremony. Clearly name your backup teammate, summarize current ticket handover status, and confirm emergency reachability.\n\nRequired Elements Checklist: Clear Subject Line ('Subject:'); Formal Salutation; States Leave Dates & Reason Briefly; Details Handover Backup & Ticket Readiness; Professional Sign-off\n\n(Tip: Use Capgemini -> 1. English Comm (6-Sec) -> Section 5 Email Grader for instant live scoring!)",
+      "officialKey": "Subject: Planned Leave Request: Next Thursday & Friday (With Handover)\n\nDear Sneha,\n\nI am writing to request two days of planned leave next Thursday and Friday to attend a close family ceremony out of town.\n\nBefore logging off on Wednesday evening, I will complete unit testing on ticket ENG-412 and deploy the staging branch for QA review. I have also walked Amit Verma through all open release notes and environment configs, and he has kindly agreed to cover any urgent queries or client calls in my absence.\n\nI will check phone messages for critical escalations if needed. Kindly approve my request on the HR portal at your convenience.\n\nWarm regards,\nKavya Iyer\nSoftware Engineer",
+      "explanation": "High-scoring formal business email template (~114 words):\n\nSubject: Planned Leave Request: Next Thursday & Friday (With Handover)\n\nDear Sneha,\n\nI am writing to request two days of planned leave next Thursday and Friday to attend a close family ceremony out of town.\n\nBefore logging off on Wednesday evening, I will complete unit testing on ticket ENG-412 and deploy the staging branch for QA review. I have also walked Amit Verma through all open release notes and environment configs, and he has kindly agreed to cover any urgent queries or client calls in my absence.\n\nI will check phone messages for critical escalations if needed. Kindly approve my request on the HR portal at your convenience.\n\nWarm regards,\nKavya Iyer\nSoftware Engineer",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q15",
+      "num": 15,
+      "type": "CONCEPT_QA",
+      "marks": 5,
+      "negMarks": 0,
+      "section": "Stage 1 • Comm (Spoken 100+ Words)",
+      "topic": "Spoken Comm • Spoken Prompt 2 • AI Code Assistants vs Human Engineering Judgment",
+      "question": "Spoken Prompt 2 • AI Code Assistants vs Human Engineering Judgment (Target >= 100 words | 45s prep, 90s speak)\n\nPrompt: AI coding assistants can generate functions in seconds. Explain why human engineers remain essential for reviewing, securing, and validating AI-generated code in enterprise software delivery.\n\nSuggested Structure:\n• Direct Stance (20 words): Agree AI accelerates boilerplate while human judgment owns quality.\n• Concrete Technical Risks (45 words): Mention subtle boundary bugs, security/PII leaks, or wrong complexity.\n• Review Workflow (30 words): Describe unit tests, constraint checks, and readable maintainable code.\n• Conclusion (20 words): Summarize Copilot + Careful Engineer = fastest safe enterprise velocity.\n\n(Tip: Practice live with Mic & 100-Word Speech Counter in Capgemini -> 1. English Comm -> Section 6!)",
+      "officialKey": "While modern AI assistants dramatically accelerate writing boilerplate functions and unit tests, human engineers remain indispensable as the ultimate owners of correctness, security, and architecture. Large language models generate statistically likely code patterns rather than reasoning against live business constraints or company compliance policies. For example, an assistant may produce a working sorting helper that accidentally uses quadratic time on large datasets, forgets null checks on negative numbers, or suggests a deprecated library with known security vulnerabilities. In enterprise consulting environments, a developer must never copy-paste code blindly. Instead, engineers add real value by defining sharp constraints upfront, inspecting every branch for off-by-one and boundary defects, writing adversarial edge-case tests, and protecting sensitive client data from ever entering public prompts. Combining AI generation speed with disciplined human verification delivers trustworthy software sustainably.",
+      "explanation": "Model 100+ Word Spoken Script (~132 words):\n\n\"While modern AI assistants dramatically accelerate writing boilerplate functions and unit tests, human engineers remain indispensable as the ultimate owners of correctness, security, and architecture. Large language models generate statistically likely code patterns rather than reasoning against live business constraints or company compliance policies. For example, an assistant may produce a working sorting helper that accidentally uses quadratic time on large datasets, forgets null checks on negative numbers, or suggests a deprecated library with known security vulnerabilities. In enterprise consulting environments, a developer must never copy-paste code blindly. Instead, engineers add real value by defining sharp constraints upfront, inspecting every branch for off-by-one and boundary defects, writing adversarial edge-case tests, and protecting sensitive client data from ever entering public prompts. Combining AI generation speed with disciplined human verification delivers trustworthy software sustainably.\"",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q16",
+      "num": 16,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2A • AI Literacy & Prompting",
+      "topic": "Prompt Engineering",
+      "question": "Which prompt instruction is most effective for ensuring the LLM response can be parsed programmatically by an API?",
+      "options": [
+        "'Answer nicely and concisely.'",
+        "'Output only valid JSON conforming to the schema { status: string, data: array } without markdown tags.'",
+        "'Give me the answer as code, maybe Python or JS.'",
+        "'Speak like a computer server.'"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Explicit constraints specifying format (valid JSON), schema structure, and negative constraints ('without markdown tags') guarantee deterministic parsing.\n\n**Why Other Options Fail:** The alternative choices represent unrelated computational concepts or misconceptions.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q17",
+      "num": 17,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2A • AI Literacy & Prompting",
+      "topic": "Prompt Engineering",
+      "question": "In prompt engineering, what is the 'Role Prompting' technique?",
+      "options": [
+        "Assigning an actor to record the audio",
+        "Instructing the model to adopt a specific persona, background, or domain expertise",
+        "Restricting the prompt to 50 characters",
+        "Assigning permission roles in AWS IAM"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Role prompting (e.g. 'You are a Senior Security Auditor specializing in smart contracts...') sets the context, tone, and depth of technical reasoning.\n\n**Why Other Options Fail:** The alternative choices represent unrelated computational concepts or misconceptions.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q18",
+      "num": 18,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2A • AI Literacy & Prompting",
+      "topic": "Prompt Engineering",
+      "question": "What is 'Self-Consistency' prompting in reasoning tasks?",
+      "options": [
+        "Ensuring the user never changes their mind",
+        "Sampling multiple diverse reasoning paths from the model and selecting the majority answer",
+        "Forcing temperature to 0.0 at all times",
+        "Restricting questions to single-word answers"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Self-consistency samples several outputs generated with slight temperature and takes the consensus or majority vote among the reasoning paths.\n\n**Why Other Options Fail:** The alternative choices represent unrelated computational concepts or misconceptions.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q19",
+      "num": 19,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2A • AI Literacy & Prompting",
+      "topic": "RAG",
+      "question": "Why is 'chunking' necessary when preparing documents for a RAG knowledge base?",
+      "options": [
+        "To reduce the file size on disk",
+        "Because documents are often larger than the embedding model's context limit and chunks provide fine-grained semantic retrieval",
+        "To encrypt the document against unauthorized access",
+        "Because vector databases cannot store text longer than 10 words"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Chunking splits large documents into smaller semantic units with overlap, ensuring relevant segments fit within context limits and preserve semantic precision.\n\n**Why Other Options Fail:** The alternative choices represent unrelated computational concepts or misconceptions.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q20",
+      "num": 20,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2A • AI Literacy & Prompting",
+      "topic": "RAG",
+      "question": "Which mathematical metric is most commonly used to calculate semantic similarity between two embedding vectors?",
+      "options": [
+        "Euclidean perimeter",
+        "Cosine similarity",
+        "Matrix determinant",
+        "Fourier transform"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Cosine similarity calculates the cosine of the angle between two multi-dimensional vectors, measuring directional similarity independent of vector magnitude.\n\n**Why Other Options Fail:** The alternative choices represent unrelated computational concepts or misconceptions.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q21",
+      "num": 21,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2A • AI Literacy & Prompting",
+      "topic": "RAG",
+      "question": "What is 'Hybrid Search' in modern enterprise RAG systems?",
+      "options": [
+        "Searching with both voice and keyboard",
+        "Combining dense vector semantic search with sparse keyword search (e.g., BM25)",
+        "Searching two different Google accounts simultaneously",
+        "Running queries on both Windows and Linux servers"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Hybrid search merges the strengths of dense semantic vector embeddings (understanding intent/synonyms) with sparse keyword search (matching exact part numbers or acronyms).\n\n**Why Other Options Fail:** The alternative choices represent unrelated computational concepts or misconceptions.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q22",
+      "num": 22,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2A • AI Literacy & Prompting",
+      "topic": "RAG",
+      "question": "What is the purpose of a 'Reranker' step in an advanced RAG pipeline?",
+      "options": [
+        "To delete obsolete documents from the database",
+        "To re-order initial retrieved candidate chunks using a cross-encoder model for higher relevance precision",
+        "To change the rank of the database admin user",
+        "To alphabetize the output text"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "A reranker re-evaluates the top-k retrieved documents from fast vector search using a computationally heavier cross-encoder to select the most contextually relevant chunks.\n\n**Why Other Options Fail:** The alternative choices represent unrelated computational concepts or misconceptions.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q23",
+      "num": 23,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2A • AI Literacy & Prompting",
+      "topic": "Prompt Engineering",
+      "question": "In an Agentic AI architecture, what is 'Function Calling' (or Tool Use)?",
+      "options": [
+        "Calling human support when the model crashes",
+        "The model generating structured arguments (e.g. JSON) to invoke external software APIs or database queries",
+        "Writing nested C++ functions inside the model",
+        "The model executing shell code directly in kernel space without permissions"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Function calling allows an LLM to decide when a tool is needed, outputting structured parameters that an external execution harness executes and returns results for.\n\n**Why Other Options Fail:** The alternative choices represent unrelated computational concepts or misconceptions.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q24",
+      "num": 24,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Early Termination Break",
+      "question": "What will be printed by the following break condition in a loop?",
+      "codeBlock": "INTEGER sum = 0\nFOR i = 1 TO 10\n    IF (i > 4) THEN\n        BREAK\n    END IF\n    sum = sum + i\nEND FOR\nPRINT sum",
+      "options": [
+        "10",
+        "15",
+        "55",
+        "4"
+      ],
+      "answerIndex": 0,
+      "officialKey": "A",
+      "explanation": "The loop breaks when i becomes 5. sum = 1 + 2 + 3 + 4 = 10.\n\n**Dry-Run Execution Trace:**\ni=1: sum = 0 + 1 = 1\ni=2: sum = 1 + 2 = 3\ni=3: sum = 3 + 3 = 6\ni=4: sum = 6 + 4 = 10\ni=5: 5 > 4 is True -> BREAK triggers.\nOutput: 10.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q25",
+      "num": 25,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Stack Unwinding",
+      "question": "What will be printed when test(3) runs?",
+      "codeBlock": "FUNCTION test(n)\n    IF n == 0 THEN RETURN\n    PRINT n\n    test(n - 1)\n    PRINT n\nEND FUNCTION",
+      "options": [
+        "3 2 1",
+        "3 2 1 1 2 3",
+        "1 2 3",
+        "3 3 2 2 1 1"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Prints during call recursion downwards (3 2 1), then upon unwinding the call stack backwards (1 2 3).\n\n**Dry-Run Execution Trace:**\ntest(3): prints 3 -> calls test(2)\ntest(2): prints 2 -> calls test(1)\ntest(1): prints 1 -> calls test(0)\ntest(0): returns\ntest(1) unrolls: prints 1\ntest(2) unrolls: prints 2\ntest(3) unrolls: prints 3\nCombined output: 3 2 1 1 2 3.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q26",
+      "num": 26,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Logarithmic Shift",
+      "question": "What is the output of the following right-shift loop?",
+      "codeBlock": "INTEGER x = 32, steps = 0\nWHILE x > 1\n    x = x >> 1\n    steps = steps + 1\nEND WHILE\nPRINT steps",
+      "options": [
+        "6",
+        "4",
+        "5",
+        "32"
+      ],
+      "answerIndex": 2,
+      "officialKey": "C",
+      "explanation": "Right shift divides by 2 each step. 32 = 2^5, so it takes 5 shifts to reach 1. This computes log2(32).\n\n**Dry-Run Execution Trace:**\nInit: x = 32\nStep 1: x = 16, steps = 1\nStep 2: x = 8, steps = 2\nStep 3: x = 4, steps = 3\nStep 4: x = 2, steps = 4\nStep 5: x = 1, steps = 5\nLoop terminates as x is no longer > 1. Output: 5.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q27",
+      "num": 27,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Matrix Trace",
+      "question": "What will be the output of the following 2D array diagonal sum?",
+      "codeBlock": "INTEGER mat[2][2] = { { 3, 5 }, { 7, 9 } }\nINTEGER trace = mat[0][0] + mat[1][1]\nPRINT trace",
+      "options": [
+        "14",
+        "16",
+        "8",
+        "12"
+      ],
+      "answerIndex": 3,
+      "officialKey": "D",
+      "explanation": "Main diagonal elements are mat[0][0] = 3 and mat[1][1] = 9. 3 + 9 = 12.\n\n**Dry-Run Execution Trace:**\nmat[0][0] = 3\nmat[1][1] = 9\ntrace = 3 + 9 = 12.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q28",
+      "num": 28,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Continue Skip Logic",
+      "question": "What will be printed by the following continuing loop?",
+      "codeBlock": "INTEGER sum = 0\nFOR i = 1 TO 6\n    IF (i MOD 2 != 0) THEN\n        CONTINUE\n    END IF\n    sum = sum + i\nEND FOR\nPRINT sum",
+      "options": [
+        "12",
+        "9",
+        "21",
+        "6"
+      ],
+      "answerIndex": 0,
+      "officialKey": "A",
+      "explanation": "Odd numbers are skipped by CONTINUE. Only evens (2, 4, 6) are added: 2 + 4 + 6 = 12.\n\n**Dry-Run Execution Trace:**\ni=1: odd -> skip\ni=2: even -> sum = 0 + 2 = 2\ni=3: odd -> skip\ni=4: even -> sum = 2 + 4 = 6\ni=5: odd -> skip\ni=6: even -> sum = 6 + 6 = 12\nOutput: 12.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q29",
+      "num": 29,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Integer Square Root",
+      "question": "What is the return value of mystery(25)?",
+      "codeBlock": "FUNCTION mystery(n)\n    INTEGER r = 0\n    WHILE (r * r) <= n\n        r = r + 1\n    END WHILE\n    RETURN r - 1\nEND FUNCTION",
+      "options": [
+        "6",
+        "5",
+        "4",
+        "25"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "This algorithm computes the integer square root of n: floor(sqrt(25)) = 5.\n\n**Dry-Run Execution Trace:**\nr=0: 0*0 <= 25 -> r=1\nr=1: 1*1 <= 25 -> r=2\nr=2: 2*2 <= 25 -> r=3\nr=3: 3*3 <= 25 -> r=4\nr=4: 4*4 <= 25 -> r=5\nr=5: 5*5 <= 25 -> r=6\nr=6: 6*6 = 36 > 25 -> loop ends.\nReturns r - 1 = 6 - 1 = 5.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q30",
+      "num": 30,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Medium",
+      "question": "Which of the following is true regarding the given program fragment?",
+      "codeBlock": "int A[5][5], k, j;\nfor(k = 0; k < 5; ++k)\n    for(j = 0; j < 5; j++)\n        A[k][j] = A[j][k];",
+      "options": [
+        "It transposes the given matrix A",
+        "It doesn't alter the given matrix A",
+        "It makes the given matrix A, symmetric",
+        "None of the mentioned options"
+      ],
+      "answerIndex": 2,
+      "officialKey": "C",
+      "explanation": "At each step, element A[k][j] is assigned the value of A[j][k]. However, when j > k, the original value of A[j][k] was already overwritten when k was smaller. The net effect is that the upper triangle is mirrored into the lower triangle, forcing A[k][j] == A[j][k] for all indices, which makes matrix A symmetric.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q31",
+      "num": 31,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Hard",
+      "question": "What will be the output of the given C code? (Assume sizeof(int) = 4, sizeof(long double) = 16, sizeof(char) = 1)",
+      "codeBlock": "#include <stdio.h>\nvoid main() {\n    long double a;\n    signed char b;\n    int arr[sizeof(!a + b)];\n    printf(\"%d\", sizeof(arr));\n}",
+      "options": [
+        "16",
+        "0",
+        "4",
+        "16 or 4 depending on architecture"
+      ],
+      "answerIndex": 2,
+      "officialKey": "C",
+      "explanation": "In C, the logical NOT operator `!a` evaluates to an `int` (either 0 or 1). Then in the expression `!a + b`, `b` (signed char) undergoes integer promotion to `int`. Thus `(!a + b)` is of type `int`. Therefore, `sizeof(!a + b)` equals `sizeof(int) = 4`. The array is declared as `int arr[4]`. Finally, `sizeof(arr)` is `4 * sizeof(int) = 4 * 4 = 16` bytes. Wait, let's verify options: In 16-bit systems sizeof(int)=2 (arr[2]=8). In 32-bit systems where sizeof(int)=4, arr[4] size = 16. Option A is 16!",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q32",
+      "num": 32,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Easy",
+      "question": "Consider the given code and predict its output:",
+      "codeBlock": "main() {\n    int num[] = {1, 4, 8, 12, 16};\n    int *a, *b;\n    int i;\n    a = num;\n    b = num + 2;\n    i = *a + 1;\n    printf(\"%d,%d,%d\\n\", i, *a, *b);\n}",
+      "options": [
+        "2,1,8",
+        "4,1,8",
+        "4,4,8",
+        "2,4,8"
+      ],
+      "answerIndex": 0,
+      "officialKey": "A",
+      "explanation": "Array elements are num[0]=1, num[1]=4, num[2]=8. Pointer `a` points to `num[0]`, so `*a = 1`. Pointer `b = num + 2` points to `num[2]`, so `*b = 8`. Integer `i = *a + 1 = 1 + 1 = 2`. The print statement prints `i, *a, *b` -> `2,1,8`.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q33",
+      "num": 33,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Medium",
+      "question": "What is the simplified expression for f(f(x + y, y), z)?",
+      "codeBlock": "Suppose f(A, B) = A' + B.\nSimplify the expression for function f(f(x + y, y), z).",
+      "options": [
+        "x' + z",
+        "xyz",
+        "x y' + z",
+        "None of the mentioned options"
+      ],
+      "answerIndex": 2,
+      "officialKey": "C",
+      "explanation": "Step 1: Inner function f(x+y, y) = (x+y)' + y = (x' y') + y = (y + x')(y + y') = y + x'.\nStep 2: Outer function f(y + x', z) = (y + x')' + z = y' (x')' + z = x y' + z.\nHence, the simplified boolean expression is x y' + z.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q34",
+      "num": 34,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Hard",
+      "question": "What will be the output of the following C code?",
+      "codeBlock": "#include <stdio.h>\nint main() {\n    int a = 0, b = 1, c = 2;\n    *( (a + 1 == 1) ? &b : &a ) = a ? b : c;\n    printf(\"%d, %d, %d\\n\", a, b, c);\n    return 0;\n}",
+      "options": [
+        "0, 1, 2",
+        "2, 2, 2",
+        "0, 2, 2",
+        "1, 1, 2"
+      ],
+      "answerIndex": 2,
+      "officialKey": "C",
+      "explanation": "Evaluate the condition `(a + 1 == 1)`. Since `a = 0`, `0 + 1 == 1` is TRUE. Thus the ternary expression returns `&b`. On the right hand side, `a ? b : c` evaluates: since `a = 0` (false), it yields `c` which is `2`. Therefore, `*(&b) = 2`, which modifies `b` to 2. Variables `a` and `c` remain 0 and 2. Hence `printf` prints 0, 2, 2.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q35",
+      "num": 35,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Pseudocode Elimination",
+      "topic": "Medium",
+      "question": "The following fragment of C program will print:",
+      "codeBlock": "char c[] = \"DATA1234\";\nchar *P = c;\nprintf(\"%s\", P + P[3] - P[1]);",
+      "options": [
+        "DATA1234",
+        "234",
+        "1234",
+        "A1234"
+      ],
+      "answerIndex": 0,
+      "officialKey": "A",
+      "explanation": "In string \"DATA1234\": P[0]='D', P[1]='A', P[2]='T', P[3]='A'. Notice that P[3] is 'A' and P[1] is 'A'. Therefore, P[3] - P[1] = 'A' - 'A' = 0. The pointer offset is P + 0 = P. Thus printf(\"%s\", P) prints the complete string \"DATA1234\".",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q36",
+      "num": 36,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Cloud & Containers",
+      "topic": "Cloud Architecture",
+      "question": "[Cloud/Git Q9] Under the Shared Responsibility Model, which cloud service model provides virtualized hardware (VMs, storage, network) where the customer manages the OS, runtime, and application?",
+      "options": [
+        "SaaS (Software as a Service)",
+        "PaaS (Platform as a Service)",
+        "IaaS (Infrastructure as a Service)",
+        "FaaS (Function as a Service)"
+      ],
+      "answerIndex": 2,
+      "officialKey": "C",
+      "explanation": "IaaS (e.g. AWS EC2, Azure VMs) provides raw compute/storage infrastructure; the user is responsible for OS patching, middleware, and application code.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q37",
+      "num": 37,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Cloud & Containers",
+      "topic": "Containers",
+      "question": "[Cloud/Git Q10] What is the architectural difference between a Docker container and a traditional Virtual Machine?",
+      "options": [
+        "Containers require dedicated hypervisors; VMs do not.",
+        "Containers share the host OS kernel and isolate user-space processes; VMs virtualize hardware and run complete guest operating systems.",
+        "VMs start in milliseconds; containers take minutes.",
+        "Containers cannot run Linux applications."
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Containers share the host kernel via cgroups and namespaces, making them lightweight and fast to start compared to full-OS virtual machines.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q38",
+      "num": 38,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Cloud & Containers",
+      "topic": "Cloud Architecture",
+      "question": "[Cloud/Git Q13] Under the Shared Responsibility Model, which cloud service model provides virtualized hardware (VMs, storage, network) where the customer manages the OS, runtime, and application?",
+      "options": [
+        "SaaS (Software as a Service)",
+        "PaaS (Platform as a Service)",
+        "IaaS (Infrastructure as a Service)",
+        "FaaS (Function as a Service)"
+      ],
+      "answerIndex": 2,
+      "officialKey": "C",
+      "explanation": "IaaS (e.g. AWS EC2, Azure VMs) provides raw compute/storage infrastructure; the user is responsible for OS patching, middleware, and application code.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q39",
+      "num": 39,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • Cloud & Containers",
+      "topic": "Containers",
+      "question": "[Cloud/Git Q14] What is the architectural difference between a Docker container and a traditional Virtual Machine?",
+      "options": [
+        "Containers require dedicated hypervisors; VMs do not.",
+        "Containers share the host OS kernel and isolate user-space processes; VMs virtualize hardware and run complete guest operating systems.",
+        "VMs start in milliseconds; containers take minutes.",
+        "Containers cannot run Linux applications."
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Containers share the host kernel via cgroups and namespaces, making them lightweight and fast to start compared to full-OS virtual machines.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q40",
+      "num": 40,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • DBMS & SQL Joins",
+      "topic": "Database Management Systems",
+      "question": "[DBMS Q5] What is the difference between a Clustered Index and a Non-Clustered Index?",
+      "options": [
+        "A table can have multiple clustered indexes, but only one non-clustered index.",
+        "A clustered index determines the physical order of data rows on disk (only 1 per table); a non-clustered index is a separate lookup structure.",
+        "Clustered indexes are slower than non-clustered indexes.",
+        "Non-clustered indexes cannot be used for range queries."
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "A clustered index physically sorts table rows on disk, so only one can exist per table. Non-clustered indexes store pointers to the data rows.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q41",
+      "num": 41,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • DBMS & SQL Joins",
+      "topic": "Database Management Systems",
+      "question": "[DBMS Q6] Which SQL JOIN returns all rows from the left table, and matching rows from the right table, filling with NULL where no match exists?",
+      "options": [
+        "INNER JOIN",
+        "LEFT OUTER JOIN",
+        "RIGHT OUTER JOIN",
+        "CROSS JOIN"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "A LEFT OUTER JOIN preserves every row from the left table and inserts NULLs for unmatched columns from the right table.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q42",
+      "num": 42,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • DBMS & SQL Joins",
+      "topic": "Database Management Systems",
+      "question": "[DBMS Q7] What is the key functional difference between the WHERE clause and the HAVING clause in SQL?",
+      "options": [
+        "WHERE can filter aggregate functions, HAVING cannot.",
+        "WHERE filters individual rows before grouping, while HAVING filters aggregated group results after GROUP BY.",
+        "WHERE only works on numeric data, HAVING only on text.",
+        "They are completely interchangeable synonyms."
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "WHERE filters rows prior to aggregation. HAVING filters groups produced by GROUP BY and can evaluate aggregate functions (e.g. HAVING COUNT(*) > 5).\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q43",
+      "num": 43,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • DBMS & SQL Joins",
+      "topic": "Database Management Systems",
+      "question": "[DBMS Q8] A relation is in Second Normal Form (2NF) if and only if it is in 1NF and:",
+      "options": [
+        "Every non-prime attribute is non-transitively dependent on candidate keys.",
+        "No non-prime attribute is partially dependent on any candidate key.",
+        "Every determinant is a super key.",
+        "It has no foreign keys."
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "2NF eliminates partial dependency: all non-prime attributes must depend on the whole candidate key, not a proper subset.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q44",
+      "num": 44,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • OOPs & DSA",
+      "topic": "OOPs Concepts",
+      "question": "[OOP Q5] Starting in Java 8, how can an interface provide concrete method implementations?",
+      "options": [
+        "Using private static fields only",
+        "Using 'default' or 'static' method declarations",
+        "Interfaces cannot have concrete code under any circumstance",
+        "Using the 'abstract concrete' modifier"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Java 8 introduced default and static interface methods to enable backwards-compatible API evolution with lambda expressions.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q45",
+      "num": 45,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • OOPs & DSA",
+      "topic": "OOPs Concepts",
+      "question": "[OOP Q6] What is the order of constructor execution in a multi-level inheritance hierarchy (A -> B -> C)?",
+      "options": [
+        "C, then B, then A",
+        "A, then B, then C",
+        "B, then C, then A",
+        "Arbitrary depending on JVM flags"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Base class constructors are always invoked first before derived class constructor bodies execute to initialize inherited state.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q46",
+      "num": 46,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • OOPs & DSA",
+      "topic": "OOPs Concepts",
+      "question": "[OOP Q7] What happens if you attempt to override a static method in a Java subclass?",
+      "options": [
+        "Compile-time error",
+        "Method hiding occurs, not dynamic overriding",
+        "Runtime ClassCastException",
+        "The subclass replaces the superclass method in the vtable"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "Static methods belong to the class, not instances. A subclass declaring an identical static method hides the superclass method rather than overriding it.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q47",
+      "num": 47,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "Stage 2B • OOPs & DSA",
+      "topic": "OOPs Concepts",
+      "question": "[OOP Q8] In C++, which keyword is required in the base class declaration to enable runtime polymorphism and dynamic dispatch?",
+      "options": [
+        "static",
+        "virtual",
+        "inline",
+        "friend"
+      ],
+      "answerIndex": 1,
+      "officialKey": "B",
+      "explanation": "The 'virtual' keyword instructs the compiler to create a vtable (virtual method table) and vptr, resolving calls dynamically at runtime.\n\n**Why Other Options Fail:** The alternative choices represent misconceptions or properties of distinct computer science principles.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q48",
+      "num": 48,
+      "type": "CONCEPT_QA",
+      "marks": 10,
+      "negMarks": 0,
+      "section": "Stage 3 • AI Code Review (Stage 4 Rubric)",
+      "topic": "Catching Subtle AI Bug in First Unique Char",
+      "question": "An AI assistant generated `for i in range(len(s)): if freq[s[i]] > 1: return i` to find the FIRST non-repeating character. Spot the bug & specify 2 essential edge cases.",
+      "officialKey": "Condition must be `== 1`, not `> 1`; test empty string and all-duplicate string returning -1.",
+      "explanation": "Unique characters satisfy `freq[ch] == 1`. Also verify empty input `'' -> -1` and all-repeated `'aabb' -> -1` in O(N) time.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q49",
+      "num": 49,
+      "type": "CONCEPT_QA",
+      "marks": 10,
+      "negMarks": 0,
+      "section": "Stage 4 • Coding PYQ (Arrays & Matrices)",
+      "topic": "Array Element Frequency & Equilibrium Index",
+      "question": "Explain O(N) ordered frequency printing (`1 2 3 3 4 1 1` -> `1:3 2:1 3:2 4:1`) AND Equilibrium Index (sum left == sum right) in O(N) space O(1).",
+      "officialKey": "Ordered dict/map for frequency; totalSum minus leftSum minus a[i] == leftSum for equilibrium.",
+      "explanation": "Use ordered insertion map (Python `dict`) for O(N) first-seen frequency. For equilibrium index, maintain `total = sum(a)` and running `leftSum`, checking `leftSum == total - leftSum - a[i]`.",
+      "images": []
+    },
+    {
+      "id": "CG-2026-EXCELLER-FULL-Q50",
+      "num": 50,
+      "type": "CONCEPT_QA",
+      "marks": 10,
+      "negMarks": 0,
+      "section": "Stage 5 • Cognitive Games Strategy",
+      "topic": "Switch & Digit Challenge Fast Solving",
+      "question": "In Capgemini Digit Challenge `? * ? + ? = 29` (digits 1..9 without repeat), what order of operations and estimation heuristic cracks rounds in <4 seconds?",
+      "officialKey": "Apply BODMAS strictly (* before +), pick product pair just under 29 (e.g. 6 * 4 = 24 + 5).",
+      "explanation": "Always resolve multiplication/division slots FIRST to land close to target, then finish with the additive offset (`6*4 + 5 = 29`), never breaking BODMAS!",
+      "images": []
+    }
+  ]
+}

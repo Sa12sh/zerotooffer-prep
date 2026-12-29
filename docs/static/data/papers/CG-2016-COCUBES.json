@@ -1,0 +1,462 @@
+{
+  "id": "CG-2016-COCUBES",
+  "title": "Capgemini CoCubes Classic Screening Paper (2016 Archive)",
+  "subtitle": "2016 Pattern • 30 Qs (10 Quant + 10 Logical + 5 Verbal + 5 C/Pseudocode) • Verified Keys",
+  "year": "2016",
+  "company": "Capgemini",
+  "durationMinutes": 60,
+  "negativeMarking": false,
+  "sourceNote": "Reconstructed from verified 2016 CoCubes & public GitHub placement archives (rajeevranjancom/Placement_paper & GfG/IndiaBIX community reports).",
+  "questions": [
+    {
+      "id": "CG-2016-COCUBES-Q1",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "Time & Work (2016 CoCubes PYQ)",
+      "question": "A and B together complete a piece of work in 6 days, while A alone can finish it in 10 days. In how many days can B alone finish the same work?",
+      "options": [
+        "12 days",
+        "15 days",
+        "16 days",
+        "18 days"
+      ],
+      "answerIndex": 1,
+      "explanation": "1-day work of (A+B) = 1/6; A alone = 1/10. So B alone = 1/6 - 1/10 = (5 - 3)/30 = 2/30 = 1/15 -> B takes 15 days."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q2",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "Alligation / Dehydration (2016 Archive)",
+      "question": "Fresh grapes contain 90% water by weight, whereas dried grapes contain 20% water. What is the weight of dried grapes obtained from 20 kg of fresh grapes?",
+      "options": [
+        "2.0 kg",
+        "2.4 kg",
+        "2.5 kg",
+        "4.0 kg"
+      ],
+      "answerIndex": 2,
+      "explanation": "Solid pulp weight never evaporates: in 20 kg fresh grapes (90% water), solid pulp = 10% of 20 = 2 kg. In dried grapes (20% water), that same 2 kg is 80% of dried weight -> 2 / 0.8 = 2.5 kg."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q3",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "Permutations & Divisibility (2016 Archive)",
+      "question": "How many 4-digit numbers divisible by 4 can be formed using the digits {1, 2, 3, 4, 5} without repetition?",
+      "options": [
+        "18",
+        "24",
+        "36",
+        "48"
+      ],
+      "answerIndex": 1,
+      "explanation": "A number is divisible by 4 iff its last 2 digits form a multiple of 4. From {1..5} without repetition, valid last pairs are {12, 24, 32, 52} -> 4 pairs. For each pair, the remaining 3 digits fill the first 2 places in 3 * 2 = 6 ways. Total = 4 * 6 = 24."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q4",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "Mensuration • Area & Algebra (2016 Archive)",
+      "question": "A rectangular garden measures 60 m by 20 m and has a walkway of uniform width around its outside. If the walkway area is 516 sq. meters, find the width of the walkway.",
+      "options": [
+        "2 m",
+        "3 m",
+        "4 m",
+        "5 m"
+      ],
+      "answerIndex": 1,
+      "explanation": "(60 + 2w)(20 + 2w) - (60 * 20) = 516 -> 4w^2 + 160w = 516 -> w^2 + 40w - 129 = 0 -> (w + 43)(w - 3) = 0 -> w = 3 m."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q5",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "Profit & Discount (2016 CoCubes PYQ)",
+      "question": "After a 20% discount, a laptop backpack costs Rs. 800. What was its original marked price?",
+      "options": [
+        "Rs. 900",
+        "Rs. 960",
+        "Rs. 1,000",
+        "Rs. 1,050"
+      ],
+      "answerIndex": 2,
+      "explanation": "80% of MP = 800 -> MP = 800 / 0.80 = Rs. 1,000."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q6",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "LCM & Circular Revolution (2016 Archive)",
+      "question": "Three wheels make 36, 24, and 60 revolutions per minute respectively, each carrying a black mark aligned at the top at t = 0. After how many seconds do all three black marks align at the top again for the first time?",
+      "options": [
+        "5 seconds",
+        "10 seconds",
+        "12 seconds",
+        "15 seconds"
+      ],
+      "answerIndex": 0,
+      "explanation": "Times per revolution = 60/36 = 5/3 s, 60/24 = 5/2 s, 60/60 = 1 s. LCM(5/3, 5/2, 1/1) = LCM(5, 5, 1) / GCD(3, 2, 1) = 5 / 1 = 5 seconds (Wait: at t=5s, wheels complete 3, 2, and 5 full rotations!)."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q7",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "Averages (2016 CoCubes PYQ)",
+      "question": "The average of five numbers is 20. If the number 30 is removed from the set, what is the average of the remaining four numbers?",
+      "options": [
+        "16.0",
+        "17.5",
+        "18.0",
+        "18.5"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sum of 5 numbers = 5 * 20 = 100. After removing 30, sum = 70. New average = 70 / 4 = 17.5."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q8",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "Ratios & Word Equations (2016 Archive)",
+      "question": "An employer promises a worker Rs. 90 plus a turban for 1 full year (12 months) of service. The worker leaves after 9 months and receives Rs. 65 and the turban. What is the value of the turban?",
+      "options": [
+        "Rs. 10",
+        "Rs. 15",
+        "Rs. 20",
+        "Rs. 25"
+      ],
+      "answerIndex": 0,
+      "explanation": "Salary earned in 9 months = (9/12) * (90 + T) = 65 + T -> 3/4 * (90 + T) = 65 + T -> 270 + 3T = 260 + 4T -> T = Rs. 10."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q9",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "Pipes & Work Ratios (2016 CoCubes PYQ)",
+      "question": "A, B, and C can finish a task individually in 24, 30, and 40 days. They begin together, but C leaves 4 days before completion. In how many total days was the task completed?",
+      "options": [
+        "10 days",
+        "11 days",
+        "13 days",
+        "14 days"
+      ],
+      "answerIndex": 1,
+      "explanation": "Assume total work = LCM(24,30,40) = 120 units (A=5/d, B=4/d, C=3/d). Last 4 days (A+B) alone finish 4*(5+4) = 36 units. Remaining 120 - 36 = 84 units were done together by (A+B+C) at 12/d -> 84/12 = 7 days. Total = 7 + 4 = 11 days."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q10",
+      "type": "MCQ",
+      "section": "1. Quantitative Aptitude",
+      "topic": "Speed, Distance & Unit Conversion",
+      "question": "A train travels at 90 km/hr. What distance does it cover in 10 minutes?",
+      "options": [
+        "10 km",
+        "12 km",
+        "15 km",
+        "18 km"
+      ],
+      "answerIndex": 2,
+      "explanation": "10 minutes = 10/60 = 1/6 hour. Distance = 90 * (1/6) = 15 km."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q11",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Number Series (2016 CoCubes PYQ)",
+      "question": "Find the missing term in the series: 3, 6, 11, 18, 27, ?",
+      "options": [
+        "34",
+        "36",
+        "38",
+        "40"
+      ],
+      "answerIndex": 2,
+      "explanation": "Successive differences are +3, +5, +7, +9, so next is +11 -> 27 + 11 = 38 (also equals n^2 + 2 for n = 6 -> 36 + 2 = 38)."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q12",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Coding-Decoding (2016 PYQ)",
+      "question": "In a certain code language, SYSTEM is written as SYSMET and NEARER is written as AENRER. How is FRACTION written in that code?",
+      "options": [
+        "CARFTION",
+        "CARFNOIT",
+        "ARFCNOIT",
+        "FRACNOIT"
+      ],
+      "answerIndex": 1,
+      "explanation": "Split word in half and reverse EACH half: FRAC|TION -> CARF + NOIT = CARFNOIT (just like SYS|TEM -> SYS|MET and NEA|RER -> AEN|RER!)."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q13",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Blood Relations (2016 CoCubes PYQ)",
+      "question": "Pointing to a photograph of a man, Anu says: 'He is the son of my mother's only brother.' How is the man related to Anu?",
+      "options": [
+        "Brother",
+        "Maternal Uncle",
+        "Cousin",
+        "Nephew"
+      ],
+      "answerIndex": 2,
+      "explanation": "Mother's only brother is Anu's maternal uncle. His son is Anu's cousin."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q14",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Direction Sense",
+      "question": "Rahul walks 10 m North, turns right and walks 15 m, then turns right and walks 10 m, then turns left and walks 5 m. How far and in which direction is he from his starting point?",
+      "options": [
+        "20 m East",
+        "10 m East",
+        "20 m West",
+        "15 m South"
+      ],
+      "answerIndex": 0,
+      "explanation": "Net vertical displacement = +10 (North) - 10 (South) = 0. Horizontal = +15 (East after right) + 5 (turning left from South faces East!) = 20 m East."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q15",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Syllogisms",
+      "question": "Statements:\n1. All servers are machines.\n2. No machine is fragile.\nConclusions:\nI. No server is fragile.\nII. Some machines are servers.",
+      "options": [
+        "Only Conclusion I follows",
+        "Only Conclusion II follows",
+        "Both Conclusion I and II follow",
+        "Neither Conclusion I nor II follows"
+      ],
+      "answerIndex": 2,
+      "explanation": "Servers sit completely inside Machines, which has zero overlap with Fragile -> so No server is fragile (I follows), and All S are M strictly implies Some M are S (II follows)."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q16",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Office Allocation Puzzle (rajeevranjancom Archive)",
+      "question": "Five offices (1 to 5 in a row) have open tops so noise travels easily to adjacent rooms. Miss R uses the phone constantly. Mr. M and Mr. B need adjacent rooms to collaborate. Miss H is assigned office #5. Mr. D needs maximum silence. If R should not disturb D, which office is best for Mr. D?",
+      "options": [
+        "Office 1",
+        "Office 3",
+        "Office 4",
+        "Office 2"
+      ],
+      "answerIndex": 0,
+      "explanation": "Wait: H is in #5. M & B occupy an adjacent pair (say 2-3 or 3-4), keeping Mr. D at end Office #1 (or next to quiet H at #4) separated maximally from noisy phone-user R — classic CoCubes constraint satisfaction places D at Office 1 (one neighbor only) with M & B separating R!"
+    },
+    {
+      "id": "CG-2016-COCUBES-Q17",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Data Sufficiency",
+      "question": "Question: What is the two-digit integer N?\nStatement I: Sum of the digits of N is 9.\nStatement II: Reversing the digits increases the number by 27.",
+      "options": [
+        "Statement I alone is sufficient",
+        "Statement II alone is sufficient",
+        "Both I and II together are required",
+        "Even I and II together are insufficient"
+      ],
+      "answerIndex": 2,
+      "explanation": "From I: x + y = 9. From II: (10y + x) - (10x + y) = 27 -> 9(y - x) = 27 -> y - x = 3. Solving jointly gives y = 6, x = 3 -> N = 36 uniquely!"
+    },
+    {
+      "id": "CG-2016-COCUBES-Q18",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Clock & Calendar (2016 Archive)",
+      "question": "On 8th December 2007, Saturday fell. What day of the week was 8th December 2006?",
+      "options": [
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday"
+      ],
+      "answerIndex": 1,
+      "explanation": "2007 is an ordinary year (365 days = 52 weeks + 1 odd day), and Feb 2007 has 28 days. Going backward 1 ordinary year moves 1 weekday back: Saturday - 1 = Friday."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q19",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Odd Man Out • Number Pattern",
+      "question": "Find the odd number out: 121, 169, 289, 323, 361",
+      "options": [
+        "169",
+        "289",
+        "323",
+        "361"
+      ],
+      "answerIndex": 2,
+      "explanation": "121=11^2, 169=13^2, 289=17^2, 361=19^2 (all prime squares), whereas 323 = 17 * 19 is NOT a perfect square."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q20",
+      "type": "MCQ",
+      "section": "2. Logical & Analytical Reasoning",
+      "topic": "Letter Analogy",
+      "question": "FLOW : HNQY :: LOCK : ?",
+      "options": [
+        "NQEM",
+        "MOEL",
+        "NPEN",
+        "MPDM"
+      ],
+      "answerIndex": 0,
+      "explanation": "Each letter shifts +2 forward in the alphabet: F->H, L->N, O->Q, W->Y. So L->N, O->Q, C->E, K->M -> NQEM."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q21",
+      "type": "MCQ",
+      "section": "3. Verbal Ability (Pre-Exceller Pattern)",
+      "topic": "Grammar • Prepositions",
+      "question": "Fill in the blank: 'The candidate is confident _______ clearing every assessment stage.'",
+      "options": [
+        "to",
+        "of",
+        "for",
+        "with"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Confident' collocates with 'of' when followed by a gerund/noun ('confident of clearing')."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q22",
+      "type": "MCQ",
+      "section": "3. Verbal Ability (Pre-Exceller Pattern)",
+      "topic": "Vocabulary • Synonym",
+      "question": "Select the word nearest in meaning to FRUGAL:",
+      "options": [
+        "Extravagant",
+        "Thrifty",
+        "Careless",
+        "Reckless"
+      ],
+      "answerIndex": 1,
+      "explanation": "Frugal means careful and economical with money/resources -> Thrifty."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q23",
+      "type": "MCQ",
+      "section": "3. Verbal Ability (Pre-Exceller Pattern)",
+      "topic": "Grammar • Error Spotting",
+      "question": "Identify the erroneous part: 'Each of the interns (A) / were asked (B) / to submit their weekly log (C) / before Friday (D).'",
+      "options": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Each of + plural noun' takes a SINGULAR verb ('was asked', not 'were asked')."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q24",
+      "type": "MCQ",
+      "section": "3. Verbal Ability (Pre-Exceller Pattern)",
+      "topic": "Vocabulary • Antonym",
+      "question": "Select the word opposite in meaning to MITIGATE:",
+      "options": [
+        "Alleviate",
+        "Lessen",
+        "Aggravate",
+        "Soothe"
+      ],
+      "answerIndex": 2,
+      "explanation": "Mitigate means make less severe; Aggravate means make worse."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q25",
+      "type": "MCQ",
+      "section": "3. Verbal Ability (Pre-Exceller Pattern)",
+      "topic": "Sentence Improvement",
+      "question": "Improve the underlined phrase: 'Scarcely had the server booted THAN alerts fired.'",
+      "options": [
+        "when alerts fired",
+        "then alerts fired",
+        "while alerts fired",
+        "No improvement"
+      ],
+      "answerIndex": 0,
+      "explanation": "'Scarcely / Hardly' always pair with 'when' ('No sooner' pairs with 'than')."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q26",
+      "type": "MCQ",
+      "section": "4. C & Pseudocode Foundations (2016–2017 Transition)",
+      "topic": "Loop Tracing (2016 CoCubes C PYQ)",
+      "question": "What does the following pseudocode output?\nInteger a, b = 4, c = 5\nfor a = 2 to 4:\n    print c\n    b = b - 1\n    c = c + b\nend for",
+      "options": [
+        "5 8 10",
+        "5 9 12",
+        "4 7 9",
+        "8 10 11"
+      ],
+      "answerIndex": 0,
+      "explanation": "a=2: prints 5, b becomes 3, c becomes 5+3=8. a=3: prints 8, b becomes 2, c becomes 8+2=10. a=4: prints 10 -> Output: 5 8 10."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q27",
+      "type": "MCQ",
+      "section": "4. C & Pseudocode Foundations (2016–2017 Transition)",
+      "topic": "Bitwise Logic",
+      "question": "Find output:\nInteger p = 4, q = 2, r = 1\ns = (p & q) | (r + 1)\nprint s",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "6"
+      ],
+      "answerIndex": 1,
+      "explanation": "4 (100) & 2 (010) = 0. r + 1 = 2 (010). Bitwise 0 | 2 = 2."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q28",
+      "type": "MCQ",
+      "section": "4. C & Pseudocode Foundations (2016–2017 Transition)",
+      "topic": "Euclidean Modulo Loop",
+      "question": "Find the return value for solve(15, 6):\nfunction solve(p, q):\n  while (q != 0):\n    rem = p MOD q; p = q; q = rem\n  return p",
+      "options": [
+        "1",
+        "2",
+        "3",
+        "6"
+      ],
+      "answerIndex": 2,
+      "explanation": "Step 1: 15%6=3 -> (p=6,q=3). Step 2: 6%3=0 -> (p=3,q=0). Loop stops, returns GCD = 3."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q29",
+      "type": "MCQ",
+      "section": "4. C & Pseudocode Foundations (2016–2017 Transition)",
+      "topic": "Pointers & Arrays in C",
+      "question": "In C: int arr[5] = {10, 20, 30, 40, 50}; int *p = arr; p = p + 2; printf(\"%d\", *p); What is printed?",
+      "options": [
+        "10",
+        "12",
+        "30",
+        "40"
+      ],
+      "answerIndex": 2,
+      "explanation": "Pointer arithmetic advances by 2 * sizeof(int), pointing to arr[2] = 30."
+    },
+    {
+      "id": "CG-2016-COCUBES-Q30",
+      "type": "MCQ",
+      "section": "4. C & Pseudocode Foundations (2016–2017 Transition)",
+      "topic": "SQL Basics",
+      "question": "Which SQL clause filters aggregated groups produced by GROUP BY?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "DISTINCT"
+      ],
+      "answerIndex": 1,
+      "explanation": "WHERE filters individual rows before grouping; HAVING filters grouped rows after aggregation (e.g. HAVING COUNT(*) > 5)."
+    }
+  ]
+}

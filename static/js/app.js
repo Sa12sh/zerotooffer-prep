@@ -297,8 +297,8 @@ const TAB_META = {
     subtitle: "Authentic TCS NQT, Infosys, Accenture, Wipro/Cognizant/Capgemini & AMCAT/CoCubes PYQ papers",
   },
   papers: {
-    title: "Complete 10-Year Full Question Paper Vault (96 Papers · 6,318 Qs)",
-    subtitle: "Official GATE CSE (2016–2026), GATE DA (2024–2026), Capgemini CoCubes, 11 TCS NQT & Multi-Company Full Papers",
+    title: "Complete 10-Year Full Question Paper Vault (102 Papers · 6,544 Qs)",
+    subtitle: "Official GATE CSE (2016–2026), GATE DA (2024–2026), 10-Yr Capgemini (2016–2026 + 6-Sec Comm), 11 TCS NQT & Multi-Company Papers",
   },
   cheats: {
     title: "Short Notes Library & Formula Cheat Vault",
@@ -448,7 +448,7 @@ const DASHBOARD_MODULES = [
   { tab: "prodesk", step: "step3", icon: VEC.rocket, title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design & Machine Coding.", badge: "Step 3 • War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
   { tab: "capgemini", step: "step3", icon: VEC.gem, title: "Capgemini 10-Yr Academy", desc: "2017–2026 PYQs, Zero-to-Hero lessons auto-synced to Short Notes & 5 Games.", badge: "Step 3 • War Room", highlight: true, targets: ["service"] },
   { tab: "mocks", step: "step3", icon: VEC.trophy, title: "Previous Papers & Mocks", desc: "Timed GATE/25LPA, Prodesk, Capgemini, TCS, Infosys & AMCAT mocks.", badge: "Step 3 • Simulation", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
-  { tab: "papers", step: "step3", icon: VEC.book, title: "Full PYQ Vault (96 Papers)", desc: "6,318 solved questions: 17 GATE CSE + 10 GATE DA + 11 TCS NQT + Capgemini + AMCAT.", badge: "Step 3 • 6,318 Real Qs", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
+  { tab: "papers", step: "step3", icon: VEC.book, title: "Full PYQ Vault (102 Papers)", desc: "6,544 solved questions: 17 GATE CSE + 10 GATE DA + 23 Capgemini (2016–2026) + 11 TCS NQT + AMCAT.", badge: "Step 3 • 6,544 Real Qs", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "gd", step: "step4", icon: VEC.chat, title: "Group Discussion (GD)", desc: "SPELT structure, polite entry scripts & mic practice timer.", badge: "Step 4 • Speaking", targets: ["analyst", "service"] },
   { tab: "presentation", step: "step4", icon: VEC.mic, title: "Presentation & JAM Lab", desc: "60-second project pitch builder & Extempore speaking timer.", badge: "Step 4 • Speaking", targets: ["analyst"] },
   { tab: "interview", step: "step4", icon: VEC.users, title: "HR, CS & ATS Resume", desc: "14 HR scripts, CS analogies & interactive XYZ resume rewriter.", badge: "Step 4 • Interview", targets: ["service", "product", "analyst", "gate_25lpa"] },
@@ -741,7 +741,7 @@ function renderDashboard(root) {
             <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>17 GATE CSE + 3 GATE DA Full Papers (2016–2026)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="cheats"><span class="m-dot indigo"></span>Detailed Guides &amp; 2-Min Short Notes</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="autosync"><span class="m-dot green"></span>Daily 9:00 AM IST Autonomous Gemini Sync</button>
-            <button type="button" class="marquee-chip quick-jump" data-jump="papers"><span class="m-dot cyan"></span>96 Full Papers • 6,318 Verified PYQs (GATE + TCS + Capgemini + AMCAT)</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="papers"><span class="m-dot cyan"></span>102 Full Papers • 6,544 Verified PYQs (GATE + 10-Yr Capgemini + TCS + AMCAT)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${12 + (APP_STATE.progress.customMocks || []).length} Company Mocks + 65-Q GATE Marathon</button>
           </div>
         `

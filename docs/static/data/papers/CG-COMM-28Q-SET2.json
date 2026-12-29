@@ -1,0 +1,1048 @@
+{
+  "id": "CG-COMM-28Q-SET2",
+  "title": "Capgemini Communication Assessment (Set B • 2024–2026 Superset Variant)",
+  "subtitle": "6 Sections · 28 Completely Fresh Questions · 60 Minutes • Real Corporate Workplace Focus",
+  "year": "2024-2026",
+  "company": "Capgemini",
+  "durationMinutes": 60,
+  "negativeMarking": false,
+  "sourceNote": "Reconstructed faithfully from verified 2024–2026 candidate-reported 6-section Communication pattern (10 Verbal + 6 SAR + 4 RC + 4 Listening + 2 Business Writing + 2 Spoken).",
+  "questions": [
+    {
+      "id": "CG-COMM-28Q-SET2-Q1",
+      "num": 1,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Error Spotting • Collective Nouns & Quantities",
+      "question": "Find the segment containing a grammatical error:\n\"A series of security audits / were conducted / across all regional cloud clusters / last quarter.\"",
+      "options": [
+        "A series of security audits",
+        "were conducted",
+        "across all regional cloud clusters",
+        "last quarter."
+      ],
+      "answerIndex": 1,
+      "explanation": "'A series of + plural noun' takes a SINGULAR verb ('was conducted'), because the head noun is singular 'series'.",
+      "optionBreakdown": [
+        {
+          "why": "Standard collective noun phrase where 'A series' is the true grammatical subject.",
+          "whenToUse": "Distinguish head noun ('A series') from prepositional object ('of audits').",
+          "example": "A stack of tickets awaits triage."
+        },
+        {
+          "why": "CONTAINS THE ERROR: 'A series' is singular, so replace 'were conducted' with 'was conducted'.",
+          "whenToUse": "Use plural 'were' only if it said 'Two series' or 'Several audits were conducted'.",
+          "example": "A variety of cloud tools was evaluated."
+        },
+        {
+          "why": "Valid prepositional location phrase.",
+          "whenToUse": "Correct usage of 'across all' with plural noun 'clusters'.",
+          "example": "Deployed across three availability zones."
+        },
+        {
+          "why": "Valid past-time marker consistent with passive past ('was conducted').",
+          "whenToUse": "Matches specific finished timeframe.",
+          "example": "Completed in Q3."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q2",
+      "num": 2,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Sentence Correction • Correlative Conjunctions",
+      "question": "Choose the sentence that uses correlative conjunctions correctly:",
+      "options": [
+        "Not only did the microservice reduce memory usage, but also improved response speed.",
+        "The microservice not only reduced memory usage but also improved response speed.",
+        "Scarcely had the server restarted than traffic spiked immediately.",
+        "Hardly the build succeeded when QA found another UI typo."
+      ],
+      "answerIndex": 1,
+      "explanation": "Parallel placement puts 'not only' right before past verb 'reduced', matching 'but also' right before past verb 'improved'.",
+      "optionBreakdown": [
+        {
+          "why": "Imbalanced subject: 'Not only did the microservice reduce...' lacks a subject ('it') before 'improved' after 'but also'.",
+          "whenToUse": "With subject-verb inversion after 'Not only', put 'but it also...' in clause 2.",
+          "example": "Not only did it reduce cost, but it also improved speed."
+        },
+        {
+          "why": "Clean parallelism: subject ('The microservice') governs both matching past verbs ('not only reduced ... but also improved ...').",
+          "whenToUse": "Place correlatives directly before identical grammatical units (verb + verb or noun + noun).",
+          "example": "Python is both expressive and versatile."
+        },
+        {
+          "why": "'Scarcely / Hardly' ALWAYS pair with 'when', whereas 'No sooner' pairs with 'than'.",
+          "whenToUse": "Memorize pair: 'No sooner ... than' vs 'Hardly / Scarcely ... when'.",
+          "example": "Scarcely had we merged when CI ran."
+        },
+        {
+          "why": "Missing inversion after leading negative adverb 'Hardly' ('Hardly had the build succeeded when...').",
+          "whenToUse": "When 'Hardly / Never / Rarely' starts a sentence, invert helper verb before subject.",
+          "example": "Rarely have we seen zero bugs on launch."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q3",
+      "num": 3,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Grammar • Uncountable Corporate Nouns",
+      "question": "Select the grammatically accurate sentence:",
+      "options": [
+        "Our lead architect gave us several helpful advices on scaling PostgreSQL.",
+        "The client provided two important informations about GDPR retention rules.",
+        "The operations desk shared valuable feedback regarding automated alerts.",
+        "We ordered new networking equipments for the Hyderabad lab."
+      ],
+      "answerIndex": 2,
+      "explanation": "'Advice', 'information', 'feedback', and 'equipment' are uncountable nouns in standard English and never take plural '-s' or 'many/several'.",
+      "optionBreakdown": [
+        {
+          "why": "Error: 'advice' is uncountable — never write 'advices' or 'several advices'; say 'several pieces of advice'.",
+          "whenToUse": "Always pair uncountable nouns with 'some / valuable / pieces of'.",
+          "example": "She gave practical advice."
+        },
+        {
+          "why": "Error: 'information' never pluralizes to 'informations'; write 'two pieces of information'.",
+          "whenToUse": "Keep 'information' strictly singular in form.",
+          "example": "No sensitive information was exposed."
+        },
+        {
+          "why": "Grammatically spotless: uncountable 'feedback' modified cleanly by 'valuable' and paired with singular noun syntax.",
+          "whenToUse": "Follow same rule for 'feedback, software, hardware, knowledge, training'.",
+          "example": "Constructive feedback improves every sprint."
+        },
+        {
+          "why": "Error: 'equipment' never takes '-s' ('equipments' is incorrect).",
+          "whenToUse": "Say 'new networking equipment' or 'pieces of equipment'.",
+          "example": "Lab equipment arrived safely."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q4",
+      "num": 4,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Grammar • Modals & Politeness Registers",
+      "question": "Which sentence best expresses a polite, formal request to a senior stakeholder?",
+      "options": [
+        "Send me the revised SLA contract right now.",
+        "Would you mind sharing the revised SLA contract before tomorrow noon?",
+        "You better send the SLA contract quickly to avoid trouble.",
+        "Can't you send the revised contract before tomorrow?"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Would you mind + gerund (-ing)' is an indirect polite interrogative ideal for external clients or senior leadership.",
+      "optionBreakdown": [
+        {
+          "why": "Blunt imperative sounds demanding when addressing senior stakeholders.",
+          "whenToUse": "Reserve bare imperatives for emergency instructions or neutral technical checklists.",
+          "example": "Wait: 'Run npm install' inside docs."
+        },
+        {
+          "why": "Courteous, specific deadline ('before tomorrow noon'), and uses standard polite modal phrasing ('Would you mind + -ing').",
+          "whenToUse": "Always pair 'Would you mind' with '-ing' form ('sharing', 'confirming'), never bare infinitive.",
+          "example": "Would you mind approving the ticket when convenient?"
+        },
+        {
+          "why": "'You better...' carries a threatening conversational tone inappropriate in business English.",
+          "whenToUse": "Avoid in emails completely.",
+          "example": "Replace with 'Kindly share...' or 'Could you please...'."
+        },
+        {
+          "why": "Negative question ('Can't you...') implies impatience and accusation.",
+          "whenToUse": "Use positive modal requests ('Could you...') in workplace emails.",
+          "example": "Could you confirm whether Friday works?"
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q5",
+      "num": 5,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Grammar • Active vs Passive Clarity",
+      "question": "Choose the sentence that converts the following active directive cleanly into formal passive voice:\n\"Security engineers must rotate all API secrets every ninety days.\"",
+      "options": [
+        "All API secrets must be rotated by security engineers every ninety days.",
+        "All API secrets must rotated by security engineers every ninety days.",
+        "Every ninety days security engineers must rotating all API secrets.",
+        "All API secrets are being must rotated every ninety days."
+      ],
+      "answerIndex": 0,
+      "explanation": "Modal passive formula is: 'Object + modal (must) + be + past participle (rotated)'.",
+      "optionBreakdown": [
+        {
+          "why": "Follows exact modal passive transformation cleanly without altering tense or meaning.",
+          "whenToUse": "Use 'modal + be + V3' when shifting focus from actor to policy asset.",
+          "example": "Access tokens must be encrypted at rest."
+        },
+        {
+          "why": "Missing mandatory auxiliary 'be' between 'must' and past participle 'rotated'.",
+          "whenToUse": "Always include 'be' in modal passive clauses.",
+          "example": "Files should be backed up daily."
+        },
+        {
+          "why": "Grammatically broken ('must rotating') and stays in active word order.",
+          "whenToUse": "Modals take base verb or 'be + V3', never '-ing' directly.",
+          "example": "Must audit -> must be audited."
+        },
+        {
+          "why": "Nonsense stacking of progressive 'are being' with modal 'must'.",
+          "whenToUse": "Never combine 'are being' and 'must' consecutively.",
+          "example": "Keys are being rotated right now (no modal)."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q6",
+      "num": 6,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Vocabulary • Precision & Tone",
+      "question": "Select the word that best fits the sentence:\n\"Because telemetry showed zero errors across 10,000 test transactions, the release panel granted _______ approval to launch.\"",
+      "options": [
+        "hesitant",
+        "unanimous",
+        "negligent",
+        "trivial"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Unanimous' means fully agreed upon by every member of the panel without objection.",
+      "optionBreakdown": [
+        {
+          "why": "'hesitant' contradicts 'zero errors across 10,000 test transactions'.",
+          "whenToUse": "Use 'hesitant' when risk or doubt causes delay.",
+          "example": "Auditors were hesitant before seeing logs."
+        },
+        {
+          "why": "'unanimous' conveys complete agreement across a panel backed by strong test evidence.",
+          "whenToUse": "Use for committee decisions where everyone votes yes.",
+          "example": "The board gave unanimous sign-off."
+        },
+        {
+          "why": "'negligent' means careless — positive test evidence proves diligence, not negligence.",
+          "whenToUse": "Use 'negligent' to describe skipped safety steps.",
+          "example": "Skipping backups before schema drop is negligent."
+        },
+        {
+          "why": "'trivial' means minor/unimportant, mismatching a formal production launch decision.",
+          "whenToUse": "Use 'trivial' for tiny fixes like spelling corrections.",
+          "example": "A trivial whitespace change."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q7",
+      "num": 7,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Grammar • Who vs Whom & Relative Pronouns",
+      "question": "Fill in the blank cleanly:\n\"The enterprise architect _______ you emailed yesterday has approved our caching proposal.\"",
+      "options": [
+        "who",
+        "whom",
+        "which",
+        "whose"
+      ],
+      "answerIndex": 1,
+      "explanation": "Because 'you emailed [him/her]' places the pronoun in the OBJECT position of 'emailed', 'whom' is standard formal written English.",
+      "optionBreakdown": [
+        {
+          "why": "'who' is for subject position ('who emailed you'), whereas here 'you' is the subject doing the emailing.",
+          "whenToUse": "Quick trick: replace with 'he/she' -> 'who'; replace with 'him/her' -> 'whom'.",
+          "example": "The mentor who guided us retired."
+        },
+        {
+          "why": "Formal object pronoun matching 'you emailed HIM/HER'.",
+          "whenToUse": "Use 'whom' directly after prepositions ('to whom, with whom') or when someone receives the verb action.",
+          "example": "To whom should I escalate?"
+        },
+        {
+          "why": "'which' refers strictly to things/animals, never to people ('architect').",
+          "whenToUse": "Use 'which / that' for modules, tools, or documents.",
+          "example": "The proposal that you emailed passed."
+        },
+        {
+          "why": "'whose' expresses possession ('whose laptop / whose team'), absent here.",
+          "whenToUse": "Pair 'whose' immediately with a possessed noun.",
+          "example": "The engineer whose PR merged is away."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q8",
+      "num": 8,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Sentence Correction • Countable vs Amount/Number",
+      "question": "Identify the error-free sentence:",
+      "options": [
+        "We need to minimize the amount of failing build pipelines this week.",
+        "The number of customer support tickets have fallen dramatically since the UI fix.",
+        "The number of customer support tickets has fallen dramatically since the UI fix.",
+        "Fewer downtime was recorded after migrating to multi-zone hosting."
+      ],
+      "answerIndex": 2,
+      "explanation": "'The number of + plural noun' takes a SINGULAR verb ('has fallen'), whereas 'fewer' counts countable items and 'less / amount of' covers uncountables.",
+      "optionBreakdown": [
+        {
+          "why": "Use 'number of' for countable plural nouns ('pipelines'), never 'amount of'.",
+          "whenToUse": "'Amount of' goes only with uncountable nouns ('amount of traffic / memory').",
+          "example": "Reduce the amount of network traffic."
+        },
+        {
+          "why": "'The number of...' refers to a single numerical figure, so plural 'have fallen' disagrees with singular 'number'.",
+          "whenToUse": "Distinguish 'The number of X HAS' (singular metric) vs 'A number of developers HAVE' (= several).",
+          "example": "A number of bugs were patched."
+        },
+        {
+          "why": "Spotless grammar: 'The number of [tickets] has fallen' uses singular 'has' properly.",
+          "whenToUse": "Golden exam rule: THE number + Singular verb; A number + Plural verb.",
+          "example": "The number of automated tests has doubled."
+        },
+        {
+          "why": "'downtime' is uncountable, so it requires 'Less downtime', not 'Fewer downtime'.",
+          "whenToUse": "'Fewer' = countable ('fewer incidents'); 'Less' = uncountable ('less downtime').",
+          "example": "Fewer outages meant less downtime."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q9",
+      "num": 9,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Error Spotting • Comparison Double Marking",
+      "question": "Spot the segment containing an error:\n\"Our updated billing engine / runs much more faster / than the legacy batch job / used last year.\"",
+      "options": [
+        "Our updated billing engine",
+        "runs much more faster",
+        "than the legacy batch job",
+        "used last year."
+      ],
+      "answerIndex": 1,
+      "explanation": "Double comparative error: never stack 'more' with '-er' ('more faster'). Write 'runs much faster'.",
+      "optionBreakdown": [
+        {
+          "why": "Valid singular subject phrase.",
+          "whenToUse": "Paired properly with singular verb 'runs'.",
+          "example": "Our caching service runs smoothly."
+        },
+        {
+          "why": "CONTAINS THE ERROR: 'more faster' double-marks comparison; use 'runs much faster'.",
+          "whenToUse": "Use 'more' only with multi-syllable words without '-er' ('more reliably').",
+          "example": "It processes invoices much faster now."
+        },
+        {
+          "why": "Correct comparative conjunction 'than' linking the second noun phrase.",
+          "whenToUse": "Check right after comparatives ('faster than', 'cleaner than').",
+          "example": "Safer than before."
+        },
+        {
+          "why": "Clean reduced clause modifying 'batch job' ('that was used last year').",
+          "whenToUse": "Concise participle modifier.",
+          "example": "The script written last month works."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q10",
+      "num": 10,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "1. Verbal Ability / Grammar / Sentence Correction",
+      "topic": "Sentence Arrangement • Logical Coherence",
+      "question": "Arrange (P, Q, R, S) into a clear formal business sentence:\n(P) before merging into the release branch / (Q) every developer must verify / (R) against edge-case test suites / (S) that their local changes pass",
+      "options": [
+        "Q-S-R-P",
+        "Q-R-S-P",
+        "P-Q-R-S",
+        "S-Q-R-P"
+      ],
+      "answerIndex": 0,
+      "explanation": "Read Q-S-R-P: 'Every developer must verify (Q) that their local changes pass (S) against edge-case test suites (R) before merging into the release branch (P).'",
+      "optionBreakdown": [
+        {
+          "why": "Logical Subject-Verb-Object-Purpose flow: 'must verify that changes pass against suites before merging'.",
+          "whenToUse": "Check connector chains: 'verify' predicts 'that...', 'pass' pairs with 'against...'.",
+          "example": "Subject -> Modal -> Complement clause -> Condition."
+        },
+        {
+          "why": "Breaks 'verify + that' complement placement and separates 'pass' from its target.",
+          "whenToUse": "Track transitive verb targets first.",
+          "example": "Verify THAT X passes BEFORE Y."
+        },
+        {
+          "why": "'before merging ... every developer must verify against suites that their local changes pass' misplaces adverbial phrase weirdly before 'that'.",
+          "whenToUse": "Keep 'that their changes pass' tied cleanly to 'verify'.",
+          "example": "Put 'against' after 'pass'."
+        },
+        {
+          "why": "Starts with dependent 'that'-clause lacking an introductory main subject and verb.",
+          "whenToUse": "Find the main subject ('every developer') for openers unless a clear time adverb starts.",
+          "example": "Identify Subject Noun Phrase immediately."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q11",
+      "num": 11,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "2. Situational Awareness and Response",
+      "topic": "Situational Awareness • Sensitive Data Safety (PII)",
+      "question": "While debugging a slow user-search issue, a teammate pastes real customer Aadhaar numbers and production API keys into a public chatbot to generate a regex. What should you do?",
+      "options": [
+        "Say nothing because it solves the bug faster.",
+        "Alert the teammate privately to stop immediately, revoke/rotate any exposed API key per security protocol, and notify your Lead/InfoSec.",
+        "Post a screenshot mocking the teammate in the company random channel.",
+        "Copy the same customer data into your own AI session to compare answers."
+      ],
+      "answerIndex": 1,
+      "explanation": "Strict Data Privacy & InfoSec compliance (huge Capgemini pillar): PII or secrets pasted into external tools require immediate key rotation and responsible incident reporting.",
+      "optionBreakdown": [
+        {
+          "why": "Leaving leaked production API keys active creates a severe client compliance breach.",
+          "whenToUse": "Never trade InfoSec compliance for short-term debugging speed.",
+          "example": "Always anonymize payloads using synthetic fake data."
+        },
+        {
+          "why": "Protects client data cleanly: stops the leak, triggers immediate key rotation, and follows InfoSec escalation.",
+          "whenToUse": "Essential protocol whenever secrets or PII touch external tools.",
+          "example": "Always use dummy sample rows (`user_1@example.com`) for regex prompting."
+        },
+        {
+          "why": "Public shaming violates workplace professionalism while wasting critical credential-rotation minutes.",
+          "whenToUse": "Focus fast on containment and InfoSec, never mockery.",
+          "example": "Keep security corrections discreet and swift."
+        },
+        {
+          "why": "Compounds the data breach twice over!",
+          "whenToUse": "Replace real records with synthetic strings first.",
+          "example": "Test regex against mocked IDs locally."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q12",
+      "num": 12,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "2. Situational Awareness and Response",
+      "topic": "Situational Awareness • Managing Unreasonable Scope Creep",
+      "question": "During UAT validation, a client stakeholder asks casually over chat: 'Can you also add a brand-new AI chatbot widget to the homepage before Friday's go-live? Just a small addition.' What is your BEST response?",
+      "options": [
+        "Reply 'Sure, no problem!' and pull three all-nighters without consulting your PM.",
+        "Politely thank them for the idea, note that new features require formal scope/timeline review before Friday's freeze, and copy your PM/BA to assess feasibility cleanly.",
+        "Ignore the chat message so they forget they asked.",
+        "Reply 'That's completely impossible and unfair so close to release.'"
+      ],
+      "answerIndex": 1,
+      "explanation": "Professional change management validates client ideas respectfully while protecting delivery stability via BA/PM scope review.",
+      "optionBreakdown": [
+        {
+          "why": "Unplanned scope creep right before go-live risks breaking existing features and setting unsustainable expectations.",
+          "whenToUse": "Always loop in PM/Lead before committing new features.",
+          "example": "Differentiate minor bug fixes from brand-new features."
+        },
+        {
+          "why": "Tactful 'yes-and-process': respects the stakeholder while routing effort sizing and go-live impact through the PM.",
+          "whenToUse": "Gold-standard response to late feature requests.",
+          "example": "'Great idea! Since we enter code freeze Thursday, looping in our PM to evaluate sizing and next-sprint scheduling.'"
+        },
+        {
+          "why": "Leaving a stakeholder message unanswered creates frustration and escalations.",
+          "whenToUse": "Acknowledge promptly even if deferring decision.",
+          "example": "Acknowledge within an hour."
+        },
+        {
+          "why": "Blunt refusal sounds adversarial instead of consulting-oriented.",
+          "whenToUse": "Explain trade-offs objectively rather than reacting emotionally.",
+          "example": "Offer Phase-2 backlog scheduling instead."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q13",
+      "num": 13,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "2. Situational Awareness and Response",
+      "topic": "Situational Awareness • Onboarding a Struggling New Joiner",
+      "question": "A fresher who joined your project this week is repeatedly stuck setting up local Docker containers and hasn't updated their Jira ticket for 24 hours, slowing your connected module. What is best?",
+      "options": [
+        "Complain to the Manager immediately that the new joiner is incompetent.",
+        "Reach out warmly for a 15-minute screen-share to unblock their setup, then suggest updating the README onboarding steps together.",
+        "Re-do their entire ticket yourself without telling them.",
+        "Send a passive-aggressive email asking why the ticket hasn't moved."
+      ],
+      "answerIndex": 1,
+      "explanation": "Collaborative mentoring unblocks delivery faster AND eliminates systemic documentation gaps for future joiners.",
+      "optionBreakdown": [
+        {
+          "why": "Premature escalation for a Day-2 setup hurdle hurts team psychological safety.",
+          "whenToUse": "Help locally first; escalate only if repeated blockers persist.",
+          "example": "Most Week-1 delays are missing env setup notes."
+        },
+        {
+          "why": "Solves both immediate blockage AND root doc gap through empathy and teamwork.",
+          "whenToUse": "Great consulting culture behavior in Capgemini.",
+          "example": "'Hey! Setting up Docker took me a while too — want to hop on a quick 15m call to get yours running?'"
+        },
+        {
+          "why": "Steals learning opportunity and causes duplicate code conflicts.",
+          "whenToUse": "Pair rather than silently overwrite teammate tickets.",
+          "example": "Guide via screen-share so they build autonomy."
+        },
+        {
+          "why": "Passive-aggressive messages make new hires anxious and afraid to ask questions.",
+          "whenToUse": "Keep check-ins welcoming and solution-focused.",
+          "example": "Offer help directly."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q14",
+      "num": 14,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "2. Situational Awareness and Response",
+      "topic": "Situational Awareness • Cross-Team Integration Disagreement",
+      "question": "Your frontend team needs paginated user results, while the backend team insists on returning all 50,000 rows in one API call, saying 'filtering in browser is easier.' Discussion in chat is getting heated. Best step?",
+      "options": [
+        "Keep arguing in the public channel until someone backs down.",
+        "Suggest a brief 15-minute joint call with both Tech Leads comparing concrete payload size/latency numbers against SLA targets.",
+        "Build the frontend silently expecting pagination anyway so their build fails in QA.",
+        "Escalate directly to the VP complaining the backend team is lazy."
+      ],
+      "answerIndex": 1,
+      "explanation": "Replacing heated text debates with data-driven short syncs (payload MB, latency SLA, mobile memory) resolves architectural friction professionally.",
+      "optionBreakdown": [
+        {
+          "why": "Long text arguments over technical trade-offs escalate misunderstandings quickly.",
+          "whenToUse": "Move tense chat debates to a structured quick voice/video call.",
+          "example": "Text lacks nuance during technical disagreements."
+        },
+        {
+          "why": "De-escalates emotion, brings objective latency/payload metrics into focus, and reaches joint sign-off cleanly.",
+          "whenToUse": "Best way to settle API contract disputes constructively.",
+          "example": "'Let us do a quick 15m sync with payload size benchmarks (50k rows ~14MB vs 20KB paginated) to pick the best option.'"
+        },
+        {
+          "why": "Intentional API mismatch sabotages integration sprints.",
+          "whenToUse": "Agree API schemas explicitly first.",
+          "example": "Lock OpenAPI spec jointly."
+        },
+        {
+          "why": "Calling colleagues lazy to executives destroys credibility.",
+          "whenToUse": "Exhaust lead-level alignment first using facts.",
+          "example": "Present pros/cons neutrally."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q15",
+      "num": 15,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "2. Situational Awareness and Response",
+      "topic": "Situational Awareness • Meeting Punctuality & Pre-Read",
+      "question": "You realize 20 minutes before a Sprint Planning meeting that you haven't finished estimating the story points for your two assigned backend tickets. What is the most responsible action?",
+      "options": [
+        "Skip the meeting entirely and invent an excuse afterward.",
+        "Spend the remaining 20 minutes reviewing acceptance criteria and drafting preliminary estimates + open questions so you contribute constructively.",
+        "Stay silent throughout the meeting and pick random story numbers when called.",
+        "Ask the Scrum Master to cancel the entire team's planning session."
+      ],
+      "answerIndex": 1,
+      "explanation": "Focused last-minute preparation turns a partial gap into a useful contribution with explicit uncertainty flags.",
+      "optionBreakdown": [
+        {
+          "why": "Missing planning creates cascading sprint ambiguity and unreliable attendance.",
+          "whenToUse": "Always attend and communicate status honestly.",
+          "example": "Show up prepared to the best realistic degree."
+        },
+        {
+          "why": "Uses available 20 minutes constructively and transparently notes remaining assumptions during planning.",
+          "whenToUse": "Best attitude under tight prep windows.",
+          "example": "'Tentatively a 5 pending external auth endpoint confirmation.'"
+        },
+        {
+          "why": "Random estimates distort velocity and cause mid-sprint spillover.",
+          "whenToUse": "Never guess commitment numbers blindly.",
+          "example": "Flag unknowns clearly."
+        },
+        {
+          "why": "Self-centered to disrupt an entire squad's ceremony over two unestimated tickets.",
+          "whenToUse": "Handle your gap quickly rather than stalling everyone.",
+          "example": "Finish estimates async if needed."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q16",
+      "num": 16,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "2. Situational Awareness and Response",
+      "topic": "Situational Awareness • Handling Ambiguous Negative Feedback",
+      "question": "During a mid-internship check-in, your mentor says: 'Your code works well, though your written updates could be crisper.' What is the best follow-up?",
+      "options": [
+        "Say 'Okay' and change nothing because your code already compiles.",
+        "Thank them for the actionable feedback, ask for a good internal example template, and adopt a crisp 3-bullet status format immediately.",
+        "Explain why long paragraphs are actually better than short updates.",
+        "Ask HR for a different mentor who focuses only on coding."
+      ],
+      "answerIndex": 1,
+      "explanation": "Treating communication feedback seriously—asking for an example bar and implementing it immediately—accelerates growth from junior to trusted consultant.",
+      "optionBreakdown": [
+        {
+          "why": "Ignoring soft-skill coaching limits consulting career progression.",
+          "whenToUse": "Written clarity counts equally alongside clean code.",
+          "example": "Great consultants communicate succinctly."
+        },
+        {
+          "why": "Demonstrates openness, seeks concrete expectations, and applies improvement immediately.",
+          "whenToUse": "Best response to every appraisal or mentor coaching tip.",
+          "example": "'Appreciate that! Could you share one Slack status update you consider gold standard so I can match that structure?'"
+        },
+        {
+          "why": "Arguing against mentor standards misses the real business goal (busy leads skim quickly).",
+          "whenToUse": "Optimize writing for the reader's time.",
+          "example": "Put BLUF (Bottom Line Up Front)."
+        },
+        {
+          "why": "Overreacting to helpful career feedback signals low coachability.",
+          "whenToUse": "Welcome actionable mentorship early.",
+          "example": "Iterate on format next sprint."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q17",
+      "num": 17,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "3. Reading Comprehension",
+      "topic": "Reading Comprehension • Purpose & Main Idea",
+      "question": "Read the workplace passage carefully:\n\"Software maintenance accounts for nearly 70% of total application lifecycle expenditure, yet freshman curricula devote almost all project time to greenfield coding. Greenfield projects start with blank files and zero legacy users, whereas enterprise consulting routinely inherits decade-old billing modules lacking unit tests. Consequently, top engineering teams assess candidates not only on writing fresh algorithms quickly, but also on debugging unfamiliar codebases cleanly, authoring clear regression tests, and documenting safe incremental refactors.\"\n\nQuestion: What contrast does the author highlight between university projects and enterprise software consulting?",
+      "options": [
+        "University projects run faster servers than enterprise systems",
+        "University projects mostly start from scratch, whereas consulting often maintains complex legacy modules lacking tests",
+        "Enterprise consulting avoids debugging and automated testing entirely",
+        "Greenfield projects cost 70% of total lifecycle budget"
+      ],
+      "answerIndex": 1,
+      "explanation": "The passage contrasts 'greenfield coding (blank files, zero legacy users)' in college with maintaining 'decade-old billing modules lacking unit tests' in enterprise consulting.",
+      "optionBreakdown": [
+        {
+          "why": "Server hardware speed is never compared.",
+          "whenToUse": "Discard comparisons invented outside the text.",
+          "example": "Focus on greenfield vs legacy."
+        },
+        {
+          "why": "Exact contrast presented across sentences 1–2.",
+          "whenToUse": "Signal words like 'whereas' cleanly separate the two halves of the contrast.",
+          "example": "'blank files... whereas decade-old modules'."
+        },
+        {
+          "why": "Opposite statement: enterprise consulting emphasizes debugging and regression tests heavily.",
+          "whenToUse": "Check final sentence for true consulting priorities.",
+          "example": "'debugging unfamiliar codebases cleanly'."
+        },
+        {
+          "why": "70% refers to software MAINTENANCE, not initial greenfield construction.",
+          "whenToUse": "Match numbers precisely to their noun subjects.",
+          "example": "Maintenance = 70%."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q18",
+      "num": 18,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "3. Reading Comprehension",
+      "topic": "Reading Comprehension • Vocabulary in Context",
+      "question": "Read the workplace passage carefully:\n\"Software maintenance accounts for nearly 70% of total application lifecycle expenditure, yet freshman curricula devote almost all project time to greenfield coding. Greenfield projects start with blank files and zero legacy users, whereas enterprise consulting routinely inherits decade-old billing modules lacking unit tests. Consequently, top engineering teams assess candidates not only on writing fresh algorithms quickly, but also on debugging unfamiliar codebases cleanly, authoring clear regression tests, and documenting safe incremental refactors.\"\n\nQuestion: What does the phrase 'greenfield coding' signify in the context of the passage?",
+      "options": [
+        "Building brand-new software from scratch with no pre-existing codebase",
+        "Developing agricultural environmental monitoring apps",
+        "Optimizing legacy billing ledgers for energy savings",
+        "Deleting unit tests to speed up compilation"
+      ],
+      "answerIndex": 0,
+      "explanation": "The text immediately defines greenfield projects as starting 'with blank files and zero legacy users'.",
+      "optionBreakdown": [
+        {
+          "why": "Matches exact context clues ('blank files and zero legacy users').",
+          "whenToUse": "Always inspect the sentence immediately following an unfamiliar idiom/jargon term.",
+          "example": "'Greenfield' = fresh blank slate."
+        },
+        {
+          "why": "Literal trap misreading 'green' and 'field' instead of software engineering terminology.",
+          "whenToUse": "Avoid literal word-part guessing when context defines it clearly.",
+          "example": "Read defining clues around technical terms."
+        },
+        {
+          "why": "Describes legacy refactoring, the exact opposite of greenfield.",
+          "whenToUse": "Separate contrasts separated by 'whereas'.",
+          "example": "Legacy = brownfield; New = greenfield."
+        },
+        {
+          "why": "Contradicts passage emphasis on authoring regression tests.",
+          "whenToUse": "Reject options contradicting main thesis.",
+          "example": "Tests protect refactors."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q19",
+      "num": 19,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "3. Reading Comprehension",
+      "topic": "Reading Comprehension • Logical Consequence",
+      "question": "Read the workplace passage carefully:\n\"Software maintenance accounts for nearly 70% of total application lifecycle expenditure, yet freshman curricula devote almost all project time to greenfield coding. Greenfield projects start with blank files and zero legacy users, whereas enterprise consulting routinely inherits decade-old billing modules lacking unit tests. Consequently, top engineering teams assess candidates not only on writing fresh algorithms quickly, but also on debugging unfamiliar codebases cleanly, authoring clear regression tests, and documenting safe incremental refactors.\"\n\nQuestion: Why do hiring assessments evaluate debugging alongside fresh coding challenges according to the text?",
+      "options": [
+        "Because companies want to punish candidates who use modern languages",
+        "Because real consulting work heavily involves modifying unfamiliar, untested legacy systems safely",
+        "Because regression tests replace the need to understand codebases",
+        "Because greenfield algorithms never require debugging"
+      ],
+      "answerIndex": 1,
+      "explanation": "'Consequently' links inheriting untested legacy modules directly to evaluating debugging, regression testing, and safe incremental refactoring.",
+      "optionBreakdown": [
+        {
+          "why": "Absurd motive unsupported by objective text.",
+          "whenToUse": "Reject hostile/extreme tone distractors.",
+          "example": "Technical passages stay pragmatic."
+        },
+        {
+          "why": "Direct cause-and-effect chain signaled by 'Consequently'.",
+          "whenToUse": "Trace cause words ('Consequently / Therefore / Thus') back to sentence 2.",
+          "example": "Legacy maintenance -> debugging skills needed."
+        },
+        {
+          "why": "Tests complement understanding; authors don't say tests replace understanding.",
+          "whenToUse": "Watch 'replace' exaggerations.",
+          "example": "Wait for explicit substitution evidence."
+        },
+        {
+          "why": "Unmentioned and technically false.",
+          "whenToUse": "Avoid extreme 'never' options.",
+          "example": "All code benefits from debugging."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q20",
+      "num": 20,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "3. Reading Comprehension",
+      "topic": "Reading Comprehension • Tone & Implication",
+      "question": "Read the workplace passage carefully:\n\"Software maintenance accounts for nearly 70% of total application lifecycle expenditure, yet freshman curricula devote almost all project time to greenfield coding. Greenfield projects start with blank files and zero legacy users, whereas enterprise consulting routinely inherits decade-old billing modules lacking unit tests. Consequently, top engineering teams assess candidates not only on writing fresh algorithms quickly, but also on debugging unfamiliar codebases cleanly, authoring clear regression tests, and documenting safe incremental refactors.\"\n\nQuestion: Which statement best captures the author's overall tone?",
+      "options": [
+        "Sarcastic and dismissive toward computer science students",
+        "Analytical and pragmatic, highlighting an industry-academia skill gap",
+        "Overly optimistic that software costs will drop to zero",
+        "Hostile toward automated unit testing"
+      ],
+      "answerIndex": 1,
+      "explanation": "Using cost data (70%), neutral comparison ('whereas'), and hiring logic ('Consequently'), the author pragmatically explains why maintenance skills matter.",
+      "optionBreakdown": [
+        {
+          "why": "Critiques curriculum balance, never mocks students.",
+          "whenToUse": "Distinguish structural critique from personal sarcasm.",
+          "example": "Zero mocking adjectives present."
+        },
+        {
+          "why": "Balanced, evidence-based explanation of curriculum vs consulting reality.",
+          "whenToUse": "Tone questions in corporate RC favor 'analytical / objective / pragmatic'.",
+          "example": "Check metrics + 'Consequently' reasoning."
+        },
+        {
+          "why": "Zero cost-elimination claim exists.",
+          "whenToUse": "Reject ungrounded optimism.",
+          "example": "70% cost figure emphasizes reality."
+        },
+        {
+          "why": "Author explicitly endorses regression testing.",
+          "whenToUse": "Matches wrong polarity.",
+          "example": "Promotes safe tests."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q21",
+      "num": 21,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "4. Listening Comprehension",
+      "topic": "Listening • Clip 1 • Release Candidate Sign-off Call",
+      "question": "[Listening Comprehension Script — Clip 1 • Release Candidate Sign-off Call | Speaker: QA Lead (Sanjay Kulkarni)]\n(In live exam mode inside Capgemini 6-Section Simulator, play audio with transcript hidden first!)\n\n\"Hi everyone, Sanjay from QA here. Regression suite 2.4 passed 118 out of 120 test cases this morning. The two remaining failures happen only on Safari mobile viewports when users upload profile photos larger than 5 megabytes. Since Android and desktop Chrome are completely green, we recommend shipping v2.4 today and capping mobile upload size temporarily at 5 MB until Tuesday's patch.\"\n\nQuestion: Under QA's recommendation, how will v2.4 launch safely today without breaking Safari mobile users?",
+      "options": [
+        "Delay the entire v2.4 release until next quarter",
+        "Temporarily cap mobile upload size at 5 MB while shipping today, then patch Tuesday",
+        "Disable desktop Chrome and Android uploads too",
+        "Ignore the two failing test cases without any limit"
+      ],
+      "answerIndex": 1,
+      "explanation": "Sanjay proposes shipping today with a temporary 5 MB mobile upload cap so the bug cannot trigger until Tuesday's fix.",
+      "optionBreakdown": [
+        {
+          "why": "They explicitly recommend shipping TODAY, not delaying next quarter.",
+          "whenToUse": "Listen for temporal anchor words ('today', 'until Tuesday').",
+          "example": "Ship today + cap 5MB + fix Tuesday."
+        },
+        {
+          "why": "Exact mitigation plan stated by Sanjay.",
+          "whenToUse": "Note conditional action + exact threshold ('5 MB').",
+          "example": "Mitigation protects Safari immediately."
+        },
+        {
+          "why": "Chrome and Android are completely green; no disablement needed.",
+          "whenToUse": "Separate unaffected platforms from affected ones.",
+          "example": "Chrome/Android = green."
+        },
+        {
+          "why": "They didn't ignore it — they put an explicit 5 MB cap guard.",
+          "whenToUse": "Watch difference between 'work around safely' and 'ignore'.",
+          "example": "Capping prevents crashes."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q22",
+      "num": 22,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "4. Listening Comprehension",
+      "topic": "Listening • Clip 2 • VPN Token Migration Notice",
+      "question": "[Listening Comprehension Script — Clip 2 • VPN Token Migration Notice | Speaker: IT Service Desk (Hannah)]\n(In live exam mode inside Capgemini 6-Section Simulator, play audio with transcript hidden first!)\n\n\"Attention remote engineering associates: our legacy VPN gateway retires this Sunday at midnight IST. Starting Monday morning, remote login requires installing the ZeroTrust Authenticator app on your registered phone. Please note that SMS OTP codes will stop working on Monday, so activate push approvals before logging off Friday evening.\"\n\nQuestion: What stops working once the legacy VPN retires this Sunday at midnight?",
+      "options": [
+        "Company email accounts on desktop",
+        "SMS OTP login codes",
+        "ZeroTrust Authenticator push approvals",
+        "All internal databases on weekends"
+      ],
+      "answerIndex": 1,
+      "explanation": "Hannah specifically warns: 'SMS OTP codes will stop working on Monday, so activate push approvals before logging off Friday evening.'",
+      "optionBreakdown": [
+        {
+          "why": "Email accounts aren't retiring — only legacy VPN and SMS OTP authentication.",
+          "whenToUse": "Note exact system nouns.",
+          "example": "VPN + SMS OTP change."
+        },
+        {
+          "why": "Directly stated warning in the clip.",
+          "whenToUse": "Listen for negative future markers ('will stop working').",
+          "example": "Note: 'No SMS OTP Monday!'."
+        },
+        {
+          "why": "Push approvals are the NEW required method replacing SMS OTP, not the retired feature!",
+          "whenToUse": "Track Old -> New replacement pairs carefully.",
+          "example": "Old: SMS OTP -> New: Push App."
+        },
+        {
+          "why": "Maintenance is Sunday midnight; full DB shutdown isn't stated.",
+          "whenToUse": "Don't broaden a targeted auth change to 'all DBs'.",
+          "example": "Scope = remote VPN login."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q23",
+      "num": 23,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "4. Listening Comprehension",
+      "topic": "Listening • Clip 3 • Client Interview Logistics",
+      "question": "[Listening Comprehension Script — Clip 3 • Client Interview Logistics | Speaker: Client Workshop Scheduler (Elena)]\n(In live exam mode inside Capgemini 6-Section Simulator, play audio with transcript hidden first!)\n\n\"Hi team, Elena here confirming Thursday's discovery workshop with our Frankfurt logistics client. We originally booked Conference Room B, however three client directors are joining remotely via Teams instead of flying in. Therefore, we've switched the session to fully virtual mode starting at 1:30 PM IST—which is 10:00 AM Central European Time—and cancelled the catering order.\"\n\nQuestion: Why was Conference Room B catering cancelled for Thursday's workshop?",
+      "options": [
+        "The Frankfurt client cancelled the entire project",
+        "The workshop switched to a fully virtual Teams session after three directors joined remotely",
+        "Elena double-booked the wrong month",
+        "The session was moved to 10:00 AM IST"
+      ],
+      "answerIndex": 1,
+      "explanation": "Because client directors joined remotely, the meeting converted from physical Room B to a virtual Teams workshop at 1:30 PM IST (10 AM CET).",
+      "optionBreakdown": [
+        {
+          "why": "The workshop is still happening Thursday — only its format changed to virtual.",
+          "whenToUse": "Notice what was cancelled: 'catering order / Room B', not the workshop.",
+          "example": "Event continues virtually."
+        },
+        {
+          "why": "Matches exact cause-effect stated across sentences 2 and 3.",
+          "whenToUse": "Spot timezone pairs too: 1:30 PM IST = 10:00 AM CET!",
+          "example": "Virtual Teams session -> no room catering needed."
+        },
+        {
+          "why": "Zero booking mistake mentioned.",
+          "whenToUse": "Don't hallucinate errors not mentioned.",
+          "example": "Reason was travel change."
+        },
+        {
+          "why": "Timezone trap: 10:00 AM is Central European Time (Frankfurt), which equals 1:30 PM IST!",
+          "whenToUse": "Always pair time with timezone abbreviation.",
+          "example": "1:30 PM IST = 10 AM CET."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q24",
+      "num": 24,
+      "type": "MCQ",
+      "marks": 1,
+      "negMarks": 0,
+      "section": "4. Listening Comprehension",
+      "topic": "Listening • Clip 4 • Microservice Split Discussion",
+      "question": "[Listening Comprehension Script — Clip 4 • Microservice Split Discussion | Speaker: Architecture Review Lead (Karthik)]\n(In live exam mode inside Capgemini 6-Section Simulator, play audio with transcript hidden first!)\n\n\"Before splitting our Order Service into five microservices, let's check team topology. We currently have only six backend developers maintaining both Billing and Orders. Splitting into five separate repos right now would multiply CI pipelines, deployments, and cross-service debugging latency. Instead, let's keep a clean modular monolith this quarter and extract only Notification Workers first because email spikes shouldn't slow down checkout.\"\n\nQuestion: Why does Karthik advise against splitting into five microservices this quarter?",
+      "options": [
+        "Because microservices never work in enterprise cloud",
+        "Because with only six backend developers, five repos would overload CI, deployments, and debugging",
+        "Because Notification Workers depend on manual emails",
+        "Because five repos eliminate checkout latency automatically"
+      ],
+      "answerIndex": 1,
+      "explanation": "Karthik cites small team size (6 devs) causing deployment/CI/debugging overhead, proposing extracting only Notification Workers first.",
+      "optionBreakdown": [
+        {
+          "why": "He selectively supports extracting Notification Workers — not rejecting microservices forever.",
+          "whenToUse": "Avoid extreme 'never' options when speakers propose phased choices.",
+          "example": "Modular monolith now -> selective split later."
+        },
+        {
+          "why": "Directly reflects his team-size and operational complexity argument.",
+          "whenToUse": "Write '6 devs vs 5 repos -> too much CI/debug overhead'.",
+          "example": "Pragmatic Conway's Law insight."
+        },
+        {
+          "why": "Notification Workers are the ONE piece he DOES want to split to isolate email traffic!",
+          "whenToUse": "Distinguish what stays together vs what gets extracted.",
+          "example": "Extract Notification Workers -> protect checkout."
+        },
+        {
+          "why": "Opposite: five repos would INCREASE cross-service debugging latency.",
+          "whenToUse": "Verify causality direction carefully.",
+          "example": "More services -> harder debugging."
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q25",
+      "num": 25,
+      "type": "CONCEPT_QA",
+      "marks": 5,
+      "negMarks": 0,
+      "section": "5. Business Communication / Writing",
+      "topic": "Business Writing • Task 1 • Rescheduling a Client Sprint Review Email",
+      "question": "Task 1 • Rescheduling a Client Sprint Review Email\n\nPrompt (65–150 words):\nWrite an email to your client stakeholder (Mr. Daniel Brooks) informing him that Friday's 11:00 AM Sprint Review needs to move to 3:30 PM on the same day due to an overlapping production security audit. Confirm the agenda remains unchanged and invite alternate times if needed.\n\nRequired Elements Checklist: Clear Subject Line ('Subject:'); Formal Salutation ('Dear Daniel' / 'Hello Daniel'); Gives Exact Old -> New Time + Clear Reason; Reassures Agenda / Invites Confirmation; Professional Sign-off\n\n(Tip: Use Capgemini -> 1. English Comm (6-Sec) -> Section 5 Email Grader for instant live scoring!)",
+      "officialKey": "Subject: Reschedule Request: Friday Sprint Review Moved to 3:30 PM IST\n\nDear Daniel,\n\nI hope this email finds you well. Due to a mandatory enterprise security audit scheduled on Friday morning, we need to reschedule our weekly Sprint Review from 11:00 AM IST to 3:30 PM IST on the same day.\n\nThe full demo agenda—covering the new billing filters and performance dashboard—remains unchanged, and no sprint deliverables are affected. Apologies for any inconvenience caused by this adjustment.\n\nCould you please let me know if 3:30 PM IST works for your team, or suggest an alternative window if needed? Once confirmed, I will send out the updated calendar invitation right away.\n\nBest regards,\nKavya Iyer\nProject Coordinator",
+      "explanation": "High-scoring formal business email template (~116 words):\n\nSubject: Reschedule Request: Friday Sprint Review Moved to 3:30 PM IST\n\nDear Daniel,\n\nI hope this email finds you well. Due to a mandatory enterprise security audit scheduled on Friday morning, we need to reschedule our weekly Sprint Review from 11:00 AM IST to 3:30 PM IST on the same day.\n\nThe full demo agenda—covering the new billing filters and performance dashboard—remains unchanged, and no sprint deliverables are affected. Apologies for any inconvenience caused by this adjustment.\n\nCould you please let me know if 3:30 PM IST works for your team, or suggest an alternative window if needed? Once confirmed, I will send out the updated calendar invitation right away.\n\nBest regards,\nKavya Iyer\nProject Coordinator",
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q26",
+      "num": 26,
+      "type": "CONCEPT_QA",
+      "marks": 5,
+      "negMarks": 0,
+      "section": "5. Business Communication / Writing",
+      "topic": "Business Writing • Task 2 • Planned Leave Request & Clean Task Handover",
+      "question": "Task 2 • Planned Leave Request & Clean Task Handover\n\nPrompt (65–150 words):\nDraft an email to your Manager (Ms. Sneha Rao) requesting 2 days of planned leave next Thursday and Friday to attend a family ceremony. Clearly name your backup teammate, summarize current ticket handover status, and confirm emergency reachability.\n\nRequired Elements Checklist: Clear Subject Line ('Subject:'); Formal Salutation; States Leave Dates & Reason Briefly; Details Handover Backup & Ticket Readiness; Professional Sign-off\n\n(Tip: Use Capgemini -> 1. English Comm (6-Sec) -> Section 5 Email Grader for instant live scoring!)",
+      "officialKey": "Subject: Planned Leave Request: Next Thursday & Friday (With Handover)\n\nDear Sneha,\n\nI am writing to request two days of planned leave next Thursday and Friday to attend a close family ceremony out of town.\n\nBefore logging off on Wednesday evening, I will complete unit testing on ticket ENG-412 and deploy the staging branch for QA review. I have also walked Amit Verma through all open release notes and environment configs, and he has kindly agreed to cover any urgent queries or client calls in my absence.\n\nI will check phone messages for critical escalations if needed. Kindly approve my request on the HR portal at your convenience.\n\nWarm regards,\nKavya Iyer\nSoftware Engineer",
+      "explanation": "High-scoring formal business email template (~114 words):\n\nSubject: Planned Leave Request: Next Thursday & Friday (With Handover)\n\nDear Sneha,\n\nI am writing to request two days of planned leave next Thursday and Friday to attend a close family ceremony out of town.\n\nBefore logging off on Wednesday evening, I will complete unit testing on ticket ENG-412 and deploy the staging branch for QA review. I have also walked Amit Verma through all open release notes and environment configs, and he has kindly agreed to cover any urgent queries or client calls in my absence.\n\nI will check phone messages for critical escalations if needed. Kindly approve my request on the HR portal at your convenience.\n\nWarm regards,\nKavya Iyer\nSoftware Engineer",
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q27",
+      "num": 27,
+      "type": "CONCEPT_QA",
+      "marks": 5,
+      "negMarks": 0,
+      "section": "6. Spoken Communication",
+      "topic": "Spoken Comm • Spoken Prompt 1 • Resolving a Technical Disagreement Constructively",
+      "question": "Spoken Prompt 1 • Resolving a Technical Disagreement Constructively (Target >= 100 words | 45s prep, 90s speak)\n\nPrompt: Describe a situation where you and a teammate disagreed on how to implement a project feature or solve a problem. How did you resolve the disagreement while keeping teamwork positive?\n\nSuggested Structure:\n• Situation (20 words): Introduce the project and exact technical choice in dispute.\n• Listening & Evidence (45 words): Explain how you heard their perspective and compared metrics.\n• Joint Decision (25 words): Describe the compromise or objective benchmark that aligned both sides.\n• Takeaway (20 words): Highlight how evidence over ego strengthened delivery.\n\n(Tip: Practice live with Mic & 100-Word Speech Counter in Capgemini -> 1. English Comm -> Section 6!)",
+      "officialKey": "During our third-year web application hackathon, my teammate and I strongly disagreed on database design for our real-time notification module. I wanted a relational PostgreSQL schema with strict foreign keys to guarantee billing integrity, while my partner preferred MongoDB because nested JSON documents felt faster to iterate during a twenty-four-hour sprint. Rather than debating opinions endlessly in chat, I suggested sitting down for fifteen minutes to list concrete query patterns side by side. When we mapped user profiles against audit logs, we realized relational transactions protected financial records safely while a separate lightweight JSON column handled flexible notification payloads without extra tables. Both of us felt genuinely heard, and we merged the schema well before midnight. That experience taught me that grounding disagreements in concrete requirements turns friction into stronger hybrid architecture.",
+      "explanation": "Model 100+ Word Spoken Script (~132 words):\n\n\"During our third-year web application hackathon, my teammate and I strongly disagreed on database design for our real-time notification module. I wanted a relational PostgreSQL schema with strict foreign keys to guarantee billing integrity, while my partner preferred MongoDB because nested JSON documents felt faster to iterate during a twenty-four-hour sprint. Rather than debating opinions endlessly in chat, I suggested sitting down for fifteen minutes to list concrete query patterns side by side. When we mapped user profiles against audit logs, we realized relational transactions protected financial records safely while a separate lightweight JSON column handled flexible notification payloads without extra tables. Both of us felt genuinely heard, and we merged the schema well before midnight. That experience taught me that grounding disagreements in concrete requirements turns friction into stronger hybrid architecture.\"",
+      "images": []
+    },
+    {
+      "id": "CG-COMM-28Q-SET2-Q28",
+      "num": 28,
+      "type": "CONCEPT_QA",
+      "marks": 5,
+      "negMarks": 0,
+      "section": "6. Spoken Communication",
+      "topic": "Spoken Comm • Spoken Prompt 2 • Why Cloud & Clear Documentation Drive Team Speed",
+      "question": "Spoken Prompt 2 • Why Cloud & Clear Documentation Drive Team Speed (Target >= 100 words | 45s prep, 90s speak)\n\nPrompt: Why is clear documentation just as critical as clean code when working in large distributed software teams like Capgemini?\n\nSuggested Structure:\n• Opening Claim (20 words): Code tells machines what to do; documentation tells humans why.\n• Distributed Reality (45 words): Explain timezone handoffs, onboarding freshers, and API consumers.\n• Concrete Failure Example (30 words): What breaks when an endpoint lacks examples or edge cases.\n• Closing Summary (20 words): Short living docs multiply team velocity across sprints.\n\n(Tip: Practice live with Mic & 100-Word Speech Counter in Capgemini -> 1. English Comm -> Section 6!)",
+      "officialKey": "In distributed consulting teams operating across cities and time zones, clean documentation is every bit as vital as clean source code. While source code instructs the compiler what steps to execute today, concise documentation explains business intent, design trade-offs, and safe assumptions to teammates joining six months later. Consider a developer in Mumbai handing over an authentication API to a QA engineer in Paris: without clear sample payloads, error codes, and setup commands in the README, hours are lost waiting across time-zone overlaps for basic clarifications. Writing crisp docstrings, updating runbooks alongside pull requests, and keeping API examples realistic prevents repeated onboarding bottlenecks and reduces production deployment mistakes. Ultimately, engineers who document clearly multiply the productivity of everyone around them rather than locking knowledge inside one person's head.",
+      "explanation": "Model 100+ Word Spoken Script (~128 words):\n\n\"In distributed consulting teams operating across cities and time zones, clean documentation is every bit as vital as clean source code. While source code instructs the compiler what steps to execute today, concise documentation explains business intent, design trade-offs, and safe assumptions to teammates joining six months later. Consider a developer in Mumbai handing over an authentication API to a QA engineer in Paris: without clear sample payloads, error codes, and setup commands in the README, hours are lost waiting across time-zone overlaps for basic clarifications. Writing crisp docstrings, updating runbooks alongside pull requests, and keeping API examples realistic prevents repeated onboarding bottlenecks and reduces production deployment mistakes. Ultimately, engineers who document clearly multiply the productivity of everyone around them rather than locking knowledge inside one person's head.\"",
+      "images": []
+    }
+  ]
+}

@@ -1,34 +1,34 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798484120";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798484120";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798484120";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798484120";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798484120";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798484120";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798484120";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798484120";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798484120";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798484120";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798484120";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798484120";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798484120";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798484120";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798484120";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798484120";
-import { renderFullPapersModule } from "./full_papers_engine.js?v=1798484120";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798484120";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798484120";
-import { renderLearnStudioModule } from "./modules_learn_studio.js?v=1798484120";
-import { renderMemoryStudioModule } from "./modules_memory_studio.js?v=1798484120";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798484120";
-import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798484120";
-import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798484120";
-import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798484120";
-import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798484120";
-import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798484120";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798484120";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798484120";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798484120";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798484120";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798524256";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798524256";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798524256";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798524256";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798524256";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798524256";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798524256";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798524256";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798524256";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798524256";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798524256";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798524256";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798524256";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798524256";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798524256";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798524256";
+import { renderFullPapersModule } from "./full_papers_engine.js?v=1798524256";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798524256";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798524256";
+import { renderLearnStudioModule } from "./modules_learn_studio.js?v=1798524256";
+import { renderMemoryStudioModule } from "./modules_memory_studio.js?v=1798524256";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798524256";
+import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798524256";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798524256";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798524256";
+import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798524256";
+import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798524256";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798524256";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798524256";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798524256";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798524256";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -36,7 +36,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798484120";
+} from "./runtime_client.js?v=1798524256";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
@@ -297,8 +297,8 @@ const TAB_META = {
     subtitle: "Authentic TCS NQT, Infosys, Accenture, Wipro/Cognizant/Capgemini & AMCAT/CoCubes PYQ papers",
   },
   papers: {
-    title: "Complete 10-Year Full Question Paper Vault (96 Papers · 6,318 Qs)",
-    subtitle: "Official GATE CSE (2016–2026), GATE DA (2024–2026), Capgemini CoCubes, 11 TCS NQT & Multi-Company Full Papers",
+    title: "Complete 10-Year Full Question Paper Vault (102 Papers · 6,544 Qs)",
+    subtitle: "Official GATE CSE (2016–2026), GATE DA (2024–2026), 10-Yr Capgemini (2016–2026 + 6-Sec Comm), 11 TCS NQT & Multi-Company Papers",
   },
   cheats: {
     title: "Short Notes Library & Formula Cheat Vault",
@@ -448,7 +448,7 @@ const DASHBOARD_MODULES = [
   { tab: "prodesk", step: "step3", icon: VEC.rocket, title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design & Machine Coding.", badge: "Step 3 • War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
   { tab: "capgemini", step: "step3", icon: VEC.gem, title: "Capgemini 10-Yr Academy", desc: "2017–2026 PYQs, Zero-to-Hero lessons auto-synced to Short Notes & 5 Games.", badge: "Step 3 • War Room", highlight: true, targets: ["service"] },
   { tab: "mocks", step: "step3", icon: VEC.trophy, title: "Previous Papers & Mocks", desc: "Timed GATE/25LPA, Prodesk, Capgemini, TCS, Infosys & AMCAT mocks.", badge: "Step 3 • Simulation", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
-  { tab: "papers", step: "step3", icon: VEC.book, title: "Full PYQ Vault (96 Papers)", desc: "6,318 solved questions: 17 GATE CSE + 10 GATE DA + 11 TCS NQT + Capgemini + AMCAT.", badge: "Step 3 • 6,318 Real Qs", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
+  { tab: "papers", step: "step3", icon: VEC.book, title: "Full PYQ Vault (102 Papers)", desc: "6,544 solved questions: 17 GATE CSE + 10 GATE DA + 23 Capgemini (2016–2026) + 11 TCS NQT + AMCAT.", badge: "Step 3 • 6,544 Real Qs", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "gd", step: "step4", icon: VEC.chat, title: "Group Discussion (GD)", desc: "SPELT structure, polite entry scripts & mic practice timer.", badge: "Step 4 • Speaking", targets: ["analyst", "service"] },
   { tab: "presentation", step: "step4", icon: VEC.mic, title: "Presentation & JAM Lab", desc: "60-second project pitch builder & Extempore speaking timer.", badge: "Step 4 • Speaking", targets: ["analyst"] },
   { tab: "interview", step: "step4", icon: VEC.users, title: "HR, CS & ATS Resume", desc: "14 HR scripts, CS analogies & interactive XYZ resume rewriter.", badge: "Step 4 • Interview", targets: ["service", "product", "analyst", "gate_25lpa"] },
@@ -741,7 +741,7 @@ function renderDashboard(root) {
             <button type="button" class="marquee-chip quick-jump" data-jump="gate25"><span class="m-dot amber"></span>17 GATE CSE + 3 GATE DA Full Papers (2016–2026)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="cheats"><span class="m-dot indigo"></span>Detailed Guides &amp; 2-Min Short Notes</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="autosync"><span class="m-dot green"></span>Daily 9:00 AM IST Autonomous Gemini Sync</button>
-            <button type="button" class="marquee-chip quick-jump" data-jump="papers"><span class="m-dot cyan"></span>96 Full Papers • 6,318 Verified PYQs (GATE + TCS + Capgemini + AMCAT)</button>
+            <button type="button" class="marquee-chip quick-jump" data-jump="papers"><span class="m-dot cyan"></span>102 Full Papers • 6,544 Verified PYQs (GATE + 10-Yr Capgemini + TCS + AMCAT)</button>
             <button type="button" class="marquee-chip quick-jump" data-jump="mocks"><span class="m-dot indigo"></span>${12 + (APP_STATE.progress.customMocks || []).length} Company Mocks + 65-Q GATE Marathon</button>
           </div>
         `

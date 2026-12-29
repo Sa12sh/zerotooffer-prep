@@ -911,6 +911,6 @@ export function mountFullPapersVault(container, opts = {}) {
 
 export function renderFullPapersModule(root) {
   mountFullPapersVault(root, {
-    heading: "Complete 10-Year PYQ Papers & Multi-Company Archive (96 Papers • 6,318 Questions)",
+    heading: "Complete 10-Year PYQ Papers & Multi-Company Archive (102 Papers • 6,544 Questions)",
   });
 }

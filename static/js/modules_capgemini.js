@@ -15,7 +15,12 @@ import {
   CAPGEMINI_CONCEPTS_FROM_ZERO,
   CAPGEMINI_WET_ESSAYS,
 } from "../data/capgemini_10yr_academy.js";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js";
+import {
+  CAPGEMINI_10YR_GITHUB_LINKS,
+  CAPGEMINI_COMM_PATTERN,
+  CAPGEMINI_COMM_SETS,
+} from "../data/capgemini_comm_6section.js";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js";
 import { mountFullPapersVault } from "./full_papers_engine.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
@@ -535,6 +540,724 @@ function mountCognitiveGamesArena(container) {
   renderArena();
 }
 
+function countWords(txt) {
+  const cleaned = String(txt || "").trim();
+  return cleaned ? cleaned.split(/\s+/).length : 0;
+}
+
+function evaluateEmailDraft(draftText, task) {
+  const raw = String(draftText || "").trim();
+  const wc = countWords(raw);
+  const lower = raw.toLowerCase();
+  const slangHits = [" u ", " pls", " plz", " thx", " wanna ", " gonna ", " kinda "].filter((s) => (` ${lower} `).includes(s));
+  const elements = (task.requiredElements || []).map((el) => ({
+    label: el.label,
+    ok: new RegExp(el.pattern, "i").test(raw),
+  }));
+  const lenOk = wc >= (task.minWords || 60) && wc <= (task.maxWords || 160);
+  const passedCount = elements.filter((e) => e.ok).length + (lenOk ? 1 : 0) + (slangHits.length === 0 && wc > 0 ? 1 : 0);
+  const maxScore = elements.length + 2;
+  const pct = wc === 0 ? 0 : Math.round((passedCount / maxScore) * 100);
+  return { wc, lenOk, elements, slangHits, pct };
+}
+
+function speakClip(text, rate = 0.95) {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+    showToast("Speech synthesis unavailable in this environment; use Reveal Transcript below.");
+    return false;
+  }
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(String(text || ""));
+    u.rate = rate;
+    window.speechSynthesis.speak(u);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function mountCapgeminiComm6SectionSimulator(container, onOpen10YrVault) {
+  let setIdx = 0;
+  let activeSec = "verbal"; // verbal | sar | rc | listening | writing | spoken
+  let examRunning = false;
+  let remainingSec = CAPGEMINI_COMM_PATTERN.totalMinutes * 60;
+  let examTid = null;
+
+  const pickedMcq = {}; // qid -> oi
+  const listenPlays = {}; // qid -> count played
+  const listenRate = {}; // qid -> 0.9 | 1.0
+  const listenOpenScript = new Set();
+  const emailDrafts = {}; // taskId -> string
+  const emailModelOpen = new Set();
+  const spokenDrafts = {}; // taskId -> string
+  const spokenModelOpen = new Set();
+  const spokenTimerState = {}; // taskId -> { phase: 'idle'|'prep'|'speak', secsLeft: number }
+  let activeSpeakTid = null;
+  let activeRecognition = null;
+  let activeRecorder = null;
+  const recordedUrls = {}; // taskId -> objectUrl
+
+  function stopAllTimersAndAudio() {
+    if (examTid) {
+      clearInterval(examTid);
+      examTid = null;
+    }
+    if (activeSpeakTid) {
+      clearInterval(activeSpeakTid);
+      activeSpeakTid = null;
+    }
+    if (activeRecognition) {
+      try {
+        activeRecognition.stop();
+      } catch {
+        // ignore stop errors
+      }
+      activeRecognition = null;
+    }
+    if (activeRecorder && activeRecorder.state === "recording") {
+      try {
+        activeRecorder.stop();
+      } catch {
+        // ignore
+      }
+    }
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      try {
+        window.speechSynthesis.cancel();
+      } catch {
+        // ignore
+      }
+    }
+  }
+
+  registerTabCleanup(stopAllTimersAndAudio);
+
+  function fmtClock(sec) {
+    const s = Math.max(0, Number(sec || 0));
+    const mm = String(Math.floor(s / 60)).padStart(2, "0");
+    const ss = String(s % 60).padStart(2, "0");
+    return `${mm}:${ss}`;
+  }
+
+  function getSecProgress(commSet) {
+    const mcqDone = (list) => list.filter((q) => pickedMcq[q.id] !== undefined).length;
+    const writeDone = commSet.writing.filter((t) => countWords(emailDrafts[t.id]) >= 30).length;
+    const speakDone = commSet.spoken.filter((t) => countWords(spokenDrafts[t.id]) >= t.minWords).length;
+    return {
+      verbal: { done: mcqDone(commSet.verbal), total: commSet.verbal.length },
+      sar: { done: mcqDone(commSet.sar), total: commSet.sar.length },
+      rc: { done: mcqDone(commSet.rc), total: commSet.rc.length },
+      listening: { done: mcqDone(commSet.listening), total: commSet.listening.length },
+      writing: { done: writeDone, total: commSet.writing.length },
+      spoken: { done: speakDone, total: commSet.spoken.length },
+    };
+  }
+
+  function renderMcqList(items, sourceLabel, opts = {}) {
+    return items
+      .map((q, i) => {
+        const picked = pickedMcq[q.id];
+        const answered = picked !== undefined;
+        return `
+        <div class="card stack-sm" data-cg-mcq="${escapeHtml(q.id)}">
+          <div class="row-wrap" style="justify-content:space-between;">
+            <div class="row-wrap">
+              <span class="badge">${escapeHtml(q.topic)}</span>
+              <span class="muted" style="font-size:0.8rem;">Q${i + 1} / ${items.length}</span>
+            </div>
+            ${answered ? `<span class="badge ${picked === q.answerIndex ? "green" : "red"}">${picked === q.answerIndex ? "✓ Correct" : "✗ Review Trap"}</span>` : ""}
+          </div>
+          ${opts.isListening ? renderListeningControls(q, answered) : ""}
+          <pre class="code-block" style="font-family:var(--font-sans); font-size:0.95rem; white-space:pre-wrap; background:var(--bg-soft); margin:0;">${escapeHtml(q.question)}</pre>
+          ${renderQuestionPrereqBar(q, sourceLabel, `cg6_${q.id}`)}
+          <div class="stack-sm">
+            ${q.options
+              .map((opt, oi) => {
+                const cls = answered ? (oi === q.answerIndex ? " correct" : oi === picked ? " wrong" : "") : "";
+                return `<button type="button" class="quiz-option cg6-mcq-opt${cls}" data-qid="${escapeHtml(q.id)}" data-oi="${oi}" ${answered ? "disabled" : ""}><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`;
+              })
+              .join("")}
+          </div>
+          <div class="cg6-autopsy-slot" data-qid="${escapeHtml(q.id)}">
+            ${answered ? renderOptionAutopsy(q, picked, { source: sourceLabel, uid: q.id }) : ""}
+          </div>
+        </div>
+      `;
+      })
+      .join("");
+  }
+
+  function renderListeningControls(q, answered) {
+    const played = listenPlays[q.id] || 0;
+    const limit = q.replayLimit || 2;
+    const left = Math.max(0, limit - played);
+    const rate = listenRate[q.id] || 0.95;
+    const transcriptOpen = answered || listenOpenScript.has(q.id);
+    return `
+      <div class="callout" style="margin:0;">
+        <div class="row-wrap" style="justify-content:space-between; margin-bottom:6px;">
+          <div>
+            <strong>🎧 ${escapeHtml(q.title)}</strong>
+            <span class="muted" style="font-size:0.82rem; margin-left:6px;">(${escapeHtml(q.speaker)})</span>
+          </div>
+          <span class="badge ${left > 0 ? "amber" : ""}">${left} / ${limit} Audio Plays Left</span>
+        </div>
+        <div class="row-wrap" style="gap:8px;">
+          <button type="button" class="btn-primary btn-sm cg6-play-audio" data-qid="${escapeHtml(q.id)}" ${left <= 0 && !answered ? "disabled" : ""}>
+            ▶ ${played === 0 ? "Play Audio Briefing" : `Replay Audio (${left} left)`}
+          </button>
+          <select class="cg6-rate-sel" data-qid="${escapeHtml(q.id)}" style="width:auto; padding:4px 8px; font-size:0.8rem;">
+            <option value="0.9" ${rate === 0.9 ? "selected" : ""}>0.9x Clear</option>
+            <option value="0.95" ${rate === 0.95 ? "selected" : ""}>1.0x Normal</option>
+            <option value="1.1" ${rate === 1.1 ? "selected" : ""}>1.1x Fast</option>
+          </select>
+          <button type="button" class="btn-secondary btn-sm cg6-toggle-script" data-qid="${escapeHtml(q.id)}">
+            ${transcriptOpen ? "Hide Transcript" : "📜 Reveal Transcript"}
+          </button>
+        </div>
+        ${
+          transcriptOpen
+            ? `<div style="margin-top:8px; padding:10px; border-radius:8px; background:var(--bg); border:1px solid var(--border); font-size:0.86rem; line-height:1.55;">"${escapeHtml(q.audioScript)}"</div>`
+            : `<div class="muted" style="margin-top:6px; font-size:0.78rem;">Exam tip: Keep transcript hidden while taking short note cues (Names, Times, Reasons) during your 2 audio plays.</div>`
+        }
+      </div>
+    `;
+  }
+
+  function renderWritingSection(commSet) {
+    return `
+      <div class="stack-md">
+        <div class="callout good" style="margin:0;">
+          <strong>Section 5 Strategy (2 Tasks • ~6 Mins Each):</strong> Always open with a crisp <strong>Subject:</strong> line, formal greeting (<strong>Dear Name,</strong>), Bottom-Line purpose in paragraph 1, concrete timeline/action in paragraph 2, and a clean sign-off (<strong>Best regards,</strong>). Keep between 65 and 150 words!
+        </div>
+        ${commSet.writing
+          .map((task, idx) => {
+            const draft = emailDrafts[task.id] || "";
+            const ev = evaluateEmailDraft(draft, task);
+            const showModel = emailModelOpen.has(task.id);
+            return `
+            <div class="card stack-sm" data-write-card="${escapeHtml(task.id)}">
+              <div class="row-wrap" style="justify-content:space-between;">
+                <span class="badge amber">Business Email Task ${idx + 1} / ${commSet.writing.length}</span>
+                <span class="badge ${ev.pct >= 80 ? "green" : ev.wc > 0 ? "amber" : ""}" id="wr-score-${escapeHtml(task.id)}">Live Rubric: ${ev.pct}% • ${ev.wc} / ${task.minWords}–${task.maxWords} words</span>
+              </div>
+              <h3 style="margin:4px 0 0;">${escapeHtml(task.title)}</h3>
+              <p style="margin:0; font-size:0.9rem;">${escapeHtml(task.prompt)}</p>
+              <div class="row-wrap" id="wr-checks-${escapeHtml(task.id)}" style="gap:6px;">
+                <span class="badge ${ev.lenOk ? "green" : ""}">${ev.lenOk ? "✓" : "○"} ${task.minWords}–${task.maxWords} Words (${ev.wc})</span>
+                ${ev.elements.map((el) => `<span class="badge ${el.ok ? "green" : ""}">${el.ok ? "✓" : "○"} ${escapeHtml(el.label)}</span>`).join("")}
+                ${ev.slangHits.length ? `<span class="badge red">⚠ Avoid SMS slang (${escapeHtml(ev.slangHits.join(", "))})</span>` : ""}
+              </div>
+              <textarea class="cg6-email-box" data-tid="${escapeHtml(task.id)}" style="min-height:175px; font-family:var(--font-sans); line-height:1.55;" placeholder="Subject: ...&#10;&#10;Dear ...,&#10;&#10;Write your structured email here...&#10;&#10;Best regards,&#10;Your Name">${escapeHtml(draft)}</textarea>
+              <div class="row-wrap" style="justify-content:space-between;">
+                <button type="button" class="btn-secondary btn-sm cg6-toggle-email-model" data-tid="${escapeHtml(task.id)}">
+                  ${showModel ? "▲ Hide Band-9 Model Email" : "👁 View Band-9 Model Email Template"}
+                </button>
+                <button type="button" class="btn-secondary btn-sm cg6-clear-email" data-tid="${escapeHtml(task.id)}">↺ Clear Draft</button>
+              </div>
+              ${
+                showModel
+                  ? `<div class="gate-solution-box"><pre style="white-space:pre-wrap; margin:0; font-family:var(--font-sans); font-size:0.88rem; line-height:1.55;">${escapeHtml(task.modelEmail)}</pre></div>`
+                  : ""
+              }
+            </div>
+          `;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
+  function renderSpokenSection(commSet) {
+    return `
+      <div class="stack-md">
+        <div class="callout warn" style="margin:0;">
+          <strong>Section 6 Live Exam Rule (2 Prompts • 100+ Spoken Words Required):</strong> Capgemini's assessment tracks your spoken transcript length and locks Next until you pass <strong>100 words</strong> smoothly (~45–60s steady pace). Hit <strong>Start Mic + Live Word Counter</strong> (or type/practice in the live box if microphone is disabled).
+        </div>
+        ${commSet.spoken
+          .map((task, idx) => {
+            const text = spokenDrafts[task.id] || "";
+            const wc = countWords(text);
+            const passed100 = wc >= task.minWords;
+            const st = spokenTimerState[task.id] || { phase: "idle", secsLeft: task.prepSeconds };
+            const showModel = spokenModelOpen.has(task.id);
+            const audioUrl = recordedUrls[task.id] || "";
+            return `
+            <div class="card stack-sm" data-spoken-card="${escapeHtml(task.id)}">
+              <div class="row-wrap" style="justify-content:space-between;">
+                <span class="badge amber">Spoken Communication Prompt ${idx + 1} / ${commSet.spoken.length}</span>
+                <span class="badge ${passed100 ? "green" : wc > 0 ? "amber" : ""}" id="sp-wc-${escapeHtml(task.id)}">
+                  ${passed100 ? "✓" : "○"} ${wc} / ${task.minWords} Words Minimum ${passed100 ? "(THRESHOLD CLEARED!)" : ""}
+                </span>
+              </div>
+              <h3 style="margin:4px 0 0;">${escapeHtml(task.title)}</h3>
+              <div class="callout" style="margin:0; font-size:0.93rem;"><strong>Prompt:</strong> ${escapeHtml(task.prompt)}</div>
+              <div class="row-wrap" style="justify-content:space-between; padding:10px 12px; border-radius:10px; border:1px solid var(--border); background:var(--bg-soft);">
+                <div>
+                  <strong id="sp-timer-lbl-${escapeHtml(task.id)}">${
+                    st.phase === "prep"
+                      ? `⏳ Prep Timer: ${st.secsLeft}s`
+                      : st.phase === "speak"
+                        ? `🎙 Recording Window: ${st.secsLeft}s`
+                        : `Ready (${task.prepSeconds}s Prep -> ${task.speakSeconds}s Speak)`
+                  }</strong>
+                </div>
+                <div class="row-wrap" style="gap:6px;">
+                  <button type="button" class="btn-secondary btn-sm cg6-sp-prep" data-tid="${escapeHtml(task.id)}">⏱ Start ${task.prepSeconds}s Prep</button>
+                  <button type="button" class="btn-primary btn-sm cg6-sp-rec" data-tid="${escapeHtml(task.id)}">🎙 Start ${task.speakSeconds}s Live Speech + Word Meter</button>
+                  <button type="button" class="btn-secondary btn-sm cg6-sp-stop" data-tid="${escapeHtml(task.id)}">■ Stop</button>
+                </div>
+              </div>
+              ${
+                audioUrl
+                  ? `<div class="row-wrap"><span class="muted" style="font-size:0.82rem;">Your recorded mic audio:</span><audio controls src="${escapeHtml(audioUrl)}" style="height:34px;"></audio></div>`
+                  : ""
+              }
+              <textarea class="cg6-spoken-box" data-tid="${escapeHtml(task.id)}" style="min-height:130px; line-height:1.55;" placeholder="Live Speech-to-Text transcript fills here automatically while you speak (or type your spoken response draft to test hitting 100+ structured words)...">${escapeHtml(text)}</textarea>
+              <div class="stack-sm" style="font-size:0.83rem;">
+                <strong>4-Part Structure To Guarantee 100+ Words Effortlessly:</strong>
+                <ul style="margin:0; padding-left:18px;">
+                  ${task.tipChecklist.map((t) => `<li>${escapeHtml(t)}</li>`).join("")}
+                </ul>
+              </div>
+              <div class="row-wrap">
+                <button type="button" class="btn-secondary btn-sm cg6-sp-hear-model" data-tid="${escapeHtml(task.id)}">🔊 Hear 120-Word Model Answer</button>
+                <button type="button" class="btn-secondary btn-sm cg6-sp-model" data-tid="${escapeHtml(task.id)}">${showModel ? "▲ Hide Model Script" : "👁 Show 120-Word Model Script"}</button>
+              </div>
+              ${
+                showModel
+                  ? `<div class="gate-solution-box"><strong>Model Spoken Answer (${countWords(task.modelScript)} words):</strong><p style="margin:6px 0 0; font-size:0.88rem; line-height:1.6;">"${escapeHtml(task.modelScript)}"</p></div>`
+                  : ""
+              }
+            </div>
+          `;
+          })
+          .join("")}
+      </div>
+    `;
+  }
+
+  function render() {
+    const commSet = CAPGEMINI_COMM_SETS[setIdx];
+    const prog = getSecProgress(commSet);
+    const totalDone = Object.values(prog).reduce((acc, s) => acc + s.done, 0);
+    const allMcqs = [...commSet.verbal, ...commSet.sar, ...commSet.rc, ...commSet.listening];
+    const correctMcqs = allMcqs.filter((q) => pickedMcq[q.id] === q.answerIndex).length;
+    const attemptedMcqs = allMcqs.filter((q) => pickedMcq[q.id] !== undefined).length;
+
+    let sectionContent = "";
+    if (activeSec === "verbal") {
+      sectionContent = renderMcqList(commSet.verbal, "Capgemini Sec 1 • Verbal / Grammar");
+    } else if (activeSec === "sar") {
+      sectionContent = `
+        <div class="callout good" style="margin-bottom:14px;"><strong>Section 2 Strategy (6 Scenarios):</strong> Always pick <strong>early escalation + constructive workaround + client empathy + data privacy</strong>. Never stay silent past a deadline or blame QA/teammates!</div>
+        ${renderMcqList(commSet.sar, "Capgemini Sec 2 • Situational Awareness")}
+      `;
+    } else if (activeSec === "rc") {
+      const passage = commSet.rc[0]?.passage || "";
+      sectionContent = `
+        <div class="card" style="margin-bottom:16px; border-left:4px solid var(--accent);">
+          <span class="badge">SHARED WORKPLACE PASSAGE • 4 QUESTIONS</span>
+          <p style="margin:8px 0 0; font-size:0.94rem; line-height:1.68;">${escapeHtml(passage)}</p>
+        </div>
+        ${renderMcqList(commSet.rc, "Capgemini Sec 3 • Reading Comprehension")}
+      `;
+    } else if (activeSec === "listening") {
+      sectionContent = `
+        <div class="callout warn" style="margin-bottom:14px;"><strong>Section 4 Audio Rule (4 Clips):</strong> Keep transcripts collapsed while listening. Press <strong>Play Audio Briefing</strong>, jot shorthand notes (Name, Day/Time, Reason, Constraint), and answer with up to 2 plays!</div>
+        ${renderMcqList(commSet.listening, "Capgemini Sec 4 • Listening Comprehension", { isListening: true })}
+      `;
+    } else if (activeSec === "writing") {
+      sectionContent = renderWritingSection(commSet);
+    } else {
+      sectionContent = renderSpokenSection(commSet);
+    }
+
+    container.innerHTML = `
+      <div class="hero-banner" style="margin-bottom:16px;">
+        <div class="row-wrap" style="justify-content:space-between; align-items:flex-start;">
+          <div>
+            <span class="badge green">STAGE 1 LIVE SIMULATOR • ${totalDone}/28 COMPLETED • MCQ SCORE ${correctMcqs}/${attemptedMcqs}</span>
+            <h2 style="margin-top:8px;">1. ${escapeHtml(CAPGEMINI_COMM_PATTERN.title)}</h2>
+            <p class="muted" style="margin:0; max-width:860px; font-size:0.86rem;">${escapeHtml(CAPGEMINI_COMM_PATTERN.authenticityNote)}</p>
+          </div>
+          <div class="stack-sm" style="align-items:flex-end;">
+            <div class="badge ${remainingSec < 300 ? "red" : "amber"}" style="font-size:0.95rem; padding:6px 12px;" id="cg6-clock">⏱ ${fmtClock(remainingSec)}</div>
+            <div class="row-wrap">
+              <button type="button" class="btn-sm ${examRunning ? "btn-secondary" : "btn-primary"}" id="cg6-timer-btn">${examRunning ? "⏸ Pause 60m Timer" : "▶ Start 60-Min Exam Timer"}</button>
+              <button type="button" class="btn-secondary btn-sm" id="cg6-open-vault">📜 View 28Q Paper in Vault →</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="row-wrap" style="margin-top:12px; gap:8px;">
+          ${CAPGEMINI_COMM_SETS.map(
+            (s, i) => `<button type="button" class="btn-sm ${i === setIdx ? "btn-primary" : "btn-secondary"} cg6-set-btn" data-si="${i}">${escapeHtml(s.label)} (28 Qs)</button>`
+          ).join("")}
+        </div>
+
+        <div style="overflow-x:auto; margin-top:14px;">
+          <table style="width:100%; border-collapse:collapse; font-size:0.86rem; background:var(--bg); border-radius:10px; overflow:hidden; border:1px solid var(--border);">
+            <thead>
+              <tr style="background:rgba(99,102,241,0.16); text-align:left;">
+                <th style="padding:8px 12px;">S. No.</th>
+                <th style="padding:8px 12px;">Section (Click Row To Practice)</th>
+                <th style="padding:8px 12px;">Questions</th>
+                <th style="padding:8px 12px;">Your Progress</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${CAPGEMINI_COMM_PATTERN.sections
+                .map((sec) => {
+                  const st = prog[sec.key];
+                  const act = activeSec === sec.key;
+                  return `
+                  <tr class="cg6-sec-row" data-sec="${sec.key}" style="cursor:pointer; border-top:1px solid var(--border); ${act ? "background:rgba(16,185,129,0.14); font-weight:700;" : ""}">
+                    <td style="padding:8px 12px;">${sec.sno}</td>
+                    <td style="padding:8px 12px;">${act ? "👉 " : ""}${escapeHtml(sec.title)}</td>
+                    <td style="padding:8px 12px;">${sec.count}</td>
+                    <td style="padding:8px 12px;"><span class="badge ${st.done === st.total ? "green" : ""}">${st.done} / ${st.total}</span></td>
+                  </tr>
+                `;
+                })
+                .join("")}
+              <tr style="border-top:2px solid var(--border); background:rgba(245,158,11,0.14); font-weight:800;">
+                <td style="padding:8px 12px;"></td>
+                <td style="padding:8px 12px;">TOTAL DURATION: 60 MINUTES</td>
+                <td style="padding:8px 12px;">28</td>
+                <td style="padding:8px 12px;">${totalDone} / 28</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subtabs" style="margin-bottom:16px;">
+        ${CAPGEMINI_COMM_PATTERN.sections
+          .map((sec) => {
+            const st = prog[sec.key];
+            return `<button type="button" class="subtab ${activeSec === sec.key ? "active" : ""} cg6-sec-tab" data-sec="${sec.key}">${sec.sno}. ${escapeHtml(sec.title.split("/")[0].trim())} (${st.done}/${st.total})</button>`;
+          })
+          .join("")}
+      </div>
+
+      <div id="cg6-section-stage">${sectionContent}</div>
+
+      <details class="card" style="margin-top:20px;">
+        <summary style="cursor:pointer; font-weight:700;">🎙 Extra Stage 1 Warmups: Repeat-Sentence Audio Trainer &amp; 160-Word WET Essays</summary>
+        <div class="grid-2" style="margin-top:12px;">
+          <div class="stack-sm">
+            <strong>Repeat-Sentence Listening Clips:</strong>
+            ${CAPGEMINI_STAGE1_ENGLISH.repeatSentences
+              .map(
+                (sent, i) => `
+              <div style="border:1px solid var(--border); border-radius:9px; padding:10px; background:var(--bg);">
+                <div class="row-wrap" style="justify-content:space-between;">
+                  <strong>Sentence #${i + 1}</strong>
+                  <button type="button" class="btn-secondary btn-sm speak-sent-btn" data-text="${escapeHtml(sent)}">🔊 Play</button>
+                </div>
+                <div class="muted" style="margin-top:4px; font-size:0.84rem;">"${escapeHtml(sent)}"</div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+          <div class="stack-sm">
+            <strong>Model 160-Word WET Essays:</strong>
+            ${CAPGEMINI_WET_ESSAYS.map(
+              (es) => `
+              <div class="callout" style="margin:0;">
+                <strong>${escapeHtml(es.title)}</strong>
+                <p style="margin:6px 0 0; font-size:0.85rem; line-height:1.55;">${escapeHtml(es.sample)}</p>
+              </div>
+            `
+            ).join("")}
+          </div>
+        </div>
+      </details>
+    `;
+
+    // Bind pattern table rows, section tabs, set switcher & timer
+    for (const sel of [".cg6-sec-row", ".cg6-sec-tab"]) {
+      container.querySelectorAll(sel).forEach((el) => {
+        el.addEventListener("click", () => {
+          activeSec = el.dataset.sec;
+          render();
+        });
+      });
+    }
+    container.querySelectorAll(".cg6-set-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        setIdx = Number(b.dataset.si);
+        render();
+      });
+    });
+    container.querySelector("#cg6-open-vault")?.addEventListener("click", () => {
+      stopAllTimersAndAudio();
+      if (typeof onOpen10YrVault === "function") onOpen10YrVault();
+      else switchTab("papers");
+    });
+    container.querySelector("#cg6-timer-btn")?.addEventListener("click", () => {
+      if (examRunning) {
+        examRunning = false;
+        if (examTid) clearInterval(examTid);
+        examTid = null;
+        render();
+        return;
+      }
+      examRunning = true;
+      examTid = setInterval(() => {
+        remainingSec = Math.max(0, remainingSec - 1);
+        const clk = container.querySelector("#cg6-clock");
+        if (clk) clk.textContent = `⏱ ${fmtClock(remainingSec)}`;
+        if (remainingSec === 0) {
+          clearInterval(examTid);
+          examTid = null;
+          examRunning = false;
+          showToast("60-Minute Capgemini Communication Timer Complete!");
+          render();
+        }
+      }, 1000);
+      render();
+    });
+
+    // Bind MCQs (Verbal, SAR, RC, Listening) + Option Autopsy + SM-2 + Prereqs
+    const allSectionItems = [...commSet.verbal, ...commSet.sar, ...commSet.rc, ...commSet.listening];
+    const itemById = Object.fromEntries(allSectionItems.map((q) => [q.id, q]));
+    bindPrereqHandlers(container, null);
+    allSectionItems.forEach((q) => {
+      if (pickedMcq[q.id] !== undefined) {
+        const slot = container.querySelector(`.cg6-autopsy-slot[data-qid="${q.id}"]`);
+        if (slot) bindOptionAutopsyHandlers(slot, q, { chosenIndex: pickedMcq[q.id], source: "Capgemini 6-Sec Comm" });
+      }
+    });
+
+    container.querySelectorAll(".cg6-mcq-opt").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.qid;
+        const chosen = Number(btn.dataset.oi);
+        const q = itemById[qid];
+        if (!q || pickedMcq[qid] !== undefined) return;
+        pickedMcq[qid] = chosen;
+        if (chosen !== q.answerIndex) {
+          recordWrongAttemptToSRS(q, chosen, { source: `Capgemini Comm • ${q.topic}`, kind: "mistake" });
+        } else {
+          const r = btn.getBoundingClientRect();
+          burstCelebration(r.left + r.width / 2, Math.max(80, r.top));
+        }
+        render();
+      });
+    });
+
+    // Bind Listening audio controls
+    container.querySelectorAll(".cg6-play-audio").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.qid;
+        const q = itemById[qid];
+        if (!q) return;
+        const limit = q.replayLimit || 2;
+        const played = listenPlays[qid] || 0;
+        if (played >= limit && pickedMcq[qid] === undefined) {
+          showToast("Replay limit (2/2) reached! Pick your answer or reveal transcript to check.");
+          return;
+        }
+        listenPlays[qid] = played + 1;
+        speakClip(q.audioScript, listenRate[qid] || 0.95);
+        render();
+      });
+    });
+    container.querySelectorAll(".cg6-rate-sel").forEach((sel) => {
+      sel.addEventListener("change", () => {
+        listenRate[sel.dataset.qid] = Number(sel.value || 0.95);
+      });
+    });
+    container.querySelectorAll(".cg6-toggle-script").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const qid = btn.dataset.qid;
+        if (listenOpenScript.has(qid)) listenOpenScript.delete(qid);
+        else listenOpenScript.add(qid);
+        render();
+      });
+    });
+
+    // Bind Business Email Writing live evaluator
+    container.querySelectorAll(".cg6-email-box").forEach((ta) => {
+      ta.addEventListener("input", () => {
+        const tid = ta.dataset.tid;
+        emailDrafts[tid] = ta.value;
+        const task = commSet.writing.find((w) => w.id === tid);
+        if (!task) return;
+        const ev = evaluateEmailDraft(ta.value, task);
+        const badge = container.querySelector(`#wr-score-${tid}`);
+        if (badge) {
+          badge.className = `badge ${ev.pct >= 80 ? "green" : ev.wc > 0 ? "amber" : ""}`;
+          badge.textContent = `Live Rubric: ${ev.pct}% • ${ev.wc} / ${task.minWords}–${task.maxWords} words`;
+        }
+        const checksBox = container.querySelector(`#wr-checks-${tid}`);
+        if (checksBox) {
+          checksBox.innerHTML = `
+            <span class="badge ${ev.lenOk ? "green" : ""}">${ev.lenOk ? "✓" : "○"} ${task.minWords}–${task.maxWords} Words (${ev.wc})</span>
+            ${ev.elements.map((el) => `<span class="badge ${el.ok ? "green" : ""}">${el.ok ? "✓" : "○"} ${escapeHtml(el.label)}</span>`).join("")}
+            ${ev.slangHits.length ? `<span class="badge red">⚠ Avoid SMS slang (${escapeHtml(ev.slangHits.join(", "))})</span>` : ""}
+          `;
+        }
+      });
+    });
+    container.querySelectorAll(".cg6-toggle-email-model").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tid = btn.dataset.tid;
+        if (emailModelOpen.has(tid)) emailModelOpen.delete(tid);
+        else emailModelOpen.add(tid);
+        render();
+      });
+    });
+    container.querySelectorAll(".cg6-clear-email").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        emailDrafts[btn.dataset.tid] = "";
+        render();
+      });
+    });
+
+    // Bind Spoken Communication live timer, Web Speech Recognition, Mic Audio & Word Meter
+    const startSpeakTimer = (tid, phase, secs, task) => {
+      if (activeSpeakTid) clearInterval(activeSpeakTid);
+      spokenTimerState[tid] = { phase, secsLeft: secs };
+      activeSpeakTid = setInterval(() => {
+        const cur = spokenTimerState[tid];
+        if (!cur) return;
+        cur.secsLeft -= 1;
+        const lbl = container.querySelector(`#sp-timer-lbl-${tid}`);
+        if (lbl) {
+          lbl.textContent = cur.phase === "prep" ? `⏳ Prep Timer: ${Math.max(0, cur.secsLeft)}s` : `🎙 Recording Window: ${Math.max(0, cur.secsLeft)}s`;
+        }
+        if (cur.secsLeft <= 0) {
+          clearInterval(activeSpeakTid);
+          activeSpeakTid = null;
+          if (cur.phase === "prep") {
+            showToast("Prep finished — click Start Live Speech or start speaking now!");
+            spokenTimerState[tid] = { phase: "idle", secsLeft: task.speakSeconds };
+          } else {
+            stopAllTimersAndAudio();
+            spokenTimerState[tid] = { phase: "idle", secsLeft: task.speakSeconds };
+            render();
+          }
+        }
+      }, 1000);
+      render();
+    };
+
+    container.querySelectorAll(".cg6-sp-prep").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tid = btn.dataset.tid;
+        const task = commSet.spoken.find((s) => s.id === tid);
+        if (task) startSpeakTimer(tid, "prep", task.prepSeconds, task);
+      });
+    });
+    container.querySelectorAll(".cg6-sp-rec").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const tid = btn.dataset.tid;
+        const task = commSet.spoken.find((s) => s.id === tid);
+        if (!task) return;
+        startSpeakTimer(tid, "speak", task.speakSeconds, task);
+        const SR = typeof window !== "undefined" ? (window.SpeechRecognition || window.webkitSpeechRecognition) : null;
+        if (SR) {
+          try {
+            const rec = new SR();
+            rec.continuous = true;
+            rec.interimResults = true;
+            rec.lang = "en-US";
+            const prefix = (spokenDrafts[tid] || "").trim();
+            rec.onresult = (ev) => {
+              let transcript = "";
+              for (let i = 0; i < ev.results.length; i++) {
+                transcript += ev.results[i][0].transcript + " ";
+              }
+              const combined = `${prefix ? prefix + " " : ""}${transcript.trim()}`.trim();
+              spokenDrafts[tid] = combined;
+              const box = container.querySelector(`.cg6-spoken-box[data-tid="${tid}"]`);
+              if (box) box.value = combined;
+              const wc = countWords(combined);
+              const meter = container.querySelector(`#sp-wc-${tid}`);
+              if (meter) {
+                const ok = wc >= task.minWords;
+                meter.className = `badge ${ok ? "green" : "amber"}`;
+                meter.textContent = `${ok ? "✓" : "○"} ${wc} / ${task.minWords} Words Minimum ${ok ? "(THRESHOLD CLEARED!)" : ""}`;
+              }
+            };
+            rec.start();
+            activeRecognition = rec;
+          } catch {
+            // SpeechRecognition fallback silently
+          }
+        }
+        if (typeof navigator !== "undefined" && navigator.mediaDevices?.getUserMedia && typeof MediaRecorder !== "undefined") {
+          try {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            const chunks = [];
+            const mr = new MediaRecorder(stream);
+            mr.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+            mr.onstop = () => {
+              stream.getTracks().forEach((tr) => tr.stop());
+              const blob = new Blob(chunks, { type: "audio/webm" });
+              if (recordedUrls[tid]) URL.revokeObjectURL(recordedUrls[tid]);
+              recordedUrls[tid] = URL.createObjectURL(blob);
+              render();
+            };
+            mr.start();
+            activeRecorder = mr;
+          } catch {
+            showToast("Mic audio capture unavailable; live speech-to-text / typed draft box works anytime!");
+          }
+        }
+      });
+    });
+    container.querySelectorAll(".cg6-sp-stop").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tid = btn.dataset.tid;
+        const task = commSet.spoken.find((s) => s.id === tid);
+        stopAllTimersAndAudio();
+        if (task) spokenTimerState[tid] = { phase: "idle", secsLeft: task.speakSeconds };
+        render();
+      });
+    });
+    container.querySelectorAll(".cg6-spoken-box").forEach((ta) => {
+      ta.addEventListener("input", () => {
+        const tid = ta.dataset.tid;
+        spokenDrafts[tid] = ta.value;
+        const task = commSet.spoken.find((s) => s.id === tid);
+        if (!task) return;
+        const wc = countWords(ta.value);
+        const ok = wc >= task.minWords;
+        const meter = container.querySelector(`#sp-wc-${tid}`);
+        if (meter) {
+          meter.className = `badge ${ok ? "green" : wc > 0 ? "amber" : ""}`;
+          meter.textContent = `${ok ? "✓" : "○"} ${wc} / ${task.minWords} Words Minimum ${ok ? "(THRESHOLD CLEARED!)" : ""}`;
+        }
+      });
+    });
+    container.querySelectorAll(".cg6-sp-hear-model").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const task = commSet.spoken.find((s) => s.id === btn.dataset.tid);
+        if (task) speakClip(task.modelScript, 0.94);
+      });
+    });
+    container.querySelectorAll(".cg6-sp-model").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const tid = btn.dataset.tid;
+        if (spokenModelOpen.has(tid)) spokenModelOpen.delete(tid);
+        else spokenModelOpen.add(tid);
+        render();
+      });
+    });
+    container.querySelectorAll(".speak-sent-btn").forEach((btn) => {
+      btn.addEventListener("click", () => speakClip(btn.dataset.text, 0.95));
+    });
+  }
+
+  render();
+}
+
 function mountCapgemini10YrVault(container) {
   let eraFilter = "All";
   let catFilter = "All";
@@ -563,15 +1286,39 @@ function mountCapgemini10YrVault(container) {
       <div class="hero-banner" style="margin-bottom:16px;">
         <div class="row-wrap" style="justify-content:space-between;">
           <div>
-            <span class="badge green">10-YEAR ARCHIVE (2017–2026) • ${solvedSet.size}/${CAPGEMINI_10YR_PYQS.length} PYQs SOLVED</span>
-            <h2 style="margin-top:8px;">Past 10 Years Capgemini Questions &amp; Step-by-Step Traces</h2>
-            <p class="muted" style="margin:0; max-width:820px;">Traced across CoCubes (2017–19), Online Pseudocode &amp; Games (2020–22), and Exceller + AI Literacy + Coding (2023–26).</p>
+            <span class="badge green">10-YEAR ARCHIVE (2016–2026) • ${solvedSet.size}/${CAPGEMINI_10YR_PYQS.length} TRACED + 23 VAULT PAPERS</span>
+            <h2 style="margin-top:8px;">Past 10 Years Capgemini Papers, GitHub Archives &amp; All-Round PYQs (2016–2026)</h2>
+            <p class="muted" style="margin:0; max-width:820px;">Spanning CoCubes (2016–2019), Online Pseudocode &amp; Games (2020–2022), and Exceller 6-Section Communication + AI + Coding (2023–2026). <em>Transparency note: Capgemini uses private test portals (CoCubes/Superset/Mettl) and does not publish official answer keys; items combine verified candidate-reported PYQs and public GitHub placement archives below.</em></p>
           </div>
           <div class="row-wrap">
             <button type="button" class="btn-sm ${!studyAllMode ? "btn-primary" : "btn-secondary"}" id="cg10-prac-btn">🧪 Practice Mode</button>
             <button type="button" class="btn-sm ${studyAllMode ? "btn-primary" : "btn-secondary"}" id="cg10-study-btn">📖 Study All Traces + Short Notes</button>
             <button type="button" class="btn-sm btn-primary" id="cg10-launch-55m">💎 55-Q Full Mock →</button>
           </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px;">
+        <div class="row-wrap" style="justify-content:space-between; margin-bottom:10px;">
+          <div>
+            <span class="badge">VERIFIED PUBLIC GITHUB REPOSITORIES (2016–2026)</span>
+            <h3 style="margin:6px 0 2px;">Direct External Capgemini PYQ PDFs, Live Exam Photos &amp; Coding Archives</h3>
+          </div>
+          <span class="muted" style="font-size:0.8rem;">Click any verified GitHub link to inspect source PDFs &amp; candidate logs directly</span>
+        </div>
+        <div class="grid-2" style="gap:10px;">
+          ${CAPGEMINI_10YR_GITHUB_LINKS.map(
+            (g) => `
+            <a href="${escapeHtml(g.url)}" target="_blank" rel="noopener noreferrer" class="action-card" style="text-decoration:none; color:inherit; padding:12px;">
+              <div class="row-wrap" style="justify-content:space-between; margin-bottom:4px;">
+                <span class="badge amber">${escapeHtml(g.era)}</span>
+                <span class="badge">${escapeHtml(g.round)}</span>
+              </div>
+              <strong style="display:block; font-size:0.9rem; margin-bottom:4px;">🔗 ${escapeHtml(g.name)}</strong>
+              <div class="muted" style="font-size:0.82rem; line-height:1.45;">${escapeHtml(g.detail)}</div>
+            </a>
+          `
+          ).join("")}
         </div>
       </div>
 
@@ -767,7 +1514,7 @@ function mountCapgemini10YrVault(container) {
       mountFullPapersVault(cgVaultSlot, {
         tracks: ["capgemini"],
         defaultTrack: "capgemini",
-        heading: "Complete Capgemini Archive: 6 CoCubes Papers (2017–2023) + Pseudocode + AI Literacy + 785 Core Tech",
+        heading: "Complete Capgemini 10-Year Vault (2016–2026 • 23 Papers • 6-Section Comm + CoCubes + Exceller + Tech)",
       });
     }
   }
@@ -787,7 +1534,7 @@ export function renderCapgeminiModule(root) {
         <button class="subtab ${subtab === "start" ? "active" : ""}" data-st="start">🔥 0. Learn Concepts (From Zero)</button>
         <button class="subtab ${subtab === "pyq10" ? "active" : ""}" data-st="pyq10">📜 10-Yr PYQs (${CAPGEMINI_10YR_PYQS.length}) + Coding</button>
         <button class="subtab ${subtab === "journey" ? "active" : ""}" data-st="journey">5-Stage Framework</button>
-        <button class="subtab ${subtab === "s1" ? "active" : ""}" data-st="s1">1. English Comm</button>
+        <button class="subtab ${subtab === "s1" ? "active" : ""}" data-st="s1">1. English Comm (6-Sec • 28Q)</button>
         <button class="subtab ${subtab === "s2ai" ? "active" : ""}" data-st="s2ai">2A. AI Literacy (20 Qs)</button>
         <button class="subtab ${subtab === "s2tech" ? "active" : ""}" data-st="s2tech">2B. Tech &amp; PYQs</button>
         <button class="subtab ${subtab === "s3" ? "active" : ""}" data-st="s3">3. Debugging Lab</button>
@@ -896,74 +1643,10 @@ export function renderCapgeminiModule(root) {
         });
       });
     } else if (subtab === "s1") {
-      body.innerHTML = `
-        <div class="grid-2" style="margin-bottom:18px;">
-          <div class="card stack-sm">
-            <h3>Stage 1A: Read Aloud &amp; Repeat-Sentence Audio Trainer</h3>
-            <p class="muted" style="font-size:0.86rem;">Capgemini plays sentences aloud and asks you to repeat verbatim or read clearly. Click Play below to practice Repeat-Sentence listening!</p>
-            ${CAPGEMINI_STAGE1_ENGLISH.repeatSentences
-              .map(
-                (sent, i) => `
-              <div style="border:1px solid var(--border); border-radius:9px; padding:10px; background:var(--bg);">
-                <div class="row-wrap" style="justify-content:space-between;">
-                  <strong>Audio Prompt #${i + 1}</strong>
-                  <button class="btn-secondary btn-sm speak-sent-btn" data-text="${escapeHtml(sent)}">🔊 Play Sentence</button>
-                </div>
-                <details style="margin-top:6px; font-size:0.85rem;">
-                  <summary style="cursor:pointer; color:var(--text-muted);">Reveal text after repeating</summary>
-                  <div style="margin-top:4px;">"${escapeHtml(sent)}"</div>
-                </details>
-              </div>
-            `
-              )
-              .join("")}
-            <div class="callout good" style="font-size:0.85rem;">
-              <strong>Read Aloud Practice:</strong> "${escapeHtml(CAPGEMINI_STAGE1_ENGLISH.readAloud[0])}"
-            </div>
-          </div>
-
-          <div class="card stack-sm">
-            <h3>Stage 1B: 40-Second Spoken Prompt</h3>
-            <ul style="padding-left:18px; margin:0;">
-              ${CAPGEMINI_STAGE1_ENGLISH.spokenPrompts.map((p) => `<li style="margin-bottom:8px;">${escapeHtml(p)}</li>`).join("")}
-            </ul>
-            <div class="callout">Head to <strong>Presentation &amp; JAM</strong> or <strong>GD Studio</strong> anytime to record and hear your own mic playback!</div>
-          </div>
-        </div>
-        <div id="cg-eng-quiz"></div>
-        <div class="card" style="margin-top:18px;">
-          <span class="badge amber">WRITTEN ENGLISH TEST (WET) • ESSAY TEMPLATES</span>
-          <h3 style="margin:6px 0 10px;">Model Capgemini 160-Word Essays (PEEL Format)</h3>
-          <div class="stack-md">
-            ${CAPGEMINI_WET_ESSAYS.map(
-              (es) => `
-              <div class="callout" style="margin:0;">
-                <div class="row-wrap" style="justify-content:space-between; margin-bottom:4px;">
-                  <strong>${escapeHtml(es.title)}</strong>
-                  <span class="badge">${escapeHtml(es.structure)}</span>
-                </div>
-                <p style="margin:0; font-size:0.88rem; line-height:1.6;">${escapeHtml(es.sample)}</p>
-              </div>
-            `
-            ).join("")}
-          </div>
-        </div>
-      `;
-
-      body.querySelectorAll(".speak-sent-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-            const u = new SpeechSynthesisUtterance(btn.dataset.text);
-            u.rate = 0.95;
-            window.speechSynthesis.speak(u);
-          } else {
-            showToast("Browser Speech Synthesis unavailable; reveal the text to read aloud.");
-          }
-        });
+      mountCapgeminiComm6SectionSimulator(body, () => {
+        subtab = "pyq10";
+        draw();
       });
-
-      mountRepeatableQuiz(body.querySelector("#cg-eng-quiz"), CAPGEMINI_STAGE1_ENGLISH.englishQuiz, "Capgemini English Written Practice");
     } else if (subtab === "s2ai") {
       body.innerHTML = `
         <div class="grid-2" style="margin-bottom:18px;">

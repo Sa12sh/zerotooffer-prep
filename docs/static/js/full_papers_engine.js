@@ -1,8 +1,8 @@
-import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798484120";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798484120";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798484120";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798484120";
-import { generateConceptSmart } from "./runtime_client.js?v=1798484120";
+import { FULL_PAPERS_CATALOG, PAPERS_TRACK_META } from "../data/papers_catalog.js?v=1798524256";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798524256";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798524256";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798524256";
+import { generateConceptSmart } from "./runtime_client.js?v=1798524256";
 
 const PAPER_CACHE = new Map();
 const BUILD_QUERY = (() => {
@@ -911,6 +911,6 @@ export function mountFullPapersVault(container, opts = {}) {
 
 export function renderFullPapersModule(root) {
   mountFullPapersVault(root, {
-    heading: "Complete 10-Year PYQ Papers & Multi-Company Archive (96 Papers • 6,318 Questions)",
+    heading: "Complete 10-Year PYQ Papers & Multi-Company Archive (102 Papers • 6,544 Questions)",
   });
 }

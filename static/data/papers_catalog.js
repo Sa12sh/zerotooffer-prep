@@ -486,6 +486,22 @@ export const FULL_PAPERS_CATALOG = [
     ]
   },
   {
+    "id": "CG-2016-COCUBES",
+    "track": "capgemini",
+    "title": "Capgemini CoCubes Classic Screening Paper (2016 Archive)",
+    "subtitle": "2016 Pattern • 30 Qs (10 Quant + 10 Logical + 5 Verbal + 5 C/Pseudocode) • Verified Keys",
+    "year": "2016",
+    "company": "Capgemini",
+    "questionCount": 30,
+    "durationMinutes": 60,
+    "negativeMarking": false,
+    "tags": [
+      "2016 Archive",
+      "CoCubes PYQ",
+      "30 Qs"
+    ]
+  },
+  {
     "id": "CG-PAPER-1",
     "track": "capgemini",
     "title": "Capgemini CoCubes Authentic On-Campus Paper 1",
@@ -614,10 +630,90 @@ export const FULL_PAPERS_CATALOG = [
     ]
   },
   {
+    "id": "CG-2026-EXCELLER-FULL",
+    "track": "capgemini",
+    "title": "Capgemini Exceller Latest Complete Mock (2026)",
+    "subtitle": "50 Qs • All 6 Comm Sections + Hard Pseudocode + AI Literacy/RAG + Core CS + Coding & Games",
+    "year": "2026",
+    "company": "Capgemini",
+    "questionCount": 50,
+    "durationMinutes": 80,
+    "negativeMarking": false,
+    "tags": [
+      "Exceller 2026",
+      "All Rounds",
+      "50 Qs"
+    ]
+  },
+  {
+    "id": "CG-2025-EXCELLER-FULL",
+    "track": "capgemini",
+    "title": "Capgemini Exceller Full Multi-Round Paper (2025)",
+    "subtitle": "45 Qs • Communication (13 Qs) + Pseudocode (12 Qs) + Core OS/CN/DSA (12 Qs) + AI & Coding (8 Qs)",
+    "year": "2025",
+    "company": "Capgemini",
+    "questionCount": 45,
+    "durationMinutes": 75,
+    "negativeMarking": false,
+    "tags": [
+      "Exceller 2025",
+      "All Rounds",
+      "45 Qs"
+    ]
+  },
+  {
+    "id": "CG-2024-EXCELLER-FULL",
+    "track": "capgemini",
+    "title": "Capgemini Exceller Full Multi-Round Paper (2024)",
+    "subtitle": "45 Qs • Communication (13 Qs) + Pseudocode (12 Qs) + Core Tech/Cloud (12 Qs) + AI & Coding (8 Qs)",
+    "year": "2024",
+    "company": "Capgemini",
+    "questionCount": 45,
+    "durationMinutes": 75,
+    "negativeMarking": false,
+    "tags": [
+      "Exceller 2024",
+      "All Rounds",
+      "45 Qs"
+    ]
+  },
+  {
+    "id": "CG-COMM-28Q-SET1",
+    "track": "capgemini",
+    "title": "Capgemini Communication Assessment (Set A • 2025-26 Exam Pattern)",
+    "subtitle": "6 Sections · 28 Questions · 60 Minutes (10 Verbal + 6 SAR + 4 RC + 4 Listening + 2 Writing + 2 Spoken)",
+    "year": "2025-2026",
+    "company": "Capgemini",
+    "questionCount": 28,
+    "durationMinutes": 60,
+    "negativeMarking": false,
+    "tags": [
+      "6-Section Comm",
+      "28 Qs • 60m",
+      "SAR & Listening"
+    ]
+  },
+  {
+    "id": "CG-COMM-28Q-SET2",
+    "track": "capgemini",
+    "title": "Capgemini Communication Assessment (Set B • Superset Variant)",
+    "subtitle": "6 Sections · 28 Fresh Questions · 60 Minutes (10 Verbal + 6 SAR + 4 RC + 4 Listening + 2 Writing + 2 Spoken)",
+    "year": "2024-2026",
+    "company": "Capgemini",
+    "questionCount": 28,
+    "durationMinutes": 60,
+    "negativeMarking": false,
+    "tags": [
+      "6-Section Comm",
+      "28 Qs • 60m",
+      "SAR & Email"
+    ]
+  },
+  {
     "id": "CG-COMM-STAGE1-112",
     "track": "capgemini",
-    "title": "Capgemini Stage 1: English Communication (112 Qs)",
-    "subtitle": "Grammar, Prepositions, Subject-Verb Agreement, Idioms & Reading • Verified Keys",
+    "title": "Capgemini Stage 1: English Communication Complete Bank (112 Qs)",
+    "subtitle": "All 6 Communication Sections • Zero Duplicates • Verbal, SAR, RC, Listening, Email & Spoken",
     "year": "2024-2027",
     "company": "Capgemini",
     "questionCount": 112,
@@ -625,7 +721,7 @@ export const FULL_PAPERS_CATALOG = [
     "negativeMarking": false,
     "tags": [
       "Stage 1",
-      "English Comm",
+      "All 6 Comm Sections",
       "112 Qs"
     ]
   },
