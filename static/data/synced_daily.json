@@ -399,40 +399,6 @@
   ],
   "autoConcepts": [
     {
-      "id": "auto_c_1798529461224",
-      "category": "LLM Infrastructure & Inference Optimization",
-      "title": "KV Cache Quantization & Optimization",
-      "tagline": "Slashing memory footprint and scaling context length without quality degradation through precision reduction.",
-      "whatItDoes": "KV Cache Quantization compresses the Key-Value (KV) cache generated during autoregressive LLM decoding by reducing numerical precision (e.g., from FP16 to INT8 or INT4), drastically reducing GPU memory consumption and enabling significantly larger batch sizes and context windows.",
-      "workflow": [
-        "Input tokens are processed in the prefill phase, computing Keys and Values for all transformer layers.",
-        "Instead of storing raw FP16/BF16 tensors in GPU high-bandwidth memory (HBM), quantization algorithms scale and convert them into INT8 or INT4 formats.",
-        "During the decoding phase, attention computations dequantize the KV cache on-the-fly or execute grouped-query quantization directly.",
-        "The generated tokens are appended, and the compressed cache is updated iteratively until completion."
-      ],
-      "knobsAndChanges": [
-        {
-          "change": "Bits per weight/cache (e.g., 16-bit to 4-bit)",
-          "effect": "Cuts memory usage by up to 75%, directly expanding max batch size and context window limits."
-        },
-        {
-          "change": "Per-token vs. Per-tensor calibration",
-          "effect": "Per-token quantization preserves outlier activation accuracy, mitigating perplexity spikes at the cost of slight compute overhead."
-        },
-        {
-          "change": "Grouped-Query Attention (GQA) integration",
-          "effect": "Shares KV heads across query heads, reducing cache size prior to quantization and multiplying throughput."
-        }
-      ],
-      "useCases": [
-        "Serving 128k+ context window models on commodity enterprise GPUs without running out of VRAM.",
-        "Increasing concurrent user request concurrency (throughput) in multi-tenant API serving engines like vLLM or TensorRT-LLM."
-      ],
-      "vsAndTraps": "Unlike model weight quantization (which reduces model size on disk), KV cache quantization targets runtime activation memory bottlenecks during inference. Trap: Using static uniform quantization without outlier protection can lead to severe attention degradation and sudden output hallucinations.",
-      "generatedAt": "2026-12-29 07:30",
-      "isAutoSynced": true
-    },
-    {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
       "title": "Deterministic Red Teaming & Automated LLM Guardrails",
@@ -563,6 +529,40 @@
       ]
     },
     {
+      "id": "auto_c_1798529461224",
+      "category": "LLM Infrastructure & Inference Optimization",
+      "title": "KV Cache Quantization & Optimization",
+      "tagline": "Slashing memory footprint and scaling context length without quality degradation through precision reduction.",
+      "whatItDoes": "KV Cache Quantization compresses the Key-Value (KV) cache generated during autoregressive LLM decoding by reducing numerical precision (e.g., from FP16 to INT8 or INT4), drastically reducing GPU memory consumption and enabling significantly larger batch sizes and context windows.",
+      "workflow": [
+        "Input tokens are processed in the prefill phase, computing Keys and Values for all transformer layers.",
+        "Instead of storing raw FP16/BF16 tensors in GPU high-bandwidth memory (HBM), quantization algorithms scale and convert them into INT8 or INT4 formats.",
+        "During the decoding phase, attention computations dequantize the KV cache on-the-fly or execute grouped-query quantization directly.",
+        "The generated tokens are appended, and the compressed cache is updated iteratively until completion."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Bits per weight/cache (e.g., 16-bit to 4-bit)",
+          "effect": "Cuts memory usage by up to 75%, directly expanding max batch size and context window limits."
+        },
+        {
+          "change": "Per-token vs. Per-tensor calibration",
+          "effect": "Per-token quantization preserves outlier activation accuracy, mitigating perplexity spikes at the cost of slight compute overhead."
+        },
+        {
+          "change": "Grouped-Query Attention (GQA) integration",
+          "effect": "Shares KV heads across query heads, reducing cache size prior to quantization and multiplying throughput."
+        }
+      ],
+      "useCases": [
+        "Serving 128k+ context window models on commodity enterprise GPUs without running out of VRAM.",
+        "Increasing concurrent user request concurrency (throughput) in multi-tenant API serving engines like vLLM or TensorRT-LLM."
+      ],
+      "vsAndTraps": "Unlike model weight quantization (which reduces model size on disk), KV cache quantization targets runtime activation memory bottlenecks during inference. Trap: Using static uniform quantization without outlier protection can lead to severe attention degradation and sudden output hallucinations.",
+      "generatedAt": "2026-12-29 07:30",
+      "isAutoSynced": true
+    },
+    {
       "id": "auto_c_1798471435765",
       "category": "LLM Inference Acceleration",
       "title": "Speculative Decoding",
@@ -691,84 +691,6 @@
     }
   ],
   "autoMocks": [
-    {
-      "id": "auto-mock-1798529461224",
-      "company": "Daily Tech & GATE Radar (2026-12-29) — KV Cache Optimization, Agent CI/CD & LLM Guardrails",
-      "badge": "Auto-Synced 2026-12-29",
-      "durationMinutes": 7,
-      "negativeMarking": 0,
-      "cutoffPercent": 65,
-      "description": "Daily technical assessment covering LLM inference caching, trace-native CI/CD pipelines, agent security guardrails, and distributed systems fundamentals.",
-      "questions": [
-        {
-          "id": "autoq_1798529461224_0",
-          "section": "LLM Inference Infrastructure",
-          "question": "What is the primary operational benefit of implementing KV Cache Quantization (e.g., INT8/INT4) in high-throughput LLM serving engines?",
-          "options": [
-            "It completely eliminates the need for prompt tokenization.",
-            "It reduces GPU memory overhead, enabling larger batch sizes and extended context windows.",
-            "It accelerates prefill compute time by bypassing transformer self-attention layers.",
-            "It converts non-deterministic LLM generations into deterministic outputs."
-          ],
-          "answerIndex": 1,
-          "explanation": "KV cache quantization compresses Key-Value activation states during inference, freeing up precious GPU HBM to accommodate larger batch sizes and ultra-long context windows."
-        },
-        {
-          "id": "autoq_1798529461224_1",
-          "section": "Agentic Observability & CI/CD",
-          "question": "How does a trace-native CI/CD pipeline handle agent failures occurring in production?",
-          "options": [
-            "It automatically rolls back the entire cloud provider region.",
-            "It converts production failures into hermetic regression test cases that block pull requests.",
-            "It sends an email notification to the engineering manager without blocking builds.",
-            "It switches the underlying model provider to a cheaper API."
-          ],
-          "answerIndex": 1,
-          "explanation": "Trace-native CI/CD captures real production failures, freezes them into hermetic unit test cases, and replays them inside regression pipelines before code is merged."
-        },
-        {
-          "id": "autoq_1798529461224_2",
-          "section": "AI Security & Guardrails",
-          "question": "When deploying autonomous infrastructure agents with cloud modification rights, what is the best practice to prevent catastrophic production wipes?",
-          "options": [
-            "Disable all logging to improve execution speed.",
-            "Grant unrestricted root administrative privileges to ensure the agent is never blocked.",
-            "Enforce deterministic pre-execution guardrails, least-privilege IAM scoping, and real-time trace auditing.",
-            "Rely solely on post-hoc prompt engineering reminders."
-          ],
-          "answerIndex": 2,
-          "explanation": "Autonomous agents granted broad privileges (like AWS IAM delete rights) require strict runtime guardrails, human-in-the-loop validation, and continuous audit trails against CloudTrail logs."
-        },
-        {
-          "id": "autoq_1798529461224_3",
-          "section": "Model Evaluation & Benchmarking",
-          "question": "Why are standardized multi-task agent benchmark suites critical for enterprise AI adoption?",
-          "options": [
-            "They guarantee zero hallucinations across all possible user prompts.",
-            "They replace human code reviews entirely.",
-            "They provide objective, uniform measurement of agent capabilities across coding, reasoning, and system design.",
-            "They reduce LLM API inference costs by caching identical questions."
-          ],
-          "answerIndex": 2,
-          "explanation": "Comprehensive benchmarking suites (like AI All-Round Bench) evaluate coding agents across diverse tasks including formal proofs, performance engineering, and system design under controlled conditions."
-        },
-        {
-          "id": "autoq_1798529461224_4",
-          "section": "Distributed Systems & GATE CS",
-          "question": "In distributed caching systems, what is the primary purpose of virtual nodes in consistent hashing?",
-          "options": [
-            "To encrypt cache contents using virtual private networks.",
-            "To prevent hot-spotting and ensure even key distribution across physical servers.",
-            "To double the available network bandwidth.",
-            "To eliminate the need for database replication."
-          ],
-          "answerIndex": 1,
-          "explanation": "Consistent hashing with virtual nodes ensures even distribution of keys across nodes and minimizes key remapping when nodes join or leave the cluster."
-        }
-      ],
-      "generatedAt": "2026-12-29 07:30",
-      "isAutoSynced": true
-    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
@@ -1080,6 +1002,84 @@
           "section": "GATE CSE / Distributed Systems"
         }
       ]
+    },
+    {
+      "id": "auto-mock-1798529461224",
+      "company": "Daily Tech & GATE Radar (2026-12-29) — KV Cache Optimization, Agent CI/CD & LLM Guardrails",
+      "badge": "Auto-Synced 2026-12-29",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "Daily technical assessment covering LLM inference caching, trace-native CI/CD pipelines, agent security guardrails, and distributed systems fundamentals.",
+      "questions": [
+        {
+          "id": "autoq_1798529461224_0",
+          "section": "LLM Inference Infrastructure",
+          "question": "What is the primary operational benefit of implementing KV Cache Quantization (e.g., INT8/INT4) in high-throughput LLM serving engines?",
+          "options": [
+            "It completely eliminates the need for prompt tokenization.",
+            "It reduces GPU memory overhead, enabling larger batch sizes and extended context windows.",
+            "It accelerates prefill compute time by bypassing transformer self-attention layers.",
+            "It converts non-deterministic LLM generations into deterministic outputs."
+          ],
+          "answerIndex": 1,
+          "explanation": "KV cache quantization compresses Key-Value activation states during inference, freeing up precious GPU HBM to accommodate larger batch sizes and ultra-long context windows."
+        },
+        {
+          "id": "autoq_1798529461224_1",
+          "section": "Agentic Observability & CI/CD",
+          "question": "How does a trace-native CI/CD pipeline handle agent failures occurring in production?",
+          "options": [
+            "It automatically rolls back the entire cloud provider region.",
+            "It converts production failures into hermetic regression test cases that block pull requests.",
+            "It sends an email notification to the engineering manager without blocking builds.",
+            "It switches the underlying model provider to a cheaper API."
+          ],
+          "answerIndex": 1,
+          "explanation": "Trace-native CI/CD captures real production failures, freezes them into hermetic unit test cases, and replays them inside regression pipelines before code is merged."
+        },
+        {
+          "id": "autoq_1798529461224_2",
+          "section": "AI Security & Guardrails",
+          "question": "When deploying autonomous infrastructure agents with cloud modification rights, what is the best practice to prevent catastrophic production wipes?",
+          "options": [
+            "Disable all logging to improve execution speed.",
+            "Grant unrestricted root administrative privileges to ensure the agent is never blocked.",
+            "Enforce deterministic pre-execution guardrails, least-privilege IAM scoping, and real-time trace auditing.",
+            "Rely solely on post-hoc prompt engineering reminders."
+          ],
+          "answerIndex": 2,
+          "explanation": "Autonomous agents granted broad privileges (like AWS IAM delete rights) require strict runtime guardrails, human-in-the-loop validation, and continuous audit trails against CloudTrail logs."
+        },
+        {
+          "id": "autoq_1798529461224_3",
+          "section": "Model Evaluation & Benchmarking",
+          "question": "Why are standardized multi-task agent benchmark suites critical for enterprise AI adoption?",
+          "options": [
+            "They guarantee zero hallucinations across all possible user prompts.",
+            "They replace human code reviews entirely.",
+            "They provide objective, uniform measurement of agent capabilities across coding, reasoning, and system design.",
+            "They reduce LLM API inference costs by caching identical questions."
+          ],
+          "answerIndex": 2,
+          "explanation": "Comprehensive benchmarking suites (like AI All-Round Bench) evaluate coding agents across diverse tasks including formal proofs, performance engineering, and system design under controlled conditions."
+        },
+        {
+          "id": "autoq_1798529461224_4",
+          "section": "Distributed Systems & GATE CS",
+          "question": "In distributed caching systems, what is the primary purpose of virtual nodes in consistent hashing?",
+          "options": [
+            "To encrypt cache contents using virtual private networks.",
+            "To prevent hot-spotting and ensure even key distribution across physical servers.",
+            "To double the available network bandwidth.",
+            "To eliminate the need for database replication."
+          ],
+          "answerIndex": 1,
+          "explanation": "Consistent hashing with virtual nodes ensures even distribution of keys across nodes and minimizes key remapping when nodes join or leave the cluster."
+        }
+      ],
+      "generatedAt": "2026-12-29 07:30",
+      "isAutoSynced": true
     },
     {
       "id": "auto-mock-1798471435765",

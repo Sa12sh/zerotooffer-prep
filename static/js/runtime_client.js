@@ -12,14 +12,173 @@ let pyodidePromise = null;
 let sqlJsPromise = null;
 const scriptCache = {};
 
-export function setSessionGeminiKey(key) {
-  const clean = (key || "").trim();
-  if (clean) sessionStorage.setItem("zerotooffer_gemini_key", clean);
-  else sessionStorage.removeItem("zerotooffer_gemini_key");
+const GEMINI_KEY_SLOT = "zerotooffer_gemini_key";
+const GEMINI_BACKUP_SLOT = "zerotooffer_gemini_backup_key";
+const GEMINI_MODEL_SLOT = "zerotooffer_gemini_model";
+const GEMINI_STORAGE_PREF = "zerotooffer_gemini_storage_mode";
+const GEMINI_MODELS_CACHE = "zerotooffer_gemini_discovered_models";
+const GEMINI_LAST_TEST = "zerotooffer_gemini_last_test";
+
+const DEFAULT_MODEL_PRIORITY = [
+  "gemini-2.5-flash",
+  "gemini-2.5-flash-lite",
+  "gemini-2.0-flash",
+  "gemini-3.5-flash-lite",
+];
+
+function safeStorageGet(store, key) {
+  try {
+    return typeof store !== "undefined" ? store.getItem(key) : null;
+  } catch {
+    return null;
+  }
+}
+
+function safeStorageSet(store, key, val) {
+  try {
+    if (typeof store !== "undefined") store.setItem(key, val);
+  } catch {
+    // ignore storage quota / privacy blocks
+  }
+}
+
+function safeStorageRemove(store, key) {
+  try {
+    if (typeof store !== "undefined") store.removeItem(key);
+  } catch {
+    // ignore
+  }
+}
+
+export function sanitizeApiKey(raw) {
+  let clean = String(raw || "").trim();
+  clean = clean.replace(/^["'`]+|["'`]+$/g, "").trim();
+  clean = clean.replace(/^(?:export\s+)?(?:GEMINI_API_KEY|GOOGLE_API_KEY)\s*=\s*/i, "").trim();
+  clean = clean.replace(/^["'`]+|["'`]+$/g, "").trim();
+  return clean;
+}
+
+export function maskApiKey(raw) {
+  const k = sanitizeApiKey(raw);
+  if (!k) return "";
+  if (k.length <= 10) return `${k.slice(0, 2)}••••${k.slice(-2)}`;
+  return `${k.slice(0, 6)}••••••${k.slice(-4)}`;
+}
+
+export function getGeminiKeyStorageMode() {
+  const pref = safeStorageGet(localStorage, GEMINI_STORAGE_PREF);
+  if (pref === "session" || pref === "local") return pref;
+  if (safeStorageGet(localStorage, GEMINI_KEY_SLOT)) return "local";
+  return "local";
+}
+
+function readSlotKey(slot) {
+  const sess = sanitizeApiKey(safeStorageGet(sessionStorage, slot));
+  if (sess) return sess;
+  return sanitizeApiKey(safeStorageGet(localStorage, slot));
+}
+
+function writeSlotKey(slot, rawKey, remember) {
+  const clean = sanitizeApiKey(rawKey);
+  if (!clean) {
+    safeStorageRemove(sessionStorage, slot);
+    safeStorageRemove(localStorage, slot);
+    return;
+  }
+  if (remember) {
+    safeStorageSet(localStorage, slot, clean);
+    if (typeof sessionStorage !== "undefined" && sessionStorage !== localStorage) {
+      safeStorageRemove(sessionStorage, slot);
+    }
+  } else {
+    safeStorageSet(sessionStorage, slot, clean);
+    if (typeof localStorage !== "undefined" && localStorage !== sessionStorage) {
+      safeStorageRemove(localStorage, slot);
+    }
+  }
 }
 
 export function getSessionGeminiKey() {
-  return (sessionStorage.getItem("zerotooffer_gemini_key") || "").trim();
+  return readSlotKey(GEMINI_KEY_SLOT);
+}
+
+export function getBackupGeminiKey() {
+  return readSlotKey(GEMINI_BACKUP_SLOT);
+}
+
+export function getPreferredGeminiModel() {
+  return (safeStorageGet(localStorage, GEMINI_MODEL_SLOT) || "auto").trim() || "auto";
+}
+
+export function getDiscoveredGeminiModels() {
+  try {
+    const raw = safeStorageGet(localStorage, GEMINI_MODELS_CACHE);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+export function getLastGeminiTestResult() {
+  try {
+    const raw = safeStorageGet(localStorage, GEMINI_LAST_TEST);
+    return raw ? JSON.parse(raw) : null;
+  } catch {
+    return null;
+  }
+}
+
+function saveLastGeminiTestResult(result) {
+  safeStorageSet(localStorage, GEMINI_LAST_TEST, JSON.stringify({ ...result, testedAt: new Date().toISOString() }));
+}
+
+export function setSessionGeminiKey(key, opts = {}) {
+  const remember = opts.remember !== undefined ? Boolean(opts.remember) : getGeminiKeyStorageMode() === "local";
+  safeStorageSet(localStorage, GEMINI_STORAGE_PREF, remember ? "local" : "session");
+  writeSlotKey(GEMINI_KEY_SLOT, key, remember);
+  if (!sanitizeApiKey(key)) {
+    safeStorageRemove(localStorage, GEMINI_LAST_TEST);
+  }
+}
+
+export function setGeminiKeyConfig({ primaryKey, backupKey, model, remember }) {
+  const useLocal = remember !== undefined ? Boolean(remember) : getGeminiKeyStorageMode() === "local";
+  safeStorageSet(localStorage, GEMINI_STORAGE_PREF, useLocal ? "local" : "session");
+  if (primaryKey !== undefined) writeSlotKey(GEMINI_KEY_SLOT, primaryKey, useLocal);
+  if (backupKey !== undefined) writeSlotKey(GEMINI_BACKUP_SLOT, backupKey, useLocal);
+  if (model !== undefined) safeStorageSet(localStorage, GEMINI_MODEL_SLOT, (model || "auto").trim());
+}
+
+export function clearAllGeminiKeys() {
+  safeStorageRemove(sessionStorage, GEMINI_KEY_SLOT);
+  safeStorageRemove(localStorage, GEMINI_KEY_SLOT);
+  safeStorageRemove(sessionStorage, GEMINI_BACKUP_SLOT);
+  safeStorageRemove(localStorage, GEMINI_BACKUP_SLOT);
+  safeStorageRemove(localStorage, GEMINI_LAST_TEST);
+  safeStorageRemove(localStorage, GEMINI_MODELS_CACHE);
+}
+
+export function getGeminiKeyConfig() {
+  const primary = getSessionGeminiKey();
+  const backup = getBackupGeminiKey();
+  const storageMode = getGeminiKeyStorageMode();
+  const wherePrimary = safeStorageGet(sessionStorage, GEMINI_KEY_SLOT)
+    ? "sessionStorage (this tab)"
+    : safeStorageGet(localStorage, GEMINI_KEY_SLOT)
+      ? "localStorage (saved on this browser)"
+      : "none";
+  return {
+    hasPrimary: Boolean(primary),
+    hasBackup: Boolean(backup),
+    maskedPrimary: maskApiKey(primary),
+    maskedBackup: maskApiKey(backup),
+    model: getPreferredGeminiModel(),
+    remember: storageMode === "local",
+    storageLocation: wherePrimary,
+    discoveredModels: getDiscoveredGeminiModels(),
+    lastTest: getLastGeminiTestResult(),
+  };
 }
 
 export function getGeminiHeaders() {
@@ -413,37 +572,210 @@ export async function runSqlSmart({ query, expectedQuery = "", orderSensitive = 
   }
 }
 
-async function callGeminiDirectBrowser(prompt, schema) {
-  const apiKey = getSessionGeminiKey();
-  if (!apiKey) {
-    throw new Error("Paste your own Gemini API key in the session box above (or run locally / host via Docker with GEMINI_API_KEY secret).");
+function humanizeGeminiError(status, rawText = "") {
+  const txt = String(rawText || "");
+  if (status === 400) {
+    if (/API_KEY_INVALID|API key not valid/i.test(txt)) {
+      return "HTTP 400 — Invalid Gemini API key. Copy a fresh key starting with AIza... from Google AI Studio (check for typos or revoked keys).";
+    }
+    return `HTTP 400 — Bad request / schema mismatch: ${txt.slice(0, 180)}`;
   }
-  const res = await fetch("https://generativelanguage.googleapis.com/v1/interactions", {
+  if (status === 401) {
+    return "HTTP 401 — Authentication rejected. Verify your Gemini API key in Google AI Studio.";
+  }
+  if (status === 403) {
+    if (/referer|referrer|HTTP_REFERRER/i.test(txt)) {
+      return "HTTP 403 — Key restricted by HTTP referrer! In Google Cloud / AI Studio credentials, add https://sa12sh.github.io/* (or remove restrictions for testing).";
+    }
+    return `HTTP 403 — Permission denied or Gemini API disabled for this key/project: ${txt.slice(0, 160)}`;
+  }
+  if (status === 404) {
+    return "HTTP 404 — Model not found for this API key. Switch Model to 'Auto (recommended)' and click Re-Test Live.";
+  }
+  if (status === 429) {
+    return "HTTP 429 — Rate limit / free-tier quota exceeded. Wait ~60 seconds, try a Flash-Lite model, or add an optional Backup Key below.";
+  }
+  if (/Failed to fetch|NetworkError|Load failed/i.test(txt)) {
+    return "Network/CORS block: Check your internet connection, ad-blocker/shield extension, or API key referrer rules.";
+  }
+  return status ? `Gemini API HTTP ${status}: ${txt.slice(0, 180)}` : (txt.slice(0, 180) || "Gemini request failed.");
+}
+
+function buildCandidateModelList(overrideModel) {
+  const preferred = (overrideModel || getPreferredGeminiModel() || "auto").trim();
+  const discovered = getDiscoveredGeminiModels();
+  const out = [];
+  const pushUnique = (m) => {
+    const id = String(m || "").replace(/^models\//, "").trim();
+    if (id && id !== "auto" && !out.includes(id)) out.push(id);
+  };
+  if (preferred && preferred !== "auto") pushUnique(preferred);
+  for (const m of DEFAULT_MODEL_PRIORITY) pushUnique(m);
+  for (const m of discovered) {
+    if (/flash/i.test(m) && !/image|tts|audio|live|robotics|computer-use|exp/i.test(m)) pushUnique(m);
+  }
+  for (const m of discovered) pushUnique(m);
+  return out;
+}
+
+function parseJsonLoose(raw) {
+  const cleaned = String(raw || "").trim().replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
+  return JSON.parse(cleaned);
+}
+
+async function generateContentOnce(apiKey, model, prompt, schema, useJsonSchema = true) {
+  const body = {
+    contents: [
+      {
+        role: "user",
+        parts: [
+          {
+            text: useJsonSchema
+              ? prompt
+              : `${prompt}\n\nReturn ONLY raw valid JSON matching this schema (no markdown fences): ${JSON.stringify(schema)}`,
+          },
+        ],
+      },
+    ],
+    generationConfig: {
+      responseMimeType: "application/json",
+    },
+  };
+  if (useJsonSchema && schema) {
+    body.generationConfig.responseJsonSchema = schema;
+  }
+  // IMPORTANT: Do NOT send custom `Api-Revision` header from browsers — Google's CORS preflight rejects it with HTTP 403!
+  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "x-goog-api-key": apiKey,
-      "Api-Revision": "2026-05-20",
     },
-    body: JSON.stringify({
-      model: "gemini-3.5-flash-lite",
-      input: prompt,
-      response_format: schema,
-      store: false,
-    }),
+    body: JSON.stringify(body),
   });
   if (!res.ok) {
-    const msg = await res.text();
-    throw new Error(`Gemini API HTTP ${res.status}: ${msg.slice(0, 180)}`);
+    const errTxt = await res.text();
+    const err = new Error(humanizeGeminiError(res.status, errTxt));
+    err.httpStatus = res.status;
+    err.rawBody = errTxt;
+    throw err;
   }
   const data = await res.json();
-  const txt =
-    data.output_text ||
-    data.outputs?.[data.outputs.length - 1]?.text ||
-    data.steps?.[data.steps.length - 1]?.content?.[0]?.text ||
-    "";
-  const cleaned = txt.trim().replace(/^```(?:json)?\s*|\s*```$/g, "").trim();
-  return JSON.parse(cleaned);
+  const txt = data.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
+  if (!txt) throw new Error(`Gemini (${model}) returned an empty response.`);
+  return parseJsonLoose(txt);
+}
+
+export async function testGeminiKeyLive(overrideKey, overrideModel) {
+  const apiKey = sanitizeApiKey(overrideKey !== undefined ? overrideKey : getSessionGeminiKey());
+  if (!apiKey) {
+    const out = { ok: false, error: "No Gemini API key entered yet. Paste your key from Google AI Studio first.", status: 0 };
+    saveLastGeminiTestResult(out);
+    return out;
+  }
+  const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
+  let discovered = [];
+  let listErr = null;
+  try {
+    const res = await fetch("https://generativelanguage.googleapis.com/v1beta/models", {
+      method: "GET",
+      headers: { "x-goog-api-key": apiKey },
+    });
+    if (!res.ok) {
+      const txt = await res.text();
+      const out = { ok: false, status: res.status, error: humanizeGeminiError(res.status, txt) };
+      saveLastGeminiTestResult(out);
+      return out;
+    }
+    const payload = await res.json();
+    discovered = (payload.models || [])
+      .filter((m) => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes("generateContent"))
+      .map((m) => String(m.name || "").replace(/^models\//, ""))
+      .filter((id) => id && /gemini/i.test(id) && !/embedding|imagen|veo|aqa|bison|tts|live|audio/i.test(id));
+    if (discovered.length) {
+      safeStorageSet(localStorage, GEMINI_MODELS_CACHE, JSON.stringify(discovered.slice(0, 30)));
+    }
+  } catch (err) {
+    listErr = err;
+  }
+
+  const candidates = buildCandidateModelList(overrideModel);
+  // Also prioritize discovered flash models cleanly if default list missed newer versions
+  const pickList = discovered.length
+    ? [
+        ...((overrideModel && overrideModel !== "auto") ? [overrideModel] : []),
+        ...DEFAULT_MODEL_PRIORITY.filter((m) => discovered.includes(m)),
+        ...discovered.filter((m) => /flash/i.test(m) && !DEFAULT_MODEL_PRIORITY.includes(m)).slice(0, 3),
+        ...candidates,
+      ].filter((v, i, a) => v && a.indexOf(v) === i)
+    : candidates;
+
+  let lastError = listErr;
+  for (const model of pickList.slice(0, 5)) {
+    try {
+      const testSchema = {
+        type: "object",
+        properties: { status: { type: "string" } },
+        required: ["status"],
+      };
+      await generateContentOnce(apiKey, model, 'Respond with JSON {"status":"ok"}', testSchema, true);
+      const ms = Math.round((typeof performance !== "undefined" ? performance.now() : Date.now()) - t0);
+      const out = {
+        ok: true,
+        model,
+        latencyMs: ms,
+        discoveredCount: discovered.length,
+        discoveredModels: discovered.slice(0, 20),
+        message: `Connected cleanly! Verified ${model} in ${ms} ms (${discovered.length || pickList.length} models available).`,
+      };
+      saveLastGeminiTestResult(out);
+      return out;
+    } catch (err) {
+      lastError = err;
+      if (err.httpStatus === 400 && /API_KEY_INVALID|API key not valid/i.test(err.rawBody || err.message)) break;
+      if (err.httpStatus === 403) break;
+    }
+  }
+  const fail = {
+    ok: false,
+    status: lastError?.httpStatus || 0,
+    discoveredCount: discovered.length,
+    error: lastError ? (lastError.httpStatus ? lastError.message : humanizeGeminiError(0, lastError.message)) : "Unable to connect to any Gemini model.",
+  };
+  saveLastGeminiTestResult(fail);
+  return fail;
+}
+
+async function callGeminiDirectBrowser(prompt, schema) {
+  const keys = [getSessionGeminiKey(), getBackupGeminiKey()].filter((k, i, a) => k && a.indexOf(k) === i);
+  if (!keys.length) {
+    throw new Error("No Gemini API key configured yet. Open 'API Keys & AI Setup' in the left sidebar to paste and test your key.");
+  }
+  const models = buildCandidateModelList();
+  let lastErr = null;
+  for (const apiKey of keys) {
+    for (const model of models.slice(0, 5)) {
+      try {
+        return await generateContentOnce(apiKey, model, prompt, schema, true);
+      } catch (err) {
+        lastErr = err;
+        // Retry once without responseJsonSchema if model rejected schema syntax (HTTP 400 non-key error)
+        if (err.httpStatus === 400 && !/API_KEY_INVALID|API key not valid/i.test(err.rawBody || err.message)) {
+          try {
+            return await generateContentOnce(apiKey, model, prompt, schema, false);
+          } catch (err2) {
+            lastErr = err2;
+          }
+        }
+        // On 429 quota error, move directly to backup key if available
+        if (err.httpStatus === 429 && keys.length > 1) break;
+        if (err.httpStatus === 403 || (err.httpStatus === 400 && /API_KEY_INVALID|API key not valid/i.test(err.rawBody || err.message))) {
+          throw err;
+        }
+      }
+    }
+  }
+  throw new Error(lastErr?.httpStatus ? lastErr.message : humanizeGeminiError(0, lastErr?.message || "All Gemini models failed."));
 }
 
 export async function geminiStatusSmart() {
@@ -451,13 +783,14 @@ export async function geminiStatusSmart() {
     const res = await fetch("./api/gemini/status", { headers: getGeminiHeaders() });
     return await res.json();
   }
-  const hasSession = Boolean(getSessionGeminiKey());
+  const cfg = getGeminiKeyConfig();
   return {
     ok: true,
     sdkInstalled: true,
-    keyConfigured: hasSession,
-    source: hasSession ? "browser_session_key" : "static_mode",
-    model: "gemini-3.5-flash-lite",
+    keyConfigured: cfg.hasPrimary,
+    verified: Boolean(cfg.lastTest?.ok),
+    source: cfg.hasPrimary ? cfg.storageLocation : "static_mode",
+    model: cfg.lastTest?.model || (cfg.model === "auto" ? "auto (gemini-2.5-flash)" : cfg.model),
   };
 }
 
@@ -670,12 +1003,12 @@ Return JSON with optionBreakdown array in exact option order A..D, where each it
       if (data?.ok && data.concept) {
         return { ok: true, conceptFallback: data.concept };
       }
-      return { ok: false, error: data?.error || "Paste a Gemini API key in PYQs & Mocks → Gemini Session Key to generate custom per-option breakdowns." };
+      return { ok: false, error: data?.error || "Open 'API Keys & AI Setup' in the sidebar to paste and test your Gemini API key." };
     } catch (err) {
       return { ok: false, error: err.message };
     }
   }
-  return { ok: false, error: "Paste your free Gemini API key in PYQs & Mocks → Gemini Session Key to unlock custom per-option autopsies on all 6,318 archive questions." };
+  return { ok: false, error: "Open 'API Keys & AI Setup' in the sidebar to paste & test your free Gemini API key and unlock custom per-option autopsies on all 6,544 archive questions." };
 }
 
 export async function autoSyncStatusSmart(progress) {
@@ -924,6 +1257,6 @@ Follow cognitive learning psychology strictly:
 
   return {
     ok: false,
-    error: "Paste your free Gemini API key in PYQs & Mocks -> Gemini Session Key to generate custom 4-stage interactive lessons for ANY topic in seconds!",
+    error: "Open 'API Keys & AI Setup' in the sidebar to paste & test your free Gemini API key and generate custom 4-stage interactive lessons for ANY topic!",
   };
 }

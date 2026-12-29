@@ -1,5 +1,5 @@
-import { APP_STATE, escapeHtml, saveProgress, showToast, switchTab } from "./app.js?v=1798529461";
-import { BACKEND_STATE, autoSyncConfigSmart, autoSyncRunSmart, autoSyncStatusSmart } from "./runtime_client.js?v=1798529461";
+import { APP_STATE, escapeHtml, saveProgress, showToast, switchTab } from "./app.js?v=1798530196";
+import { BACKEND_STATE, autoSyncConfigSmart, autoSyncRunSmart, autoSyncStatusSmart } from "./runtime_client.js?v=1798530196";
 
 export function renderAutoSyncModule(root) {
   let state = {
@@ -65,7 +65,8 @@ export function renderAutoSyncModule(root) {
 
         <div class="row-wrap" style="font-size:0.84rem;">
           <span class="badge">Last Sync: ${escapeHtml(ledger.lastSyncAt || "Not synced yet")}</span>
-          <span class="badge ${gemini.keyConfigured ? "green" : "amber"}">Gemini: ${gemini.keyConfigured ? `Connected (${escapeHtml(gemini.source)} • ${escapeHtml(gemini.model)})` : "Web-Only Mode (Add GEMINI_API_KEY)"}</span>
+          <span class="badge ${gemini.keyConfigured ? "green" : "amber"}">Gemini: ${gemini.keyConfigured ? `Connected (${escapeHtml(gemini.source)} • ${escapeHtml(gemini.model)})` : "Web-Only Mode (Add Key)"}</span>
+          <button type="button" class="btn-secondary btn-sm" id="autosync-open-keys-btn">🔑 API Keys &amp; AI Setup →</button>
           <span class="badge">Last Status: ${escapeHtml(ledger.lastStatus || "never")}</span>
         </div>
         <div id="sync-live-msg" style="margin-top:10px;"></div>
@@ -216,6 +217,7 @@ export function renderAutoSyncModule(root) {
       </div>
     `;
 
+    root.querySelector("#autosync-open-keys-btn")?.addEventListener("click", () => switchTab("apikeys"));
     root.querySelector("#sync-now-btn")?.addEventListener("click", async () => {
       state.syncing = true;
       draw();

@@ -3,21 +3,21 @@ import {
   CN_QUIZ,
   DBMS_QUIZ,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798529461";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798529461";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798529461";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_STAGE1_ENGLISH, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798529461";
-import { ENGLISH_MASTERY_QUIZ } from "../data/english_mastery.js?v=1798529461";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798529461";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798529461";
-import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js?v=1798529461";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798529461";
-import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798529461";
-import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798529461";
-import { mountFullPapersVault } from "./full_papers_engine.js?v=1798529461";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798529461";
-import { bindPrereqHandlers, renderQuestionPrereqBar, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798529461";
-import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js?v=1798529461";
+} from "../data/aiml_advmath_cs.js?v=1798530196";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798530196";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798530196";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_STAGE1_ENGLISH, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798530196";
+import { ENGLISH_MASTERY_QUIZ } from "../data/english_mastery.js?v=1798530196";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798530196";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798530196";
+import { EXAM_CHEAT_VAULT, MOCK_PAPERS } from "../data/mock_papers.js?v=1798530196";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798530196";
+import { ALL_PINNABLE_SHORT_NOTES, COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798530196";
+import { APP_STATE, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, setSessionGeminiKey, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798530196";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798530196";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798530196";
+import { bindPrereqHandlers, renderQuestionPrereqBar, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798530196";
+import { geminiStatusSmart, generateMockSmart, submitContentRequestSmart } from "./runtime_client.js?v=1798530196";
 
 const MOCK_LADDER_ORDER = [
   { id: "tcs-nqt-pyq", stage: "Stage 1 • Warmup Foundation", goal: "Build baseline comfort with Quant, Reasoning & Verbal without panic." },
@@ -850,31 +850,26 @@ export function renderMockExamModule(root) {
       body.querySelector("#start-mixed-exam").addEventListener("click", () => startPaper(buildMixedPaper(), "exam"));
       body.querySelector("#start-mixed-study").addEventListener("click", () => startPaper(buildMixedPaper(), "study"));
     } else if (lobbyTab === "gemini") {
-      const hasSessionKey = Boolean(sessionStorage.getItem("zerotooffer_gemini_key"));
       body.innerHTML = `
         <div class="card stack-md" style="margin-bottom:18px;">
           <div class="row-wrap" style="justify-content:space-between;">
             <div>
-              <span class="badge">LIVE GEMINI API (${escapeHtml(geminiStatus.model || "gemini-helium")})</span>
+              <span class="badge">LIVE GEMINI API (${escapeHtml(geminiStatus.model || "auto")})</span>
               <h2 style="margin:6px 0 4px;">Infinite Fresh Mock &amp; Question Generator</h2>
               <p class="muted" style="margin:0; font-size:0.88rem;">Never run out of questions! Generate fresh company-specific, GATE CS/DA, AI/ML, or weak-topic mock papers on demand.</p>
             </div>
             <span class="badge ${geminiStatus.keyConfigured ? "green" : "amber"}" id="gem-conn-badge">
-              ${geminiStatus.keyConfigured ? `🟢 Connected (${escapeHtml(geminiStatus.source)})` : "⚙️ Checking / Needs API Key"}
+              ${geminiStatus.keyConfigured ? `🟢 Connected (${escapeHtml(geminiStatus.source)})` : "⚠️ Needs API Key"}
             </span>
           </div>
 
           <div style="border:1px solid var(--border); border-radius:10px; padding:12px; background:var(--bg);">
             <div class="row-wrap" style="justify-content:space-between;">
-              <div style="font-size:0.84rem;">
-                <strong>Optional Session Key Override</strong>
-                <span class="muted"> — automatically reads local <code>~/.env</code> <code>GEMINI_API_KEY</code> when present, or paste a temporary browser-session key here (never saved to repo files).</span>
+              <div style="font-size:0.86rem;">
+                <strong>🔑 Manage &amp; Test Your Gemini Key in One Dedicated Tab:</strong>
+                <span class="muted"> Paste, remember on browser, auto-discover models, or troubleshoot errors inside <strong>API Keys &amp; AI Setup</strong>.</span>
               </div>
-              <div class="row-wrap">
-                <input type="password" id="gem-key-in" value="${hasSessionKey ? "********" : ""}" placeholder="Optional GEMINI_API_KEY..." style="width:230px;" />
-                <button type="button" class="btn-secondary btn-sm" id="gem-key-save">Save Session Key</button>
-                <button type="button" class="btn-secondary btn-sm" id="gem-key-clear">Clear</button>
-              </div>
+              <button type="button" class="btn-primary btn-sm" id="gem-open-apikeys-tab">Open API Keys &amp; AI Setup →</button>
             </div>
           </div>
 
@@ -922,22 +917,11 @@ export function renderMockExamModule(root) {
         const badge = body.querySelector("#gem-conn-badge");
         if (badge) {
           badge.className = `badge ${geminiStatus.keyConfigured ? "green" : "amber"}`;
-          badge.textContent = geminiStatus.keyConfigured ? `🟢 Connected (${geminiStatus.source})` : "⚠️ No Key Configured (Paste Above)";
+          badge.textContent = geminiStatus.keyConfigured ? `🟢 Connected (${geminiStatus.source})` : "⚠️ No Key Configured (Open API Keys Tab)";
         }
       });
 
-      body.querySelector("#gem-key-save").addEventListener("click", async () => {
-        const val = body.querySelector("#gem-key-in").value;
-        if (val && val !== "********") setSessionGeminiKey(val);
-        await refreshGeminiStatus();
-        showToast(geminiStatus.keyConfigured ? "Gemini connection verified!" : "Enter a valid key or configure ~/.env GEMINI_API_KEY.");
-        renderLobby();
-      });
-      body.querySelector("#gem-key-clear").addEventListener("click", async () => {
-        setSessionGeminiKey("");
-        await refreshGeminiStatus();
-        renderLobby();
-      });
+      body.querySelector("#gem-open-apikeys-tab")?.addEventListener("click", () => switchTab("apikeys"));
 
       async function runGenerate(launchMode) {
         const st = body.querySelector("#gem-gen-status");

@@ -29,6 +29,7 @@ import { renderAIAtlasModule } from "./modules_ai_atlas.js";
 import { renderProdeskModule } from "./modules_prodesk.js";
 import { renderGate25LpaModule } from "./modules_gate_25lpa.js";
 import { renderAutoSyncModule } from "./modules_autosync.js";
+import { renderApiKeysModule } from "./modules_api_keys.js";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -276,6 +277,10 @@ const TAB_META = {
     title: "Autonomous Daily Bookkeeping & Web Tech Radar",
     subtitle: "Gemini audits your inventory, searches live web trends, and auto-adds fresh tests & new tech every day",
   },
+  apikeys: {
+    title: "API Keys & AI Setup (Single Control Center)",
+    subtitle: "Paste, save, live-test & troubleshoot your Gemini API key once for all AI features across ZeroToOffer",
+  },
   capgemini: {
     title: "Capgemini 10-Year Academy & Exceller Hub (2017–2026)",
     subtitle: "Learn every concept from zero (auto-saved to Short Notes), 2017–2026 Capgemini PYQs, runnable Coding lab, Debugging & 5 Games",
@@ -356,6 +361,7 @@ const TAB_FLOW_STAGE = {
   memory: "step2",
   daily: "step2",
   autosync: "step2",
+  apikeys: "step2",
   cheats: "step2",
   prodesk: "step3",
   gate25: "step3",
@@ -443,6 +449,7 @@ const DASHBOARD_MODULES = [
   { tab: "memory", step: "step2", icon: VEC.bolt, title: "🧠 Memory Lab (SM-2 & Psych)", desc: "Spaced repetition queue, dual-coding word hooks, confusion pairs & study science.", badge: "Step 2 • Memory Engine", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "daily", step: "step2", icon: VEC.bolt, title: "Daily Exposure Gauntlet", desc: "Short 5–20m daily drills across all rounds — repeat endlessly.", badge: "Step 2 • Daily Habit", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "autosync", step: "step2", icon: VEC.radar, title: "Auto-Sync & Tech Radar", desc: "Gemini tracks inventory, searches web trends & adds fresh daily tests.", badge: "Step 2 • Auto-Update", highlight: true, targets: ["product", "gate_25lpa"] },
+  { tab: "apikeys", step: "step2", icon: VEC.bolt, title: "🔑 API Keys & AI Setup", desc: "Single place to paste, save, live-test & manage your Gemini API key.", badge: "Setup • AI Keys", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "cheats", step: "step2", icon: VEC.doc, title: "Short Notes & Formula Vault", desc: "Detailed explanations, 2-min short notes & Quant/GATE/CS cheat sheets.", badge: "Step 2 • Study + Speed", highlight: true, targets: ["service", "product", "gate_25lpa"] },
   { tab: "gate25", step: "step3", icon: VEC.grad, title: "10-Yr GATE CS/DA & 25+ LPA Hub", desc: "2017–2026 GATE CS & DA papers with step-by-step keys & short notes.", badge: "Step 3 • 10-Yr GATE", highlight: true, targets: ["product", "gate_25lpa"] },
   { tab: "prodesk", step: "step3", icon: VEC.rocket, title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design & Machine Coding.", badge: "Step 3 • War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
@@ -1312,6 +1319,7 @@ function renderActiveTab() {
   else if (tab === "daily") renderDailyGauntletModule(root);
   else if (tab === "memory") renderMemoryStudioModule(root);
   else if (tab === "autosync") renderAutoSyncModule(root);
+  else if (tab === "apikeys") renderApiKeysModule(root);
   else if (tab === "capgemini") renderCapgeminiModule(root);
   else if (tab === "aiatlas") renderAIAtlasModule(root);
   else if (tab === "aiml") renderAIMLModule(root);
@@ -1364,6 +1372,9 @@ async function init() {
     document.body.classList.toggle("theme-dark", !isLight);
     localStorage.setItem("zerotooffer_theme", isLight ? "light" : "dark");
   });
+
+  // Dedicated Topbar Shortcut -> API Keys & AI Setup tab
+  document.getElementById("topbar-keys-btn")?.addEventListener("click", () => switchTab("apikeys"));
 
   // Zen Study Mode, Warm Dusk Eye-Care Tint & Relaxed Reading Text Size
   const zenBtn = document.getElementById("zen-toggle-btn");

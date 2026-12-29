@@ -850,31 +850,26 @@ export function renderMockExamModule(root) {
       body.querySelector("#start-mixed-exam").addEventListener("click", () => startPaper(buildMixedPaper(), "exam"));
       body.querySelector("#start-mixed-study").addEventListener("click", () => startPaper(buildMixedPaper(), "study"));
     } else if (lobbyTab === "gemini") {
-      const hasSessionKey = Boolean(sessionStorage.getItem("zerotooffer_gemini_key"));
       body.innerHTML = `
         <div class="card stack-md" style="margin-bottom:18px;">
           <div class="row-wrap" style="justify-content:space-between;">
             <div>
-              <span class="badge">LIVE GEMINI API (${escapeHtml(geminiStatus.model || "gemini-helium")})</span>
+              <span class="badge">LIVE GEMINI API (${escapeHtml(geminiStatus.model || "auto")})</span>
               <h2 style="margin:6px 0 4px;">Infinite Fresh Mock &amp; Question Generator</h2>
               <p class="muted" style="margin:0; font-size:0.88rem;">Never run out of questions! Generate fresh company-specific, GATE CS/DA, AI/ML, or weak-topic mock papers on demand.</p>
             </div>
             <span class="badge ${geminiStatus.keyConfigured ? "green" : "amber"}" id="gem-conn-badge">
-              ${geminiStatus.keyConfigured ? `🟢 Connected (${escapeHtml(geminiStatus.source)})` : "⚙️ Checking / Needs API Key"}
+              ${geminiStatus.keyConfigured ? `🟢 Connected (${escapeHtml(geminiStatus.source)})` : "⚠️ Needs API Key"}
             </span>
           </div>
 
           <div style="border:1px solid var(--border); border-radius:10px; padding:12px; background:var(--bg);">
             <div class="row-wrap" style="justify-content:space-between;">
-              <div style="font-size:0.84rem;">
-                <strong>Optional Session Key Override</strong>
-                <span class="muted"> — automatically reads local <code>~/.env</code> <code>GEMINI_API_KEY</code> when present, or paste a temporary browser-session key here (never saved to repo files).</span>
+              <div style="font-size:0.86rem;">
+                <strong>🔑 Manage &amp; Test Your Gemini Key in One Dedicated Tab:</strong>
+                <span class="muted"> Paste, remember on browser, auto-discover models, or troubleshoot errors inside <strong>API Keys &amp; AI Setup</strong>.</span>
               </div>
-              <div class="row-wrap">
-                <input type="password" id="gem-key-in" value="${hasSessionKey ? "********" : ""}" placeholder="Optional GEMINI_API_KEY..." style="width:230px;" />
-                <button type="button" class="btn-secondary btn-sm" id="gem-key-save">Save Session Key</button>
-                <button type="button" class="btn-secondary btn-sm" id="gem-key-clear">Clear</button>
-              </div>
+              <button type="button" class="btn-primary btn-sm" id="gem-open-apikeys-tab">Open API Keys &amp; AI Setup →</button>
             </div>
           </div>
 
@@ -922,22 +917,11 @@ export function renderMockExamModule(root) {
         const badge = body.querySelector("#gem-conn-badge");
         if (badge) {
           badge.className = `badge ${geminiStatus.keyConfigured ? "green" : "amber"}`;
-          badge.textContent = geminiStatus.keyConfigured ? `🟢 Connected (${geminiStatus.source})` : "⚠️ No Key Configured (Paste Above)";
+          badge.textContent = geminiStatus.keyConfigured ? `🟢 Connected (${geminiStatus.source})` : "⚠️ No Key Configured (Open API Keys Tab)";
         }
       });
 
-      body.querySelector("#gem-key-save").addEventListener("click", async () => {
-        const val = body.querySelector("#gem-key-in").value;
-        if (val && val !== "********") setSessionGeminiKey(val);
-        await refreshGeminiStatus();
-        showToast(geminiStatus.keyConfigured ? "Gemini connection verified!" : "Enter a valid key or configure ~/.env GEMINI_API_KEY.");
-        renderLobby();
-      });
-      body.querySelector("#gem-key-clear").addEventListener("click", async () => {
-        setSessionGeminiKey("");
-        await refreshGeminiStatus();
-        renderLobby();
-      });
+      body.querySelector("#gem-open-apikeys-tab")?.addEventListener("click", () => switchTab("apikeys"));
 
       async function runGenerate(launchMode) {
         const st = body.querySelector("#gem-gen-status");

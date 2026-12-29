@@ -1,34 +1,35 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798529461";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798529461";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798529461";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798529461";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798529461";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798529461";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798529461";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798529461";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798529461";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798529461";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798529461";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798529461";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798529461";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798529461";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798529461";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798529461";
-import { renderFullPapersModule } from "./full_papers_engine.js?v=1798529461";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798529461";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798529461";
-import { renderLearnStudioModule } from "./modules_learn_studio.js?v=1798529461";
-import { renderMemoryStudioModule } from "./modules_memory_studio.js?v=1798529461";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798529461";
-import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798529461";
-import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798529461";
-import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798529461";
-import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798529461";
-import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798529461";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798529461";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798529461";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798529461";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798529461";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798530196";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798530196";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798530196";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798530196";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798530196";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798530196";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798530196";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798530196";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798530196";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798530196";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798530196";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798530196";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798530196";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798530196";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798530196";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798530196";
+import { renderFullPapersModule } from "./full_papers_engine.js?v=1798530196";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798530196";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798530196";
+import { renderLearnStudioModule } from "./modules_learn_studio.js?v=1798530196";
+import { renderMemoryStudioModule } from "./modules_memory_studio.js?v=1798530196";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798530196";
+import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798530196";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798530196";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798530196";
+import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798530196";
+import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798530196";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798530196";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798530196";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798530196";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798530196";
+import { renderApiKeysModule } from "./modules_api_keys.js?v=1798530196";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -36,7 +37,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798529461";
+} from "./runtime_client.js?v=1798530196";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
@@ -276,6 +277,10 @@ const TAB_META = {
     title: "Autonomous Daily Bookkeeping & Web Tech Radar",
     subtitle: "Gemini audits your inventory, searches live web trends, and auto-adds fresh tests & new tech every day",
   },
+  apikeys: {
+    title: "API Keys & AI Setup (Single Control Center)",
+    subtitle: "Paste, save, live-test & troubleshoot your Gemini API key once for all AI features across ZeroToOffer",
+  },
   capgemini: {
     title: "Capgemini 10-Year Academy & Exceller Hub (2017–2026)",
     subtitle: "Learn every concept from zero (auto-saved to Short Notes), 2017–2026 Capgemini PYQs, runnable Coding lab, Debugging & 5 Games",
@@ -356,6 +361,7 @@ const TAB_FLOW_STAGE = {
   memory: "step2",
   daily: "step2",
   autosync: "step2",
+  apikeys: "step2",
   cheats: "step2",
   prodesk: "step3",
   gate25: "step3",
@@ -443,6 +449,7 @@ const DASHBOARD_MODULES = [
   { tab: "memory", step: "step2", icon: VEC.bolt, title: "🧠 Memory Lab (SM-2 & Psych)", desc: "Spaced repetition queue, dual-coding word hooks, confusion pairs & study science.", badge: "Step 2 • Memory Engine", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "daily", step: "step2", icon: VEC.bolt, title: "Daily Exposure Gauntlet", desc: "Short 5–20m daily drills across all rounds — repeat endlessly.", badge: "Step 2 • Daily Habit", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "autosync", step: "step2", icon: VEC.radar, title: "Auto-Sync & Tech Radar", desc: "Gemini tracks inventory, searches web trends & adds fresh daily tests.", badge: "Step 2 • Auto-Update", highlight: true, targets: ["product", "gate_25lpa"] },
+  { tab: "apikeys", step: "step2", icon: VEC.bolt, title: "🔑 API Keys & AI Setup", desc: "Single place to paste, save, live-test & manage your Gemini API key.", badge: "Setup • AI Keys", highlight: true, targets: ["service", "product", "analyst", "gate_25lpa"] },
   { tab: "cheats", step: "step2", icon: VEC.doc, title: "Short Notes & Formula Vault", desc: "Detailed explanations, 2-min short notes & Quant/GATE/CS cheat sheets.", badge: "Step 2 • Study + Speed", highlight: true, targets: ["service", "product", "gate_25lpa"] },
   { tab: "gate25", step: "step3", icon: VEC.grad, title: "10-Yr GATE CS/DA & 25+ LPA Hub", desc: "2017–2026 GATE CS & DA papers with step-by-step keys & short notes.", badge: "Step 3 • 10-Yr GATE", highlight: true, targets: ["product", "gate_25lpa"] },
   { tab: "prodesk", step: "step3", icon: VEC.rocket, title: "Prodesk IT (11–26 LPA Target)", desc: "JD-1 to JD-4, 5-Round plan, System Design & Machine Coding.", badge: "Step 3 • War Room", highlight: true, targets: ["product", "service", "gate_25lpa"] },
@@ -1312,6 +1319,7 @@ function renderActiveTab() {
   else if (tab === "daily") renderDailyGauntletModule(root);
   else if (tab === "memory") renderMemoryStudioModule(root);
   else if (tab === "autosync") renderAutoSyncModule(root);
+  else if (tab === "apikeys") renderApiKeysModule(root);
   else if (tab === "capgemini") renderCapgeminiModule(root);
   else if (tab === "aiatlas") renderAIAtlasModule(root);
   else if (tab === "aiml") renderAIMLModule(root);
@@ -1364,6 +1372,9 @@ async function init() {
     document.body.classList.toggle("theme-dark", !isLight);
     localStorage.setItem("zerotooffer_theme", isLight ? "light" : "dark");
   });
+
+  // Dedicated Topbar Shortcut -> API Keys & AI Setup tab
+  document.getElementById("topbar-keys-btn")?.addEventListener("click", () => switchTab("apikeys"));
 
   // Zen Study Mode, Warm Dusk Eye-Care Tint & Relaxed Reading Text Size
   const zenBtn = document.getElementById("zen-toggle-btn");

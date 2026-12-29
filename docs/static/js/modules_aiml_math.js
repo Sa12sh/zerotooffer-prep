@@ -11,12 +11,12 @@ import {
   OS_NOTES,
   OS_QUIZ,
   SQL_SANDBOX_PROBLEMS,
-} from "../data/aiml_advmath_cs.js?v=1798529461";
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798529461";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798529461";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798529461";
-import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798529461";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798529461";
+} from "../data/aiml_advmath_cs.js?v=1798530196";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798530196";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798530196";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798530196";
+import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798530196";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798530196";
 
 function mountRepeatableSubjectQuiz(container, questions, title) {
   let list = [...questions].sort(() => Math.random() - 0.5);
