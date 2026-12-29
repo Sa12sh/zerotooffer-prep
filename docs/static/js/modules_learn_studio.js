@@ -3,12 +3,12 @@ import {
   PREREQ_NODES,
   PREREQ_NODE_MAP,
   resolveTopicPrerequisites,
-} from "../data/prerequisite_graph.js?v=1798548895";
+} from "../data/prerequisite_graph.js?v=1798548926";
 import {
   PSYCHOLOGY_CHUNK_TRIAL,
   UNIVERSAL_DEEP_TOPICS,
   YERKES_DODSON_ZONES,
-} from "../data/universal_topics.js?v=1798548895";
+} from "../data/universal_topics.js?v=1798548926";
 import {
   APP_STATE,
   burstCelebration,
@@ -19,8 +19,8 @@ import {
   showToast,
   switchTab,
   toggleLessonDone,
-} from "./app.js?v=1798548895";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798548895";
+} from "./app.js?v=1798548926";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798548926";
 import {
   bindPrereqHandlers,
   ensurePrereqState,
@@ -29,8 +29,8 @@ import {
   isPrereqMastered,
   markPrereqMastered,
   renderTopicPrereqGateHTML,
-} from "./prerequisite_engine.js?v=1798548895";
-import { generateUniversalTopicSmart } from "./runtime_client.js?v=1798548895";
+} from "./prerequisite_engine.js?v=1798548926";
+import { generateUniversalTopicSmart } from "./runtime_client.js?v=1798548926";
 
 function buildYerkesSvg(stressVal) {
   const sx = 35 + (stressVal / 100) * 390;

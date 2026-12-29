@@ -7,25 +7,25 @@ import {
   CAPGEMINI_STAGE1_ENGLISH,
   CAPGEMINI_TECH_NOTES,
   CAPGEMINI_TECH_QUIZ,
-} from "../data/capgemini_exceller.js?v=1798548895";
+} from "../data/capgemini_exceller.js?v=1798548926";
 import {
   CAPGEMINI_10YR_PYQS,
   CAPGEMINI_10YR_TIMELINE,
   CAPGEMINI_CODING_PYQS,
   CAPGEMINI_CONCEPTS_FROM_ZERO,
   CAPGEMINI_WET_ESSAYS,
-} from "../data/capgemini_10yr_academy.js?v=1798548895";
+} from "../data/capgemini_10yr_academy.js?v=1798548926";
 import {
   CAPGEMINI_10YR_GITHUB_LINKS,
   CAPGEMINI_COMM_PATTERN,
   CAPGEMINI_COMM_SETS,
-} from "../data/capgemini_comm_6section.js?v=1798548895";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798548895";
-import { mountFullPapersVault } from "./full_papers_engine.js?v=1798548895";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798548895";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798548895";
-import { runCodeSmart } from "./runtime_client.js?v=1798548895";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798548895";
+} from "../data/capgemini_comm_6section.js?v=1798548926";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798548926";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798548926";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798548926";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798548926";
+import { runCodeSmart } from "./runtime_client.js?v=1798548926";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798548926";
 
 function mountRepeatableQuiz(container, questions, title) {
   let order = [...questions].sort(() => Math.random() - 0.5);

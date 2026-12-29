@@ -1,7 +1,7 @@
-import { PREREQ_NODE_MAP } from "../data/prerequisite_graph.js?v=1798548895";
-import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798548895";
-import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798548895";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798548895";
+import { PREREQ_NODE_MAP } from "../data/prerequisite_graph.js?v=1798548926";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798548926";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798548926";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798548926";
 import {
   applySm2Rating,
   bindOptionAutopsyHandlers,
@@ -10,7 +10,7 @@ import {
   recordWrongAttemptToSRS,
   renderOptionAutopsy,
   todayIsoDate,
-} from "./option_autopsy_ui.js?v=1798548895";
+} from "./option_autopsy_ui.js?v=1798548926";
 import {
   bindPrereqHandlers,
   ensurePrereqState,
@@ -18,7 +18,7 @@ import {
   getPrereqGraphStats,
   markPrereqMastered,
   renderTopicPrereqGateHTML,
-} from "./prerequisite_engine.js?v=1798548895";
+} from "./prerequisite_engine.js?v=1798548926";
 
 function speakClean(text) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
