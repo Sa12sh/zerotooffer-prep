@@ -1,7 +1,7 @@
 // Interactive Step-by-Step Visualizers for EVERY Prerequisite Node (Zero-Dep SVG + DOM)
 // Every visualization is straight-to-the-point: 1-line mental model + clickable steps / live controls!
 
-import { escapeHtml } from "./app.js?v=1798647833";
+import { escapeHtml } from "./app.js?v=1798647863";
 
 function getVizSpec(nodeId) {
   switch (nodeId) {
