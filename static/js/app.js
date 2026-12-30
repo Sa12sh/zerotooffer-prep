@@ -627,10 +627,10 @@ function renderDashboard(root) {
           </div>
 
           <div class="row-wrap" style="margin-bottom:18px;">
-            <button type="button" class="btn-primary btn-shine" id="dash-start-review-btn">${VEC.bolt} <span>🔁 Today's Review Queue (${srsDue.dueTotal} Due)</span></button>
+            <button type="button" class="btn-primary btn-shine" id="dash-jump-cg-today">${VEC.bolt} <span>⚡ Capgemini English Today: Rules + Vocab</span></button>
             <button type="button" class="btn-secondary" id="dash-jump-cg-comm">${VEC.gem} <span>💬 Capgemini 6-Sec Comm (28Q)</span></button>
+            <button type="button" class="btn-secondary" id="dash-start-review-btn">${VEC.bolt} <span>🔁 Review Queue (${srsDue.dueTotal} Due)</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="daily">${VEC.bolt} <span>Daily Practice Rounds</span></button>
-            <button type="button" class="btn-secondary quick-jump" data-jump="aptitude">${VEC.calc} <span>1. Quantitative Aptitude</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="capgemini">${VEC.gem} <span>Capgemini 10-Yr Prep</span></button>
           </div>
 
@@ -922,6 +922,10 @@ function renderDashboard(root) {
     APP_STATE._dailySubtab = "review";
     switchTab("daily");
   });
+  root.querySelector("#dash-jump-cg-today")?.addEventListener("click", () => {
+    APP_STATE._cgSubtab = "today_eng";
+    switchTab("capgemini");
+  });
   root.querySelector("#dash-jump-cg-comm")?.addEventListener("click", () => {
     APP_STATE._cgSubtab = "s1";
     switchTab("capgemini");
@@ -1200,6 +1204,10 @@ function getCommandPaletteItems() {
     tab: "papers",
   }));
   const cg6Items = [
+    { kind: "Exam-Day Cram • Rules", icon: VEC.bolt, title: "English Rules: WHEN / WHERE / WHY & Exceptions (has/have/had + 23 Rules)", sub: "HAS/HAVE/HAD 11 exceptions, SVA, prepositions, tenses, conditionals, subjunctive, redundancy", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "rules" },
+    { kind: "Exam-Day Cram • Vocab", icon: VEC.book, title: "Complete English Vocabulary Vault (121 Words + 25 Confusables + 42 Preps)", sub: "Synonyms, antonyms, fixed prepositions, zero-prep traps, 30 idioms, 25 one-word subs, 12 roots", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "vocab" },
+    { kind: "Exam-Day Cram • Drill", icon: VEC.trophy, title: "Capgemini English Today Rapid-Fire Practice (40 MCQs + 20s Speed Timer)", sub: "All 4 options explained + redo missed questions only", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "drill" },
+    { kind: "Exam-Day Cram • Sheet", icon: VEC.doc, title: "Capgemini English Last-Hour Cheat Sheet (HAS/HAVE + SAR + Email + Spoken)", sub: "2-minute scannable revision right before clicking Start Exam", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "cheatsheet" },
     { kind: "Capgemini Round 1 (10 Qs)", icon: VEC.gem, title: "1. Verbal Ability / Grammar / Sentence Correction (Capgemini 28Q)", sub: "Subject-verb agreement, modifiers, subjunctive, redundancy — Sets A/B/C", tab: "capgemini", cgSubtab: "s1", cgCommSec: "verbal" },
     { kind: "Capgemini Round 1 (6 Qs)", icon: VEC.gem, title: "2. Situational Awareness and Response (SAR) (Capgemini 28Q)", sub: "Workplace ethics, Friday hotfix pressure, client comms — Sets A/B/C", tab: "capgemini", cgSubtab: "s1", cgCommSec: "sar" },
     { kind: "Capgemini Round 1 (4 Qs)", icon: VEC.gem, title: "3. Reading Comprehension (Capgemini 28Q)", sub: "Enterprise passages with main idea, detail, inference & vocab — Sets A/B/C", tab: "capgemini", cgSubtab: "s1", cgCommSec: "rc" },
@@ -1257,6 +1265,7 @@ function setupCommandPalette() {
           closeModal();
           if (picked.cgSubtab) APP_STATE._cgSubtab = picked.cgSubtab;
           if (picked.cgCommSec) APP_STATE._cgCommSec = picked.cgCommSec;
+          if (picked.cgTodaySub) APP_STATE._cgTodaySub = picked.cgTodaySub;
           switchTab(picked.tab);
         }
       });
@@ -1302,6 +1311,7 @@ function setupCommandPalette() {
       closeModal();
       if (picked.cgSubtab) APP_STATE._cgSubtab = picked.cgSubtab;
       if (picked.cgCommSec) APP_STATE._cgCommSec = picked.cgCommSec;
+      if (picked.cgTodaySub) APP_STATE._cgTodaySub = picked.cgTodaySub;
       switchTab(picked.tab);
     }
   });

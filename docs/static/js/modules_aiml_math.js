@@ -11,13 +11,13 @@ import {
   OS_NOTES,
   OS_QUIZ,
   SQL_SANDBOX_PROBLEMS,
-} from "../data/aiml_advmath_cs.js?v=1798552776";
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798552776";
-import { mountEmbeddedGuidedLessons } from "./applied_learning.js?v=1798552776";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798552776";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798552776";
-import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798552776";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798552776";
+} from "../data/aiml_advmath_cs.js?v=1798613435";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798613435";
+import { mountEmbeddedGuidedLessons } from "./applied_learning.js?v=1798613435";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798613435";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798613435";
+import { runCodeSmart, runSqlSmart } from "./runtime_client.js?v=1798613435";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798613435";
 
 function mountRepeatableSubjectQuiz(container, questions, title) {
   let list = [...questions].sort(() => Math.random() - 0.5);

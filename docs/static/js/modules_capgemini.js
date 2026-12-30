@@ -7,26 +7,27 @@ import {
   CAPGEMINI_STAGE1_ENGLISH,
   CAPGEMINI_TECH_NOTES,
   CAPGEMINI_TECH_QUIZ,
-} from "../data/capgemini_exceller.js?v=1798552776";
+} from "../data/capgemini_exceller.js?v=1798613435";
 import {
   CAPGEMINI_10YR_PYQS,
   CAPGEMINI_10YR_TIMELINE,
   CAPGEMINI_CODING_PYQS,
   CAPGEMINI_CONCEPTS_FROM_ZERO,
   CAPGEMINI_WET_ESSAYS,
-} from "../data/capgemini_10yr_academy.js?v=1798552776";
+} from "../data/capgemini_10yr_academy.js?v=1798613435";
 import {
   CAPGEMINI_10YR_GITHUB_LINKS,
   CAPGEMINI_COMM_PATTERN,
   CAPGEMINI_COMM_SETS,
   CAPGEMINI_PDF_DIRECT_LINKS,
-} from "../data/capgemini_comm_6section.js?v=1798552776";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798552776";
-import { mountFullPapersVault } from "./full_papers_engine.js?v=1798552776";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798552776";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798552776";
-import { runCodeSmart } from "./runtime_client.js?v=1798552776";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798552776";
+} from "../data/capgemini_comm_6section.js?v=1798613435";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798613435";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798613435";
+import { mountCapgeminiEnglishToday } from "./modules_capgemini_today.js?v=1798613435";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798613435";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798613435";
+import { runCodeSmart } from "./runtime_client.js?v=1798613435";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798613435";
 
 function mountRepeatableQuiz(container, questions, title) {
   let order = [...questions].sort(() => Math.random() - 0.5);
@@ -1551,6 +1552,7 @@ export function renderCapgeminiModule(root) {
     root.innerHTML = `
       <div class="subtabs">
         <button class="subtab ${subtab === "start" ? "active" : ""}" data-st="start">🔥 0. Blueprint + Concepts</button>
+        <button class="subtab ${subtab === "today_eng" ? "active" : ""}" data-st="today_eng">⚡ TODAY: Rules, Vocab &amp; 40Q Drill</button>
         <button class="subtab ${subtab === "s1" ? "active" : ""}" data-st="s1">1. English Comm (6-Sec • 3×28Q)</button>
         <button class="subtab ${subtab === "pyq10" ? "active" : ""}" data-st="pyq10">📜 10-Yr Papers (26) + GitHub PDFs</button>
         <button class="subtab ${subtab === "journey" ? "active" : ""}" data-st="journey">5-Stage Framework</button>
@@ -1583,7 +1585,8 @@ export function renderCapgeminiModule(root) {
               <p class="muted" style="margin:0; font-size:0.86rem; max-width:860px;">${escapeHtml(CAPGEMINI_COMM_PATTERN.authenticityNote)}</p>
             </div>
             <div class="row-wrap">
-              <button type="button" class="btn-primary" id="cg-hero-comm-go">💬 Open 6-Section Comm Simulator →</button>
+              <button type="button" class="btn-primary" id="cg-hero-today-go">⚡ TODAY: Rules, Exceptions &amp; Full Vocab →</button>
+              <button type="button" class="btn-secondary" id="cg-hero-comm-go">💬 Open 6-Section Comm Simulator →</button>
               <button type="button" class="btn-secondary" id="cg-jump-pyq10">📜 26 Past Papers &amp; GitHub PDFs →</button>
             </div>
           </div>
@@ -1628,6 +1631,10 @@ export function renderCapgeminiModule(root) {
         <div id="cg-zero-concepts-slot"></div>
       `;
 
+      body.querySelector("#cg-hero-today-go")?.addEventListener("click", () => {
+        subtab = "today_eng";
+        draw();
+      });
       body.querySelector("#cg-hero-comm-go")?.addEventListener("click", () => {
         subtab = "s1";
         draw();
@@ -1701,6 +1708,13 @@ export function renderCapgeminiModule(root) {
           subtab = btn.dataset.st;
           draw();
         });
+      });
+    } else if (subtab === "today_eng") {
+      mountCapgeminiEnglishToday(body, {
+        onOpen6Sec: () => {
+          subtab = "s1";
+          draw();
+        },
       });
     } else if (subtab === "s1") {
       mountCapgeminiComm6SectionSimulator(body, () => {
