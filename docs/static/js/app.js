@@ -1,34 +1,34 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798613512";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798613512";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798613512";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798613512";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798613512";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798613512";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798613512";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798613512";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798613512";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798613512";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798613512";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798613512";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798613512";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798613512";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798613512";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798613512";
-import { renderFullPapersModule } from "./full_papers_engine.js?v=1798613512";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798613512";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798613512";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798613512";
-import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798613512";
-import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798613512";
-import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798613512";
-import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798613512";
-import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798613512";
-import { mountFoundationQuickCard } from "./applied_learning.js?v=1798613512";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798613512";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798613512";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798613512";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798613512";
-import { renderApiKeysModule } from "./modules_api_keys.js?v=1798613512";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798628360";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798628360";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798628360";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798628360";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798628360";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798628360";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798628360";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798628360";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798628360";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798628360";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798628360";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798628360";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798628360";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798628360";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798628360";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798628360";
+import { renderFullPapersModule } from "./full_papers_engine.js?v=1798628360";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798628360";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798628360";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798628360";
+import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798628360";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798628360";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798628360";
+import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798628360";
+import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798628360";
+import { mountFoundationQuickCard } from "./applied_learning.js?v=1798628360";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798628360";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798628360";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798628360";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798628360";
+import { renderApiKeysModule } from "./modules_api_keys.js?v=1798628360";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -36,7 +36,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798613512";
+} from "./runtime_client.js?v=1798628360";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 

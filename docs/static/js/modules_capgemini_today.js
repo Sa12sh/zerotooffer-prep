@@ -8,9 +8,9 @@ import {
   CG_ONE_WORD_SUBSTITUTIONS,
   CG_TODAY_CHEAT_CARDS,
   CG_TODAY_PRACTICE_MCQS,
-} from "../data/capgemini_english_today.js?v=1798613512";
-import { VOCAB_ROOTS } from "../data/verbal_gd_comm.js?v=1798613512";
-import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798613512";
+} from "../data/capgemini_english_today.js?v=1798628360";
+import { VOCAB_ROOTS } from "../data/verbal_gd_comm.js?v=1798628360";
+import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798628360";
 import {
   APP_STATE,
   burstCelebration,
@@ -20,12 +20,12 @@ import {
   saveProgress,
   showToast,
   switchTab,
-} from "./app.js?v=1798613512";
+} from "./app.js?v=1798628360";
 import {
   bindOptionAutopsyHandlers,
   recordWrongAttemptToSRS,
   renderOptionAutopsy,
-} from "./option_autopsy_ui.js?v=1798613512";
+} from "./option_autopsy_ui.js?v=1798628360";
 
 function speakWord(text) {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) {
