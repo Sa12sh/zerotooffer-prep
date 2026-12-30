@@ -1,10 +1,10 @@
 // Comprehensive Detailed Study Guides & 2-Minute Short Notes across EVERY domain in ZeroToOffer.
 // Organized so both individual subject tabs and the Searchable Short Notes Vault stay 100% in sync.
 
-import { APTITUDE_LESSONS, REASONING_LESSONS } from "./aptitude_reasoning.js?v=1798641554";
-import { CAPGEMINI_CONCEPTS_FROM_ZERO } from "./capgemini_10yr_academy.js?v=1798641554";
-import { CODING_FOUNDATIONS } from "./coding_cs.js?v=1798641554";
-import { ENGLISH_MASTERY_CONCEPTS } from "./english_mastery.js?v=1798641554";
+import { APTITUDE_LESSONS, REASONING_LESSONS } from "./aptitude_reasoning.js?v=1798644367";
+import { CAPGEMINI_CONCEPTS_FROM_ZERO } from "./capgemini_10yr_academy.js?v=1798644367";
+import { CODING_FOUNDATIONS } from "./coding_cs.js?v=1798644367";
+import { ENGLISH_MASTERY_CONCEPTS } from "./english_mastery.js?v=1798644367";
 
 export const MODULE_STUDY_GUIDES = {
   capgemini: CAPGEMINI_CONCEPTS_FROM_ZERO,
