@@ -1,4 +1,4 @@
-import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798649926";
+import { FILL_BLANK_EXAMPLE_LAB, ZERO_TO_PRO_ENGLISH_RULES } from "../data/learn_english_examples.js?v=1798649957";
 import {
   GD_GUIDE,
   GRAMMAR_RULES,
@@ -6,13 +6,13 @@ import {
   VERBAL_QUIZ,
   VOCAB_FLASHCARDS,
   VOCAB_ROOTS,
-} from "../data/verbal_gd_comm.js?v=1798649926";
-import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798649926";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798649926";
-import { mountDueReviewQueue, mountEmbeddedGuidedLessons } from "./applied_learning.js?v=1798649926";
-import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798649926";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798649926";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798649926";
+} from "../data/verbal_gd_comm.js?v=1798649957";
+import { VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798649957";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798649957";
+import { mountDueReviewQueue, mountEmbeddedGuidedLessons } from "./applied_learning.js?v=1798649957";
+import { applySm2Rating, bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798649957";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798649957";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798649957";
 
 function mountSimpleQuiz(container, questions, key, title) {
   let idx = 0;
