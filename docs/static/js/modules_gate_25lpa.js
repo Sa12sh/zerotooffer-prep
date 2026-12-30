@@ -6,14 +6,14 @@ import {
   GATE_EXAM_RULES,
   GATE_NAT_MSQ_DRILLS,
   TWENTY_FIVE_LPA_BLUEPRINT,
-} from "../data/gate_25lpa.js?v=1798644736";
-import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js?v=1798644736";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798644736";
-import { mountFullPapersVault } from "./full_papers_engine.js?v=1798644736";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798644736";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798644736";
-import { generateConceptSmart } from "./runtime_client.js?v=1798644736";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798644736";
+} from "../data/gate_25lpa.js?v=1798644779";
+import { GATE_10YR_INDEX, GATE_10YR_PYQS, GATE_OFFICIAL_PDF_VOLUMES } from "../data/gate_10yr_pyqs.js?v=1798644779";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798644779";
+import { mountFullPapersVault } from "./full_papers_engine.js?v=1798644779";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798644779";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798644779";
+import { generateConceptSmart } from "./runtime_client.js?v=1798644779";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798644779";
 
 function mountGateQuiz(container) {
   let list = [...GATE_25LPA_QUIZ].sort(() => Math.random() - 0.5);
