@@ -5,9 +5,9 @@ import {
   registerTabCleanup,
   saveProgress,
   showToast,
-} from "./app.js?v=1798647363";
-import { bindPrereqHandlers, renderGrind169PrereqBar } from "./prerequisite_engine.js?v=1798647363";
-import { runCodeSmart } from "./runtime_client.js?v=1798647363";
+} from "./app.js?v=1798647396";
+import { bindPrereqHandlers, renderGrind169PrereqBar } from "./prerequisite_engine.js?v=1798647396";
+import { runCodeSmart } from "./runtime_client.js?v=1798647396";
 
 let cachedGrind169 = null;
 

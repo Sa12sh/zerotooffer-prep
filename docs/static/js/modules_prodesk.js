@@ -6,11 +6,11 @@ import {
   PRODESK_MACHINE_CODING,
   PRODESK_SYSTEM_DESIGN,
   PRODESK_TECH_QUIZ,
-} from "../data/prodesk_it.js?v=1798647363";
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798647363";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798647363";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798647363";
-import { runCodeSmart } from "./runtime_client.js?v=1798647363";
+} from "../data/prodesk_it.js?v=1798647396";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798647396";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798647396";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798647396";
+import { runCodeSmart } from "./runtime_client.js?v=1798647396";
 
 function mountProdeskQuiz(container) {
   let list = [...PRODESK_TECH_QUIZ].sort(() => Math.random() - 0.5);
