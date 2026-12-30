@@ -3338,3 +3338,171 @@ body.theme-light .btn-secondary:hover {
     display: none !important;
   }
 }
+
+/* =====================================================================
+   SIDEBAR CLOSE / REOPEN & TRUE FULL-SCREEN WORKSPACE
+   - Desktop left sidebar always has a visible ✕ close button inside it
+   - Topbar always has a clean ☰ toggle (highlights as "☰ Sidebar" when closed)
+   - App expands edge-to-edge across the full viewport (no narrow 1080px box)
+   - Dedicated Full Screen toggle button uses native browser Fullscreen API
+   ===================================================================== */
+
+.app-shell,
+.main-area,
+.topbar {
+  width: 100%;
+  min-width: 0;
+}
+
+.brand {
+  gap: 8px !important;
+  min-width: 0;
+}
+
+.brand > div:first-child {
+  min-width: 0;
+  gap: 10px !important;
+}
+
+.brand-name {
+  font-size: 0.98rem !important;
+  white-space: nowrap;
+}
+
+.brand-sub {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Always show clean close button inside left sidebar (desktop & mobile) */
+.mobile-close-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0 !important;
+  flex-shrink: 0;
+  border-radius: 7px !important;
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  font-size: 0.85rem !important;
+  line-height: 1;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.mobile-close-btn:hover {
+  color: var(--text) !important;
+  border-color: var(--border-strong) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
+}
+
+body.theme-light .mobile-close-btn:hover {
+  background: rgba(15, 23, 42, 0.05) !important;
+}
+
+/* Always show clean sidebar toggle in topbar (replaces duplicate Hide button) */
+.mobile-menu-btn {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  min-width: 30px;
+  padding: 0 8px !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  font-size: 0.92rem !important;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.mobile-menu-btn:hover {
+  color: var(--text) !important;
+  border-color: var(--border-strong) !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+body.theme-light .mobile-menu-btn:hover {
+  background: rgba(15, 23, 42, 0.05) !important;
+}
+
+/* When sidebar is closed on desktop, make reopen button unmistakable */
+@media (min-width: 921px) {
+  body.zen-mode .mobile-menu-btn {
+    border-color: var(--accent) !important;
+    background: var(--accent-soft) !important;
+    color: var(--accent-hover) !important;
+    padding: 0 10px !important;
+  }
+  body.zen-mode .mobile-menu-btn::after {
+    content: "Sidebar";
+    font-size: 0.76rem;
+    font-weight: 600;
+    font-family: inherit;
+    letter-spacing: 0.01em;
+  }
+  body.theme-light.zen-mode .mobile-menu-btn {
+    color: var(--accent) !important;
+  }
+}
+
+/* Avoid duplicate sidebar toggle buttons inside the quiet topbar */
+#zen-toggle-btn {
+  display: none !important;
+}
+
+#fullscreen-btn.active {
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+  color: var(--accent-hover) !important;
+}
+
+body.theme-light #fullscreen-btn.active {
+  color: var(--accent) !important;
+}
+
+/* True full-screen edge-to-edge workspace (no cramped 1080px center strip) */
+.content-viewport {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 20px 28px 64px !important;
+}
+
+body.zen-mode .sidebar {
+  display: none !important;
+}
+
+@media (max-width: 920px) {
+  body.zen-mode .sidebar {
+    display: flex !important;
+  }
+}
+
+body.zen-mode .app-shell {
+  display: flex !important;
+  width: 100% !important;
+}
+
+body.zen-mode .content-viewport {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 20px 36px 64px !important;
+}
+
+@media (max-width: 768px) {
+  .content-viewport,
+  body.zen-mode .content-viewport {
+    padding: 16px 14px 64px !important;
+  }
+  #fullscreen-btn {
+    display: none !important;
+  }
+}

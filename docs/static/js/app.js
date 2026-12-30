@@ -1,35 +1,35 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798647863";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798647863";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798647863";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798647863";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798647863";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798647863";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798647863";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798647863";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798647863";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798647863";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798647863";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798647863";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798647863";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798647863";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798647863";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798647863";
-import { renderFullPapersModule } from "./full_papers_engine.js?v=1798647863";
-import { renderGrind169Module } from "./modules_grind169.js?v=1798647863";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798647863";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798647863";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798647863";
-import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798647863";
-import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798647863";
-import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798647863";
-import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798647863";
-import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798647863";
-import { mountFoundationQuickCard } from "./applied_learning.js?v=1798647863";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798647863";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798647863";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798647863";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798647863";
-import { renderApiKeysModule } from "./modules_api_keys.js?v=1798647863";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798649926";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798649926";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798649926";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798649926";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798649926";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798649926";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798649926";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798649926";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798649926";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798649926";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798649926";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798649926";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798649926";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798649926";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798649926";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798649926";
+import { renderFullPapersModule } from "./full_papers_engine.js?v=1798649926";
+import { renderGrind169Module } from "./modules_grind169.js?v=1798649926";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798649926";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798649926";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798649926";
+import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798649926";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798649926";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798649926";
+import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798649926";
+import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798649926";
+import { mountFoundationQuickCard } from "./applied_learning.js?v=1798649926";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798649926";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798649926";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798649926";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798649926";
+import { renderApiKeysModule } from "./modules_api_keys.js?v=1798649926";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -37,7 +37,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798647863";
+} from "./runtime_client.js?v=1798649926";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
@@ -1413,22 +1413,33 @@ async function init() {
   // Dedicated Topbar Shortcut -> API Keys & AI Setup tab
   document.getElementById("topbar-keys-btn")?.addEventListener("click", () => switchTab("apikeys"));
 
-  // Zen Study Mode, Warm Dusk Eye-Care Tint & Relaxed Reading Text Size
+  // Sidebar Close / Toggle (desktop collapses sidebar cleanly; mobile uses drawer)
+  const isDesktopViewport = () => window.innerWidth > 920;
   const zenBtn = document.getElementById("zen-toggle-btn");
   const zenLabel = document.getElementById("zen-toggle-label");
+  const menuToggleBtn = document.getElementById("mobile-menu-btn");
   const syncZen = () => {
     const on = document.body.classList.contains("zen-mode");
-    if (zenLabel) zenLabel.textContent = on ? "✖ Exit Zen Mode" : "🧘 Zen Mode";
+    if (zenLabel) zenLabel.textContent = on ? "» Show Sidebar" : "« Hide Sidebar";
+    if (menuToggleBtn) {
+      menuToggleBtn.setAttribute("aria-expanded", String(isDesktopViewport() ? !on : document.getElementById("sidebar")?.classList.contains("open")));
+      menuToggleBtn.title = on ? "Open sidebar (Alt+Z)" : "Close sidebar (Alt+Z)";
+    }
+  };
+  const setDesktopSidebarCollapsed = (collapsed, { silent = false } = {}) => {
+    document.body.classList.toggle("zen-mode", collapsed);
+    localStorage.setItem("zerotooffer_zen", collapsed ? "on" : "off");
+    syncZen();
+    if (!silent) {
+      showToast(collapsed ? "Sidebar closed — full-screen workspace active (Alt+Z or ☰ to reopen)" : "Sidebar reopened", { skipWinCount: true });
+    }
   };
   if (localStorage.getItem("zerotooffer_zen") === "on") {
     document.body.classList.add("zen-mode");
   }
   syncZen();
   zenBtn?.addEventListener("click", () => {
-    const on = document.body.classList.toggle("zen-mode");
-    localStorage.setItem("zerotooffer_zen", on ? "on" : "off");
-    syncZen();
-    showToast(on ? "Zen Focus Mode active (Alt+Z to exit)" : "Returned to full sidebar workspace", { skipWinCount: true });
+    setDesktopSidebarCollapsed(!document.body.classList.contains("zen-mode"));
   });
   window.addEventListener("keydown", (e) => {
     if (e.altKey && (e.key === "z" || e.key === "Z")) {
@@ -1436,6 +1447,35 @@ async function init() {
       zenBtn?.click();
     }
   });
+
+  // Native Browser Full Screen toggle (with graceful fallback notice)
+  const fsBtn = document.getElementById("fullscreen-btn");
+  const fsLabel = document.getElementById("fullscreen-label");
+  const getFsElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const syncFs = () => {
+    const active = Boolean(getFsElement());
+    if (fsLabel) fsLabel.textContent = active ? "⤢ Exit Full Screen" : "⛶ Full Screen";
+    fsBtn?.classList.toggle("active", active);
+    fsBtn?.setAttribute("aria-pressed", String(active));
+  };
+  fsBtn?.addEventListener("click", async () => {
+    try {
+      if (getFsElement()) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } else {
+        const el = document.documentElement;
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        else throw new Error("Fullscreen API unavailable");
+      }
+    } catch {
+      showToast("Press F11 for browser full screen, or click ✕ on the sidebar to expand", { skipWinCount: true });
+    }
+  });
+  document.addEventListener("fullscreenchange", syncFs);
+  document.addEventListener("webkitfullscreenchange", syncFs);
+  syncFs();
 
   const duskBtn = document.getElementById("warm-dusk-btn");
   if (localStorage.getItem("zerotooffer_dusk") === "on") {
@@ -1549,12 +1589,27 @@ async function init() {
   topFab?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+    if (isDesktopViewport()) {
+      setDesktopSidebarCollapsed(!document.body.classList.contains("zen-mode"));
+      return;
+    }
     const open = document.getElementById("sidebar").classList.toggle("open");
     document.getElementById("sidebar-backdrop")?.classList.toggle("open", open);
+    syncZen();
   });
 
-  document.getElementById("mobile-close-btn")?.addEventListener("click", closeMobileSidebar);
-  document.getElementById("sidebar-backdrop")?.addEventListener("click", closeMobileSidebar);
+  document.getElementById("mobile-close-btn")?.addEventListener("click", () => {
+    if (isDesktopViewport()) {
+      setDesktopSidebarCollapsed(true);
+      return;
+    }
+    closeMobileSidebar();
+    syncZen();
+  });
+  document.getElementById("sidebar-backdrop")?.addEventListener("click", () => {
+    closeMobileSidebar();
+    syncZen();
+  });
 
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));

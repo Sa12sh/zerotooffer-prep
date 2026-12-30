@@ -1413,22 +1413,33 @@ async function init() {
   // Dedicated Topbar Shortcut -> API Keys & AI Setup tab
   document.getElementById("topbar-keys-btn")?.addEventListener("click", () => switchTab("apikeys"));
 
-  // Zen Study Mode, Warm Dusk Eye-Care Tint & Relaxed Reading Text Size
+  // Sidebar Close / Toggle (desktop collapses sidebar cleanly; mobile uses drawer)
+  const isDesktopViewport = () => window.innerWidth > 920;
   const zenBtn = document.getElementById("zen-toggle-btn");
   const zenLabel = document.getElementById("zen-toggle-label");
+  const menuToggleBtn = document.getElementById("mobile-menu-btn");
   const syncZen = () => {
     const on = document.body.classList.contains("zen-mode");
-    if (zenLabel) zenLabel.textContent = on ? "✖ Exit Zen Mode" : "🧘 Zen Mode";
+    if (zenLabel) zenLabel.textContent = on ? "» Show Sidebar" : "« Hide Sidebar";
+    if (menuToggleBtn) {
+      menuToggleBtn.setAttribute("aria-expanded", String(isDesktopViewport() ? !on : document.getElementById("sidebar")?.classList.contains("open")));
+      menuToggleBtn.title = on ? "Open sidebar (Alt+Z)" : "Close sidebar (Alt+Z)";
+    }
+  };
+  const setDesktopSidebarCollapsed = (collapsed, { silent = false } = {}) => {
+    document.body.classList.toggle("zen-mode", collapsed);
+    localStorage.setItem("zerotooffer_zen", collapsed ? "on" : "off");
+    syncZen();
+    if (!silent) {
+      showToast(collapsed ? "Sidebar closed — full-screen workspace active (Alt+Z or ☰ to reopen)" : "Sidebar reopened", { skipWinCount: true });
+    }
   };
   if (localStorage.getItem("zerotooffer_zen") === "on") {
     document.body.classList.add("zen-mode");
   }
   syncZen();
   zenBtn?.addEventListener("click", () => {
-    const on = document.body.classList.toggle("zen-mode");
-    localStorage.setItem("zerotooffer_zen", on ? "on" : "off");
-    syncZen();
-    showToast(on ? "Zen Focus Mode active (Alt+Z to exit)" : "Returned to full sidebar workspace", { skipWinCount: true });
+    setDesktopSidebarCollapsed(!document.body.classList.contains("zen-mode"));
   });
   window.addEventListener("keydown", (e) => {
     if (e.altKey && (e.key === "z" || e.key === "Z")) {
@@ -1436,6 +1447,35 @@ async function init() {
       zenBtn?.click();
     }
   });
+
+  // Native Browser Full Screen toggle (with graceful fallback notice)
+  const fsBtn = document.getElementById("fullscreen-btn");
+  const fsLabel = document.getElementById("fullscreen-label");
+  const getFsElement = () => document.fullscreenElement || document.webkitFullscreenElement || null;
+  const syncFs = () => {
+    const active = Boolean(getFsElement());
+    if (fsLabel) fsLabel.textContent = active ? "⤢ Exit Full Screen" : "⛶ Full Screen";
+    fsBtn?.classList.toggle("active", active);
+    fsBtn?.setAttribute("aria-pressed", String(active));
+  };
+  fsBtn?.addEventListener("click", async () => {
+    try {
+      if (getFsElement()) {
+        if (document.exitFullscreen) await document.exitFullscreen();
+        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+      } else {
+        const el = document.documentElement;
+        if (el.requestFullscreen) await el.requestFullscreen();
+        else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+        else throw new Error("Fullscreen API unavailable");
+      }
+    } catch {
+      showToast("Press F11 for browser full screen, or click ✕ on the sidebar to expand", { skipWinCount: true });
+    }
+  });
+  document.addEventListener("fullscreenchange", syncFs);
+  document.addEventListener("webkitfullscreenchange", syncFs);
+  syncFs();
 
   const duskBtn = document.getElementById("warm-dusk-btn");
   if (localStorage.getItem("zerotooffer_dusk") === "on") {
@@ -1549,12 +1589,27 @@ async function init() {
   topFab?.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
   document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+    if (isDesktopViewport()) {
+      setDesktopSidebarCollapsed(!document.body.classList.contains("zen-mode"));
+      return;
+    }
     const open = document.getElementById("sidebar").classList.toggle("open");
     document.getElementById("sidebar-backdrop")?.classList.toggle("open", open);
+    syncZen();
   });
 
-  document.getElementById("mobile-close-btn")?.addEventListener("click", closeMobileSidebar);
-  document.getElementById("sidebar-backdrop")?.addEventListener("click", closeMobileSidebar);
+  document.getElementById("mobile-close-btn")?.addEventListener("click", () => {
+    if (isDesktopViewport()) {
+      setDesktopSidebarCollapsed(true);
+      return;
+    }
+    closeMobileSidebar();
+    syncZen();
+  });
+  document.getElementById("sidebar-backdrop")?.addEventListener("click", () => {
+    closeMobileSidebar();
+    syncZen();
+  });
 
   document.querySelectorAll(".nav-item").forEach((btn) => {
     btn.addEventListener("click", () => switchTab(btn.dataset.tab));
