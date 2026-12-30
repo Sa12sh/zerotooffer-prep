@@ -1,10 +1,14 @@
 import {
   PREREQ_NODES,
   PREREQ_NODE_MAP,
+  getRecursivePrereqChain,
+  getUnlockedChildren,
+  resolveGrind169Prerequisites,
   resolveQuestionPrerequisites,
   resolveTopicPrerequisites,
-} from "../data/prerequisite_graph.js?v=1798644779";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798644779";
+} from "../data/prerequisite_graph.js?v=1798647363";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798647363";
+import { bindPrereqVisualizerHandlers, renderPrereqVisualizerHtml } from "./prereq_visualizers.js?v=1798647363";
 
 export function ensurePrereqState() {
   if (!APP_STATE.progress.masteredPrereqs || typeof APP_STATE.progress.masteredPrereqs !== "object") {
@@ -84,46 +88,89 @@ function renderNodeMicroCardHtml(node, slotUid, gateMode = false) {
   if (!node) return "";
   const gq = node.gateCheck;
   const mastered = isPrereqMastered(node.id);
+  const fullChain = getRecursivePrereqChain([node.id]);
+  const directParents = (node.requires || []).map((pid) => PREREQ_NODE_MAP[pid]).filter(Boolean);
+  const unlocksNext = getUnlockedChildren(node.id).slice(0, 4);
+  const vizUid = `${slotUid}_${node.id}`.replace(/[^a-zA-Z0-9_-]/g, "_");
+
   return `
     <div class="prq-drawer-card" data-prq-slot="${escapeHtml(slotUid)}" data-node-id="${escapeHtml(node.id)}">
       <div class="row-wrap" style="justify-content:space-between; margin-bottom:6px;">
         <div>
-          <span class="badge ${mastered ? "green" : "amber"}">${mastered ? "✓ PREREQUISITE MASTERED" : `🔑 ${escapeHtml(node.estimatedTime)} PREREQUISITE REFRESHER`}</span>
-          <strong style="display:block; margin-top:4px; font-size:0.96rem;">${escapeHtml(node.title)}</strong>
+          <span class="badge ${mastered ? "green" : "amber"}">${mastered ? "✓ MASTERED" : `🔑 TIER ${node.tier} • ${escapeHtml(node.estimatedTime)}`}</span>
+          <strong style="display:block; margin-top:4px; font-size:0.98rem;">${escapeHtml(node.title)}</strong>
         </div>
         <div class="row-wrap" style="gap:6px;">
-          ${node.deepTab ? `<button type="button" class="btn-secondary btn-sm prq-jump-tab" data-tab="${escapeHtml(node.deepTab)}">Open Full Module →</button>` : ""}
+          ${node.deepTab ? `<button type="button" class="btn-secondary btn-sm prq-jump-tab" data-tab="${escapeHtml(node.deepTab)}">Open Full Tab →</button>` : ""}
           <button type="button" class="btn-secondary btn-sm prq-close-drawer" data-slot="${escapeHtml(slotUid)}">✕ Close</button>
         </div>
       </div>
 
-      <div class="callout" style="margin:6px 0; font-size:0.84rem;">
-        <strong>🌉 Advance Organizer:</strong> ${formatRichText(node.advanceOrganizer)}
+      ${
+        fullChain.length > 1
+          ? `
+        <div style="margin:6px 0 8px; padding:8px 10px; border-radius:9px; background:var(--bg-soft); border:1px solid var(--border);">
+          <div class="muted" style="font-size:0.71rem; font-weight:700; margin-bottom:5px;">🪜 FULL PREREQUISITE LADDER (CLICK ANY EARLIER RUNG IF STUCK!)</div>
+          <div class="row-wrap" style="gap:4px; align-items:center;">
+            ${fullChain
+              .map((anc, idx) => {
+                const isCur = anc.id === node.id;
+                const ok = isPrereqMastered(anc.id);
+                return `${idx > 0 ? `<span class="muted" style="font-size:0.78rem;">→</span>` : ""}<button type="button" class="btn-sm ${isCur ? "btn-primary" : ok ? "btn-success" : "btn-secondary"} prq-inspect-btn" data-node="${escapeHtml(anc.id)}" data-slot="${escapeHtml(slotUid)}" data-switch="1" style="padding:3px 8px; font-size:0.72rem;">${ok ? "✓ " : isCur ? "● " : "L" + anc.tier + ": "}${escapeHtml(anc.title.split("(")[0].trim())}</button>`;
+              })
+              .join("")}
+          </div>
+        </div>
+      `
+          : `<div class="muted" style="font-size:0.75rem; margin-bottom:6px;">🟢 <strong>Bedrock Level 0:</strong> Zero earlier prerequisites required — start right here!</div>`
+      }
+
+      <div class="callout" style="margin:6px 0; font-size:0.86rem; padding:8px 11px;">
+        <strong>1-Line Core Idea:</strong> ${formatRichText(node.advanceOrganizer)}
       </div>
 
-      <div style="font-size:0.84rem; margin:6px 0;">
-        <strong>Why you need this root:</strong> <span class="muted">${formatRichText(node.whyItMatters)}</span>
-        <ul style="margin:6px 0 0; padding-left:18px;">
-          ${(node.microLesson || []).map((pt) => `<li style="margin-bottom:4px;">${formatRichText(pt)}</li>`).join("")}
-        </ul>
+      ${renderPrereqVisualizerHtml(node.id, vizUid)}
+
+      <div class="grid-2" style="gap:8px; margin:6px 0; font-size:0.83rem;">
+        <div style="padding:8px 10px; border-radius:8px; background:var(--bg-soft); border:1px solid var(--border);">
+          <strong>Straight Rules:</strong>
+          <ul style="margin:4px 0 0; padding-left:16px;">
+            ${(node.microLesson || []).map((pt) => `<li style="margin-bottom:3px;">${formatRichText(pt)}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="callout good" style="margin:0; font-size:0.83rem;">
+          <strong>Example (Step-by-Step):</strong>
+          <div style="margin-top:4px;">${formatRichText(node.workedExample)}</div>
+        </div>
       </div>
 
-      <div class="callout good" style="margin:6px 0; font-size:0.83rem;">
-        <strong>Worked Anchor:</strong> ${formatRichText(node.workedExample)}
-      </div>
+      ${
+        directParents.length || unlocksNext.length
+          ? `
+        <div class="row-wrap" style="justify-content:space-between; gap:8px; margin:6px 0; font-size:0.76rem;">
+          <div class="row-wrap" style="gap:4px;">
+            ${directParents.length ? `<span class="muted"><strong>Need First:</strong></span>${directParents.map((p) => `<button type="button" class="btn-secondary btn-sm prq-inspect-btn" data-node="${escapeHtml(p.id)}" data-slot="${escapeHtml(slotUid)}" data-switch="1" style="padding:2px 7px; font-size:0.71rem;">← ${escapeHtml(p.title.split("(")[0].trim())}</button>`).join("")}` : ""}
+          </div>
+          <div class="row-wrap" style="gap:4px;">
+            ${unlocksNext.length ? `<span class="muted"><strong>Unlocks:</strong></span>${unlocksNext.map((c) => `<button type="button" class="btn-secondary btn-sm prq-inspect-btn" data-node="${escapeHtml(c.id)}" data-slot="${escapeHtml(slotUid)}" data-switch="1" style="padding:2px 7px; font-size:0.71rem;">${escapeHtml(c.title.split("(")[0].trim())} →</button>`).join("")}` : ""}
+          </div>
+        </div>
+      `
+          : ""
+      }
 
       ${
         gq
           ? `
         <div class="prq-gate-quiz-box">
-          <div style="font-size:0.84rem; margin-bottom:6px;">
-            <strong>${gateMode ? "🧪 60-Second Mastery Gate Check (Pass to Unlock!):" : "🧪 Quick Prerequisite Self-Check:"}</strong> ${formatRichText(gq.question)}
+          <div style="font-size:0.83rem; margin-bottom:5px;">
+            <strong>${gateMode ? "🧪 60s Check (Pass to Unlock!):" : "🧪 Quick Check:"}</strong> ${formatRichText(gq.question)}
           </div>
           <div class="prq-gate-opts">
             ${gq.options
               .map(
                 (opt, oi) =>
-                  `<button type="button" class="quiz-option prq-gq-opt" data-node="${escapeHtml(node.id)}" data-slot="${escapeHtml(slotUid)}" data-oi="${oi}" style="padding:7px 10px; font-size:0.83rem; margin-bottom:5px;"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`
+                  `<button type="button" class="quiz-option prq-gq-opt" data-node="${escapeHtml(node.id)}" data-slot="${escapeHtml(slotUid)}" data-oi="${oi}" style="padding:6px 10px; font-size:0.82rem; margin-bottom:4px;"><strong>${String.fromCharCode(65 + oi)}.</strong> ${escapeHtml(opt)}</button>`
               )
               .join("")}
           </div>
@@ -197,17 +244,17 @@ export function renderTopicPrereqGateHTML(topicObj, itemKey, opts = {}) {
 export function renderQuestionPrereqBar(q, contextHint = "", uidOverride = "") {
   const prereqIds = resolveQuestionPrerequisites(q, contextHint);
   if (!prereqIds.length) return "";
+  const chain = getRecursivePrereqChain(prereqIds);
   const uid = escapeHtml(uidOverride || `qp_${q?.id || Math.abs(String(q?.question || "").length)}`);
 
   return `
     <div class="prq-q-bar" data-prq-container="${uid}">
-      <div class="prq-strip-row">
-        <span class="prq-strip-label">🔑 Prereq Roots:</span>
-        ${prereqIds
-          .map((id) => {
-            const node = PREREQ_NODE_MAP[id];
-            const ok = isPrereqMastered(id);
-            return `<button type="button" class="prq-pill compact ${ok ? "mastered" : "needed"} prq-inspect-btn" data-node="${escapeHtml(id)}" data-slot="${uid}" title="Zero-spoiler 60s prerequisite refresher">${ok ? "✓" : "💡"} ${escapeHtml(node.title)}</button>`;
+      <div class="prq-strip-row" style="flex-wrap:wrap; gap:4px; align-items:center;">
+        <span class="prq-strip-label">🪜 Prereq Chain (Click Any Step → Visual):</span>
+        ${chain
+          .map((node, idx) => {
+            const ok = isPrereqMastered(node.id);
+            return `${idx > 0 ? `<span class="muted" style="font-size:0.74rem;">→</span>` : ""}<button type="button" class="prq-pill compact ${ok ? "mastered" : "needed"} prq-inspect-btn" data-node="${escapeHtml(node.id)}" data-slot="${uid}" title="Tier ${node.tier}: Click for interactive visual + example + check">${ok ? "✓" : "🎬"} ${escapeHtml(node.title.split("(")[0].trim())}</button>`;
           })
           .join("")}
       </div>
@@ -216,14 +263,37 @@ export function renderQuestionPrereqBar(q, contextHint = "", uidOverride = "") {
   `;
 }
 
+// Recursive Visual Prerequisite Ladder for Grind 169 DSA Problems
+export function renderGrind169PrereqBar(item) {
+  const seeds = resolveGrind169Prerequisites(item);
+  const chain = getRecursivePrereqChain(seeds);
+  const uid = escapeHtml(`g169p_${item.id}`);
+  return `
+    <div class="prq-q-bar" data-prq-container="${uid}" style="margin:6px 0 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(34,211,238,0.34); background:rgba(15,23,42,0.2);">
+      <div class="prq-strip-row" style="flex-wrap:wrap; gap:5px; align-items:center;">
+        <span class="prq-strip-label" style="font-weight:700;">🪜 Prerequisite Ladder (Level 0 → This Problem • Click for Visual!):</span>
+        ${chain
+          .map((node, idx) => {
+            const ok = isPrereqMastered(node.id);
+            return `${idx > 0 ? `<span class="muted">→</span>` : ""}<button type="button" class="prq-pill compact ${ok ? "mastered" : "needed"} prq-inspect-btn" data-node="${escapeHtml(node.id)}" data-slot="${uid}">${ok ? "✓ " : "🎬 L" + node.tier + " "}${escapeHtml(node.title.split("(")[0].trim())}</button>`;
+          })
+          .join("")}
+        <span class="muted">→</span>
+        <span class="badge green" style="font-size:0.7rem;">#${item.id} ${escapeHtml(item.title)}</span>
+      </div>
+      <div id="prq-drawer-${uid}" class="prq-drawer-host" style="display:none; margin-top:8px;"></div>
+    </div>
+  `;
+}
+
 export function bindPrereqHandlers(container, onStateChanged = null) {
   if (!container) return;
 
-  const openDrawerForNode = (slotUid, nodeId, gateMode = false) => {
+  const openDrawerForNode = (slotUid, nodeId, gateMode = false, forceSwitch = false) => {
     const node = PREREQ_NODE_MAP[nodeId];
     const drawer = container.querySelector(`#prq-drawer-${slotUid}`);
     if (!node || !drawer) return;
-    if (drawer.style.display === "block" && drawer.dataset.activeNode === nodeId) {
+    if (!forceSwitch && drawer.style.display === "block" && drawer.dataset.activeNode === nodeId) {
       drawer.style.display = "none";
       drawer.dataset.activeNode = "";
       return;
@@ -235,6 +305,12 @@ export function bindPrereqHandlers(container, onStateChanged = null) {
   };
 
   const wireDrawerInner = (drawer, slotUid, node) => {
+    bindPrereqVisualizerHandlers(drawer);
+    drawer.querySelectorAll(".prq-inspect-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        openDrawerForNode(btn.dataset.slot, btn.dataset.node, btn.dataset.gate === "1", btn.dataset.switch === "1");
+      });
+    });
     drawer.querySelectorAll(".prq-close-drawer").forEach((b) =>
       b.addEventListener("click", () => {
         drawer.style.display = "none";

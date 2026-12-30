@@ -325,7 +325,7 @@ export const PREREQ_NODES = [
     title: "Vectors, Dot Products, Rank & Eigenvalues",
     domain: "math",
     tier: 1,
-    requires: ["math-ratios"],
+    requires: ["math-ratios", "math-algebra-lines"],
     estimatedTime: "60 sec",
     deepTab: "advmathcs",
     whyItMatters: "Powers PCA, Transformer Attention (`Q·K^T`), Vector Search (Cosine similarity), and GATE Engineering/DA Math.",
@@ -353,7 +353,7 @@ export const PREREQ_NODES = [
     title: "Derivatives, Chain Rule & Gradient Intuition",
     domain: "math",
     tier: 1,
-    requires: ["math-ratios"],
+    requires: ["math-ratios", "math-algebra-lines"],
     estimatedTime: "60 sec",
     deepTab: "advmathcs",
     whyItMatters: "Backpropagation, Gradient Descent (`θ := θ - α ∇L`), Logistic loss updates, and Maxima/Minima in GATE ALL stand on the Chain Rule!",
@@ -488,7 +488,7 @@ export const PREREQ_NODES = [
     title: "Time & Space Complexity (Big-O vs 10^8 Rule)",
     domain: "coding",
     tier: 1,
-    requires: ["code-state-loop", "math-fractions"],
+    requires: ["code-state-loop", "math-algebra-lines", "math-fractions"],
     estimatedTime: "60 sec",
     deepTab: "coding",
     whyItMatters: "Writing `O(N^2)` when `N = 10^5` causes instant Time Limit Exceeded (TLE) even if your logic handles every sample test cleanly.",
@@ -619,6 +619,307 @@ export const PREREQ_NODES = [
     },
   },
 
+  {
+    id: "math-algebra-lines",
+    title: "Number Line, Inequalities & y = mx + b",
+    domain: "math",
+    tier: 0,
+    requires: [],
+    estimatedTime: "45 sec",
+    deepTab: "aptitude",
+    whyItMatters: "Big-O growth curves, LeetCode constraints (-10^9 ≤ x ≤ 10^9), linear regression lines, and derivatives all sit directly on coordinates and slopes.",
+    advanceOrganizer: "Slope `m` = how fast `y` rises for every `+1` step right on `x`.",
+    microLesson: [
+      "`y = mx + b`: `b` = starting height (`x=0`); `m` = step rise per `+1` right.",
+      "Exponents rule: `10^4 × 10^4 = 10^8` (add exponents when multiplying same base!).",
+      "Negative flip: multiplying an inequality by `-1` flips `<` to `>` (`-x < 3 -> x > -3`).",
+    ],
+    workedExample: "`y = 2x + 1`: at `x=0 -> 1`, `x=1 -> 3`, `x=2 -> 5` (constant jump `+2` every step!).",
+    gateCheck: {
+      question: "If `n ≤ 10^4` and your nested loop runs `n²` steps, how many total operations happen in worst case?",
+      options: ["10^4", "2 × 10^4", "10^6", "10^8"],
+      answerIndex: 3,
+      explanation: "`(10^4)^2 = 10^(4×2) = 10^8` — right at the 1-second limit!",
+    },
+  },
+  {
+    id: "code-arrays-pointers",
+    title: "Arrays, Indexing & Two Pointers",
+    domain: "coding",
+    tier: 1,
+    requires: ["code-state-loop"],
+    estimatedTime: "60 sec",
+    deepTab: "grind169",
+    whyItMatters: "Almost every string, sliding window, merge, and matrix problem moves two indices (`L`, `R`) instead of nested loops.",
+    advanceOrganizer: "Two fingers sliding over numbered tiles `[0, 1, 2, ... n-1]` instead of checking every pair.",
+    microLesson: [
+      "Direct lookup `arr[i]` is **O(1)** because memory is contiguous.",
+      "Two pointers (`L=0, R=n-1` or sliding window) shrink **O(n²)** scans to **O(n)**.",
+      "Inclusive window size = **`R - L + 1`**.",
+    ],
+    workedExample: "Reverse `[1, 2, 3, 4]`: swap `arr[0]` & `arr[3]`, move `L++, R--`, swap `arr[1]` & `arr[2]` -> `[4, 3, 2, 1]`.",
+    gateCheck: {
+      question: "How many elements sit in an inclusive subarray from index `L = 2` to `R = 5`?",
+      options: ["3", "4", "5", "7"],
+      answerIndex: 1,
+      explanation: "Indices `{2, 3, 4, 5}` -> `R - L + 1 = 5 - 2 + 1 = 4` elements.",
+    },
+  },
+  {
+    id: "code-bits",
+    title: "Binary Bits, Masks & XOR Tricks",
+    domain: "coding",
+    tier: 1,
+    requires: ["cs-coa-toc", "code-state-loop"],
+    estimatedTime: "60 sec",
+    deepTab: "capgemini",
+    whyItMatters: "Powers Capgemini pseudocode output Qs and O(1)-space LeetCode classics (`Single Number`, `Counting Bits`).",
+    advanceOrganizer: "8 light switches (`128 64 32 16 8 4 2 1`) turned ON (1) or OFF (0).",
+    microLesson: [
+      "`a ^ a = 0` and `a ^ 0 = a` -> XOR cancels every duplicate pair cleanly!",
+      "`x & 1` checks odd/even; `x & (x - 1)` deletes the lowest set `1`-bit.",
+      "`x << 1` multiplies by 2; `x >> 1` floor-divides by 2.",
+    ],
+    workedExample: "`[4, 1, 2, 1, 2]`: XOR all -> `4 ^ (1^1) ^ (2^2) = 4` in O(1) space!",
+    gateCheck: {
+      question: "What does `n & (n - 1)` compute for positive integer `n = 12` (`1100₂`)?",
+      options: ["13", "8 (1000₂)", "4 (0100₂)", "0"],
+      answerIndex: 1,
+      explanation: "`1100 & 1011 = 1000₂ = 8` — clears the rightmost `1`-bit!",
+    },
+  },
+  {
+    id: "code-hashmap",
+    title: "Hash Maps & Sets (O(1) Instant Lookup)",
+    domain: "coding",
+    tier: 1,
+    requires: ["code-arrays-pointers", "code-complexity"],
+    estimatedTime: "60 sec",
+    deepTab: "grind169",
+    whyItMatters: "Turns 'have I seen this before?' from an O(n) loop into a single O(1) jump — unlocking Two Sum, Anagrams, LRU.",
+    advanceOrganizer: "Instead of checking 1,000 lockers one-by-one, a hash jumps straight to locker `#key`.",
+    microLesson: [
+      "Store `seen[value] = index` (or `freq[x] += 1`) as you walk once.",
+      "Trade **O(n) extra space** to cut **O(n²)** time down to **O(n)**.",
+      "Check `target - x in seen` BEFORE storing `x` so you never pair an element with itself!",
+    ],
+    workedExample: "Two Sum `[2,7,11,15], target=9`: at `7`, check `9 - 7 = 2 in seen` -> HIT `{2:0}` -> return `[0, 1]`!",
+    gateCheck: {
+      question: "In Two Sum using a Hash Map, why do we look up `target - x` BEFORE inserting `x`?",
+      options: [
+        "Hash maps reject inserts after lookups",
+        "To avoid reusing the exact same element twice when `x * 2 == target`",
+        "To sort keys automatically",
+        "To save half the memory",
+      ],
+      answerIndex: 1,
+      explanation: "If `target = 6` and `nums[0] = 3`, inserting `3` first would falsely match `index 0` with itself!",
+    },
+  },
+  {
+    id: "code-linked-list",
+    title: "Linked Lists & Fast/Slow Runners",
+    domain: "coding",
+    tier: 1,
+    requires: ["code-arrays-pointers"],
+    estimatedTime: "60 sec",
+    deepTab: "grind169",
+    whyItMatters: "No index `arr[i]` exists here — every bug comes from losing `.next` before flipping arrows or skipping a dummy head.",
+    advanceOrganizer: "Train cars linked by one-way hooks: always save `nxt` before unhooking!",
+    microLesson: [
+      "Reverse pattern: `nxt = cur.next; cur.next = prev; prev = cur; cur = nxt`.",
+      "Dummy node `dummy = Node(0, head)` kills empty/head edge cases.",
+      "Fast (`+2`) & Slow (`+1`) finds **middle node** AND detects **cycles** in O(1) space!",
+    ],
+    workedExample: "1→2→3→None: flipping pointers one-by-one gives None←1←2←3 (`prev` is new head `3`).",
+    gateCheck: {
+      question: "In reversing a singly linked list, what happens if you write `cur.next = prev` BEFORE saving `nxt = cur.next`?",
+      options: [
+        "Nothing changes",
+        "You permanently lose the reference to the rest of the list",
+        "The list automatically becomes doubly linked",
+        "Runtime improves to O(1)",
+      ],
+      answerIndex: 1,
+      explanation: "Overwriting `cur.next` first orphans all remaining nodes so your loop can't advance.",
+    },
+  },
+  {
+    id: "code-stack-queue",
+    title: "Stacks (LIFO), Queues (FIFO) & Monotonic",
+    domain: "coding",
+    tier: 1,
+    requires: ["code-arrays-pointers"],
+    estimatedTime: "60 sec",
+    deepTab: "grind169",
+    whyItMatters: "Stacks power parentheses, DFS, calculator parsing & 'next greater'; Queues power BFS shortest paths & level-order trees.",
+    advanceOrganizer: "Stack = pile of plates (Last In, First Out). Queue = ticket line (First In, First Out).",
+    microLesson: [
+      "Stack `push/pop/peek` = O(1) -> match nested brackets or undo recent actions.",
+      "Queue (`deque`) `append/popleft` = O(1) -> explore rings wave-by-wave (BFS).",
+      "Monotonic stack keeps values sorted inside so each element pushes & pops **once → O(n)**!",
+    ],
+    workedExample: "`([)]`: push `(`, push `[`, see `)` -> top is `[` ≠ `(` -> INVALID immediately!",
+    gateCheck: {
+      question: "Which data structure guarantees finding the shortest edge-count path in an unweighted graph?",
+      options: ["LIFO Stack (DFS)", "FIFO Queue (BFS)", "Unsorted Array", "Singly Linked List"],
+      answerIndex: 1,
+      explanation: "Queue explores distance 0, then all distance 1, then all distance 2 — first hit is guaranteed shortest!",
+    },
+  },
+  {
+    id: "code-binary-search",
+    title: "Binary Search & Halving Monotonic Space",
+    domain: "coding",
+    tier: 1,
+    requires: ["code-arrays-pointers", "code-complexity"],
+    estimatedTime: "60 sec",
+    deepTab: "grind169",
+    whyItMatters: "Whenever answers are sorted or follow `[F, F, F, T, T, T]`, cutting half every step finds the answer in ~20 steps out of 1,000,000!",
+    advanceOrganizer: "Opening a dictionary straight in the middle: drop whichever half cannot contain the word.",
+    microLesson: [
+      "Always write `mid = low + (high - low) // 2` (prevents 32-bit overflow!).",
+      "Works on **sorted arrays** AND **binary search on answer** (`min speed / capacity`).",
+      "`while low <= high` shrinks range strictly every step (no infinite loop!).",
+    ],
+    workedExample: "`[2,5,8,12,16,23]`, target `16`: mid=8 (<16 → right half) → mid=16 HIT in **2 steps**!",
+    gateCheck: {
+      question: "Roughly how many comparisons does Binary Search need in a sorted array of 1,000,000 items?",
+      options: ["~20", "~1,000", "~500,000", "~1,000,000"],
+      answerIndex: 0,
+      explanation: "`2^20 = 1,048,576`, so halving finds any target in at most 20 steps!",
+    },
+  },
+  {
+    id: "code-trees-bst",
+    title: "Binary Trees, DFS/BFS & BST Ordering",
+    domain: "coding",
+    tier: 2,
+    requires: ["code-recursion", "code-stack-queue"],
+    estimatedTime: "60 sec",
+    deepTab: "grind169",
+    whyItMatters: "Unlocks ~25 Grind 169 problems (`Invert Tree`, `Max Depth`, `LCA`, `Validate BST`, `Level Order`).",
+    advanceOrganizer: "Every node is a mini-tree: solve left child, solve right child, combine at root!",
+    microLesson: [
+      "Base case: `if not node: return 0 / None / True`.",
+      "DFS = Recursion/Stack (`Pre: N-L-R`, `In: L-N-R`, `Post: L-R-N`). BFS = Queue (level by level).",
+      "**BST Golden Rule:** `Inorder` traversal of a valid BST is ALWAYS **strictly sorted**!",
+    ],
+    workedExample: "Height of tree = `1 + max(height(left), height(right))` (O(n) visits every node once).",
+    gateCheck: {
+      question: "Which DFS traversal prints all keys of a valid Binary Search Tree in ascending sorted order?",
+      options: ["Preorder (Root-Left-Right)", "Inorder (Left-Root-Right)", "Postorder (Left-Right-Root)", "Reverse Level Order"],
+      answerIndex: 1,
+      explanation: "In a BST, `left < root < right`, so visiting Left → Root → Right outputs strictly sorted values.",
+    },
+  },
+  {
+    id: "code-graphs",
+    title: "Graphs: Adjacency List, Visited & Topo Sort",
+    domain: "coding",
+    tier: 2,
+    requires: ["code-trees-bst", "code-hashmap"],
+    estimatedTime: "60 sec",
+    deepTab: "grind169",
+    whyItMatters: "Powers grids (`Number of Islands`, `Rotting Oranges`), prerequisites (`Course Schedule`), and shortest paths.",
+    advanceOrganizer: "A Graph is a Tree that allows **cycles** — so always keep a `visited` set!",
+    microLesson: [
+      "Adjacency list `adj[u].append(v)` uses **O(V + E)** memory.",
+      "Grids are implicit graphs with 4 moves: `(1,0), (-1,0), (0,1), (0,-1)`.",
+      "Cycle / Dependency order (`Course Schedule`): Kahn's BFS using **`indegree == 0`** queue!",
+    ],
+    workedExample: "Mark `visited.add(nxt)` right when **pushing** into BFS queue (not popping)!",
+    gateCheck: {
+      question: "In BFS on a graph with cycles, when should you mark a neighbor node as `visited`?",
+      options: [
+        "Right before pushing it into the queue",
+        "After the entire BFS finishes",
+        "Only if it has zero outgoing edges",
+        "Never — queues remove duplicates automatically",
+      ],
+      answerIndex: 0,
+      explanation: "Marking on enqueue prevents the same node from entering the queue multiple times in cyclic graphs.",
+    },
+  },
+  {
+    id: "code-dp",
+    title: "Dynamic Programming (State, Choice & Memo)",
+    domain: "coding",
+    tier: 2,
+    requires: ["code-recursion", "code-hashmap"],
+    estimatedTime: "60 sec",
+    deepTab: "grind169",
+    whyItMatters: "Turns exponential **O(2^n)** recursion (`Climbing Stairs`, `Coin Change`, `House Robber`, `Edit Distance`) into fast **O(n)** / **O(n·W)** tables!",
+    advanceOrganizer: "DP = Recursion + Notebook: never solve the exact same subproblem twice!",
+    microLesson: [
+      "3-step formula: **(1) Define `dp[i]` meaning**, **(2) Transition choice**, **(3) Base case**.",
+      "Top-Down = recursion + `@cache`. Bottom-Up = loop filling `dp[0..n]` array.",
+      "If `dp[i]` only reads `dp[i-1]` & `dp[i-2]`, keep just 2 variables (**O(1)** space)!",
+    ],
+    workedExample: "Climbing Stairs: `dp[0]=1, dp[1]=1, dp[i] = dp[i-1] + dp[i-2]` -> `[1, 1, 2, 3, 5, 8]`!",
+    gateCheck: {
+      question: "What TWO properties signal a problem is solvable with Dynamic Programming?",
+      options: [
+        "Sorted array & distinct elements",
+        "Overlapping subproblems & optimal substructure",
+        "Fixed string length & ASCII only",
+        "Only prime numbers allowed",
+      ],
+      answerIndex: 1,
+      explanation: "If the optimal answer combines optimal sub-answers AND those subproblems repeat, DP caches them cleanly.",
+    },
+  },
+  {
+    id: "code-heap-pq",
+    title: "Heaps / Priority Queues (Top-K & Merge K)",
+    domain: "coding",
+    tier: 2,
+    requires: ["code-trees-bst", "code-complexity"],
+    estimatedTime: "60 sec",
+    deepTab: "grind169",
+    whyItMatters: "Cracks `K Closest`, `Merge K Sorted Lists`, `Task Scheduler`, `Median from Data Stream`, and `Smallest Range`!",
+    advanceOrganizer: "Min-Heap keeps the **smallest item on top** in O(1) peek, O(log k) push/pop.",
+    microLesson: [
+      "For **Top K largest**, keep a **MIN-heap of size K** (evict smallest when size > K!).",
+      "Python's `heapq` is a MIN-heap — negate values (`-x`) for a Max-Heap!",
+      "Cuts **O(n log n)** sorting down to **O(n log k)**.",
+    ],
+    workedExample: "Top 2 of `[3, 9, 1, 7]`: keep `[7, 9]` after evicting `1` and `3`!",
+    gateCheck: {
+      question: "To keep the Top K LARGEST numbers from a stream efficiently, which heap should you maintain?",
+      options: ["Min-Heap of size K", "Max-Heap of size K", "Unsorted list of size K", "Stack of size K"],
+      answerIndex: 0,
+      explanation: "A Min-Heap puts the weakest member of the Top-K at the root so bigger arrivals evict it in O(log k)!",
+    },
+  },
+  {
+    id: "code-trie",
+    title: "Trie (Prefix Tree for Word Search)",
+    domain: "coding",
+    tier: 2,
+    requires: ["code-trees-bst", "code-hashmap"],
+    estimatedTime: "50 sec",
+    deepTab: "grind169",
+    whyItMatters: "Answers autocomplete, prefix checks, and `Word Search II` in **O(L)** word length regardless of dictionary size!",
+    advanceOrganizer: "Shared prefixes (`car`, `cat`, `card`) reuse the exact same branch `c → a`.",
+    microLesson: [
+      "Each node stores `children = {}` (char → node) and `isEnd = False`.",
+      "Insert/Search/StartsWith each walk `L` chars → strictly **O(L)** time!",
+      "`isEnd` separates prefix `'ca'` from complete word `'cat'`.",
+    ],
+    workedExample: "Insert `'cat'` & `'car'`: `root → c → a → {t*, r*}`.",
+    gateCheck: {
+      question: "Why does every Trie node store a boolean `isEnd` flag?",
+      options: [
+        "To sort children alphabetically",
+        "To distinguish a complete inserted word from a mere prefix of a longer word",
+        "To limit depth to 26",
+        "To prevent cycles",
+      ],
+      answerIndex: 1,
+      explanation: "If `'carpet'` is inserted, `'car'` exists as a path — `isEnd` tells `search('car')` whether `'car'` itself was added.",
+    },
+  },
   // ── TIER 2 APPLIED & ADVANCED ─────────────────────────────────────────────
   {
     id: "math-probability",
@@ -820,16 +1121,44 @@ export function resolvePrerequisitesBySignals(signalsText = "", explicitIds = nu
     add("eng-vocab-roots");
     add("eng-pos");
   }
-  if (/dp|dynamic program|lru|hashmap|tree|graph|bfs|dfs|heap|stack|queue|binary search|linked list|sliding window|two pointer/.test(s)) {
-    add("code-hashing-ds");
-    add("code-complexity");
+  if (/dynamic program|\bdp\b|coin change|climb|robber|knapsack|lis\b|lcs\b|edit distance|word break|partition equal|memoiz/.test(s)) {
+    add("code-dp");
   }
-  if (/recurs|backtrack|fibonacci|recurrence|master theorem|merge sort|quick sort/.test(s)) {
+  if (/\btrie\b|prefix tree|autocomplete|word search ii/.test(s)) {
+    add("code-trie");
+  }
+  if (/\bheap\b|priority queue|top k|k closest|kth largest|merge k|median from|smallest range/.test(s)) {
+    add("code-heap-pq");
+  }
+  if (/\bgraph\b|island|rotting orange|course schedule|topological|clone graph|dijkstra|shortest path|flood fill|word ladder/.test(s)) {
+    add("code-graphs");
+  }
+  if (/\bbst\b|binary tree|binary search tree|inorder|preorder|postorder|lowest common ancestor|\blca\b|invert.*tree|max.*depth|diameter/.test(s)) {
+    add("code-trees-bst");
+  }
+  if (/binary search|rotated sorted|first bad version|time based key/.test(s)) {
+    add("code-binary-search");
+  }
+  if (/linked list|cycle|reverse.*list|merge two sorted|lru cache/.test(s)) {
+    add("code-linked-list");
+  }
+  if (/stack|queue|parenthes|valid paren|monotonic|rpn|min stack|daily temp|histogram|trapping rain/.test(s)) {
+    add("code-stack-queue");
+  }
+  if (/hash|two sum|anagram|ransom|contains duplicate|subarray sum|longest consecutive/.test(s)) {
+    add("code-hashmap");
+  }
+  if (/\bbit\b|bitwise|xor|single number|counting bits|reverse bits|number of 1 bits|add binary/.test(s)) {
+    add("code-bits");
+  }
+  if (/sliding window|two pointer|palindrome|container with most water|3sum|sort colors|interval/.test(s)) {
+    add("code-arrays-pointers");
+  }
+  if (/recurs|backtrack|fibonacci|recurrence|master theorem|merge sort|quick sort|subset|permutation|combination/.test(s)) {
     add("code-recursion");
-    add("code-complexity");
   }
   if (/big-o|complexity|tle|pseudo|loop|array|string|python|java|c\+\+|react|django|flask|javascript|event loop|debug/.test(s)) {
-    add("code-state-loop");
+    if (!picked.length) add("code-arrays-pointers");
     add("code-complexity");
   }
   if (/\bos\b|operating|thread|process|deadlock|paging|page fault|fifo|lru|scheduling|tlb|semaphore|belady/.test(s)) {
@@ -877,4 +1206,74 @@ export function resolveQuestionPrerequisites(q = {}, contextHint = "") {
     q.question,
   ].join(" ");
   return resolvePrerequisitesBySignals(signal, q.prereqs).slice(0, 2);
+}
+
+// Recursive ancestor resolver: returns full ordered chain [Tier 0 Bedrock -> Tier 1 Foundation -> Tier 2 -> Target]
+export function getRecursivePrereqChain(nodeIds = []) {
+  const seeds = (Array.isArray(nodeIds) ? nodeIds : [nodeIds]).filter((id) => Boolean(PREREQ_NODE_MAP[id]));
+  const visited = new Set();
+  const visiting = new Set();
+  const ordered = [];
+
+  function dfs(id) {
+    if (visited.has(id) || visiting.has(id)) return;
+    const node = PREREQ_NODE_MAP[id];
+    if (!node) return;
+    visiting.add(id);
+    for (const parentId of node.requires || []) {
+      dfs(parentId);
+    }
+    visiting.delete(id);
+    visited.add(id);
+    ordered.push(node);
+  }
+
+  for (const sid of seeds) dfs(sid);
+  return ordered;
+}
+
+export function getUnlockedChildren(nodeId) {
+  return PREREQ_NODES.filter((n) => (n.requires || []).includes(nodeId));
+}
+
+export function resolveGrind169Prerequisites(item = {}) {
+  const topic = String(item.topic || "").toLowerCase();
+  const routines = (item.routines || []).map((r) => String(r).toLowerCase());
+  const picked = [];
+  const add = (id) => {
+    if (PREREQ_NODE_MAP[id] && !picked.includes(id)) picked.push(id);
+  };
+
+  const topicMap = {
+    "array": "code-arrays-pointers",
+    "string": "code-arrays-pointers",
+    "matrix": "code-arrays-pointers",
+    "hash-table": "code-hashmap",
+    "linked-list": "code-linked-list",
+    "stack": "code-stack-queue",
+    "queue": "code-stack-queue",
+    "binary-search": "code-binary-search",
+    "binary-tree": "code-trees-bst",
+    "binary-search-tree": "code-trees-bst",
+    "graph": "code-graphs",
+    "dynamic-programming": "code-dp",
+    "heap": "code-heap-pq",
+    "trie": "code-trie",
+    "recursion": "code-recursion",
+    "binary": "code-bits",
+    "math": "math-algebra-lines",
+  };
+  if (topicMap[topic]) add(topicMap[topic]);
+  for (const rt of routines) {
+    if (rt.includes("hash")) add("code-hashmap");
+    if (rt.includes("sliding") || rt.includes("two-pointer")) add("code-arrays-pointers");
+    if (rt.includes("binary-search")) add("code-binary-search");
+    if (rt.includes("dynamic") || rt.includes("memo")) add("code-dp");
+    if (rt.includes("dfs") || rt.includes("bfs") || rt.includes("topo")) add("code-graphs");
+    if (rt.includes("heap")) add("code-heap-pq");
+    if (rt.includes("bit")) add("code-bits");
+    if (rt.includes("stack") || rt.includes("queue")) add("code-stack-queue");
+  }
+  if (!picked.length) add("code-arrays-pointers");
+  return picked.slice(0, 2);
 }

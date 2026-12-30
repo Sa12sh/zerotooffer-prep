@@ -5,8 +5,9 @@ import {
   registerTabCleanup,
   saveProgress,
   showToast,
-} from "./app.js?v=1798644779";
-import { runCodeSmart } from "./runtime_client.js?v=1798644779";
+} from "./app.js?v=1798647363";
+import { bindPrereqHandlers, renderGrind169PrereqBar } from "./prerequisite_engine.js?v=1798647363";
+import { runCodeSmart } from "./runtime_client.js?v=1798647363";
 
 let cachedGrind169 = null;
 
@@ -201,6 +202,8 @@ export function renderGrind169Module(root) {
             <button type="button" class="btn-secondary btn-sm" id="g169-pin-note">📌 Pin to Short Notes</button>
           </div>
         </div>
+
+        ${renderGrind169PrereqBar(item)}
 
         <div class="grid-2" style="gap:14px; align-items:start;">
           <div class="stack-md">
@@ -482,6 +485,7 @@ export function renderGrind169Module(root) {
 
     // Workbench bindings
     if (activeItem) {
+      bindPrereqHandlers(root, null);
       root.querySelector("#g169-close-wb")?.addEventListener("click", () => { stopTimer(); activeId = null; render(); });
       root.querySelector("#g169-timer-toggle")?.addEventListener("click", () => {
         if (timerRunning) stopTimer();
