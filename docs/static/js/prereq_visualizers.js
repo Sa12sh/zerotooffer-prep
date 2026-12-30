@@ -1,7 +1,7 @@
 // Interactive Step-by-Step Visualizers for EVERY Prerequisite Node (Zero-Dep SVG + DOM)
 // Every visualization is straight-to-the-point: 1-line mental model + clickable steps / live controls!
 
-import { escapeHtml } from "./app.js?v=1798647396";
+import { escapeHtml } from "./app.js?v=1798647833";
 
 function getVizSpec(nodeId) {
   switch (nodeId) {
@@ -347,7 +347,7 @@ export function renderPrereqVisualizerHtml(nodeId, uid) {
   const spec = getVizSpec(nodeId);
   const safeUid = escapeHtml(uid);
   return `
-    <div class="prq-viz-box" data-viz-node="${escapeHtml(nodeId)}" data-viz-uid="${safeUid}" data-viz-step="0" style="margin:8px 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(34,211,238,0.38); background:rgba(15,23,42,0.28);">
+    <div class="prq-viz-box" data-viz-node="${escapeHtml(nodeId)}" data-viz-uid="${safeUid}" data-viz-step="0">
       <div class="row-wrap" style="justify-content:space-between; margin-bottom:6px; gap:6px;">
         <strong style="font-size:0.81rem; color:var(--cyan, #22d3ee);">🎬 ${escapeHtml(spec.title)}</strong>
         ${

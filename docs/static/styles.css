@@ -2898,3 +2898,443 @@ body.theme-light .ls-node-card {
     position: static;
   }
 }
+
+/* =====================================================================
+   CALM EDITORIAL MINIMAL OVERHAUL (Anti-Clutter Reading Sanctuary)
+   Linear / Notion / Stripe-inspired restraint: generous whitespace,
+   single quiet topbar, underline tabs, hairline cards, muted pills.
+   ===================================================================== */
+
+:root {
+  --bg: #0e1116;
+  --bg-soft: #141821;
+  --bg-card: #161b24;
+  --bg-elevated: rgba(20, 24, 33, 0.92);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #eef1f6;
+  --text-muted: #9aa4b5;
+  --accent: #6e7df7;
+  --accent-hover: #98a4ff;
+  --accent-2: #5cc8df;
+  --accent-soft: rgba(110, 125, 247, 0.12);
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.22);
+  --shadow-glow: 0 4px 18px rgba(0, 0, 0, 0.28);
+}
+
+body.theme-light {
+  --bg: #f6f7f9;
+  --bg-soft: #f0f2f5;
+  --bg-card: #ffffff;
+  --bg-elevated: rgba(255, 255, 255, 0.94);
+  --border: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+  --text: #151922;
+  --text-muted: #5c6678;
+  --shadow: 0 1px 6px rgba(15, 23, 42, 0.06);
+  --shadow-glow: 0 4px 14px rgba(15, 23, 42, 0.08);
+}
+
+body {
+  background: var(--bg) !important;
+  background-image: none !important;
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Remove distracting floating glow orbs, grid lines, and hero canvas */
+.ambient-bg,
+.aurora-orb,
+.hero-canvas,
+.marquee-shell {
+  display: none !important;
+}
+
+/* Calm, slim sidebar */
+.sidebar {
+  width: 242px !important;
+  background: var(--bg-soft) !important;
+  border-right: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+.nav-group-label {
+  font-size: 0.65rem !important;
+  letter-spacing: 0.08em !important;
+  opacity: 0.55;
+  padding: 16px 12px 6px !important;
+}
+
+.nav-item {
+  padding: 7px 10px !important;
+  font-size: 0.85rem !important;
+  border-radius: 8px !important;
+  margin-bottom: 1px !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+}
+
+.nav-item:hover {
+  color: var(--text) !important;
+  background: rgba(255, 255, 255, 0.04) !important;
+}
+
+body.theme-light .nav-item:hover {
+  background: rgba(15, 23, 42, 0.045) !important;
+}
+
+.nav-item.active {
+  color: var(--text) !important;
+  background: var(--accent-soft) !important;
+  font-weight: 600 !important;
+  box-shadow: none !important;
+}
+
+.nav-ico svg {
+  width: 15px !important;
+  height: 15px !important;
+  opacity: 0.78;
+}
+
+/* Single sleek 56px topbar — NO stacked pills, NO subtitle noise */
+.topbar {
+  min-height: 56px !important;
+  padding: 10px 24px !important;
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  flex-wrap: nowrap !important;
+  gap: 12px !important;
+}
+
+.topbar-left h1 {
+  font-size: 1.05rem !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.015em !important;
+  margin: 0 !important;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 44vw;
+}
+
+#page-subtitle,
+.topbar .metric-chip,
+#flow-bar,
+.read-progress-track {
+  display: none !important;
+}
+
+.topbar-metrics {
+  gap: 6px !important;
+  flex-wrap: nowrap !important;
+  flex-shrink: 0;
+}
+
+.sprint-timer-pill,
+.cmdk-trigger {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+  padding: 5px 10px !important;
+  font-size: 0.76rem !important;
+  color: var(--text-muted) !important;
+  border-radius: 7px !important;
+}
+
+.sprint-timer-pill:hover,
+.cmdk-trigger:hover {
+  color: var(--text) !important;
+  border-color: var(--border-strong) !important;
+  transform: none !important;
+}
+
+/* Centered airy editorial reading canvas */
+.content-viewport {
+  max-width: 1080px !important;
+  width: 100%;
+  margin: 0 auto !important;
+  padding: 26px 28px 72px !important;
+}
+
+/* Clean minimal underline subtabs (single horizontal row, zero multi-line blob) */
+.subtabs {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  gap: 4px !important;
+  padding: 0 0 0 !important;
+  margin: 0 0 22px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  scrollbar-width: thin;
+}
+
+.subtab {
+  flex-shrink: 0 !important;
+  white-space: nowrap !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  border-radius: 0 !important;
+  padding: 9px 13px !important;
+  font-size: 0.84rem !important;
+  font-weight: 500 !important;
+  color: var(--text-muted) !important;
+  box-shadow: none !important;
+  margin-bottom: -1px !important;
+}
+
+.subtab:hover {
+  color: var(--text) !important;
+  background: transparent !important;
+}
+
+.subtab.active {
+  color: var(--text) !important;
+  font-weight: 650 !important;
+  border-bottom-color: var(--accent) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Calm hairline cards & subtle heroes (zero neon glow borders!) */
+.card,
+.hero-banner,
+.action-card,
+.kpi-card {
+  background: var(--bg-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+.card,
+.hero-banner {
+  padding: 20px 22px !important;
+}
+
+.hero-banner::before,
+.hero-banner::after,
+.shine-card::after {
+  display: none !important;
+}
+
+.action-card:hover {
+  border-color: var(--border-strong) !important;
+  transform: translateY(-1px) !important;
+  box-shadow: var(--shadow) !important;
+}
+
+.stack-md { gap: 18px !important; }
+.stack-sm { gap: 12px !important; }
+
+/* Restrained, readable badges — no rainbow shouting */
+.badge {
+  background: rgba(255, 255, 255, 0.055) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  font-size: 0.72rem !important;
+  font-weight: 600 !important;
+  padding: 2px 8px !important;
+  border-radius: 6px !important;
+  letter-spacing: 0.01em !important;
+  box-shadow: none !important;
+}
+
+body.theme-light .badge {
+  background: rgba(15, 23, 42, 0.045) !important;
+  color: #475569 !important;
+}
+
+.badge.green {
+  background: rgba(16, 185, 129, 0.1) !important;
+  border-color: rgba(16, 185, 129, 0.28) !important;
+  color: #34d399 !important;
+}
+
+body.theme-light .badge.green { color: #047857 !important; }
+
+.badge.amber {
+  background: rgba(245, 158, 11, 0.09) !important;
+  border-color: rgba(245, 158, 11, 0.25) !important;
+  color: #e6b450 !important;
+}
+
+body.theme-light .badge.amber { color: #b45309 !important; }
+
+.badge.red {
+  background: rgba(244, 63, 94, 0.09) !important;
+  border-color: rgba(244, 63, 94, 0.25) !important;
+  color: #f47285 !important;
+}
+
+body.theme-light .badge.red { color: #be123c !important; }
+
+/* Soft left-accent callouts (stop thick glowing colored rectangles!) */
+.callout {
+  background: var(--bg-soft) !important;
+  border: none !important;
+  border-left: 3px solid var(--border-strong) !important;
+  border-radius: 8px !important;
+  padding: 12px 15px !important;
+  box-shadow: none !important;
+  line-height: 1.58 !important;
+}
+
+.callout.good { border-left-color: #10b981 !important; }
+.callout.warn { border-left-color: #d99b26 !important; }
+.callout.bad  { border-left-color: #e05268 !important; }
+
+/* Calm buttons */
+.btn-primary {
+  background: var(--accent) !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: #ffffff !important;
+  border-radius: 8px !important;
+  font-weight: 600 !important;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover) !important;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.btn-secondary {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border-color: var(--border-strong) !important;
+  transform: none !important;
+}
+
+body.theme-light .btn-secondary:hover {
+  background: rgba(15, 23, 42, 0.04) !important;
+}
+
+/* Quiet minimal prerequisite strip & drawer (NO yellow/orange pill soup!) */
+.prq-q-bar,
+.prq-strip-wrap {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  padding: 10px 0 4px !important;
+  margin-top: 10px !important;
+}
+
+.prq-strip-label {
+  font-size: 0.76rem !important;
+  color: var(--text-muted) !important;
+  font-weight: 600 !important;
+}
+
+.prq-pill {
+  background: transparent !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  border-radius: 999px !important;
+  padding: 3px 10px !important;
+  font-size: 0.74rem !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+
+.prq-pill:hover {
+  color: var(--text) !important;
+  border-color: var(--accent) !important;
+  background: var(--accent-soft) !important;
+}
+
+.prq-pill.mastered {
+  border-color: rgba(16, 185, 129, 0.32) !important;
+  color: #34d399 !important;
+}
+
+.prq-drawer-card {
+  background: var(--bg-soft) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 12px !important;
+  padding: 18px 20px !important;
+  margin-top: 10px !important;
+  box-shadow: none !important;
+}
+
+.prq-viz-box {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  padding: 14px 16px !important;
+  margin: 12px 0 !important;
+}
+
+/* Clean airy tables */
+.data-table {
+  border-collapse: collapse !important;
+  font-size: 0.87rem !important;
+}
+
+.data-table th {
+  font-size: 0.72rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: var(--text-muted) !important;
+  background: transparent !important;
+  border-bottom: 1px solid var(--border) !important;
+  padding: 11px 12px !important;
+}
+
+.data-table td {
+  padding: 11px 12px !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.data-table tr:last-child td {
+  border-bottom: none !important;
+}
+
+/* Hide scroll-to-top button unless scrolled far, soften look */
+.scroll-top-fab {
+  background: var(--bg-card) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow) !important;
+  color: var(--text-muted) !important;
+}
+
+/* Clean inline pre / code blocks */
+.code-block,
+.code-editor {
+  border-radius: 10px !important;
+  border: 1px solid var(--border) !important;
+  line-height: 1.58 !important;
+}
+
+@media (max-width: 768px) {
+  .content-viewport {
+    padding: 16px 14px 64px !important;
+  }
+  .topbar {
+    padding: 8px 12px !important;
+  }
+  .topbar-left h1 {
+    font-size: 0.94rem !important;
+    max-width: 52vw;
+  }
+  #sprint-timer-btn,
+  #topbar-keys-btn {
+    display: none !important;
+  }
+}

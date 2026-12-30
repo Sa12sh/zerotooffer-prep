@@ -6,9 +6,9 @@ import {
   resolveGrind169Prerequisites,
   resolveQuestionPrerequisites,
   resolveTopicPrerequisites,
-} from "../data/prerequisite_graph.js?v=1798647396";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798647396";
-import { bindPrereqVisualizerHandlers, renderPrereqVisualizerHtml } from "./prereq_visualizers.js?v=1798647396";
+} from "../data/prerequisite_graph.js?v=1798647833";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798647833";
+import { bindPrereqVisualizerHandlers, renderPrereqVisualizerHtml } from "./prereq_visualizers.js?v=1798647833";
 
 export function ensurePrereqState() {
   if (!APP_STATE.progress.masteredPrereqs || typeof APP_STATE.progress.masteredPrereqs !== "object") {
@@ -269,9 +269,9 @@ export function renderGrind169PrereqBar(item) {
   const chain = getRecursivePrereqChain(seeds);
   const uid = escapeHtml(`g169p_${item.id}`);
   return `
-    <div class="prq-q-bar" data-prq-container="${uid}" style="margin:6px 0 0; padding:10px 12px; border-radius:10px; border:1px solid rgba(34,211,238,0.34); background:rgba(15,23,42,0.2);">
-      <div class="prq-strip-row" style="flex-wrap:wrap; gap:5px; align-items:center;">
-        <span class="prq-strip-label" style="font-weight:700;">🪜 Prerequisite Ladder (Level 0 → This Problem • Click for Visual!):</span>
+    <div class="prq-q-bar" data-prq-container="${uid}">
+      <div class="prq-strip-row" style="flex-wrap:wrap; gap:6px; align-items:center;">
+        <span class="prq-strip-label">Prerequisite Ladder:</span>
         ${chain
           .map((node, idx) => {
             const ok = isPrereqMastered(node.id);

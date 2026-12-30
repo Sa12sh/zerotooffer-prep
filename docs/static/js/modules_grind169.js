@@ -5,9 +5,9 @@ import {
   registerTabCleanup,
   saveProgress,
   showToast,
-} from "./app.js?v=1798647396";
-import { bindPrereqHandlers, renderGrind169PrereqBar } from "./prerequisite_engine.js?v=1798647396";
-import { runCodeSmart } from "./runtime_client.js?v=1798647396";
+} from "./app.js?v=1798647833";
+import { bindPrereqHandlers, renderGrind169PrereqBar } from "./prerequisite_engine.js?v=1798647833";
+import { runCodeSmart } from "./runtime_client.js?v=1798647833";
 
 let cachedGrind169 = null;
 
@@ -169,20 +169,17 @@ export function renderGrind169Module(root) {
     const refCode = refLang === "cpp" ? (item.cpp || "// No C++ reference snippet in archive for this item; check Python or doocs link.") : (item.python || "# SQL / specialized problem — check approach & link.");
 
     return `
-      <div class="card stack-md" id="g169-workbench" style="margin-bottom:18px; border-color:rgba(99,102,241,0.58);">
-        <div class="row-wrap" style="justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:10px; gap:8px;">
-          <div class="row-wrap" style="gap:6px;">
-            <button type="button" class="btn-secondary btn-sm" id="g169-close-wb">← All 169 Table</button>
-            <span class="badge">#${item.order} / 169</span>
-            <span class="badge">Week ${item.week}</span>
-            <span class="badge">LC ${item.id}</span>
+      <div class="card stack-md" id="g169-workbench" style="margin-bottom:18px;">
+        <div class="row-wrap" style="justify-content:space-between; border-bottom:1px solid var(--border); padding-bottom:12px; gap:10px;">
+          <div class="row-wrap" style="gap:8px;">
+            <button type="button" class="btn-secondary btn-sm" id="g169-close-wb">← All 169</button>
+            <span class="muted" style="font-size:0.82rem;">#${item.order} · W${item.week} · LC ${item.id} · ${item.duration}m</span>
             <span class="badge ${diffBadgeClass(item.difficulty)}">${escapeHtml(item.difficulty)}</span>
-            <span class="badge amber">⏱ ${item.duration}m target</span>
-            ${item.premium ? `<span class="badge red">🔒 Premium</span>` : ""}
+            ${item.premium ? `<span class="badge red">Premium</span>` : ""}
           </div>
           <div class="row-wrap" style="gap:6px;">
-            <span class="badge ${timerSecs <= 60 ? "red" : "amber"}" id="g169-clock">${fmtClock(timerSecs)}</span>
-            <button type="button" class="btn-sm ${timerRunning ? "btn-secondary" : "btn-primary"}" id="g169-timer-toggle">${timerRunning ? "⏸ Pause" : "▶ Start Timer"}</button>
+            <span class="badge ${timerSecs <= 60 ? "red" : ""}" id="g169-clock">${fmtClock(timerSecs)}</span>
+            <button type="button" class="btn-sm ${timerRunning ? "btn-secondary" : "btn-primary"}" id="g169-timer-toggle">${timerRunning ? "Pause" : "Start Timer"}</button>
             <button type="button" class="btn-secondary btn-sm" id="g169-timer-reset">↺</button>
           </div>
         </div>
@@ -369,55 +366,52 @@ export function renderGrind169Module(root) {
     const filtered = getFiltered();
     const activeItem = activeId !== null ? data.find((x) => x.id === activeId) : null;
 
-    root.innerHTML = `
-      <div class="hero-banner stack-sm" style="margin-bottom:16px; border-color:rgba(16,185,129,0.45);">
-        <div class="row-wrap" style="justify-content:space-between; align-items:flex-start; gap:10px;">
-          <div>
-            <span class="badge green">EXACT GRIND 75 FULL LIST • 26 WEEKS / 40 HRS • ALL 169 PROBLEMS IN ONE TAB</span>
-            <h2 style="margin:8px 0 4px;">Grind 169 Complete DSA Workbench (Statements + Exact Conditions + Runner)</h2>
-            <p class="muted" style="margin:0; font-size:0.86rem; max-width:860px;">
-              Synced verbatim to <a href="https://www.techinterviewhandbook.org/grind75/?weeks=26&hours=40" target="_blank" rel="noopener noreferrer">techinterviewhandbook.org/grind75/?weeks=26&amp;hours=40</a> — click any row to practice with full statement, examples, exact constraints/conditions, countdown timer, live Python/C++ runner, hints, reference solutions &amp; personal notes.
-            </p>
+    if (activeItem) {
+      root.innerHTML = renderWorkbench(activeItem);
+    } else {
+      root.innerHTML = `
+      <div class="row-wrap" style="justify-content:space-between; align-items:center; margin-bottom:18px; gap:12px;">
+        <div>
+          <div class="muted" style="font-size:0.84rem;">
+            <strong style="color:var(--text);">${totalSolved} / 169</strong> solved
+            &nbsp;·&nbsp; Easy ${easySolved}/41
+            &nbsp;·&nbsp; Medium ${medSolved}/102
+            &nbsp;·&nbsp; Hard ${hardSolved}/26
+            &nbsp;·&nbsp; ${hrsLeft}h left
+            &nbsp;·&nbsp; <a href="https://www.techinterviewhandbook.org/grind75/?weeks=26&hours=40" target="_blank" rel="noopener noreferrer">Official List ↗</a>
           </div>
-          <div class="row-wrap" style="gap:6px;">
-            <button type="button" class="btn-primary btn-sm" id="g169-next-unsolved">🎲 Next Unsolved</button>
-            <button type="button" class="btn-secondary btn-sm" id="g169-rand-med">🎲 Random Medium</button>
-          </div>
+          <div class="xp-bar-track" style="margin-top:8px; max-width:460px; height:4px;"><div class="xp-bar-fill" style="width:${Math.max(1, Math.round((totalSolved / 169) * 100))}%;"></div></div>
         </div>
-
-        <div class="kpi-grid" style="margin-top:6px;">
-          <div class="kpi-card"><div class="kpi-label">Total Solved</div><div class="kpi-val">${totalSolved} / 169</div></div>
-          <div class="kpi-card"><div class="kpi-label">Easy</div><div class="kpi-val" style="color:var(--green);">${easySolved} / 41</div></div>
-          <div class="kpi-card"><div class="kpi-label">Medium</div><div class="kpi-val" style="color:var(--amber);">${medSolved} / 102</div></div>
-          <div class="kpi-card"><div class="kpi-label">Hard</div><div class="kpi-val" style="color:var(--rose);">${hardSolved} / 26</div></div>
-          <div class="kpi-card"><div class="kpi-label">Marked Review</div><div class="kpi-val">${revCnt}</div></div>
-          <div class="kpi-card"><div class="kpi-label">Est. Time Left</div><div class="kpi-val">${hrsLeft}h</div></div>
+        <div class="row-wrap" style="gap:8px;">
+          <button type="button" class="btn-primary btn-sm" id="g169-next-unsolved">Next Unsolved →</button>
+          <button type="button" class="btn-secondary btn-sm" id="g169-rand-med">Random Medium</button>
         </div>
-        <div class="xp-bar-track" style="margin-top:6px;"><div class="xp-bar-fill" style="width:${Math.max(2, Math.round((totalSolved / 169) * 100))}%;"></div></div>
       </div>
 
-      ${activeItem ? renderWorkbench(activeItem) : ""}
-
-      <div class="card stack-sm" style="margin-bottom:14px;">
-        <div class="row-wrap" style="justify-content:space-between; gap:8px;">
+      <div class="stack-sm" style="margin-bottom:16px;">
+        <div class="row-wrap" style="justify-content:space-between; gap:10px;">
+          <input type="text" id="g169-search" value="${escapeHtml(searchText)}" placeholder="Search #, title, topic, or constraint…" style="max-width:300px; padding:7px 12px;" />
           <div class="row-wrap" style="gap:5px;">
             ${["All", "Easy", "Medium", "Hard"].map((d) => `<button type="button" class="btn-sm ${diffFilter === d ? "btn-primary" : "btn-secondary"} g169-diff-btn" data-d="${d}">${d}</button>`).join("")}
             <span class="muted" style="margin:0 4px;">|</span>
-            ${[["All", "All"], ["todo", "Todo"], ["attempted", "Attempted"], ["solved", "Solved"], ["review", "Review"]].map(([k, lbl]) => `<button type="button" class="btn-sm ${statusFilter === k ? "btn-primary" : "btn-secondary"} g169-stf-btn" data-s="${k}">${lbl}</button>`).join("")}
+            <button type="button" class="btn-sm ${viewMode === "flat" ? "btn-primary" : "btn-secondary"} g169-vm" data-vm="flat">📋 All (${filtered.length})</button>
+            <button type="button" class="btn-sm ${viewMode === "week" ? "btn-primary" : "btn-secondary"} g169-vm" data-vm="week">📅 By Week</button>
+            <button type="button" class="btn-sm ${viewMode === "topic" ? "btn-primary" : "btn-secondary"} g169-vm" data-vm="topic">By Topic</button>
           </div>
-          <input type="text" id="g169-search" value="${escapeHtml(searchText)}" placeholder="Search #, title, topic, constraint..." style="max-width:250px; padding:6px 10px;" />
         </div>
 
-        <div class="row-wrap" style="justify-content:space-between; gap:8px;">
-          <div class="row-wrap" style="gap:8px;">
-            <select id="g169-topic" style="width:auto; padding:5px 8px; font-size:0.82rem;">
+        <details style="font-size:0.82rem;">
+          <summary style="cursor:pointer; color:var(--text-muted); padding:4px 0;">More filters (Status, Topic, Week, Sort, Premium)</summary>
+          <div class="row-wrap" style="gap:8px; margin-top:10px; padding:12px; border:1px solid var(--border); border-radius:10px; background:var(--bg-card);">
+            ${[["All", "All"], ["todo", "Todo"], ["attempted", "Attempted"], ["solved", "Solved"], ["review", "Review"]].map(([k, lbl]) => `<button type="button" class="btn-sm ${statusFilter === k ? "btn-primary" : "btn-secondary"} g169-stf-btn" data-s="${k}">${lbl}</button>`).join("")}
+            <select id="g169-topic" style="width:auto; padding:5px 8px; font-size:0.81rem;">
               ${topics.map((t) => `<option value="${escapeHtml(t)}" ${topicFilter === t ? "selected" : ""}>Topic: ${escapeHtml(t)}</option>`).join("")}
             </select>
-            <select id="g169-week" style="width:auto; padding:5px 8px; font-size:0.82rem;">
+            <select id="g169-week" style="width:auto; padding:5px 8px; font-size:0.81rem;">
               <option value="All" ${weekFilter === "All" ? "selected" : ""}>All Weeks (1–26)</option>
               ${weeks.map((w) => `<option value="${w}" ${weekFilter === String(w) ? "selected" : ""}>Week ${w}</option>`).join("")}
             </select>
-            <select id="g169-sort" style="width:auto; padding:5px 8px; font-size:0.82rem;">
+            <select id="g169-sort" style="width:auto; padding:5px 8px; font-size:0.81rem;">
               <option value="order" ${sortBy === "order" ? "selected" : ""}>Sort: Official Order (1–169)</option>
               <option value="id" ${sortBy === "id" ? "selected" : ""}>Sort: LeetCode #</option>
               <option value="diff" ${sortBy === "diff" ? "selected" : ""}>Sort: Difficulty</option>
@@ -429,16 +423,12 @@ export function renderGrind169Module(root) {
               <input type="checkbox" id="g169-hide-prem" ${hidePremium ? "checked" : ""} style="width:auto;" /> Hide Premium (12)
             </label>
           </div>
-          <div class="row-wrap" style="gap:5px;">
-            <button type="button" class="btn-sm ${viewMode === "flat" ? "btn-primary" : "btn-secondary"} g169-vm" data-vm="flat">📋 All (${filtered.length})</button>
-            <button type="button" class="btn-sm ${viewMode === "week" ? "btn-primary" : "btn-secondary"} g169-vm" data-vm="week">📅 By Week</button>
-            <button type="button" class="btn-sm ${viewMode === "topic" ? "btn-primary" : "btn-secondary"} g169-vm" data-vm="topic">🏷️ By Topic</button>
-          </div>
-        </div>
+        </details>
       </div>
 
       ${renderTableHtml(filtered)}
     `;
+    }
 
     // Global & filter bindings
     root.querySelector("#g169-next-unsolved")?.addEventListener("click", () => {
