@@ -1,4 +1,4 @@
-import { escapeHtml, showToast, switchTab } from "./app.js?v=1798644400";
+import { escapeHtml, showToast, switchTab } from "./app.js?v=1798644736";
 import {
   clearAllGeminiKeys,
   getBackupGeminiKey,
@@ -7,7 +7,7 @@ import {
   sanitizeApiKey,
   setGeminiKeyConfig,
   testGeminiKeyLive,
-} from "./runtime_client.js?v=1798644400";
+} from "./runtime_client.js?v=1798644736";
 
 const AI_FEATURES = [
   {
