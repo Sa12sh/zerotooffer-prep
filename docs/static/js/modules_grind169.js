@@ -5,8 +5,8 @@ import {
   registerTabCleanup,
   saveProgress,
   showToast,
-} from "./app.js?v=1798644367";
-import { runCodeSmart } from "./runtime_client.js?v=1798644367";
+} from "./app.js?v=1798644400";
+import { runCodeSmart } from "./runtime_client.js?v=1798644400";
 
 let cachedGrind169 = null;
 

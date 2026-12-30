@@ -4,13 +4,13 @@ import {
   APTITUDE_QUIZ,
   REASONING_LESSONS,
   REASONING_QUIZ,
-} from "../data/aptitude_reasoning.js?v=1798644367";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798644367";
-import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798644367";
-import { bindConfidenceBar, formatPriorityMissBanner, mountEmbeddedGuidedLessons, renderConfidenceBarHtml } from "./applied_learning.js?v=1798644367";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798644367";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798644367";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798644367";
+} from "../data/aptitude_reasoning.js?v=1798644400";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798644400";
+import { APP_STATE, escapeHtml, isLessonDone, registerTabCleanup, saveProgress, showToast, toggleLessonDone } from "./app.js?v=1798644400";
+import { bindConfidenceBar, formatPriorityMissBanner, mountEmbeddedGuidedLessons, renderConfidenceBarHtml } from "./applied_learning.js?v=1798644400";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798644400";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798644400";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798644400";
 
 function renderQuizEngine(container, quizList, quizKey, title, timedSeconds = 0) {
   let idx = 0;
