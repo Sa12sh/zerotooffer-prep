@@ -24,6 +24,7 @@ import {
 import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js";
 import { mountFullPapersVault } from "./full_papers_engine.js";
 import { mountCapgeminiEnglishToday } from "./modules_capgemini_today.js";
+import { mountRealCommExamSimulator } from "./modules_comm_real_exam.js";
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { runCodeSmart } from "./runtime_client.js";
@@ -1552,6 +1553,7 @@ export function renderCapgeminiModule(root) {
     root.innerHTML = `
       <div class="subtabs">
         <button class="subtab ${subtab === "start" ? "active" : ""}" data-st="start">🔥 0. Blueprint + Concepts</button>
+        <button class="subtab ${subtab === "real_sim" ? "active" : ""}" data-st="real_sim">🛡️ Real Exam Sim (Locked + SVAR)</button>
         <button class="subtab ${subtab === "today_eng" ? "active" : ""}" data-st="today_eng">⚡ TODAY: Rules, Vocab &amp; 40Q Drill</button>
         <button class="subtab ${subtab === "s1" ? "active" : ""}" data-st="s1">1. English Comm (6-Sec • 3×28Q)</button>
         <button class="subtab ${subtab === "pyq10" ? "active" : ""}" data-st="pyq10">📜 10-Yr Papers (26) + GitHub PDFs</button>
@@ -1585,8 +1587,9 @@ export function renderCapgeminiModule(root) {
               <p class="muted" style="margin:0; font-size:0.86rem; max-width:860px;">${escapeHtml(CAPGEMINI_COMM_PATTERN.authenticityNote)}</p>
             </div>
             <div class="row-wrap">
-              <button type="button" class="btn-primary" id="cg-hero-today-go">⚡ TODAY: Rules, Exceptions &amp; Full Vocab →</button>
-              <button type="button" class="btn-secondary" id="cg-hero-comm-go">💬 Open 6-Section Comm Simulator →</button>
+              <button type="button" class="btn-primary" id="cg-hero-realsim-go">🛡️ Real Proctored Sim (Locked + SVAR) →</button>
+              <button type="button" class="btn-secondary" id="cg-hero-today-go">⚡ Rules, Exceptions &amp; Full Vocab →</button>
+              <button type="button" class="btn-secondary" id="cg-hero-comm-go">💬 Practice Sets A/B/C →</button>
               <button type="button" class="btn-secondary" id="cg-jump-pyq10">📜 26 Past Papers &amp; GitHub PDFs →</button>
             </div>
           </div>
@@ -1631,6 +1634,10 @@ export function renderCapgeminiModule(root) {
         <div id="cg-zero-concepts-slot"></div>
       `;
 
+      body.querySelector("#cg-hero-realsim-go")?.addEventListener("click", () => {
+        subtab = "real_sim";
+        draw();
+      });
       body.querySelector("#cg-hero-today-go")?.addEventListener("click", () => {
         subtab = "today_eng";
         draw();
@@ -1708,6 +1715,13 @@ export function renderCapgeminiModule(root) {
           subtab = btn.dataset.st;
           draw();
         });
+      });
+    } else if (subtab === "real_sim") {
+      mountRealCommExamSimulator(body, {
+        onBackToPractice: () => {
+          subtab = "s1";
+          draw();
+        },
       });
     } else if (subtab === "today_eng") {
       mountCapgeminiEnglishToday(body, {

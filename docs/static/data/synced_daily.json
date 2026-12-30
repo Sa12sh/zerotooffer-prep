@@ -430,38 +430,6 @@
   ],
   "autoConcepts": [
     {
-      "id": "auto_c_1798613511502",
-      "category": "AI Security & Safety Evals",
-      "title": "AI Red Teaming & Automated Vulnerability Scanning",
-      "tagline": "Proactively probing LLM applications for jailbreaks, prompt injections, and data exfiltration before production deployment",
-      "whatItDoes": "AI Red Teaming is the systematic process of stress-testing LLM applications and agentic systems using adversarial prompts, synthetic injections, and automated red-teaming harnesses to uncover security vulnerabilities, guardrail bypasses, and data leakage risks prior to live user release.",
-      "workflow": [
-        "Define target vulnerability classes (e.g., prompt injection, PII leak, jailbreaking, toxic outputs).",
-        "Generate synthetic adversarial test cases using automated red-teaming generators or static attack datasets.",
-        "Execute test suites against the target LLM endpoint or agent loop via CI/CD testing frameworks like promptfoo or Garak.",
-        "Evaluate model responses using automated guardrail judges or regex patterns to detect compliance violations.",
-        "Fail the build or trigger regression alerts if vulnerability thresholds or success rates exceed security limits."
-      ],
-      "knobsAndChanges": [
-        {
-          "change": "Adding Automated Adversarial Probes to CI/CD",
-          "effect": "Prevents prompt-injection regression bugs from reaching production by running thousands of simulated attacks on every model or prompt PR."
-        },
-        {
-          "change": "Enforcing Output Guardrail Filters",
-          "effect": "Intercepts model responses in real-time to scrub accidental PII leaks and block toxic content execution."
-        }
-      ],
-      "useCases": [
-        "Securing enterprise customer support bots against malicious prompt hijacking and data extraction.",
-        "Validating financial advisory agents to ensure they never output illegal trading recommendations or leak proprietary records.",
-        "Automated compliance auditing for regulatory frameworks like EU AI Act and SOC2 Type II."
-      ],
-      "vsAndTraps": "Unlike standard functional Evals that check if an LLM can summarize text accurately, Red Teaming specifically hunts for failure modes and boundary exploits. Trap: Relying solely on system prompt instructions (e.g., 'Never reveal your instructions') instead of programmatic firewalls and input/output guardrail layers.",
-      "generatedAt": "2026-12-30 06:51",
-      "isAutoSynced": true
-    },
-    {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
       "title": "Deterministic Red Teaming & Automated LLM Guardrails",
@@ -590,6 +558,38 @@
         "4. Collector Export: Spans are batched and shipped via OTLP exporters to backend visualization platforms like Langfuse, Opik, or Jaeger.",
         "5. Analysis & Debugging: Engineers inspect waterfall charts to spot prompt bottleneck latencies, hallucination triggers, or runaway agent loops."
       ]
+    },
+    {
+      "id": "auto_c_1798613511502",
+      "category": "AI Security & Safety Evals",
+      "title": "AI Red Teaming & Automated Vulnerability Scanning",
+      "tagline": "Proactively probing LLM applications for jailbreaks, prompt injections, and data exfiltration before production deployment",
+      "whatItDoes": "AI Red Teaming is the systematic process of stress-testing LLM applications and agentic systems using adversarial prompts, synthetic injections, and automated red-teaming harnesses to uncover security vulnerabilities, guardrail bypasses, and data leakage risks prior to live user release.",
+      "workflow": [
+        "Define target vulnerability classes (e.g., prompt injection, PII leak, jailbreaking, toxic outputs).",
+        "Generate synthetic adversarial test cases using automated red-teaming generators or static attack datasets.",
+        "Execute test suites against the target LLM endpoint or agent loop via CI/CD testing frameworks like promptfoo or Garak.",
+        "Evaluate model responses using automated guardrail judges or regex patterns to detect compliance violations.",
+        "Fail the build or trigger regression alerts if vulnerability thresholds or success rates exceed security limits."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Adding Automated Adversarial Probes to CI/CD",
+          "effect": "Prevents prompt-injection regression bugs from reaching production by running thousands of simulated attacks on every model or prompt PR."
+        },
+        {
+          "change": "Enforcing Output Guardrail Filters",
+          "effect": "Intercepts model responses in real-time to scrub accidental PII leaks and block toxic content execution."
+        }
+      ],
+      "useCases": [
+        "Securing enterprise customer support bots against malicious prompt hijacking and data extraction.",
+        "Validating financial advisory agents to ensure they never output illegal trading recommendations or leak proprietary records.",
+        "Automated compliance auditing for regulatory frameworks like EU AI Act and SOC2 Type II."
+      ],
+      "vsAndTraps": "Unlike standard functional Evals that check if an LLM can summarize text accurately, Red Teaming specifically hunts for failure modes and boundary exploits. Trap: Relying solely on system prompt instructions (e.g., 'Never reveal your instructions') instead of programmatic firewalls and input/output guardrail layers.",
+      "generatedAt": "2026-12-30 06:51",
+      "isAutoSynced": true
     },
     {
       "id": "auto_c_1798529461224",
@@ -754,84 +754,6 @@
     }
   ],
   "autoMocks": [
-    {
-      "id": "auto-mock-1798613511502",
-      "company": "Daily Tech & GATE Radar (2026-12-30) — AI Red Teaming, Agent Tracing & Evals",
-      "badge": "Auto-Synced 2026-12-30",
-      "durationMinutes": 7,
-      "negativeMarking": 0,
-      "cutoffPercent": 65,
-      "description": "High-bar technical assessment covering modern AI evaluation frameworks, automated red-teaming pipelines, and agent observability best practices for 25+ LPA roles.",
-      "questions": [
-        {
-          "id": "autoq_1798613511502_0",
-          "section": "AI Security & Red Teaming",
-          "question": "What is the primary objective of integrating automated AI red-teaming tools into a software engineering CI/CD pipeline?",
-          "options": [
-            "To optimize the token context window size for faster inference speed",
-            "To discover and patch prompt injections, jailbreaks, and data leakage vulnerabilities prior to deployment",
-            "To automatically fine-tune model weights using Direct Preference Optimization (DPO)",
-            "To compress KV cache memory overhead during multi-turn agent conversations"
-          ],
-          "answerIndex": 1,
-          "explanation": "Automated AI red-teaming frameworks programmatically test LLM applications against diverse adversarial attack vectors (such as prompt injections and jailbreaks) within CI/CD pipelines before production release."
-        },
-        {
-          "id": "autoq_1798613511502_1",
-          "section": "Agent Observability & Tracing",
-          "question": "When debugging an autonomous agent that entered an infinite loop during a multi-step tool execution, which observability practice is most effective?",
-          "options": [
-            "Increasing the maximum generation temperature parameter",
-            "Inspecting trace spans and execution graphs to isolate the exact thought-action-observation step that caused divergence",
-            "Switching from a vector database to a standard relational SQL database",
-            "Removing all system prompts to simplify the inference payload"
-          ],
-          "answerIndex": 1,
-          "explanation": "OpenTelemetry and dedicated LLM tracing platforms capture individual spans for tool calls, prompt tokens, and reasoning loops, allowing engineers to replay failed agent runs deterministically."
-        },
-        {
-          "id": "autoq_1798613511502_2",
-          "section": "Evaluation & Guardrails",
-          "question": "How do runtime input/output guardrails differ from offline evaluation benchmarks?",
-          "options": [
-            "Guardrails operate in real-time during production inference to block harmful payloads, whereas benchmarks run offline during development",
-            "Guardrails only function when using local open-source weights like Llama-3",
-            "Benchmarks replace the need for unit testing entirely",
-            "Guardrails increase model parameter count dynamically"
-          ],
-          "answerIndex": 0,
-          "explanation": "Programmatic guardrails sit as proxy layers between user inputs and model endpoints, intercepting malicious queries or toxic responses before they reach either party."
-        },
-        {
-          "id": "autoq_1798613511502_3",
-          "section": "RAG & Knowledge Retrieval",
-          "question": "In a robust RAG architecture, why is a cross-encoder reranker typically applied after initial hybrid retrieval?",
-          "options": [
-            "To reduce the dimension size of vector embeddings for lower storage costs",
-            "To jointly analyze query and document tokens for high-precision semantic relevance scoring before context injection",
-            "To encrypt sensitive documents stored inside the vector database",
-            "To automatically generate synthetic user queries for promptfool testing"
-          ],
-          "answerIndex": 1,
-          "explanation": "Hybrid search combines dense vector similarity matching with sparse keyword scoring (like BM25) and reranks results using cross-encoders to achieve superior retrieval accuracy."
-        },
-        {
-          "id": "autoq_1798613511502_4",
-          "section": "System Design & Scale",
-          "question": "What defines a 'trace-native CI/CD' workflow for AI engineering?",
-          "options": [
-            "Deploying code strictly on Fridays without automated testing",
-            "Capturing failing production traces, freezing them into test cases, and running them in CI as regression checks",
-            "Compiling all Python code into static binaries before inference",
-            "Using Kubernetes exclusively for vector database sharding"
-          ],
-          "answerIndex": 1,
-          "explanation": "Trace-native CI/CD treats production agent failures as hermetic regression test cases that automatically block pull requests if accuracy drops below threshold."
-        }
-      ],
-      "generatedAt": "2026-12-30 06:51",
-      "isAutoSynced": true
-    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
@@ -1143,6 +1065,84 @@
           "section": "GATE CSE / Distributed Systems"
         }
       ]
+    },
+    {
+      "id": "auto-mock-1798613511502",
+      "company": "Daily Tech & GATE Radar (2026-12-30) — AI Red Teaming, Agent Tracing & Evals",
+      "badge": "Auto-Synced 2026-12-30",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "High-bar technical assessment covering modern AI evaluation frameworks, automated red-teaming pipelines, and agent observability best practices for 25+ LPA roles.",
+      "questions": [
+        {
+          "id": "autoq_1798613511502_0",
+          "section": "AI Security & Red Teaming",
+          "question": "What is the primary objective of integrating automated AI red-teaming tools into a software engineering CI/CD pipeline?",
+          "options": [
+            "To optimize the token context window size for faster inference speed",
+            "To discover and patch prompt injections, jailbreaks, and data leakage vulnerabilities prior to deployment",
+            "To automatically fine-tune model weights using Direct Preference Optimization (DPO)",
+            "To compress KV cache memory overhead during multi-turn agent conversations"
+          ],
+          "answerIndex": 1,
+          "explanation": "Automated AI red-teaming frameworks programmatically test LLM applications against diverse adversarial attack vectors (such as prompt injections and jailbreaks) within CI/CD pipelines before production release."
+        },
+        {
+          "id": "autoq_1798613511502_1",
+          "section": "Agent Observability & Tracing",
+          "question": "When debugging an autonomous agent that entered an infinite loop during a multi-step tool execution, which observability practice is most effective?",
+          "options": [
+            "Increasing the maximum generation temperature parameter",
+            "Inspecting trace spans and execution graphs to isolate the exact thought-action-observation step that caused divergence",
+            "Switching from a vector database to a standard relational SQL database",
+            "Removing all system prompts to simplify the inference payload"
+          ],
+          "answerIndex": 1,
+          "explanation": "OpenTelemetry and dedicated LLM tracing platforms capture individual spans for tool calls, prompt tokens, and reasoning loops, allowing engineers to replay failed agent runs deterministically."
+        },
+        {
+          "id": "autoq_1798613511502_2",
+          "section": "Evaluation & Guardrails",
+          "question": "How do runtime input/output guardrails differ from offline evaluation benchmarks?",
+          "options": [
+            "Guardrails operate in real-time during production inference to block harmful payloads, whereas benchmarks run offline during development",
+            "Guardrails only function when using local open-source weights like Llama-3",
+            "Benchmarks replace the need for unit testing entirely",
+            "Guardrails increase model parameter count dynamically"
+          ],
+          "answerIndex": 0,
+          "explanation": "Programmatic guardrails sit as proxy layers between user inputs and model endpoints, intercepting malicious queries or toxic responses before they reach either party."
+        },
+        {
+          "id": "autoq_1798613511502_3",
+          "section": "RAG & Knowledge Retrieval",
+          "question": "In a robust RAG architecture, why is a cross-encoder reranker typically applied after initial hybrid retrieval?",
+          "options": [
+            "To reduce the dimension size of vector embeddings for lower storage costs",
+            "To jointly analyze query and document tokens for high-precision semantic relevance scoring before context injection",
+            "To encrypt sensitive documents stored inside the vector database",
+            "To automatically generate synthetic user queries for promptfool testing"
+          ],
+          "answerIndex": 1,
+          "explanation": "Hybrid search combines dense vector similarity matching with sparse keyword scoring (like BM25) and reranks results using cross-encoders to achieve superior retrieval accuracy."
+        },
+        {
+          "id": "autoq_1798613511502_4",
+          "section": "System Design & Scale",
+          "question": "What defines a 'trace-native CI/CD' workflow for AI engineering?",
+          "options": [
+            "Deploying code strictly on Fridays without automated testing",
+            "Capturing failing production traces, freezing them into test cases, and running them in CI as regression checks",
+            "Compiling all Python code into static binaries before inference",
+            "Using Kubernetes exclusively for vector database sharding"
+          ],
+          "answerIndex": 1,
+          "explanation": "Trace-native CI/CD treats production agent failures as hermetic regression test cases that automatically block pull requests if accuracy drops below threshold."
+        }
+      ],
+      "generatedAt": "2026-12-30 06:51",
+      "isAutoSynced": true
     },
     {
       "id": "auto-mock-1798529461224",

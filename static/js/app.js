@@ -627,8 +627,8 @@ function renderDashboard(root) {
           </div>
 
           <div class="row-wrap" style="margin-bottom:18px;">
-            <button type="button" class="btn-primary btn-shine" id="dash-jump-cg-today">${VEC.bolt} <span>⚡ Capgemini English Today: Rules + Vocab</span></button>
-            <button type="button" class="btn-secondary" id="dash-jump-cg-comm">${VEC.gem} <span>💬 Capgemini 6-Sec Comm (28Q)</span></button>
+            <button type="button" class="btn-primary btn-shine" id="dash-jump-cg-real">${VEC.gem} <span>🛡️ Real Comm Exam Sim (Locked + SVAR)</span></button>
+            <button type="button" class="btn-secondary" id="dash-jump-cg-today">${VEC.bolt} <span>⚡ English Rules + Vocab</span></button>
             <button type="button" class="btn-secondary" id="dash-start-review-btn">${VEC.bolt} <span>🔁 Review Queue (${srsDue.dueTotal} Due)</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="daily">${VEC.bolt} <span>Daily Practice Rounds</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="capgemini">${VEC.gem} <span>Capgemini 10-Yr Prep</span></button>
@@ -922,12 +922,12 @@ function renderDashboard(root) {
     APP_STATE._dailySubtab = "review";
     switchTab("daily");
   });
-  root.querySelector("#dash-jump-cg-today")?.addEventListener("click", () => {
-    APP_STATE._cgSubtab = "today_eng";
+  root.querySelector("#dash-jump-cg-real")?.addEventListener("click", () => {
+    APP_STATE._cgSubtab = "real_sim";
     switchTab("capgemini");
   });
-  root.querySelector("#dash-jump-cg-comm")?.addEventListener("click", () => {
-    APP_STATE._cgSubtab = "s1";
+  root.querySelector("#dash-jump-cg-today")?.addEventListener("click", () => {
+    APP_STATE._cgSubtab = "today_eng";
     switchTab("capgemini");
   });
   root.querySelector("#dash-reco-btn")?.addEventListener("click", () => {
@@ -1204,6 +1204,7 @@ function getCommandPaletteItems() {
     tab: "papers",
   }));
   const cg6Items = [
+    { kind: "Proctored Real Exam", icon: VEC.gem, title: "Real Capgemini & Versant/SVAR Exam Simulator (Locked • Audio Once • Mic)", sub: "Section-locked 28Q/60m + Read Aloud, Repeat Sentence, Jumbled, Story Retelling, Extempore", tab: "capgemini", cgSubtab: "real_sim" },
     { kind: "Exam-Day Cram • Rules", icon: VEC.bolt, title: "English Rules: WHEN / WHERE / WHY & Exceptions (has/have/had + 23 Rules)", sub: "HAS/HAVE/HAD 11 exceptions, SVA, prepositions, tenses, conditionals, subjunctive, redundancy", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "rules" },
     { kind: "Exam-Day Cram • Vocab", icon: VEC.book, title: "Complete English Vocabulary Vault (121 Words + 25 Confusables + 42 Preps)", sub: "Synonyms, antonyms, fixed prepositions, zero-prep traps, 30 idioms, 25 one-word subs, 12 roots", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "vocab" },
     { kind: "Exam-Day Cram • Drill", icon: VEC.trophy, title: "Capgemini English Today Rapid-Fire Practice (40 MCQs + 20s Speed Timer)", sub: "All 4 options explained + redo missed questions only", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "drill" },

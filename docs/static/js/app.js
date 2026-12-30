@@ -1,34 +1,34 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798628360";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798628360";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798628360";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798628360";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798628360";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798628360";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798628360";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798628360";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798628360";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798628360";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798628360";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798628360";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798628360";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798628360";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798628360";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798628360";
-import { renderFullPapersModule } from "./full_papers_engine.js?v=1798628360";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798628360";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798628360";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798628360";
-import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798628360";
-import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798628360";
-import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798628360";
-import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798628360";
-import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798628360";
-import { mountFoundationQuickCard } from "./applied_learning.js?v=1798628360";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798628360";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798628360";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798628360";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798628360";
-import { renderApiKeysModule } from "./modules_api_keys.js?v=1798628360";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798641521";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798641521";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798641521";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798641521";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798641521";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798641521";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798641521";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798641521";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798641521";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798641521";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798641521";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798641521";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798641521";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798641521";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798641521";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798641521";
+import { renderFullPapersModule } from "./full_papers_engine.js?v=1798641521";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798641521";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798641521";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798641521";
+import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798641521";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798641521";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798641521";
+import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798641521";
+import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798641521";
+import { mountFoundationQuickCard } from "./applied_learning.js?v=1798641521";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798641521";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798641521";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798641521";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798641521";
+import { renderApiKeysModule } from "./modules_api_keys.js?v=1798641521";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -36,7 +36,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798628360";
+} from "./runtime_client.js?v=1798641521";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
@@ -627,8 +627,8 @@ function renderDashboard(root) {
           </div>
 
           <div class="row-wrap" style="margin-bottom:18px;">
-            <button type="button" class="btn-primary btn-shine" id="dash-jump-cg-today">${VEC.bolt} <span>⚡ Capgemini English Today: Rules + Vocab</span></button>
-            <button type="button" class="btn-secondary" id="dash-jump-cg-comm">${VEC.gem} <span>💬 Capgemini 6-Sec Comm (28Q)</span></button>
+            <button type="button" class="btn-primary btn-shine" id="dash-jump-cg-real">${VEC.gem} <span>🛡️ Real Comm Exam Sim (Locked + SVAR)</span></button>
+            <button type="button" class="btn-secondary" id="dash-jump-cg-today">${VEC.bolt} <span>⚡ English Rules + Vocab</span></button>
             <button type="button" class="btn-secondary" id="dash-start-review-btn">${VEC.bolt} <span>🔁 Review Queue (${srsDue.dueTotal} Due)</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="daily">${VEC.bolt} <span>Daily Practice Rounds</span></button>
             <button type="button" class="btn-secondary quick-jump" data-jump="capgemini">${VEC.gem} <span>Capgemini 10-Yr Prep</span></button>
@@ -922,12 +922,12 @@ function renderDashboard(root) {
     APP_STATE._dailySubtab = "review";
     switchTab("daily");
   });
-  root.querySelector("#dash-jump-cg-today")?.addEventListener("click", () => {
-    APP_STATE._cgSubtab = "today_eng";
+  root.querySelector("#dash-jump-cg-real")?.addEventListener("click", () => {
+    APP_STATE._cgSubtab = "real_sim";
     switchTab("capgemini");
   });
-  root.querySelector("#dash-jump-cg-comm")?.addEventListener("click", () => {
-    APP_STATE._cgSubtab = "s1";
+  root.querySelector("#dash-jump-cg-today")?.addEventListener("click", () => {
+    APP_STATE._cgSubtab = "today_eng";
     switchTab("capgemini");
   });
   root.querySelector("#dash-reco-btn")?.addEventListener("click", () => {
@@ -1204,6 +1204,7 @@ function getCommandPaletteItems() {
     tab: "papers",
   }));
   const cg6Items = [
+    { kind: "Proctored Real Exam", icon: VEC.gem, title: "Real Capgemini & Versant/SVAR Exam Simulator (Locked • Audio Once • Mic)", sub: "Section-locked 28Q/60m + Read Aloud, Repeat Sentence, Jumbled, Story Retelling, Extempore", tab: "capgemini", cgSubtab: "real_sim" },
     { kind: "Exam-Day Cram • Rules", icon: VEC.bolt, title: "English Rules: WHEN / WHERE / WHY & Exceptions (has/have/had + 23 Rules)", sub: "HAS/HAVE/HAD 11 exceptions, SVA, prepositions, tenses, conditionals, subjunctive, redundancy", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "rules" },
     { kind: "Exam-Day Cram • Vocab", icon: VEC.book, title: "Complete English Vocabulary Vault (121 Words + 25 Confusables + 42 Preps)", sub: "Synonyms, antonyms, fixed prepositions, zero-prep traps, 30 idioms, 25 one-word subs, 12 roots", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "vocab" },
     { kind: "Exam-Day Cram • Drill", icon: VEC.trophy, title: "Capgemini English Today Rapid-Fire Practice (40 MCQs + 20s Speed Timer)", sub: "All 4 options explained + redo missed questions only", tab: "capgemini", cgSubtab: "today_eng", cgTodaySub: "drill" },

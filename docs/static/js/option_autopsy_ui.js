@@ -1,6 +1,6 @@
-import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798628360";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798628360";
-import { explainOptionsSmart } from "./runtime_client.js?v=1798628360";
+import { APP_STATE, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798641521";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798641521";
+import { explainOptionsSmart } from "./runtime_client.js?v=1798641521";
 
 export function todayIsoDate() {
   return new Date().toISOString().slice(0, 10);
