@@ -3506,3 +3506,168 @@ body.zen-mode .content-viewport {
     display: none !important;
   }
 }
+
+/* =====================================================================
+   DAILY TONGUE TWISTERS & PRONUNCIATION STUDIO
+   Calm editorial cards, generous spacing, clear 5-rep ladder
+   ===================================================================== */
+
+.tt-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.tt-pick-card {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.tt-pick-card:hover {
+  border-color: var(--border-strong);
+}
+
+.tt-pick-card.selected {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tt-pick-card.done {
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.tt-pick-text {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.tt-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr);
+  gap: 18px;
+  align-items: start;
+}
+
+@media (max-width: 980px) {
+  .tt-stage-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.tt-quote-display {
+  font-family: var(--font-display);
+  font-size: clamp(1.32rem, 2.2vw, 1.78rem);
+  font-weight: 700;
+  line-height: 1.42;
+  letter-spacing: -0.015em;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.tt-word {
+  display: inline-block;
+  padding: 1px 4px;
+  border-radius: 5px;
+  transition: background 0.15s ease;
+}
+
+.tt-word.ok {
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.tt-word.miss {
+  color: #f47285;
+  background: rgba(244, 63, 94, 0.14);
+  text-decoration: underline wavy rgba(244, 63, 94, 0.65);
+  text-underline-offset: 4px;
+}
+
+body.theme-light .tt-word.ok {
+  color: #047857;
+  background: rgba(16, 185, 129, 0.14);
+}
+
+body.theme-light .tt-word.miss {
+  color: #be123c;
+  background: rgba(244, 63, 94, 0.12);
+}
+
+.tt-rep-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+@media (max-width: 600px) {
+  .tt-rep-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tt-rep-slot {
+  padding: 10px 8px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-soft);
+  text-align: center;
+}
+
+.tt-rep-slot.current {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.tt-rep-slot.done {
+  border-color: rgba(16, 185, 129, 0.4);
+  background: rgba(16, 185, 129, 0.1);
+}
+
+.tt-rep-num {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.tt-rep-slot.done .tt-rep-num {
+  color: #34d399;
+}
+
+body.theme-light .tt-rep-slot.done .tt-rep-num {
+  color: #047857;
+}
+
+.tt-rep-title {
+  font-size: 0.74rem;
+  font-weight: 600;
+  margin-top: 2px;
+  color: var(--text);
+}
+
+.tt-mic-box {
+  padding: 14px;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+}
+
+.tt-rec-active {
+  background: #e05268 !important;
+  border-color: transparent !important;
+  color: #fff !important;
+}

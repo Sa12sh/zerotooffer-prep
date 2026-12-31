@@ -1,35 +1,35 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798716053";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798716053";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798716053";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798716053";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798716053";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798716053";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798716053";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798716053";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798716053";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798716053";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798716053";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798716053";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798716053";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798716053";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798716053";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798716053";
-import { renderFullPapersModule } from "./full_papers_engine.js?v=1798716053";
-import { renderGrind169Module } from "./modules_grind169.js?v=1798716053";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798716053";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798716053";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798716053";
-import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798716053";
-import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798716053";
-import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798716053";
-import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798716053";
-import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798716053";
-import { mountFoundationQuickCard } from "./applied_learning.js?v=1798716053";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798716053";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798716053";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798716053";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798716053";
-import { renderApiKeysModule } from "./modules_api_keys.js?v=1798716053";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798740509";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798740509";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798740509";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798740509";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798740509";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798740509";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798740509";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798740509";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798740509";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798740509";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798740509";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798740509";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798740509";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798740509";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798740509";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798740509";
+import { renderFullPapersModule } from "./full_papers_engine.js?v=1798740509";
+import { renderGrind169Module } from "./modules_grind169.js?v=1798740509";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798740509";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798740509";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798740509";
+import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798740509";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798740509";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798740509";
+import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798740509";
+import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798740509";
+import { mountFoundationQuickCard } from "./applied_learning.js?v=1798740509";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798740509";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798740509";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798740509";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798740509";
+import { renderApiKeysModule } from "./modules_api_keys.js?v=1798740509";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -37,7 +37,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798716053";
+} from "./runtime_client.js?v=1798740509";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
@@ -221,6 +221,7 @@ export const APP_STATE = {
     skippedGates: [],
     universalDone: [],
     customUniversalTopics: [],
+    tongueTwisters: { streak: 0, lastCompletedDate: "", daily: {}, bestAcc: {}, totalRepsEver: 0, accent: "en-US" },
   },
 };
 
@@ -318,8 +319,8 @@ const TAB_META = {
     subtitle: "Zero-background English rules, video-style fill-in-the-blanks with 4 near-option examples, 12 roots & 30 flashcards",
   },
   english: {
-    title: "English Mastery (Absolute Zero to Pro Fluency)",
-    subtitle: "Complete Parts of Speech, All 12 Tenses, Modals, Conditionals, Voice/Speech, Spoken Audio & 30 Level Quizzes",
+    title: "English Mastery (Zero to Pro) & Daily Tongue Twisters",
+    subtitle: "Parts of Speech, All 12 Tenses, Conditionals, Daily Tongue Twisters (5×/quote), Spoken Audio & 30 Quizzes",
   },
   coding: {
     title: "Coding From Absolute Zero + Live Lab",
@@ -1223,6 +1224,7 @@ function getCommandPaletteItems() {
     { kind: "Capgemini Round 1 (2 Prompts)", icon: VEC.gem, title: "6. Spoken Communication (100+ Word Mic Counter • Capgemini)", sub: "45s prep timer, mic recorder & 100-word speech counter", tab: "capgemini", cgSubtab: "s1", cgCommSec: "spoken" },
     { kind: "Capgemini GitHub PDFs", icon: VEC.doc, title: "Capgemini 10-Yr Past Papers & Direct GitHub PDFs (2016–2026)", sub: "Aptitude-Test.pdf, cg-pp.pdf, cap-gemini-pp.pdf, capgemini-1..5.md & 26 Vault Papers", tab: "capgemini", cgSubtab: "pyq10" },
     { kind: "DSA All-in-One", icon: VEC.code, title: "Grind 169 Complete DSA Workbench (All 169 Grind 75 Questions)", sub: "26 weeks / 40 hrs — Easy 41, Medium 102, Hard 26 w/ constraints, timer & live Python runner", tab: "grind169" },
+    { kind: "Pronunciation • 5×/day", icon: VEC.mic || VEC.bolt, title: "Daily Tongue Twisters & Pronunciation Studio (30 Quotes • 5 Reps/Day)", sub: "Fix V/W, S/SH, TH, R/L & consonant clusters w/ TTS speeds, auto-shadow & live mic scoring", tab: "english", englishSubtab: "twisters" },
   ];
   return [...modItems, ...cg6Items, ...universalItems, ...memoryItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
@@ -1274,6 +1276,7 @@ function setupCommandPalette() {
           if (picked.cgSubtab) APP_STATE._cgSubtab = picked.cgSubtab;
           if (picked.cgCommSec) APP_STATE._cgCommSec = picked.cgCommSec;
           if (picked.cgTodaySub) APP_STATE._cgTodaySub = picked.cgTodaySub;
+          if (picked.englishSubtab) APP_STATE._englishSubtab = picked.englishSubtab;
           switchTab(picked.tab);
         }
       });

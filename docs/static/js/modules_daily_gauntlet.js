@@ -4,19 +4,20 @@ import {
   DBMS_QUIZ,
   ML_FILL_BLANKS,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798716053";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798716053";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798716053";
-import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798716053";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798716053";
-import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798716053";
-import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798716053";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798716053";
-import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798716053";
-import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798716053";
-import { bindConfidenceBar, formatPriorityMissBanner, mountDueReviewQueue, mountFoundationQuickCard, renderConfidenceBarHtml } from "./applied_learning.js?v=1798716053";
-import { bindOptionAutopsyHandlers, getDueSrsStats, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798716053";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798716053";
+} from "../data/aiml_advmath_cs.js?v=1798740509";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798740509";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798740509";
+import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798740509";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798740509";
+import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798740509";
+import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798740509";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798740509";
+import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798740509";
+import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798740509";
+import { getTwisterDailyStats } from "./modules_tongue_twisters.js?v=1798740509";
+import { bindConfidenceBar, formatPriorityMissBanner, mountDueReviewQueue, mountFoundationQuickCard, renderConfidenceBarHtml } from "./applied_learning.js?v=1798740509";
+import { bindOptionAutopsyHandlers, getDueSrsStats, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798740509";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798740509";
 
 function sampleItems(arr, count) {
   return [...arr].sort(() => Math.random() - 0.5).slice(0, Math.min(count, arr.length));
@@ -203,6 +204,7 @@ export function renderDailyGauntletModule(root) {
       return;
     }
 
+    const twStats = getTwisterDailyStats(todayStr);
     body.innerHTML = `
       ${
         srsStats.dueTotal > 0
@@ -212,6 +214,10 @@ export function renderDailyGauntletModule(root) {
             </div>`
           : ""
       }
+      <div class="callout ${twStats.allDone ? "good" : ""}" style="margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div><strong>🗣️ Daily Tongue Twisters (Pronunciation):</strong> ${twStats.completedQuotes}/${twStats.totalDailyQuotes} quotes • ${twStats.dailyRepsDone}/${twStats.dailyRepsGoal} reps today${twStats.streak ? ` • 🔥 ${twStats.streak}d streak` : ""}</div>
+        <button type="button" class="btn-secondary btn-sm" id="dg-jump-twisters">${twStats.allDone ? "Practice Bonus Quotes →" : "Practice 5×/Quote →"}</button>
+      </div>
       <div class="card" style="margin-bottom:18px; border-color:rgba(99,102,241,0.5); background:linear-gradient(145deg, var(--bg-card), var(--bg-soft));">
         <div class="row-wrap" style="justify-content:space-between;">
           <div>
@@ -244,6 +250,10 @@ export function renderDailyGauntletModule(root) {
     body.querySelector("#dg-jump-review")?.addEventListener("click", () => {
       lobbyTab = "review";
       paintLobby();
+    });
+    body.querySelector("#dg-jump-twisters")?.addEventListener("click", () => {
+      APP_STATE._englishSubtab = "twisters";
+      switchTab("english");
     });
     body.querySelector("#start-full-gauntlet").addEventListener("click", () => startRound(ALL_ROUND_GAUNTLET));
     body.querySelectorAll(".start-dr-btn").forEach((b) => {

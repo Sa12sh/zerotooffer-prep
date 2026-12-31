@@ -12,6 +12,7 @@ import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, 
 import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js";
 import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js";
 import { mountStudyGuideDeck } from "./study_notes_ui.js";
+import { getTwisterDailyStats, mountTongueTwistersTrainer } from "./modules_tongue_twisters.js";
 
 function speakEnglish(text) {
   const clean = String(text || "").replace(/`+/g, "");
@@ -27,19 +28,22 @@ function speakEnglish(text) {
 }
 
 export function renderEnglishMasteryModule(root) {
-  let subtab = "path";
+  let subtab = APP_STATE._englishSubtab || "path";
+  APP_STATE._englishSubtab = null;
   let tenseFilter = "All";
   let quizLevel = "All";
 
   function draw() {
+    const twStats = getTwisterDailyStats();
     root.innerHTML = `
       <div class="subtabs">
-        <button type="button" class="subtab ${subtab === "path" ? "active" : ""}" data-st="path">📚 0. Complete Path (Basic → Pro)</button>
-        <button type="button" class="subtab ${subtab === "basics" ? "active" : ""}" data-st="basics">🔤 1. Basics (POS, Articles &amp; Prep)</button>
-        <button type="button" class="subtab ${subtab === "tenses" ? "active" : ""}" data-st="tenses">⏰ 2. All 12 Tenses &amp; Verbs</button>
-        <button type="button" class="subtab ${subtab === "grammar" ? "active" : ""}" data-st="grammar">⚖️ 3. Voice, Conditionals &amp; Traps</button>
-        <button type="button" class="subtab ${subtab === "spoken" ? "active" : ""}" data-st="spoken">🎙️ 4. Spoken, Phrasal Verbs &amp; Audio</button>
-        <button type="button" class="subtab ${subtab === "quiz" ? "active" : ""}" data-st="quiz">🧪 5. Level Quiz (${ENGLISH_MASTERY_QUIZ.length} Qs)</button>
+        <button type="button" class="subtab ${subtab === "path" ? "active" : ""}" data-st="path">📚 0. Complete Path</button>
+        <button type="button" class="subtab ${subtab === "basics" ? "active" : ""}" data-st="basics">🔤 1. Basics (POS &amp; Prep)</button>
+        <button type="button" class="subtab ${subtab === "tenses" ? "active" : ""}" data-st="tenses">⏰ 2. All 12 Tenses</button>
+        <button type="button" class="subtab ${subtab === "grammar" ? "active" : ""}" data-st="grammar">⚖️ 3. Voice &amp; Conditionals</button>
+        <button type="button" class="subtab ${subtab === "spoken" ? "active" : ""}" data-st="spoken">🎙️ 4. Spoken &amp; Phrasals</button>
+        <button type="button" class="subtab ${subtab === "twisters" ? "active" : ""}" data-st="twisters">🗣️ 5. Daily Tongue Twisters (${twStats.completedQuotes}/3)</button>
+        <button type="button" class="subtab ${subtab === "quiz" ? "active" : ""}" data-st="quiz">🧪 6. Level Quiz (${ENGLISH_MASTERY_QUIZ.length} Qs)</button>
       </div>
       <div id="en-body"></div>
     `;
@@ -66,8 +70,9 @@ export function renderEnglishMasteryModule(root) {
               </p>
             </div>
             <div class="row-wrap">
-              <button type="button" class="btn-primary" id="en-jump-quiz">🧪 Test Your Level (${ENGLISH_MASTERY_QUIZ.length} Qs) →</button>
-              <button type="button" class="btn-secondary" id="en-jump-notes">📌 Open My Short Notes →</button>
+              <button type="button" class="btn-primary" id="en-jump-twisters">🗣️ Daily Tongue Twisters (${twStats.dailyRepsDone}/${twStats.dailyRepsGoal} reps) →</button>
+              <button type="button" class="btn-secondary" id="en-jump-quiz">🧪 Test Your Level (${ENGLISH_MASTERY_QUIZ.length} Qs)</button>
+              <button type="button" class="btn-secondary" id="en-jump-notes">📌 Short Notes</button>
             </div>
           </div>
           <div class="grid-3" style="margin-top:14px;">
@@ -85,6 +90,10 @@ export function renderEnglishMasteryModule(root) {
         <div id="en-study-deck-slot"></div>
       `;
 
+      body.querySelector("#en-jump-twisters")?.addEventListener("click", () => {
+        subtab = "twisters";
+        draw();
+      });
       body.querySelector("#en-jump-quiz")?.addEventListener("click", () => {
         subtab = "quiz";
         draw();
@@ -394,6 +403,8 @@ export function renderEnglishMasteryModule(root) {
       body.querySelectorAll(".en-speak-btn").forEach((b) => {
         b.addEventListener("click", () => speakEnglish(b.dataset.say));
       });
+    } else if (subtab === "twisters") {
+      mountTongueTwistersTrainer(body);
     } else {
       const levels = ["All", ...new Set(ENGLISH_MASTERY_QUIZ.map((q) => q.level))];
       const filtered = ENGLISH_MASTERY_QUIZ.filter((q) => quizLevel === "All" || q.level === quizLevel);

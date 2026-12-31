@@ -221,6 +221,7 @@ export const APP_STATE = {
     skippedGates: [],
     universalDone: [],
     customUniversalTopics: [],
+    tongueTwisters: { streak: 0, lastCompletedDate: "", daily: {}, bestAcc: {}, totalRepsEver: 0, accent: "en-US" },
   },
 };
 
@@ -318,8 +319,8 @@ const TAB_META = {
     subtitle: "Zero-background English rules, video-style fill-in-the-blanks with 4 near-option examples, 12 roots & 30 flashcards",
   },
   english: {
-    title: "English Mastery (Absolute Zero to Pro Fluency)",
-    subtitle: "Complete Parts of Speech, All 12 Tenses, Modals, Conditionals, Voice/Speech, Spoken Audio & 30 Level Quizzes",
+    title: "English Mastery (Zero to Pro) & Daily Tongue Twisters",
+    subtitle: "Parts of Speech, All 12 Tenses, Conditionals, Daily Tongue Twisters (5×/quote), Spoken Audio & 30 Quizzes",
   },
   coding: {
     title: "Coding From Absolute Zero + Live Lab",
@@ -1223,6 +1224,7 @@ function getCommandPaletteItems() {
     { kind: "Capgemini Round 1 (2 Prompts)", icon: VEC.gem, title: "6. Spoken Communication (100+ Word Mic Counter • Capgemini)", sub: "45s prep timer, mic recorder & 100-word speech counter", tab: "capgemini", cgSubtab: "s1", cgCommSec: "spoken" },
     { kind: "Capgemini GitHub PDFs", icon: VEC.doc, title: "Capgemini 10-Yr Past Papers & Direct GitHub PDFs (2016–2026)", sub: "Aptitude-Test.pdf, cg-pp.pdf, cap-gemini-pp.pdf, capgemini-1..5.md & 26 Vault Papers", tab: "capgemini", cgSubtab: "pyq10" },
     { kind: "DSA All-in-One", icon: VEC.code, title: "Grind 169 Complete DSA Workbench (All 169 Grind 75 Questions)", sub: "26 weeks / 40 hrs — Easy 41, Medium 102, Hard 26 w/ constraints, timer & live Python runner", tab: "grind169" },
+    { kind: "Pronunciation • 5×/day", icon: VEC.mic || VEC.bolt, title: "Daily Tongue Twisters & Pronunciation Studio (30 Quotes • 5 Reps/Day)", sub: "Fix V/W, S/SH, TH, R/L & consonant clusters w/ TTS speeds, auto-shadow & live mic scoring", tab: "english", englishSubtab: "twisters" },
   ];
   return [...modItems, ...cg6Items, ...universalItems, ...memoryItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
@@ -1274,6 +1276,7 @@ function setupCommandPalette() {
           if (picked.cgSubtab) APP_STATE._cgSubtab = picked.cgSubtab;
           if (picked.cgCommSec) APP_STATE._cgCommSec = picked.cgCommSec;
           if (picked.cgTodaySub) APP_STATE._cgTodaySub = picked.cgTodaySub;
+          if (picked.englishSubtab) APP_STATE._englishSubtab = picked.englishSubtab;
           switchTab(picked.tab);
         }
       });

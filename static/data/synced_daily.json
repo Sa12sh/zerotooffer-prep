@@ -454,42 +454,6 @@
   ],
   "autoConcepts": [
     {
-      "id": "auto_c_1798716052784",
-      "category": "AI Infrastructure & Agent Observability",
-      "title": "Unified AI Gateways & OpenTelemetry-Driven Observability",
-      "tagline": "Centralizing model routing, semantic caching, and distributed tracing for fault-tolerant AI applications.",
-      "whatItDoes": "A Unified AI Gateway acts as an enterprise proxy layer sitting between client applications and heterogeneous LLM providers (OpenAI, Anthropic, self-hosted vLLM). It handles dynamic model routing, fallbacks, rate limiting, semantic caching, and automatic OpenTelemetry instrumentation to trace every token, prompt, and tool call across distributed agent workflows.",
-      "workflow": [
-        "Client application sends an inference or agent execution request to the Unified AI Gateway proxy endpoint.",
-        "The gateway inspects the request headers, applies semantic cache checks, and evaluates security guardrails or PII masking rules.",
-        "Based on latency, cost thresholds, or capability routing rules, the gateway forwards the request to the optimal downstream LLM provider.",
-        "OpenTelemetry spans capture token usage, latency distribution, tool execution logs, and intermediate reasoning steps.",
-        "Response streams back through the gateway, recording usage metrics and triggering automated regression evaluation loops if anomalies occur."
-      ],
-      "knobsAndChanges": [
-        {
-          "change": "Enabling Semantic Caching with embedding distance thresholds",
-          "effect": "Reduces API costs and cuts time-to-first-token by serving structurally similar queries directly from cache without hitting external LLM endpoints."
-        },
-        {
-          "change": "Configuring Fallback Routing Chains (Primary Provider -> Secondary Provider -> Local vLLM)",
-          "effect": "Ensures high availability and zero downtime during upstream provider outages or rate-limit saturation."
-        },
-        {
-          "change": "Adjusting OpenTelemetry Sampling Rates for Trace Spans",
-          "effect": "Balances storage overhead and telemetry fidelity in high-throughput production environments handling millions of agent requests daily."
-        }
-      ],
-      "useCases": [
-        "Enterprise cost optimization through intelligent multi-model routing and token pooling.",
-        "End-to-end debugging of multi-agent recursive loops using distributed trace graphs.",
-        "Enforcing strict data governance and PII redaction at the network edge before prompts leave corporate VPCs."
-      ],
-      "vsAndTraps": "Unlike traditional API gateways designed for stateless microservices, AI gateways must manage streaming token buffers, stateful multi-turn conversation contexts, and non-deterministic payload structures. A common trap is ignoring proxy latency overhead; an improperly configured gateway can add unacceptable milliseconds to every token generation step.",
-      "generatedAt": "2026-12-31 11:20",
-      "isAutoSynced": true
-    },
-    {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
       "title": "Deterministic Red Teaming & Automated LLM Guardrails",
@@ -618,6 +582,42 @@
         "4. Collector Export: Spans are batched and shipped via OTLP exporters to backend visualization platforms like Langfuse, Opik, or Jaeger.",
         "5. Analysis & Debugging: Engineers inspect waterfall charts to spot prompt bottleneck latencies, hallucination triggers, or runaway agent loops."
       ]
+    },
+    {
+      "id": "auto_c_1798716052784",
+      "category": "AI Infrastructure & Agent Observability",
+      "title": "Unified AI Gateways & OpenTelemetry-Driven Observability",
+      "tagline": "Centralizing model routing, semantic caching, and distributed tracing for fault-tolerant AI applications.",
+      "whatItDoes": "A Unified AI Gateway acts as an enterprise proxy layer sitting between client applications and heterogeneous LLM providers (OpenAI, Anthropic, self-hosted vLLM). It handles dynamic model routing, fallbacks, rate limiting, semantic caching, and automatic OpenTelemetry instrumentation to trace every token, prompt, and tool call across distributed agent workflows.",
+      "workflow": [
+        "Client application sends an inference or agent execution request to the Unified AI Gateway proxy endpoint.",
+        "The gateway inspects the request headers, applies semantic cache checks, and evaluates security guardrails or PII masking rules.",
+        "Based on latency, cost thresholds, or capability routing rules, the gateway forwards the request to the optimal downstream LLM provider.",
+        "OpenTelemetry spans capture token usage, latency distribution, tool execution logs, and intermediate reasoning steps.",
+        "Response streams back through the gateway, recording usage metrics and triggering automated regression evaluation loops if anomalies occur."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Enabling Semantic Caching with embedding distance thresholds",
+          "effect": "Reduces API costs and cuts time-to-first-token by serving structurally similar queries directly from cache without hitting external LLM endpoints."
+        },
+        {
+          "change": "Configuring Fallback Routing Chains (Primary Provider -> Secondary Provider -> Local vLLM)",
+          "effect": "Ensures high availability and zero downtime during upstream provider outages or rate-limit saturation."
+        },
+        {
+          "change": "Adjusting OpenTelemetry Sampling Rates for Trace Spans",
+          "effect": "Balances storage overhead and telemetry fidelity in high-throughput production environments handling millions of agent requests daily."
+        }
+      ],
+      "useCases": [
+        "Enterprise cost optimization through intelligent multi-model routing and token pooling.",
+        "End-to-end debugging of multi-agent recursive loops using distributed trace graphs.",
+        "Enforcing strict data governance and PII redaction at the network edge before prompts leave corporate VPCs."
+      ],
+      "vsAndTraps": "Unlike traditional API gateways designed for stateless microservices, AI gateways must manage streaming token buffers, stateful multi-turn conversation contexts, and non-deterministic payload structures. A common trap is ignoring proxy latency overhead; an improperly configured gateway can add unacceptable milliseconds to every token generation step.",
+      "generatedAt": "2026-12-31 11:20",
+      "isAutoSynced": true
     },
     {
       "id": "auto_c_1798613511502",
@@ -814,84 +814,6 @@
     }
   ],
   "autoMocks": [
-    {
-      "id": "auto-mock-1798716052784",
-      "company": "Daily Tech & GATE Radar (2026-12-31) — AI Gateways, Observability & Distributed Systems",
-      "badge": "Auto-Synced 2026-12-31",
-      "durationMinutes": 7,
-      "negativeMarking": 0,
-      "cutoffPercent": 65,
-      "description": "Daily technical assessment focusing on AI infrastructure, OpenTelemetry distributed tracing, LLM gateway patterns, and high-performance system design.",
-      "questions": [
-        {
-          "id": "autoq_1798716052784_0",
-          "section": "AI Infrastructure & Gateways",
-          "question": "What is the primary advantage of integrating a semantic cache into a Unified AI Gateway?",
-          "options": [
-            "It eliminates the need for any embedding models in the system architecture.",
-            "It intercepts semantically similar queries to serve cached responses, reducing latency and API costs.",
-            "It completely prevents prompt injection attacks without requiring guardrails.",
-            "It automatically fine-tunes open-source models using incoming prompt history."
-          ],
-          "answerIndex": 1,
-          "explanation": "Semantic caching uses vector embeddings of user prompts to check if a sufficiently similar query has been answered recently, bypassing costly LLM generation while maintaining response relevance."
-        },
-        {
-          "id": "autoq_1798716052784_1",
-          "section": "Observability & Distributed Tracing",
-          "question": "In OpenTelemetry instrumentation for AI agents, what does a 'Span' typically represent?",
-          "options": [
-            "The total memory capacity allocated to the vector database.",
-            "A single discrete unit of work or operation, such as an individual LLM prompt execution or tool call.",
-            "The time window between system reboots.",
-            "The maximum context window size supported by the model."
-          ],
-          "answerIndex": 1,
-          "explanation": "OpenTelemetry utilizes 'Spans' to represent individual timed operations (like an LLM call or tool execution) and 'Traces' to stitch these spans together into a complete directed acyclic graph of a request lifecycle."
-        },
-        {
-          "id": "autoq_1798716052784_2",
-          "section": "System Design & Reliability",
-          "question": "When designing high-throughput LLM proxy gateways, what is the role of a circuit breaker pattern?",
-          "options": [
-            "To physically disconnect servers during power surges.",
-            "To temporarily stop routing traffic to an failing or overloaded LLM provider and immediately trigger fallback routes or cached responses.",
-            "To regulate the electrical current supplied to GPU clusters.",
-            "To encrypt all payload data using quantum-resistant algorithms."
-          ],
-          "answerIndex": 1,
-          "explanation": "Circuit breakers prevent cascading failures by failing fast when a downstream dependency (such as an external LLM API) is experiencing high error rates or latency timeouts."
-        },
-        {
-          "id": "autoq_1798716052784_3",
-          "section": "GATE CSE / Distributed Algorithms",
-          "question": "Which distributed systems technique is most effective for evenly distributing cached prompt embeddings across a dynamic cluster of gateway cache nodes?",
-          "options": [
-            "Round-robin load balancing without key persistence",
-            "Consistent Hashing with virtual nodes",
-            "Centralized single-database lookup tables",
-            "Sequential block allocation"
-          ],
-          "answerIndex": 1,
-          "explanation": "Consistent hashing minimizes key remapping when nodes are added or removed, making it ideal for distributed caching and stateful routing layers in AI platforms."
-        },
-        {
-          "id": "autoq_1798716052784_4",
-          "section": "AI Security & Governance",
-          "question": "Why is edge-based PII (Personally Identifiable Information) redaction critical in a Unified AI Gateway architecture?",
-          "options": [
-            "It speeds up GPU matrix multiplication operations.",
-            "It ensures sensitive user data is masked before external LLM API calls transmit data outside corporate perimeters.",
-            "It increases the token context window size.",
-            "It replaces the need for vector databases."
-          ],
-          "answerIndex": 1,
-          "explanation": "PII redaction must occur at the gateway layer before the prompt is transmitted to third-party LLM providers to ensure compliance with data privacy regulations like GDPR and HIPAA."
-        }
-      ],
-      "generatedAt": "2026-12-31 11:20",
-      "isAutoSynced": true
-    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
@@ -1203,6 +1125,84 @@
           "section": "GATE CSE / Distributed Systems"
         }
       ]
+    },
+    {
+      "id": "auto-mock-1798716052784",
+      "company": "Daily Tech & GATE Radar (2026-12-31) — AI Gateways, Observability & Distributed Systems",
+      "badge": "Auto-Synced 2026-12-31",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "Daily technical assessment focusing on AI infrastructure, OpenTelemetry distributed tracing, LLM gateway patterns, and high-performance system design.",
+      "questions": [
+        {
+          "id": "autoq_1798716052784_0",
+          "section": "AI Infrastructure & Gateways",
+          "question": "What is the primary advantage of integrating a semantic cache into a Unified AI Gateway?",
+          "options": [
+            "It eliminates the need for any embedding models in the system architecture.",
+            "It intercepts semantically similar queries to serve cached responses, reducing latency and API costs.",
+            "It completely prevents prompt injection attacks without requiring guardrails.",
+            "It automatically fine-tunes open-source models using incoming prompt history."
+          ],
+          "answerIndex": 1,
+          "explanation": "Semantic caching uses vector embeddings of user prompts to check if a sufficiently similar query has been answered recently, bypassing costly LLM generation while maintaining response relevance."
+        },
+        {
+          "id": "autoq_1798716052784_1",
+          "section": "Observability & Distributed Tracing",
+          "question": "In OpenTelemetry instrumentation for AI agents, what does a 'Span' typically represent?",
+          "options": [
+            "The total memory capacity allocated to the vector database.",
+            "A single discrete unit of work or operation, such as an individual LLM prompt execution or tool call.",
+            "The time window between system reboots.",
+            "The maximum context window size supported by the model."
+          ],
+          "answerIndex": 1,
+          "explanation": "OpenTelemetry utilizes 'Spans' to represent individual timed operations (like an LLM call or tool execution) and 'Traces' to stitch these spans together into a complete directed acyclic graph of a request lifecycle."
+        },
+        {
+          "id": "autoq_1798716052784_2",
+          "section": "System Design & Reliability",
+          "question": "When designing high-throughput LLM proxy gateways, what is the role of a circuit breaker pattern?",
+          "options": [
+            "To physically disconnect servers during power surges.",
+            "To temporarily stop routing traffic to an failing or overloaded LLM provider and immediately trigger fallback routes or cached responses.",
+            "To regulate the electrical current supplied to GPU clusters.",
+            "To encrypt all payload data using quantum-resistant algorithms."
+          ],
+          "answerIndex": 1,
+          "explanation": "Circuit breakers prevent cascading failures by failing fast when a downstream dependency (such as an external LLM API) is experiencing high error rates or latency timeouts."
+        },
+        {
+          "id": "autoq_1798716052784_3",
+          "section": "GATE CSE / Distributed Algorithms",
+          "question": "Which distributed systems technique is most effective for evenly distributing cached prompt embeddings across a dynamic cluster of gateway cache nodes?",
+          "options": [
+            "Round-robin load balancing without key persistence",
+            "Consistent Hashing with virtual nodes",
+            "Centralized single-database lookup tables",
+            "Sequential block allocation"
+          ],
+          "answerIndex": 1,
+          "explanation": "Consistent hashing minimizes key remapping when nodes are added or removed, making it ideal for distributed caching and stateful routing layers in AI platforms."
+        },
+        {
+          "id": "autoq_1798716052784_4",
+          "section": "AI Security & Governance",
+          "question": "Why is edge-based PII (Personally Identifiable Information) redaction critical in a Unified AI Gateway architecture?",
+          "options": [
+            "It speeds up GPU matrix multiplication operations.",
+            "It ensures sensitive user data is masked before external LLM API calls transmit data outside corporate perimeters.",
+            "It increases the token context window size.",
+            "It replaces the need for vector databases."
+          ],
+          "answerIndex": 1,
+          "explanation": "PII redaction must occur at the gateway layer before the prompt is transmitted to third-party LLM providers to ensure compliance with data privacy regulations like GDPR and HIPAA."
+        }
+      ],
+      "generatedAt": "2026-12-31 11:20",
+      "isAutoSynced": true
     },
     {
       "id": "auto-mock-1798613511502",
