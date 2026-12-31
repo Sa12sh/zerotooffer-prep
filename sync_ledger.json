@@ -1,15 +1,15 @@
 {
   "autoSyncEnabled": true,
-  "lastSyncDate": "2026-12-30",
-  "lastSyncAt": "2026-12-30 06:51",
+  "lastSyncDate": "2026-12-31",
+  "lastSyncAt": "2026-12-31 11:20",
   "lastStatus": "full_gemini_sync",
   "inventorySnapshot": {
-    "scannedAt": "2026-12-30 06:51",
-    "dataModulesCount": 21,
+    "scannedAt": "2026-12-31 11:20",
+    "dataModulesCount": 22,
     "builtinConceptCount": 14,
-    "customConceptCount": 10,
+    "customConceptCount": 11,
     "builtinMockCount": 12,
-    "customMockCount": 10,
+    "customMockCount": 11,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,11 +30,12 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "AI Red Teaming & Automated Vulnerability Scanning",
+      "Unified AI Gateways & OpenTelemetry-Driven Observability",
       "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
       "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "AI Red Teaming & Automated Vulnerability Scanning",
       "KV Cache Quantization & Optimization",
       "Speculative Decoding",
       "Model Context Protocol (MCP) Servers & Transport Architectures",
@@ -56,11 +57,12 @@
       "Tier-1 Product OA (Amazon / Flipkart / Atlassian 25+ LPA)"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-30) — AI Red Teaming, Agent Tracing & Evals",
+      "Daily Tech & GATE Radar (2026-12-31) — AI Gateways, Observability & Distributed Systems",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
       "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "Daily Tech & GATE Radar (2026-12-30) — AI Red Teaming, Agent Tracing & Evals",
       "Daily Tech & GATE Radar (2026-12-29) — KV Cache Optimization, Agent CI/CD & LLM Guardrails",
       "Daily Tech & GATE Radar (2026-12-28) — Speculative Decoding, KV Cache & Infrastructure Observability",
       "Daily Tech & GATE Radar (2026-12-27) — Agent Observability, MCP & Secure AI Systems",
@@ -91,10 +93,45 @@
   "radarFeed": [
     {
       "title": "future-agi/future-agi",
-      "source": "GitHub (7935★)",
+      "source": "GitHub (8391★)",
       "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Future-AGI provides open-source, end-to-end telemetry and evaluation infrastructure essential for debugging complex non-deterministic agent workflows in production.",
-      "date": "2026-12-30"
+      "takeaway": "Unified platforms combining AI gateways, guardrails, and tracing are essential for production-grade agent architectures operating under strict latency and compliance SLAs.",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "langfuse/langfuse",
+      "source": "GitHub (39258★)",
+      "url": "https://github.com/langfuse/langfuse",
+      "takeaway": "OpenTelemetry-native AI engineering platforms streamline end-to-end debugging and cost tracking across complex multi-step agent loops and RAG pipelines.",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Wendystar0628/AI-All-Round-Bench",
+      "source": "GitHub (907★)",
+      "url": "https://github.com/Wendystar0628/AI-All-Round-Bench",
+      "takeaway": "Benchmarking autonomous coding agents on formal proof, system design, and performance engineering sets a rigorous evaluation standard for next-generation software development workflows.",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Tencent/WeKnora",
+      "source": "GitHub (40350★)",
+      "url": "https://github.com/Tencent/WeKnora",
+      "takeaway": "Transforming raw documents into self-maintaining wikis and queryable knowledge bases bridges the gap between static retrieval and dynamic, self-correcting autonomous agents.",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "comet-ml/opik",
+      "source": "GitHub (23746★)",
+      "url": "https://github.com/comet-ml/opik",
+      "takeaway": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.",
+      "date": "2026-12-31"
+    },
+    {
+      "title": "Trying to Get Hired While AI Writes the Code?",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
+      "takeaway": "Hi friends! 👋  If you're trying to land your first developer job right now, or you're wondering if...",
+      "date": "2026-12-31"
     },
     {
       "title": "promptfoo/promptfoo",
@@ -123,20 +160,6 @@
       "url": "https://github.com/Jwuthri/Tracely-ai",
       "takeaway": "Trace-native CI/CD for AI agents — production failures become regression tests that block the PR. Auto-detect, cluster, freeze into hermetic cases, replay in CI for $0.",
       "date": "2026-12-30"
-    },
-    {
-      "title": "Trying to Get Hired While AI Writes the Code?",
-      "source": "Dev.to AI",
-      "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
-      "takeaway": "Hi friends! 👋  If you're trying to land your first developer job right now, or you're wondering if...",
-      "date": "2026-12-30"
-    },
-    {
-      "title": "Wendystar0628/AI-All-Round-Bench",
-      "source": "GitHub (790★)",
-      "url": "https://github.com/Wendystar0628/AI-All-Round-Bench",
-      "takeaway": "Comprehensive benchmark suites evaluating coding agents on formal proof, performance engineering, and system design provide the empirical rigor required for enterprise deployment decisions.",
-      "date": "2026-12-29"
     },
     {
       "title": "langwatch/langwatch",
@@ -185,20 +208,6 @@
       "source": "Dev.to AI",
       "url": "https://dev.to/therealmrmumba/why-ai-makes-solo-devs-faster-but-teams-slower-17e7",
       "takeaway": "Examines the synchronization overhead and alignment friction introduced when individuals generate high volumes of AI code without synchronized architectural governance and shared semantic context.",
-      "date": "2026-12-28"
-    },
-    {
-      "title": "langfuse/langfuse",
-      "source": "GitHub (39138★)",
-      "url": "https://github.com/langfuse/langfuse",
-      "takeaway": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
-      "date": "2026-12-28"
-    },
-    {
-      "title": "comet-ml/opik",
-      "source": "GitHub (23738★)",
-      "url": "https://github.com/comet-ml/opik",
-      "takeaway": "Debug, evaluate, and monitor your LLM applications, RAG systems, and agentic workflows with comprehensive tracing, automated evaluations, and production-ready dashboards.",
       "date": "2026-12-28"
     },
     {
@@ -259,6 +268,21 @@
     }
   ],
   "runs": [
+    {
+      "date": "2026-12-31",
+      "timestamp": "2026-12-31 11:20",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "Unified AI Gateways & OpenTelemetry-Driven Observability"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2026-12-31) — AI Gateways, Observability & Distributed Systems (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
     {
       "date": "2026-12-30",
       "timestamp": "2026-12-30 06:51",

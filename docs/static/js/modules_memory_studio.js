@@ -3,8 +3,8 @@ import {
   EDTECH_APP_AUDIT,
   PSYCHOLOGY_STUDY_RULES,
   VOCAB_MASTERY_DECK,
-} from "../data/vocab_mastery_system.js?v=1798649957";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798649957";
+} from "../data/vocab_mastery_system.js?v=1798716053";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast, switchTab } from "./app.js?v=1798716053";
 import {
   applySm2Rating,
   bindOptionAutopsyHandlers,
@@ -12,7 +12,7 @@ import {
   getDueSrsStats,
   renderOptionAutopsy,
   todayIsoDate,
-} from "./option_autopsy_ui.js?v=1798649957";
+} from "./option_autopsy_ui.js?v=1798716053";
 
 function buildForgettingCurveSvg(reviewSessions = 4) {
   // Visualizes Ebbinghaus forgetting decay vs SM-2 spaced repetition re-consolidation
