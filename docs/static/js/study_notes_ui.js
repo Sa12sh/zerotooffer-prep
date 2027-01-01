@@ -1,6 +1,6 @@
-import { COMPLETE_SHORT_NOTES_CATALOG, MODULE_STUDY_GUIDES } from "../data/study_notes_bank.js?v=1798797227";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798797227";
-import { bindPrereqHandlers, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798797227";
+import { COMPLETE_SHORT_NOTES_CATALOG, MODULE_STUDY_GUIDES } from "../data/study_notes_bank.js?v=1798797267";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, showToast, switchTab, toggleLessonDone } from "./app.js?v=1798797267";
+import { bindPrereqHandlers, renderTopicPrereqGateHTML } from "./prerequisite_engine.js?v=1798797267";
 
 /**
  * Reusable interactive Detailed Guide <-> 2-Min Short Notes study renderer with Prerequisite Mastery Gates.

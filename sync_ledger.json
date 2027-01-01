@@ -1,15 +1,15 @@
 {
   "autoSyncEnabled": true,
-  "lastSyncDate": "2026-12-31",
-  "lastSyncAt": "2026-12-31 11:20",
+  "lastSyncDate": "2027-01-01",
+  "lastSyncAt": "2027-01-01 09:54",
   "lastStatus": "full_gemini_sync",
   "inventorySnapshot": {
-    "scannedAt": "2026-12-31 11:20",
-    "dataModulesCount": 22,
+    "scannedAt": "2027-01-01 09:54",
+    "dataModulesCount": 24,
     "builtinConceptCount": 14,
-    "customConceptCount": 11,
+    "customConceptCount": 12,
     "builtinMockCount": 12,
-    "customMockCount": 11,
+    "customMockCount": 12,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,11 +30,12 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "Unified AI Gateways & OpenTelemetry-Driven Observability",
+      "Agentic SFT Trajectory Generation & Environment Rollouts",
       "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
       "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "Unified AI Gateways & OpenTelemetry-Driven Observability",
       "AI Red Teaming & Automated Vulnerability Scanning",
       "KV Cache Quantization & Optimization",
       "Speculative Decoding",
@@ -57,11 +58,12 @@
       "Tier-1 Product OA (Amazon / Flipkart / Atlassian 25+ LPA)"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2026-12-31) — AI Gateways, Observability & Distributed Systems",
+      "Daily Tech & GATE Radar (2027-01-01) — Agentic SFT & Evaluation Harnesses",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
       "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "Daily Tech & GATE Radar (2026-12-31) — AI Gateways, Observability & Distributed Systems",
       "Daily Tech & GATE Radar (2026-12-30) — AI Red Teaming, Agent Tracing & Evals",
       "Daily Tech & GATE Radar (2026-12-29) — KV Cache Optimization, Agent CI/CD & LLM Guardrails",
       "Daily Tech & GATE Radar (2026-12-28) — Speculative Decoding, KV Cache & Infrastructure Observability",
@@ -93,10 +95,45 @@
   "radarFeed": [
     {
       "title": "future-agi/future-agi",
-      "source": "GitHub (8391★)",
+      "source": "GitHub (8530★)",
       "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Unified platforms combining AI gateways, guardrails, and tracing are essential for production-grade agent architectures operating under strict latency and compliance SLAs.",
-      "date": "2026-12-31"
+      "takeaway": "Future-AGI provides an open-source, self-hostable unified platform combining tracing, evals, simulations, and gateways, crucial for end-to-end production AI agent observability.",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "NVIDIA/SkillEvaluator",
+      "source": "GitHub (5370★)",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "takeaway": "NVIDIA SkillEvaluator introduces rigorous multi-tier quality gates and security scanning for validating AI agent skills and plugin interactions.",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "promptfoo/promptfoo",
+      "source": "GitHub (29110★)",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "takeaway": "Promptfoo serves as an industry-standard red teaming and vulnerability scanning tool used by top AI labs to securely test prompts, agents, and RAG pipelines.",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "Valen-Team/Roller",
+      "source": "GitHub (301★)",
+      "url": "https://github.com/Valen-Team/Roller",
+      "takeaway": "Roller automates the conversion of complex agent runs into Supervised Fine-Tuning trajectories inside disposable Docker containers, accelerating self-improving training loops.",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "mlflow/mlflow",
+      "source": "GitHub (30928★)",
+      "url": "https://github.com/mlflow/mlflow",
+      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "date": "2027-01-01"
+    },
+    {
+      "title": "DEV Gave Me a One Year Badge. I Made Some for You.",
+      "source": "Dev.to AI",
+      "url": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
+      "takeaway": "A thank you to the people in my comments, and to DEV for creating this space. Also, one bot.   TL;DR:...",
+      "date": "2027-01-01"
     },
     {
       "title": "langfuse/langfuse",
@@ -132,20 +169,6 @@
       "url": "https://dev.to/codenewbie/trying-to-get-hired-while-ai-writes-the-code-2ad7",
       "takeaway": "Hi friends! 👋  If you're trying to land your first developer job right now, or you're wondering if...",
       "date": "2026-12-31"
-    },
-    {
-      "title": "promptfoo/promptfoo",
-      "source": "GitHub (29026★)",
-      "url": "https://github.com/promptfoo/promptfoo",
-      "takeaway": "Promptfoo automates AI red-teaming and vulnerability scanning in CI/CD pipelines, making security assessments a standard pre-deployment gate for LLM applications.",
-      "date": "2026-12-30"
-    },
-    {
-      "title": "mlflow/mlflow",
-      "source": "GitHub (30891★)",
-      "url": "https://github.com/mlflow/mlflow",
-      "takeaway": "MLflow bridges traditional MLOps and modern AI engineering by unifying LLM debugging, evaluation, and cost-control management under a single platform.",
-      "date": "2026-12-30"
     },
     {
       "title": "dataelement/bisheng",
@@ -244,30 +267,24 @@
       "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
       "takeaway": "If your product uses AI to make a decision about a person, write down why it made that decision at...",
       "date": "2026-12-26"
-    },
-    {
-      "title": "microsoft/waza",
-      "source": "GitHub (1564★)",
-      "url": "https://github.com/microsoft/waza",
-      "takeaway": "Microsoft Waza introduces CLI-driven scenario testing and evidence grading for autonomous agent skills, bridging the gap between ad-hoc prompting and deterministic CI pipelines.",
-      "date": "2026-12-25"
-    },
-    {
-      "title": "Q00/ouroboros",
-      "source": "GitHub (6458★)",
-      "url": "https://github.com/Q00/ouroboros",
-      "takeaway": "Ouroboros implements an interview-gated and budgeted evolution loop across 14 runtimes, allowing autonomous agents to systematically upgrade their own codebase and reasoning loops safely.",
-      "date": "2026-12-25"
-    },
-    {
-      "title": "evalstate/fast-agent",
-      "source": "GitHub (4015★)",
-      "url": "https://github.com/evalstate/fast-agent",
-      "takeaway": "Code, Build and Evaluate agents - excellent Model and Skills/MCP/ACP/A2A Support",
-      "date": "2026-12-24"
     }
   ],
   "runs": [
+    {
+      "date": "2027-01-01",
+      "timestamp": "2027-01-01 09:54",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "Agentic SFT Trajectory Generation & Environment Rollouts"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2027-01-01) — Agentic SFT & Evaluation Harnesses (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
     {
       "date": "2026-12-31",
       "timestamp": "2026-12-31 11:20",
