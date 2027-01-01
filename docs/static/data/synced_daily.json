@@ -471,42 +471,6 @@
   ],
   "autoConcepts": [
     {
-      "id": "auto_c_1798797266365",
-      "category": "Agentic AI & Training Infrastructure",
-      "title": "Agentic SFT Trajectory Generation & Environment Rollouts",
-      "tagline": "Turning live execution traces from autonomous agent harnesses into high-fidelity training datasets for continuous improvement.",
-      "whatItDoes": "Agentic SFT Trajectory Generation automates the extraction and validation of execution paths from agent frameworks like Claude Code or OpenClaw running inside isolated containers. It grades benchmark tasks in situ, filters out hallucinated tool calls, and compiles clean reasoning steps, tool outputs, and environment interactions into SFT-ready training datasets.",
-      "workflow": [
-        "Launch agent execution inside an ephemeral, isolated container harness with mocked APIs.",
-        "Capture granular trace logs covering thoughts, tool invocations, environment state changes, and final outputs.",
-        "Run automated judges and verification test suites to grade task completion and catch false-positive claims.",
-        "Filter and format valid execution trajectories into Supervised Fine-Tuning dataset schemas preserving images and context.",
-        "Export curated trajectories directly into training pipelines to align and fine-tune subsequent model generations."
-      ],
-      "knobsAndChanges": [
-        {
-          "change": "Stricter Environment Sandboxing",
-          "effect": "Prevents unintended side effects and data leakage during untrusted agent code execution."
-        },
-        {
-          "change": "Multi-Layer Judge Validation",
-          "effect": "Combines deterministic log assertions (e.g., CloudTrail/queue checks) with LLM-as-a-judge verification to eliminate false success claims."
-        },
-        {
-          "change": "Trajectory Compaction & Pruning",
-          "effect": "Removes redundant reasoning loops and failed trial steps to keep training data dense and high-signal."
-        }
-      ],
-      "useCases": [
-        "Building self-improving coding assistants that learn from their own successful debugging sessions.",
-        "Generating domain-specific enterprise agent training datasets from internal tool interactions.",
-        "Automated regression testing and dataset harvesting for continuous agent evolution pipelines."
-      ],
-      "vsAndTraps": "Unlike static prompt engineering or simple RAG, trajectory generation requires robust sandbox infrastructure and deterministic verification to prevent garbage-in, garbage-out data poisoning during model alignment.",
-      "generatedAt": "2027-01-01 09:54",
-      "isAutoSynced": true
-    },
-    {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
       "title": "Deterministic Red Teaming & Automated LLM Guardrails",
@@ -635,6 +599,42 @@
         "4. Collector Export: Spans are batched and shipped via OTLP exporters to backend visualization platforms like Langfuse, Opik, or Jaeger.",
         "5. Analysis & Debugging: Engineers inspect waterfall charts to spot prompt bottleneck latencies, hallucination triggers, or runaway agent loops."
       ]
+    },
+    {
+      "id": "auto_c_1798797266365",
+      "category": "Agentic AI & Training Infrastructure",
+      "title": "Agentic SFT Trajectory Generation & Environment Rollouts",
+      "tagline": "Turning live execution traces from autonomous agent harnesses into high-fidelity training datasets for continuous improvement.",
+      "whatItDoes": "Agentic SFT Trajectory Generation automates the extraction and validation of execution paths from agent frameworks like Claude Code or OpenClaw running inside isolated containers. It grades benchmark tasks in situ, filters out hallucinated tool calls, and compiles clean reasoning steps, tool outputs, and environment interactions into SFT-ready training datasets.",
+      "workflow": [
+        "Launch agent execution inside an ephemeral, isolated container harness with mocked APIs.",
+        "Capture granular trace logs covering thoughts, tool invocations, environment state changes, and final outputs.",
+        "Run automated judges and verification test suites to grade task completion and catch false-positive claims.",
+        "Filter and format valid execution trajectories into Supervised Fine-Tuning dataset schemas preserving images and context.",
+        "Export curated trajectories directly into training pipelines to align and fine-tune subsequent model generations."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Stricter Environment Sandboxing",
+          "effect": "Prevents unintended side effects and data leakage during untrusted agent code execution."
+        },
+        {
+          "change": "Multi-Layer Judge Validation",
+          "effect": "Combines deterministic log assertions (e.g., CloudTrail/queue checks) with LLM-as-a-judge verification to eliminate false success claims."
+        },
+        {
+          "change": "Trajectory Compaction & Pruning",
+          "effect": "Removes redundant reasoning loops and failed trial steps to keep training data dense and high-signal."
+        }
+      ],
+      "useCases": [
+        "Building self-improving coding assistants that learn from their own successful debugging sessions.",
+        "Generating domain-specific enterprise agent training datasets from internal tool interactions.",
+        "Automated regression testing and dataset harvesting for continuous agent evolution pipelines."
+      ],
+      "vsAndTraps": "Unlike static prompt engineering or simple RAG, trajectory generation requires robust sandbox infrastructure and deterministic verification to prevent garbage-in, garbage-out data poisoning during model alignment.",
+      "generatedAt": "2027-01-01 09:54",
+      "isAutoSynced": true
     },
     {
       "id": "auto_c_1798716052784",
@@ -867,84 +867,6 @@
     }
   ],
   "autoMocks": [
-    {
-      "id": "auto-mock-1798797266365",
-      "company": "Daily Tech & GATE Radar (2027-01-01) — Agentic SFT & Evaluation Harnesses",
-      "badge": "Auto-Synced 2027-01-01",
-      "durationMinutes": 7,
-      "negativeMarking": 0,
-      "cutoffPercent": 65,
-      "description": "A high-bar technical assessment focusing on agentic trajectory generation, sandbox execution environments, validation judges, and LLM security.",
-      "questions": [
-        {
-          "id": "autoq_1798797266365_0",
-          "section": "Agentic Infrastructure",
-          "question": "Why are disposable container harnesses preferred when generating SFT trajectories from autonomous agent runs?",
-          "options": [
-            "They eliminate the need for any network connectivity",
-            "They ensure complete environment isolation and prevent state pollution across runs",
-            "They drastically reduce the inference cost of the base LLM",
-            "They automatically translate all Python code into C++ binaries"
-          ],
-          "answerIndex": 1,
-          "explanation": "Ephemeral Docker containers ensure complete environment isolation, preventing state pollution and security breaches when executing untrusted agent code."
-        },
-        {
-          "id": "autoq_1798797266365_1",
-          "section": "Agent Evaluation & Auditing",
-          "question": "What is a primary risk addressed by combining system log checks with LLM judges in agent evaluation?",
-          "options": [
-            "Token quantization loss",
-            "False-positive reports where agents claim task completion without making underlying tool calls",
-            "High database latency in vector search indices",
-            "Memory fragmentation in self-attention KV caches"
-          ],
-          "answerIndex": 1,
-          "explanation": "Combining system-level audit logs (like CloudTrail) with LLM judges catches discrepancies where an agent claims completion without actually executing the required tool call."
-        },
-        {
-          "id": "autoq_1798797266365_2",
-          "section": "Security & Red Teaming",
-          "question": "Which open-source tool specializes in declarative prompt testing, red teaming, and AI vulnerability scanning?",
-          "options": [
-            "Promptfoo",
-            "Kubernetes",
-            "Kafka",
-            "Prometheus"
-          ],
-          "answerIndex": 0,
-          "explanation": "Promptfoo is widely adopted across industry for declarative prompt testing, red teaming, and vulnerability scanning against prompt injection and jailbreaks."
-        },
-        {
-          "id": "autoq_1798797266365_3",
-          "section": "Machine Learning Training",
-          "question": "What is the primary purpose of converting verified agent runs into SFT trajectories?",
-          "options": [
-            "To reduce the model context window size to zero",
-            "To provide high-signal training data that teaches models multi-step reasoning and correct tool usage",
-            "To completely replace vector database storage requirements",
-            "To bypass the need for any API authentication keys"
-          ],
-          "answerIndex": 1,
-          "explanation": "Supervised Fine-Tuning (SFT) on verified trajectories allows models to internalize multi-step reasoning patterns and correct tool-use sequences demonstrated during successful runs."
-        },
-        {
-          "id": "autoq_1798797266365_4",
-          "section": "Distributed Systems & Gateways",
-          "question": "In enterprise AI architecture, what is the main role of a unified AI Gateway?",
-          "options": [
-            "To compile source code into machine bytecode",
-            "To handle centralized governance, routing, rate-limiting, and cost tracking across model providers",
-            "To replace traditional relational databases with graph structures",
-            "To execute client-side JavaScript applications"
-          ],
-          "answerIndex": 1,
-          "explanation": "An AI gateway centralizes governance, cost tracking, rate limiting, and unified logging across multiple upstream LLM providers."
-        }
-      ],
-      "generatedAt": "2027-01-01 09:54",
-      "isAutoSynced": true
-    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
@@ -1256,6 +1178,84 @@
           "section": "GATE CSE / Distributed Systems"
         }
       ]
+    },
+    {
+      "id": "auto-mock-1798797266365",
+      "company": "Daily Tech & GATE Radar (2027-01-01) — Agentic SFT & Evaluation Harnesses",
+      "badge": "Auto-Synced 2027-01-01",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "A high-bar technical assessment focusing on agentic trajectory generation, sandbox execution environments, validation judges, and LLM security.",
+      "questions": [
+        {
+          "id": "autoq_1798797266365_0",
+          "section": "Agentic Infrastructure",
+          "question": "Why are disposable container harnesses preferred when generating SFT trajectories from autonomous agent runs?",
+          "options": [
+            "They eliminate the need for any network connectivity",
+            "They ensure complete environment isolation and prevent state pollution across runs",
+            "They drastically reduce the inference cost of the base LLM",
+            "They automatically translate all Python code into C++ binaries"
+          ],
+          "answerIndex": 1,
+          "explanation": "Ephemeral Docker containers ensure complete environment isolation, preventing state pollution and security breaches when executing untrusted agent code."
+        },
+        {
+          "id": "autoq_1798797266365_1",
+          "section": "Agent Evaluation & Auditing",
+          "question": "What is a primary risk addressed by combining system log checks with LLM judges in agent evaluation?",
+          "options": [
+            "Token quantization loss",
+            "False-positive reports where agents claim task completion without making underlying tool calls",
+            "High database latency in vector search indices",
+            "Memory fragmentation in self-attention KV caches"
+          ],
+          "answerIndex": 1,
+          "explanation": "Combining system-level audit logs (like CloudTrail) with LLM judges catches discrepancies where an agent claims completion without actually executing the required tool call."
+        },
+        {
+          "id": "autoq_1798797266365_2",
+          "section": "Security & Red Teaming",
+          "question": "Which open-source tool specializes in declarative prompt testing, red teaming, and AI vulnerability scanning?",
+          "options": [
+            "Promptfoo",
+            "Kubernetes",
+            "Kafka",
+            "Prometheus"
+          ],
+          "answerIndex": 0,
+          "explanation": "Promptfoo is widely adopted across industry for declarative prompt testing, red teaming, and vulnerability scanning against prompt injection and jailbreaks."
+        },
+        {
+          "id": "autoq_1798797266365_3",
+          "section": "Machine Learning Training",
+          "question": "What is the primary purpose of converting verified agent runs into SFT trajectories?",
+          "options": [
+            "To reduce the model context window size to zero",
+            "To provide high-signal training data that teaches models multi-step reasoning and correct tool usage",
+            "To completely replace vector database storage requirements",
+            "To bypass the need for any API authentication keys"
+          ],
+          "answerIndex": 1,
+          "explanation": "Supervised Fine-Tuning (SFT) on verified trajectories allows models to internalize multi-step reasoning patterns and correct tool-use sequences demonstrated during successful runs."
+        },
+        {
+          "id": "autoq_1798797266365_4",
+          "section": "Distributed Systems & Gateways",
+          "question": "In enterprise AI architecture, what is the main role of a unified AI Gateway?",
+          "options": [
+            "To compile source code into machine bytecode",
+            "To handle centralized governance, routing, rate-limiting, and cost tracking across model providers",
+            "To replace traditional relational databases with graph structures",
+            "To execute client-side JavaScript applications"
+          ],
+          "answerIndex": 1,
+          "explanation": "An AI gateway centralizes governance, cost tracking, rate limiting, and unified logging across multiple upstream LLM providers."
+        }
+      ],
+      "generatedAt": "2027-01-01 09:54",
+      "isAutoSynced": true
     },
     {
       "id": "auto-mock-1798716052784",

@@ -681,6 +681,15 @@ export function renderSqlProModule(root) {
           APP_STATE.progress.sqlProSolved = Array.from(set);
           saveProgress();
           if (firstTime) {
+            const arenaTab = root.querySelector('.subtab[data-st="arena"]');
+            if (arenaTab) arenaTab.textContent = `🧪 2. SQL Challenges (${set.size}/${SQL_PRO_CHALLENGES.length})`;
+            const badgeRow = container.querySelector("#sqlp-back-list")?.parentElement;
+            if (badgeRow && !badgeRow.querySelector(".sqlp-solved-live")) {
+              const b = document.createElement("span");
+              b.className = "badge green sqlp-solved-live";
+              b.textContent = "✓ Solved";
+              badgeRow.appendChild(b);
+            }
             burstCelebration();
             showToast(`Solved ${ch.id.toUpperCase()} (${set.size}/${SQL_PRO_CHALLENGES.length})!`);
           }

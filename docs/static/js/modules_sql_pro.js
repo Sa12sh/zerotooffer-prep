@@ -9,10 +9,10 @@ import {
   SQL_PRO_QUIZ,
   SQL_PRO_SCHEMAS,
   SQL_SANDBOX_STARTERS,
-} from "../data/sql_pro_mastery.js?v=1798797267";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798797267";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798797267";
-import { runCustomSqlSmart } from "./runtime_client.js?v=1798797267";
+} from "../data/sql_pro_mastery.js?v=1798797773";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798797773";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798797773";
+import { runCustomSqlSmart } from "./runtime_client.js?v=1798797773";
 
 function getSchemaById(id) {
   return SQL_PRO_SCHEMAS.find((s) => s.id === id) || SQL_PRO_SCHEMAS[0];
@@ -681,6 +681,15 @@ export function renderSqlProModule(root) {
           APP_STATE.progress.sqlProSolved = Array.from(set);
           saveProgress();
           if (firstTime) {
+            const arenaTab = root.querySelector('.subtab[data-st="arena"]');
+            if (arenaTab) arenaTab.textContent = `🧪 2. SQL Challenges (${set.size}/${SQL_PRO_CHALLENGES.length})`;
+            const badgeRow = container.querySelector("#sqlp-back-list")?.parentElement;
+            if (badgeRow && !badgeRow.querySelector(".sqlp-solved-live")) {
+              const b = document.createElement("span");
+              b.className = "badge green sqlp-solved-live";
+              b.textContent = "✓ Solved";
+              badgeRow.appendChild(b);
+            }
             burstCelebration();
             showToast(`Solved ${ch.id.toUpperCase()} (${set.size}/${SQL_PRO_CHALLENGES.length})!`);
           }
