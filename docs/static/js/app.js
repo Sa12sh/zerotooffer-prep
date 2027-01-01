@@ -1,35 +1,36 @@
-import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798740540";
-import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798740540";
-import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798740540";
-import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798740540";
-import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798740540";
-import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798740540";
-import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798740540";
-import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798740540";
-import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798740540";
-import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798740540";
-import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798740540";
-import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798740540";
-import { renderEnglishMasteryModule } from "./modules_english.js?v=1798740540";
-import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798740540";
-import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798740540";
-import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798740540";
-import { renderFullPapersModule } from "./full_papers_engine.js?v=1798740540";
-import { renderGrind169Module } from "./modules_grind169.js?v=1798740540";
-import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798740540";
-import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798740540";
-import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798740540";
-import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798740540";
-import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798740540";
-import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798740540";
-import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798740540";
-import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798740540";
-import { mountFoundationQuickCard } from "./applied_learning.js?v=1798740540";
-import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798740540";
-import { renderProdeskModule } from "./modules_prodesk.js?v=1798740540";
-import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798740540";
-import { renderAutoSyncModule } from "./modules_autosync.js?v=1798740540";
-import { renderApiKeysModule } from "./modules_api_keys.js?v=1798740540";
+import { AI_CONCEPTS_ATLAS } from "../data/ai_concepts_atlas.js?v=1798797227";
+import { CAPGEMINI_10YR_PYQS } from "../data/capgemini_10yr_academy.js?v=1798797227";
+import { CODING_PROBLEMS } from "../data/coding_cs.js?v=1798797227";
+import { ENGLISH_MASTERY_CONCEPTS } from "../data/english_mastery.js?v=1798797227";
+import { GATE_CSE_SUBJECTS, GATE_DA_SUBJECTS } from "../data/gate_25lpa.js?v=1798797227";
+import { GATE_10YR_PYQS } from "../data/gate_10yr_pyqs.js?v=1798797227";
+import { COMPANY_PATTERNS, THIRTY_DAY_PLAN } from "../data/github_resources.js?v=1798797227";
+import { MOCK_PAPERS } from "../data/mock_papers.js?v=1798797227";
+import { FULL_PAPERS_CATALOG } from "../data/papers_catalog.js?v=1798797227";
+import { COMPLETE_SHORT_NOTES_CATALOG } from "../data/study_notes_bank.js?v=1798797227";
+import { renderAptitudeModule, renderReasoningModule } from "./modules_quant_reason.js?v=1798797227";
+import { renderVerbalModule, renderGDModule, renderPresentationModule } from "./modules_verbal_comm.js?v=1798797227";
+import { renderEnglishMasteryModule } from "./modules_english.js?v=1798797227";
+import { renderCodingModule, renderInterviewResumeModule } from "./modules_coding_interview.js?v=1798797227";
+import { renderJobsHubModule } from "./modules_jobs_resources.js?v=1798797227";
+import { renderCheatVaultModule, renderMockExamModule } from "./modules_mock_exam.js?v=1798797227";
+import { renderFullPapersModule } from "./full_papers_engine.js?v=1798797227";
+import { renderGrind169Module } from "./modules_grind169.js?v=1798797227";
+import { renderCapgeminiModule } from "./modules_capgemini.js?v=1798797227";
+import { renderDailyGauntletModule } from "./modules_daily_gauntlet.js?v=1798797227";
+import { renderAIMLModule, renderAdvMathCSModule } from "./modules_aiml_math.js?v=1798797227";
+import { renderSqlProModule } from "./modules_sql_pro.js?v=1798797227";
+import { PREREQ_NODES } from "../data/prerequisite_graph.js?v=1798797227";
+import { UNIVERSAL_DEEP_TOPICS } from "../data/universal_topics.js?v=1798797227";
+import { CONFUSION_PAIR_DRILLS, VOCAB_MASTERY_DECK } from "../data/vocab_mastery_system.js?v=1798797227";
+import { getDueSrsStats } from "./option_autopsy_ui.js?v=1798797227";
+import { getPrereqGraphStats } from "./prerequisite_engine.js?v=1798797227";
+import { mountFoundationQuickCard } from "./applied_learning.js?v=1798797227";
+import { renderAIAtlasModule } from "./modules_ai_atlas.js?v=1798797227";
+import { renderProdeskModule } from "./modules_prodesk.js?v=1798797227";
+import { renderGate25LpaModule } from "./modules_gate_25lpa.js?v=1798797227";
+import { renderAutoSyncModule } from "./modules_autosync.js?v=1798797227";
+import { renderApiKeysModule } from "./modules_api_keys.js?v=1798797227";
 import {
   BACKEND_STATE,
   detectBackend,
@@ -37,7 +38,7 @@ import {
   loadProgressSmart,
   saveProgressSmart,
   setSessionGeminiKey,
-} from "./runtime_client.js?v=1798740540";
+} from "./runtime_client.js?v=1798797227";
 
 export { getGeminiHeaders, setSessionGeminiKey };
 
@@ -201,6 +202,9 @@ export const APP_STATE = {
     dailyRoundsToday: [],
     mlBlanksSolved: [],
     sqlSolved: [],
+    sqlProLessons: [],
+    sqlProSolved: [],
+    sqlProDrafts: {},
     gate10Solved: [],
     learnEnglishSolved: [],
     gamesBest: {},
@@ -290,6 +294,10 @@ const TAB_META = {
     title: "Advanced Math, OS, Computer Networks & Live SQL",
     subtitle: "Linear Algebra, Calculus, Probability, OS Scheduling/Memory, Subnetting & Live SQLite Sandbox",
   },
+  sqlpro: {
+    title: "SQL & Database Engineering Pro (Zero → Principal)",
+    subtitle: "4 enterprise schemas, ERD diagrams, 12 deep lessons, 32 live-graded SQL challenges, EXPLAIN Lab, Indexing & ACID simulator",
+  },
   mocks: {
     title: "Previous Years' Papers & Mock Exam Simulator",
     subtitle: "Authentic TCS NQT, Infosys, Accenture, Wipro/Cognizant/Capgemini & AMCAT/CoCubes PYQ papers",
@@ -353,6 +361,7 @@ const TAB_FLOW_STAGE = {
   english: "step1",
   coding: "step1",
   advmathcs: "step1",
+  sqlpro: "step1",
   aiml: "step1",
   aiatlas: "step1",
   memory: "step2",
@@ -1225,6 +1234,9 @@ function getCommandPaletteItems() {
     { kind: "Capgemini GitHub PDFs", icon: VEC.doc, title: "Capgemini 10-Yr Past Papers & Direct GitHub PDFs (2016–2026)", sub: "Aptitude-Test.pdf, cg-pp.pdf, cap-gemini-pp.pdf, capgemini-1..5.md & 26 Vault Papers", tab: "capgemini", cgSubtab: "pyq10" },
     { kind: "DSA All-in-One", icon: VEC.code, title: "Grind 169 Complete DSA Workbench (All 169 Grind 75 Questions)", sub: "26 weeks / 40 hrs — Easy 41, Medium 102, Hard 26 w/ constraints, timer & live Python runner", tab: "grind169" },
     { kind: "Pronunciation • 5×/day", icon: VEC.mic || VEC.bolt, title: "Daily Tongue Twisters & Pronunciation Studio (30 Quotes • 5 Reps/Day)", sub: "Fix V/W, S/SH, TH, R/L & consonant clusters w/ TTS speeds, auto-shadow & live mic scoring", tab: "english", englishSubtab: "twisters" },
+    { kind: "SQL & DB Pro", icon: VEC.db, title: "SQL & Database Engineering Pro Studio (Zero → Principal)", sub: "4 enterprise schemas, SVG ERD, 12 deep lessons, 32 live SQLite challenges & 36 MCQs", tab: "sqlpro", sqlProSubtab: "roadmap" },
+    { kind: "SQL Practice", icon: VEC.db, title: "32 Live SQL Challenges (Joins, Window Frames, Recursive CTEs, Gaps & Islands)", sub: "Instant SQLite WASM grader + EXPLAIN QUERY PLAN + diff viewer", tab: "sqlpro", sqlProSubtab: "arena" },
+    { kind: "SQL Internals", icon: VEC.db, title: "SQL Indexing, SARGability & ACID Isolation Anomaly Lab", sub: "Composite leftmost-prefix simulator + step-by-step T1/T2 Write Skew / Phantom timelines", tab: "sqlpro", sqlProSubtab: "internals" },
   ];
   return [...modItems, ...cg6Items, ...universalItems, ...memoryItems, ...paperVaultItems, ...shortNoteItems, ...englishItems, ...capgeminiPyqItems, ...gatePyqItems, ...conceptItems, ...codingItems, ...mockItems, ...gateItems];
 }
@@ -1277,6 +1289,7 @@ function setupCommandPalette() {
           if (picked.cgCommSec) APP_STATE._cgCommSec = picked.cgCommSec;
           if (picked.cgTodaySub) APP_STATE._cgTodaySub = picked.cgTodaySub;
           if (picked.englishSubtab) APP_STATE._englishSubtab = picked.englishSubtab;
+          if (picked.sqlProSubtab) APP_STATE._sqlProSubtab = picked.sqlProSubtab;
           switchTab(picked.tab);
         }
       });
@@ -1363,6 +1376,7 @@ function renderActiveTab() {
   else if (tab === "aiatlas") renderAIAtlasModule(root);
   else if (tab === "aiml") renderAIMLModule(root);
   else if (tab === "advmathcs") renderAdvMathCSModule(root);
+  else if (tab === "sqlpro") renderSqlProModule(root);
   else if (tab === "mocks") renderMockExamModule(root);
   else if (tab === "papers") renderFullPapersModule(root);
   else if (tab === "grind169") renderGrind169Module(root);

@@ -1,5 +1,5 @@
-import { APP_STATE, escapeHtml, saveProgress, showToast, switchTab } from "./app.js?v=1798740540";
-import { BACKEND_STATE, autoSyncConfigSmart, autoSyncRunSmart, autoSyncStatusSmart } from "./runtime_client.js?v=1798740540";
+import { APP_STATE, escapeHtml, saveProgress, showToast, switchTab } from "./app.js?v=1798797227";
+import { BACKEND_STATE, autoSyncConfigSmart, autoSyncRunSmart, autoSyncStatusSmart } from "./runtime_client.js?v=1798797227";
 
 export function renderAutoSyncModule(root) {
   let state = {

@@ -572,6 +572,109 @@ export async function runSqlSmart({ query, expectedQuery = "", orderSensitive = 
   }
 }
 
+function splitSqlStatements(sql) {
+  return String(sql || "")
+    .split(";")
+    .map((s) => s.trim())
+    .filter((s) => s && !/^(--[^\n]*\n?|\s)+$/.test(s));
+}
+
+function analyzeExplainPlan(planRows) {
+  const details = planRows.map((r) => String(r[r.length - 1] || ""));
+  const tips = [];
+  if (details.some((d) => /\bSCAN\b/i.test(d))) {
+    tips.push("Full table SCAN detected — fine on small tables, but add a selective WHERE index on production tables with 100k+ rows.");
+  }
+  if (details.some((d) => /USING COVERING INDEX/i.test(d))) {
+    tips.push("Covering Index-Only Scan achieved! Zero main-table heap lookups needed.");
+  } else if (details.some((d) => /USING (?:INTEGER )?(?:PRIMARY KEY|INDEX)/i.test(d))) {
+    tips.push("B+ Tree Index SEEK detected! Engine jumps straight to matching leaf entries.");
+  }
+  if (details.some((d) => /USE TEMP B-TREE/i.test(d))) {
+    tips.push("Temporary B-Tree sort/group detected — consider matching the index order to ORDER BY / GROUP BY on hot queries.");
+  }
+  return tips;
+}
+
+export async function runCustomSqlSmart({ seedSql, query, expectedQuery = "", orderSensitive = false, explain = false }) {
+  const cleanQuery = String(query || "").trim();
+  if (!cleanQuery) return { ok: false, error: "Please enter a SQL query." };
+
+  const SQL = await getSqlJs();
+  const db = new SQL.Database();
+  const t0 = typeof performance !== "undefined" ? performance.now() : Date.now();
+  try {
+    if (seedSql) db.run(seedSql);
+
+    const execNorm = (q) => {
+      const sets = db.exec(q);
+      if (!sets.length) return { cols: [], rows: [] };
+      const last = sets[sets.length - 1];
+      return {
+        cols: last.columns,
+        rows: last.values.map((r) => r.map((v) => (v === null ? "NULL" : v))),
+      };
+    };
+
+    const stmts = splitSqlStatements(cleanQuery);
+    let userRes = { cols: [], rows: [] };
+    let explainCols = [];
+    let explainRows = [];
+    let explainTips = [];
+
+    if (explain && stmts.length) {
+      for (const pre of stmts.slice(0, -1)) db.run(`${pre};`);
+      const lastStmt = stmts[stmts.length - 1];
+      const planRes = execNorm(`EXPLAIN QUERY PLAN ${lastStmt}`);
+      explainCols = planRes.cols;
+      explainRows = planRes.rows;
+      explainTips = analyzeExplainPlan(planRes.rows);
+      if (/^(SELECT|WITH)\b/i.test(lastStmt)) {
+        userRes = execNorm(lastStmt);
+      }
+    } else {
+      userRes = execNorm(cleanQuery);
+    }
+
+    const t1 = typeof performance !== "undefined" ? performance.now() : Date.now();
+    const elapsedMs = Math.max(0.1, Math.round((t1 - t0) * 10) / 10);
+
+    let passed = null;
+    let expCols = [];
+    let expRows = [];
+    if ((expectedQuery || "").trim() && !explain) {
+      const expRes = execNorm(expectedQuery.trim());
+      expCols = expRes.cols;
+      expRows = expRes.rows;
+      if (orderSensitive) {
+        passed = JSON.stringify(userRes.rows) === JSON.stringify(expRows);
+      } else {
+        const s1 = [...userRes.rows].map((r) => JSON.stringify(r)).sort();
+        const s2 = [...expRows].map((r) => JSON.stringify(r)).sort();
+        passed = JSON.stringify(s1) === JSON.stringify(s2);
+      }
+    }
+
+    return {
+      ok: true,
+      columns: userRes.cols,
+      rows: userRes.rows.slice(0, 100),
+      rowCount: userRes.rows.length,
+      elapsedMs,
+      passed,
+      expectedColumns: expCols,
+      expectedRows: expRows.slice(0, 30),
+      explainColumns: explainCols,
+      explainRows,
+      explainTips,
+    };
+  } catch (err) {
+    return { ok: false, error: `SQL Error: ${err.message}` };
+  } finally {
+    db.close();
+  }
+}
+
 function humanizeGeminiError(status, rawText = "") {
   const txt = String(rawText || "");
   if (status === 400) {
