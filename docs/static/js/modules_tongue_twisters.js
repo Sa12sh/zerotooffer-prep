@@ -7,8 +7,8 @@ import {
   TWISTER_REPS_PER_QUOTE,
   getDailyTwisterSet,
   getTodayDateKey,
-} from "../data/tongue_twisters.js?v=1798797773";
-import { APP_STATE, burstCelebration, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798797773";
+} from "../data/tongue_twisters.js?v=1798797811";
+import { APP_STATE, burstCelebration, escapeHtml, registerTabCleanup, saveProgress, showToast } from "./app.js?v=1798797811";
 
 function normalizeWords(text) {
   return String(text || "")

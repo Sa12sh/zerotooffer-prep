@@ -1,4 +1,4 @@
-import { CAPGEMINI_COMM_PATTERN, CAPGEMINI_COMM_SETS } from "../data/capgemini_comm_6section.js?v=1798797773";
+import { CAPGEMINI_COMM_PATTERN, CAPGEMINI_COMM_SETS } from "../data/capgemini_comm_6section.js?v=1798797811";
 import {
   REAL_COMM_SCORING_BENCHMARKS,
   SVAR_EXTEMPORE_PROMPTS,
@@ -6,9 +6,9 @@ import {
   SVAR_READ_ALOUD,
   SVAR_REPEAT_SENTENCES,
   SVAR_STORY_RETELLS,
-} from "../data/capgemini_real_exam_svar.js?v=1798797773";
-import { escapeHtml, registerTabCleanup, saveProgress, showToast, APP_STATE } from "./app.js?v=1798797773";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798797773";
+} from "../data/capgemini_real_exam_svar.js?v=1798797811";
+import { escapeHtml, registerTabCleanup, saveProgress, showToast, APP_STATE } from "./app.js?v=1798797811";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798797811";
 
 function normalizeTokens(text) {
   return String(text || "")

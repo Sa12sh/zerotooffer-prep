@@ -9,10 +9,10 @@ import {
   SQL_PRO_QUIZ,
   SQL_PRO_SCHEMAS,
   SQL_SANDBOX_STARTERS,
-} from "../data/sql_pro_mastery.js?v=1798797773";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798797773";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798797773";
-import { runCustomSqlSmart } from "./runtime_client.js?v=1798797773";
+} from "../data/sql_pro_mastery.js?v=1798797811";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, saveProgress, showToast } from "./app.js?v=1798797811";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798797811";
+import { runCustomSqlSmart } from "./runtime_client.js?v=1798797811";
 
 function getSchemaById(id) {
   return SQL_PRO_SCHEMAS.find((s) => s.id === id) || SQL_PRO_SCHEMAS[0];
