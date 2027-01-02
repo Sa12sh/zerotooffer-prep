@@ -1,15 +1,15 @@
 {
-  "lastSyncDate": "2027-01-01",
-  "lastSyncAt": "2027-01-01 09:54",
+  "lastSyncDate": "2027-01-02",
+  "lastSyncAt": "2027-01-02 10:39",
   "lastStatus": "full_gemini_sync",
   "autoSyncEnabled": true,
   "inventorySnapshot": {
-    "scannedAt": "2027-01-01 09:54",
+    "scannedAt": "2027-01-02 10:39",
     "dataModulesCount": 24,
     "builtinConceptCount": 14,
-    "customConceptCount": 12,
+    "customConceptCount": 13,
     "builtinMockCount": 12,
-    "customMockCount": 12,
+    "customMockCount": 13,
     "gateCseCount": 10,
     "gateDaCount": 7,
     "pendingRequestsCount": 0,
@@ -30,11 +30,12 @@
       "14. Bias-Variance, Regularization & Imbalanced Metrics"
     ],
     "customConceptTitles": [
-      "Agentic SFT Trajectory Generation & Environment Rollouts",
+      "Agent Skill Harness & Semantic Overlap Evaluation",
       "Deterministic Red Teaming & Automated LLM Guardrails",
       "RLHF, DPO & GRPO (Preference Tuning & Alignment)",
       "GraphRAG & Knowledge Graph Retrieval",
       "15. OpenTelemetry & LLM Tracing (Observability for Agents)",
+      "Agentic SFT Trajectory Generation & Environment Rollouts",
       "Unified AI Gateways & OpenTelemetry-Driven Observability",
       "AI Red Teaming & Automated Vulnerability Scanning",
       "KV Cache Quantization & Optimization",
@@ -58,11 +59,12 @@
       "Tier-1 Product OA (Amazon / Flipkart / Atlassian 25+ LPA)"
     ],
     "customMockTitles": [
-      "Daily Tech & GATE Radar (2027-01-01) — Agentic SFT & Evaluation Harnesses",
+      "Daily Tech & GATE Radar (2027-01-02) — Agent Skill Harnesses & Evals",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",
       "Daily Tech & GATE Radar (2026-12-26) — LLM Alignment, Evals & Agent Security",
       "Daily Tech & GATE Radar (2026-12-25) — GraphRAG, Evals & AI Security",
       "Daily Tech & GATE Radar (2026-12-24) — OpenTelemetry & LLM Observability",
+      "Daily Tech & GATE Radar (2027-01-01) — Agentic SFT & Evaluation Harnesses",
       "Daily Tech & GATE Radar (2026-12-31) — AI Gateways, Observability & Distributed Systems",
       "Daily Tech & GATE Radar (2026-12-30) — AI Red Teaming, Agent Tracing & Evals",
       "Daily Tech & GATE Radar (2026-12-29) — KV Cache Optimization, Agent CI/CD & LLM Guardrails",
@@ -94,45 +96,52 @@
   },
   "radarFeed": [
     {
-      "title": "future-agi/future-agi",
-      "source": "GitHub (8530★)",
-      "url": "https://github.com/future-agi/future-agi",
-      "takeaway": "Future-AGI provides an open-source, self-hostable unified platform combining tracing, evals, simulations, and gateways, crucial for end-to-end production AI agent observability.",
-      "date": "2027-01-01"
+      "title": "NVIDIA/SkillEvaluator",
+      "source": "GitHub (6151★)",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "takeaway": "NVIDIA SkillEvaluator highlights how modern AI systems require multi-tier evaluation harnesses with quality gates and security scanning to safely govern autonomous agent plugins in production.",
+      "date": "2027-01-02"
     },
     {
-      "title": "NVIDIA/SkillEvaluator",
-      "source": "GitHub (5370★)",
-      "url": "https://github.com/NVIDIA/SkillEvaluator",
-      "takeaway": "NVIDIA SkillEvaluator introduces rigorous multi-tier quality gates and security scanning for validating AI agent skills and plugin interactions.",
-      "date": "2027-01-01"
+      "title": "future-agi/future-agi",
+      "source": "GitHub (8715★)",
+      "url": "https://github.com/future-agi/future-agi",
+      "takeaway": "Future-AGI exemplifies the convergence of tracing, simulations, gateways, and guardrails into a single self-hostable open-source platform for robust AI agent engineering.",
+      "date": "2027-01-02"
     },
     {
       "title": "promptfoo/promptfoo",
-      "source": "GitHub (29110★)",
+      "source": "GitHub (29179★)",
       "url": "https://github.com/promptfoo/promptfoo",
-      "takeaway": "Promptfoo serves as an industry-standard red teaming and vulnerability scanning tool used by top AI labs to securely test prompts, agents, and RAG pipelines.",
-      "date": "2027-01-01"
+      "takeaway": "Promptfoo demonstrates why continuous vulnerability scanning, red-teaming, and declarative prompt regression testing are critical guardrails used by top engineering teams before deploying LLMs.",
+      "date": "2027-01-02"
     },
     {
-      "title": "Valen-Team/Roller",
-      "source": "GitHub (301★)",
-      "url": "https://github.com/Valen-Team/Roller",
-      "takeaway": "Roller automates the conversion of complex agent runs into Supervised Fine-Tuning trajectories inside disposable Docker containers, accelerating self-improving training loops.",
-      "date": "2027-01-01"
+      "title": "rpamis/comet",
+      "source": "GitHub (3353★)",
+      "url": "https://github.com/rpamis/comet",
+      "takeaway": "Comet: agent skill harness for turning ideas into evaluated workflows",
+      "date": "2027-01-02"
     },
     {
       "title": "mlflow/mlflow",
-      "source": "GitHub (30928★)",
+      "source": "GitHub (30939★)",
       "url": "https://github.com/mlflow/mlflow",
-      "takeaway": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
-      "date": "2027-01-01"
+      "takeaway": "MLflow's evolution into an open-source AI engineering platform shows how teams manage agent tracing, cost control, model evaluation, and access governance under one unified roof.",
+      "date": "2027-01-02"
     },
     {
       "title": "DEV Gave Me a One Year Badge. I Made Some for You.",
       "source": "Dev.to AI",
       "url": "https://dev.to/earlgreyhot1701d/dev-gave-me-a-one-year-badge-i-made-some-for-you-ce7",
       "takeaway": "A thank you to the people in my comments, and to DEV for creating this space. Also, one bot.   TL;DR:...",
+      "date": "2027-01-02"
+    },
+    {
+      "title": "Valen-Team/Roller",
+      "source": "GitHub (301★)",
+      "url": "https://github.com/Valen-Team/Roller",
+      "takeaway": "Roller automates the conversion of complex agent runs into Supervised Fine-Tuning trajectories inside disposable Docker containers, accelerating self-improving training loops.",
       "date": "2027-01-01"
     },
     {
@@ -260,16 +269,24 @@
       "url": "https://github.com/Kiln-AI/Kiln",
       "takeaway": "Build, Evaluate, and Optimize AI Systems. Includes evals, RAG, agents, fine-tuning, synthetic data generation, dataset management, MCP, and more.",
       "date": "2026-12-26"
-    },
-    {
-      "title": "Can you prove why your AI declined a customer?",
-      "source": "Dev.to AI",
-      "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
-      "takeaway": "If your product uses AI to make a decision about a person, write down why it made that decision at...",
-      "date": "2026-12-26"
     }
   ],
   "runs": [
+    {
+      "date": "2027-01-02",
+      "timestamp": "2027-01-02 10:39",
+      "status": "full_gemini_sync",
+      "webSignalsCount": 10,
+      "addedConcepts": [
+        "Agent Skill Harness & Semantic Overlap Evaluation"
+      ],
+      "addedMocks": [
+        "Daily Tech & GATE Radar (2027-01-02) — Agent Skill Harnesses & Evals (5 Qs)"
+      ],
+      "skippedDuplicates": [],
+      "addressedRequestsCount": 0,
+      "note": "Added 1 new concept(s), 1 mock paper(s) from 10 live web sources."
+    },
     {
       "date": "2027-01-01",
       "timestamp": "2027-01-01 09:54",
@@ -470,6 +487,38 @@
     }
   ],
   "autoConcepts": [
+    {
+      "id": "auto_c_1798886399780",
+      "category": "Agentic AI & Evaluation Frameworks",
+      "title": "Agent Skill Harness & Semantic Overlap Evaluation",
+      "tagline": "Systematically test, sandbox, and score modular agent skills and toolsets for semantic conflicts and execution reliability.",
+      "whatItDoes": "An Agent Skill Harness is an engineering framework designed to ingest, isolate, security-scan, and evaluate modular agent skills (plugins, MCP tools, and action definitions) before they are bound to an LLM agent. As agents gain larger function-calling menus, semantic overlap between skills creates routing ambiguities where the model picks incorrect tools or triggers redundant calls. The skill harness generates synthetic evaluation datasets, executes sandbox runtimes, and measures metric degradation across regression suites.",
+      "workflow": [
+        "1. Skill Ingestion & Parsing: Extract metadata, docstrings, schema parameters, and security requirements from candidate agent tools.",
+        "2. Semantic Overlap Detection: Compute vector embeddings of skill descriptions to flag high cosine similarity or conflicting instructions that could confuse tool routing.",
+        "3. Synthetic Test Generation: Automatically generate adversarial test prompts and expected execution traces targeting the newly added skills.",
+        "4. Sandbox Execution & Quality Gates: Run live agent evaluation loops inside isolated environments, checking safety policies, execution latency, and success criteria.",
+        "5. Promotion & Registry Sync: If quality gates pass without regression, push the validated skill bundle to the production agent tool registry."
+      ],
+      "knobsAndChanges": [
+        {
+          "change": "Lowering Semantic Similarity Threshold",
+          "effect": "Flags more potential tool routing conflicts aggressively, reducing runtime confusion at the cost of requiring more distinct tool naming."
+        },
+        {
+          "change": "Enabling Automated Synthetic Dataset Expansion",
+          "effect": "Generates edge-case multi-step queries to stress-test agent tool-selection resilience under noisy conditions."
+        }
+      ],
+      "useCases": [
+        "Validating enterprise plugin ecosystems before exposing them to customer-facing AI assistants.",
+        "Preventing tool-routing hallucinations in agents with over 50+ registered tools and MCP servers.",
+        "Automating security scanning and parameter boundary validation for untrusted third-party agent tools."
+      ],
+      "vsAndTraps": "Unlike standard prompt unit tests that check text responses, skill harnesses evaluate behavioral tool execution paths and side-effect correctness. A common trap is assuming that well-typed JSON schemas alone prevent tool confusion; semantic overlap in tool docstrings is the leading cause of failed agent tool selections.",
+      "generatedAt": "2027-01-02 10:39",
+      "isAutoSynced": true
+    },
     {
       "id": "auto_c_1798235239139",
       "category": "AI Security, Evaluation & Compliance",
@@ -867,6 +916,84 @@
     }
   ],
   "autoMocks": [
+    {
+      "id": "auto-mock-1798886399780",
+      "company": "Daily Tech & GATE Radar (2027-01-02) — Agent Skill Harnesses & Evals",
+      "badge": "Auto-Synced 2027-01-02",
+      "durationMinutes": 7,
+      "negativeMarking": 0,
+      "cutoffPercent": 65,
+      "description": "Evaluate your mastery of agent skill harnesses, semantic overlap detection, tool routing evaluation, and production LLM guardrails.",
+      "questions": [
+        {
+          "id": "autoq_1798886399780_0",
+          "section": "Agent Evaluation Frameworks",
+          "question": "What is the primary risk addressed by semantic overlap detection in agent skill evaluation harnesses?",
+          "options": [
+            "Token window exhaustion due to excessive system prompts",
+            "Tool routing ambiguity and incorrect function selection by the LLM",
+            "KV cache eviction latency during high-concurrency requests",
+            "Quantization degradation in speculative decoding layers"
+          ],
+          "answerIndex": 1,
+          "explanation": "Semantic overlap occurs when two or more agent tool descriptions have high vector similarity or overlapping capabilities, causing the LLM router to select the wrong tool or suffer from routing ambiguity."
+        },
+        {
+          "id": "autoq_1798886399780_1",
+          "section": "Red Teaming & Security Scans",
+          "question": "Why are automated security scans a mandatory quality gate in agent skill deployment pipelines?",
+          "options": [
+            "To compress model weights for faster GPU inference",
+            "To prevent unauthorized system access, prompt injection payloads, and unsafe tool parameter arguments",
+            "To calculate exact embedding dimensions for vector search ranking",
+            "To synchronize distributed Raft consensus nodes across clusters"
+          ],
+          "answerIndex": 1,
+          "explanation": "Agent skill harnesses incorporate automated security scanning and harness compatibility checks to verify that candidate plugins adhere to parameter boundary constraints before execution."
+        },
+        {
+          "id": "autoq_1798886399780_2",
+          "section": "Synthetic Dataset Generation",
+          "question": "In the context of agent testing harnesses, what purpose do synthetic evaluation datasets serve?",
+          "options": [
+            "Training base foundation models from scratch on raw text",
+            "Replacing production databases with mock data stores",
+            "Stress-testing agent resilience and tool-selection accuracy against edge-case inputs",
+            "Accelerating backpropagation convergence in neural networks"
+          ],
+          "answerIndex": 2,
+          "explanation": "Synthetic evaluation datasets are automatically generated to simulate edge-case user queries and adversarial inputs specifically targeting newly integrated agent skills."
+        },
+        {
+          "id": "autoq_1798886399780_3",
+          "section": "Agent Architecture & Tools",
+          "question": "What is the main benefit of executing agent skill evaluations inside an isolated sandbox runtime?",
+          "options": [
+            "It completely eliminates the need for LLM inference calls",
+            "It allows safe observation of side-effects and resource access without exposing production systems",
+            "It automatically upgrades CUDA drivers on remote GPU instances",
+            "It converts relational SQL tables into graph databases"
+          ],
+          "answerIndex": 1,
+          "explanation": "Sandbox runtimes execute agent tool calls in isolated, monitored environments to measure side-effects, latency, and success metrics without risking production data integrity."
+        },
+        {
+          "id": "autoq_1798886399780_4",
+          "section": "Production CI/CD for Agents",
+          "question": "When does an agent skill harness block a new tool or skill from being published to production?",
+          "options": [
+            "When the skill passes all security scans and regression thresholds",
+            "When quality gates or safety policies fail during sandbox evaluation",
+            "When the developer logs out of the local terminal session",
+            "When vector search latency drops below zero"
+          ],
+          "answerIndex": 1,
+          "explanation": "Quality gates in agent CI/CD pipelines evaluate regression suites and semantic scores; if metrics fall below threshold, promotion to the production registry is blocked."
+        }
+      ],
+      "generatedAt": "2027-01-02 10:39",
+      "isAutoSynced": true
+    },
     {
       "id": "auto-mock-1798235239139",
       "company": "Daily Tech & GATE Radar (2026-12-26) — LLM Security, Evals & Agent Observability",

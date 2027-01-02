@@ -7,12 +7,12 @@ import {
   ENGLISH_SPOKEN_TOOLKIT,
   ENGLISH_TRANSFORMATION_RULES,
   ENGLISH_TWELVE_TENSES,
-} from "../data/english_mastery.js?v=1798803080";
-import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798803080";
-import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798803080";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798803080";
-import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798803080";
-import { getTwisterDailyStats, mountTongueTwistersTrainer } from "./modules_tongue_twisters.js?v=1798803080";
+} from "../data/english_mastery.js?v=1798886400";
+import { APP_STATE, burstCelebration, escapeHtml, formatRichText, isLessonDone, saveProgress, showToast, switchTab } from "./app.js?v=1798886400";
+import { bindOptionAutopsyHandlers, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798886400";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798886400";
+import { mountStudyGuideDeck } from "./study_notes_ui.js?v=1798886400";
+import { getTwisterDailyStats, mountTongueTwistersTrainer } from "./modules_tongue_twisters.js?v=1798886400";
 
 function speakEnglish(text) {
   const clean = String(text || "").replace(/`+/g, "");

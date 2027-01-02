@@ -4,20 +4,20 @@ import {
   DBMS_QUIZ,
   ML_FILL_BLANKS,
   OS_QUIZ,
-} from "../data/aiml_advmath_cs.js?v=1798803080";
-import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798803080";
-import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798803080";
-import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798803080";
-import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798803080";
-import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798803080";
-import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798803080";
-import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798803080";
-import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798803080";
-import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798803080";
-import { getTwisterDailyStats } from "./modules_tongue_twisters.js?v=1798803080";
-import { bindConfidenceBar, formatPriorityMissBanner, mountDueReviewQueue, mountFoundationQuickCard, renderConfidenceBarHtml } from "./applied_learning.js?v=1798803080";
-import { bindOptionAutopsyHandlers, getDueSrsStats, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798803080";
-import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798803080";
+} from "../data/aiml_advmath_cs.js?v=1798886400";
+import { APTITUDE_QUIZ, REASONING_QUIZ } from "../data/aptitude_reasoning.js?v=1798886400";
+import { CAPGEMINI_AI_LITERACY_QUIZ, CAPGEMINI_TECH_QUIZ } from "../data/capgemini_exceller.js?v=1798886400";
+import { AI_ARCHITECTURE_QUIZ } from "../data/ai_concepts_atlas.js?v=1798886400";
+import { GATE_25LPA_QUIZ } from "../data/gate_25lpa.js?v=1798886400";
+import { PRODESK_TECH_QUIZ } from "../data/prodesk_it.js?v=1798886400";
+import { PSEUDOCODE_QUIZ } from "../data/coding_cs.js?v=1798886400";
+import { DI_CURRICULUM } from "../data/mock_papers.js?v=1798886400";
+import { VERBAL_QUIZ } from "../data/verbal_gd_comm.js?v=1798886400";
+import { APP_STATE, escapeHtml, registerTabCleanup, saveProgress, showToast, switchTab } from "./app.js?v=1798886400";
+import { getTwisterDailyStats } from "./modules_tongue_twisters.js?v=1798886400";
+import { bindConfidenceBar, formatPriorityMissBanner, mountDueReviewQueue, mountFoundationQuickCard, renderConfidenceBarHtml } from "./applied_learning.js?v=1798886400";
+import { bindOptionAutopsyHandlers, getDueSrsStats, recordWrongAttemptToSRS, renderOptionAutopsy } from "./option_autopsy_ui.js?v=1798886400";
+import { bindPrereqHandlers, renderQuestionPrereqBar } from "./prerequisite_engine.js?v=1798886400";
 
 function sampleItems(arr, count) {
   return [...arr].sort(() => Math.random() - 0.5).slice(0, Math.min(count, arr.length));
